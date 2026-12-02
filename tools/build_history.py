@@ -80,7 +80,8 @@ RECORDS = [(1826, "Menai Suspension Bridge", 176, "suspension"), (1883, "Brookly
            (1964, "Verrazzano-Narrows Bridge", 1298, "suspension"), (1981, "Humber Bridge", 1410, "suspension"), (1998, "Akashi Kaikyō Bridge", 1991, "suspension"),
            (2022, "1915 Çanakkale Bridge", 2023, "suspension")]
 
-# how bridges stand up: (kind, name, text) with an animated diagram each (svg below)
+# how bridges stand up: (kind, name, text) with an animated diagram each. The drawings below are inserted by cms/bridges.js
+# (ART there; the CMS strips <svg> from page HTML): change them in both places.
 TYPES = [("beam", "Beam", "The deck itself carries the load, squeezed along its top and stretched along its bottom. Simple and cheap for short spans; most highway bridges are beams."),
          ("arch", "Arch", "Every part of the arch is pressed together, and it pushes outward into the ground at both ends. Stone, which is strong when squeezed, is perfect for it."),
          ("truss", "Truss", "A frame of triangles, each member either pulled or pushed. Light, rigid and easy to build from short pieces: the railway's favourite."),
@@ -156,7 +157,7 @@ def main():
 
     out, report = [], []
     out.append('<div class="ob-hist">')
-    out.append('<header class="obh-hero">' + HERO_SVG + '<p class="obh-kicker">From fallen logs to two-kilometre spans</p><h1>A history of bridges</h1>'
+    out.append('<header class="obh-hero">' + '<span class="obh-art obh-art-hero" aria-hidden="true"></span>' + '<p class="obh-kicker">From fallen logs to two-kilometre spans</p><h1>A history of bridges</h1>'
                '<p class="obh-lead">Every bridge answers the same question: how to carry a load across a gap without falling down. For about 3,500 years of recorded building, the answers have come in stone, timber, iron, steel, concrete and cable. This is how we got from the first stepping stones to the bridges of today.</p>'
                '<nav class="obh-nav" aria-label="Eras">' + "".join('<a href="#era-' + e[0] + '"><b>' + esc(e[2]) + "</b><span>" + esc(e[1]) + "</span></a>" for e in ERAS) +
                '<a href="#how"><b>How bridges stand up</b><span>Six ways to cross a gap</span></a><a href="#records"><b>The longest spans</b><span>Two centuries of records</span></a></nav></header>')
@@ -191,7 +192,7 @@ def main():
     out.append('<section class="obh-how" id="how"><div class="obh-era-head"><span class="obh-dates">Six ways to cross a gap</span><h2>How bridges stand up</h2>'
                '<p>Every bridge turns weight into two forces: compression, which squeezes, and tension, which pulls. Each type is a different way of sharing them out. In the diagrams, <b class="k-c">compression</b> and <b class="k-t">tension</b> flow as the load moves.</p></div><div class="obh-types">')
     for k, name, text in TYPES:
-        out.append('<div class="obh-type obh-' + k + '">' + SVG[k] + "<h3>" + esc(name) + "</h3><p>" + esc(text) + "</p></div>")
+        out.append('<div class="obh-type obh-' + k + '">' + '<span class="obh-art obh-art-' + k + '" aria-hidden="true"></span>' + "<h3>" + esc(name) + "</h3><p>" + esc(text) + "</p></div>")
     out.append("</div></section>")
     # the longest spans
     top = max(r[2] for r in RECORDS)
