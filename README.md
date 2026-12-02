@@ -14,6 +14,7 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
 3b. `python tools/drawings.py` → `data/site/nbi/drawings.json`: blueprints and measured drawings (HAER sheets at the Library of
    Congress for every survey, plus Wikidata plan/section/schematic files on Commons), tied to NBI records and Wikidata ids.
    One LoC request every 3 s (about 2.5 hours the first time; cached in `data/.drawings-cache`, so reruns are quick).
+3c. `python tools/link_nbi.py` (no network, after haer.py, build_records.py and build_world.py) → NBI condition for every featured page and matched U.S. Wikidata bridge, photos, and every HABS/HAER survey with drawings or photos tied to its bridge: `nbi/featured.json` (+condition, rating, photo), `nbi/links.json`, `nbi/blueprints.json`. These drive the condition badge on every result, the Blueprints page (blueprints.html) and the photo galleries (Commons pictures fetched live). The drawings panel falls back to them while `nbi/drawings.json` isn't on the site.
 3c. `python tools/conditions.py` → `data/site/nbi/condition.json` (no network; rerun after step 4): the featured bridges'
    inspection ratings, for their condition card.
 4. `python tools/build_records.py` → `data/cms/bridges.json`, `counts.json`, `data/site/nbi/featured.json`.
@@ -23,6 +24,7 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
      (drop `skipData` to re-upload the 99 MB of NBI files; `refresh: true` rewrites entries and pages)
    - The world: `window.OW = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OW.raw + "tools/cms-world.js")).text())`
    - The logo: `window.OBL = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OBL.raw + "tools/cms_logo.js")).text())`
+   - Condition badges, blueprints and galleries: `window.OM = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OM.raw + "tools/cms-media.js")).text())`
    All three are safe to run again: they upload only missing pictures and create only missing entries.
 
 ## Front-end
