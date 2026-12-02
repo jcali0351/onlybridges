@@ -67,7 +67,7 @@
   }
   ch.footer = ch.footer || {}; ch.footer.columns = ch.footer.columns || [];
   const col = ch.footer.columns.find((c) => (c.links || []).some((l) => l.link === "directory")) || ch.footer.columns[0];
-  if (col && !(col.links || []).some((l) => l.link === "blueprints")) col.links.push({ label: "Bridge blueprints", link: "blueprints" });
+  if (col && !ch.footer.columns.some((c) => (c.links || []).some((l) => l.link === "blueprints"))) col.links.push({ label: "Bridge blueprints", link: "blueprints" });
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("menu and footer set");
 
