@@ -654,29 +654,41 @@
 
 /* Featured pages (bridges-*.html, world-bridges-*.html): the CMS lays out the photo and the facts as a two-column grid.
    The condition card and the drawings panel land in that grid as cells of their own, so each row grew to the tallest cell
-   and left holes. Group them into two columns instead: photo and drawings on the left, condition card and facts on the right.
+   and left holes. Group them into two columns instead: the photo and the condition card lead them, the facts and the drawings
+   go to whichever column is shorter.
    On one-column screens the groups dissolve (display: contents) and CSS orders photo, card, facts, drawings. */
 (function () {
   "use strict";
   document.querySelectorAll(".tw-entry-grid").forEach(function (g) {
     var L = document.createElement("div"), R = document.createElement("div");
     L.className = "ob-col ob-col-l"; R.className = "ob-col ob-col-r";
-    var LEFT = ".tw-entry-pic, .ob-drawings", RIGHT = ".ob-cr, .tw-entry-facts";
+    var ITEMS = ".tw-entry-pic, .ob-cr, .tw-entry-facts, .ob-drawings";
+    // the photo leads the left column and the condition card the right; the facts and the drawings each go to the shorter side
     function tidy() {
-      var moved = false;
-      [].slice.call(g.querySelectorAll(LEFT + ", " + RIGHT)).forEach(function (el) {
-        var to = el.matches(LEFT) ? L : R;
-        if (el.parentNode === to) return;
-        if (el.parentNode !== g && el.parentNode !== L && el.parentNode !== R) return;   // something nested deeper: leave it
-        moved = true;
-        // keep the order: photo before drawings; card before facts
-        if (el.matches(".tw-entry-pic, .ob-cr")) to.insertBefore(el, to.firstChild); else to.appendChild(el);
+      var all = [].slice.call(g.querySelectorAll(ITEMS)).filter(function (el) { return el.parentNode === g || el.parentNode === L || el.parentNode === R; });
+      var pick = function (sel) { return all.filter(function (el) { return el.matches(sel); })[0]; };
+      var pic = pick(".tw-entry-pic"), card = pick(".ob-cr"), facts = pick(".tw-entry-facts"), draw = pick(".ob-drawings");
+      if (L.parentNode !== g) g.insertBefore(L, g.firstChild);
+      if (R.parentNode !== g) g.insertBefore(R, L.nextSibling);
+      var h = function (el) { return el ? el.getBoundingClientRect().height : 0; };
+      var hl = h(pic), hr = h(card), want = { l: [pic], r: [card] };
+      [facts, draw].filter(Boolean).sort(function (a, b) { return h(b) - h(a); }).forEach(function (el) {
+        if (hl <= hr) { want.l.push(el); hl += h(el); } else { want.r.push(el); hr += h(el); }
       });
-      if (moved || !L.parentNode) { if (L.parentNode !== g) g.insertBefore(L, g.firstChild); if (R.parentNode !== g) g.insertBefore(R, L.nextSibling); }
+      // keep the page order inside each column: photo/card, then facts, then drawings
+      var rank = function (el) { return el === pic || el === card ? 0 : el === facts ? 1 : 2; };
+      [[L, want.l], [R, want.r]].forEach(function (c) {
+        c[1].filter(Boolean).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (el, k) {
+          if (c[0].children[k] !== el) c[0].insertBefore(el, c[0].children[k] || null);
+        });
+      });
     }
     tidy();
     // the card and the panel arrive later (after their data loads): regroup whenever the grid changes
     var mo = new MutationObserver(function () { mo.disconnect(); tidy(); mo.observe(g, { childList: true, subtree: true }); });
     mo.observe(g, { childList: true, subtree: true });
+    // and again once the photo has its height, and when the window changes size
+    [].forEach.call(g.querySelectorAll("img"), function (im) { if (!im.complete) im.addEventListener("load", tidy); });
+    var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(tidy, 200); });
   });
 })();
