@@ -24,6 +24,7 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
      (drop `skipData` to re-upload the 99 MB of NBI files; `refresh: true` rewrites entries and pages)
    - The world: `window.OW = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OW.raw + "tools/cms-world.js")).text())`
    - The logo: `window.OBL = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OBL.raw + "tools/cms_logo.js")).text())`
+   - World-first wording (homepage, About, U.S. page titles, menu, footer, profile): `window.OWF = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OWF.raw + "tools/cms-world-first.js")).text())`. Run it after cms-build.js or cms-world.js, which still write the older U.S.-first homepage sections and menu.
    - Condition badges, blueprints and galleries: `window.OM = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OM.raw + "tools/cms-media.js")).text())`
    All three are safe to run again: they upload only missing pictures and create only missing entries.
 
