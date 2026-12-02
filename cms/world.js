@@ -289,8 +289,9 @@
       if (!r) { box.innerHTML = "<p>That bridge isn't in the catalogue.</p>"; return; }
       var kind = TYPES[r[OS.type]] === "Other" ? "bridge" : kindWord(r[OS.type]);
       document.title = r[OS.name] + ": " + (r[OS.year] ? r[OS.year] + " " : "") + kind + " in " + d.country + " | Only Bridges";
-      var desc = r[OS.name] + " is a" + (/^[aeiou]/.test(kind) ? "n " : " ") + kind + (CARRY[r[OS.carries]] ? " carrying " + CARRY[r[OS.carries]].toLowerCase().replace(" (aqueduct)", "") : "") +
-        (r[OS.year] ? ", built in " + r[OS.year] : "") + ", in " + d.country + "." + (r[OS.len] ? " It is about " + meters(r[OS.len]) + " long." : "");
+      var carry = { road: "a road", rail: "a railway", foot: "a footpath", water: "water" }[r[OS.carries]];
+      var desc = r[OS.name] + " is a" + (/^[aeiou]/.test(kind) ? "n " : " ") + kind + (carry ? " carrying " + carry : "") + " in " + d.country +
+        (r[OS.year] ? ", built in " + r[OS.year] : "") + "." + (r[OS.len] ? " It is about " + meters(r[OS.len]) + " long." : "");
       var m = $('meta[name="description"]'); if (!m) { m = el("meta", { name: "description" }); document.head.appendChild(m); } m.setAttribute("content", desc);
       var facts = [["Country", d.country], ["Carries", CARRY[r[OS.carries]]], ["Type", TYPES[r[OS.type]] === "Other" ? "" : TYPES[r[OS.type]]], ["Built", r[OS.year]],
         ["Material", r[OS.mat] ? r[OS.mat].charAt(0).toUpperCase() + r[OS.mat].slice(1) : ""], ["Length", r[OS.len] ? "About " + meters(r[OS.len]) : ""], ["Heritage", r[OS.her] ? "Heritage-listed" : ""],
