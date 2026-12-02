@@ -40,7 +40,8 @@ def main(limit=2000):
         b["year"] = b.get("open") or b.get("inc") or 0
         if b["year"] and not (100 <= b["year"] <= 2030): b["year"] = 0
         if b["year"] and b["year"] < 0: b["year"] = 0
-        b["t"] = wd_type(b.get("kinds")) or "Other"
+        # a plain "viaduct" says nothing about the structure (many are stone arches), so it doesn't make a beam bridge
+        b["t"] = wd_type([k for k in b.get("kinds", []) if not re.fullmatch(r"(high-speed )?(railway |road )?viaduct", k)]) or "Other"
         b["h"] = heritage(b.get("her"))
         b["key"] = b.get("iso") or b["cq"]
     by = collections.defaultdict(list)
