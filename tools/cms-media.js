@@ -36,6 +36,7 @@
     let text = null; try { text = await (await raw("data/site/nbi/" + f + ".json")).text(); } catch (e) { say("not in the repository, left as is: nbi/" + f + ".json"); }
     if (text) await put("nbi/" + f + ".json", text);
   }
+  await put("world/countries.json", await (await raw("data/site/world/countries.json")).text());   // tools/link_nbi.py
   const BP = (await (await raw("data/site/nbi/blueprints.json")).json()).rows;
   const nDraw = BP.filter((b) => b[3]).length, nSheets = BP.reduce((s, b) => s + b[3], 0);
   say("template and data ready (" + nDraw + " surveys with drawings, " + nSheets + " sheets)");

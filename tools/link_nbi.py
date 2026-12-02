@@ -7,6 +7,7 @@ Reads data/site/nbi/<ST>.json, data/wd_bridges.json and data/haer.json. Writes:
   data/site/nbi/links.json       {"wd": {Wikidata id: [NBI id "ST-structure", condition, lowest rating]},
                                   "bp": {NBI id or Wikidata id: [blueprint row indexes]},
                                   "ni": {NBI id: [Wikidata id, Commons photo]}}
+  data/site/world/countries.json [[ISO, name, bridges]], for pages that need a country's file by its name
   data/site/nbi/blueprints.json  {"rows": [[LoC id, title, survey number, drawing sheets, drawings folder, photos, first photo,
                                   lat, lon, state, NBI id, Wikidata id, county]]}: every HABS/HAER bridge survey with drawings or photographs
 """
@@ -91,6 +92,9 @@ def main():
             if key: links["bp"].setdefault(key, []).append(i)
     json.dump({"rows": bp}, open(os.path.join(NBI, "blueprints.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(links, open(os.path.join(NBI, "links.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # the country list on its own (ISO, name, bridges), so a page can find a country's file without loading points.json
+    W = os.path.join(ROOT, "data", "site", "world")
+    json.dump(json.load(open(os.path.join(W, "points.json"), encoding="utf-8"))["countries"], open(os.path.join(W, "countries.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(links["wd"]), "of", len(wd), "Wikidata bridges rated;", len(bp), "surveys,", sum(1 for r in bp if r[3]), "with drawings (",
           sum(r[3] for r in bp), "sheets ),", sum(1 for r in bp if r[10]), "tied to an NBI record,", sum(1 for r in bp if r[11]), "to Wikidata", file=sys.stderr)
 

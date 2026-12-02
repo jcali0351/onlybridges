@@ -234,7 +234,7 @@
         (pg ? '<p class="ob-featured">★ This bridge has its own page: <a href="' + esc(pg) + '">' + esc(r[W.name]) + "</a>.</p>" : "") +
         '<div class="ob-rec-grid"><div>' + (r[W.img] ? '<figure class="ob-wphoto"><img src="' + esc(thumb(r, 960)) + '" alt="' + esc(r[W.name] + ", " + where) + '"><figcaption class="ob-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(r[W.img].replace(/ /g, "_")) + '">' + esc(r[W.img]) + "</a>, Wikimedia Commons</figcaption></figure>" : "") +
         '<div class="ob-wiki"></div><h2>Facts</h2><dl class="ob-facts">' + facts.filter(function (x) { return x[1]; }).map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
-        '<div><div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div><h2>Nearby bridges</h2><ul class="ob-near"></ul>' +
+        '<div><div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div>' +
         '<h2>Sources</h2><ul><li><a href="https://www.wikidata.org/wiki/' + q + '">Wikidata ' + q + "</a> (CC0)</li>" +
         (r[W.wiki] ? '<li><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(r[W.wiki].replace(/ /g, "_")) + '">Wikipedia: ' + esc(r[W.wiki]) + "</a> (CC BY-SA 4.0)</li>" : "") +
         '<li><a href="https://www.openstreetmap.org/?mlat=' + r[W.lat] + "&mlon=" + r[W.lon] + '#map=16/' + r[W.lat] + "/" + r[W.lon] + '">OpenStreetMap</a></li></ul></div></div>';
@@ -258,11 +258,13 @@
           $(".ob-wiki", box).innerHTML = "<h2>About the bridge</h2><p>" + esc(j.extract) + '</p><p class="ob-small">From the Wikipedia article <a href="' + esc((j.content_urls && j.content_urls.desktop.page) || "") + '">' + esc(j.title) +
             '</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>';
         }).catch(function () {});
+      var abox = el("div", { class: "ob-around" }); box.appendChild(abox);
+      if (X.around) X.around(abox, { lat: r[W.lat], lon: r[W.lon], type: TYPES[r[W.type]], st: c === "US" && LK.wd[q] ? LK.wd[q][0].split("-")[0] : "", iso: c, q: q, nbi: LK.wd[q] && LK.wd[q][0], name: r[W.name] });
       var mbox = el("div", { class: "ob-media" }); box.appendChild(mbox);
       X.media(mbox, { q: q, nbi: LK.wd[q] && LK.wd[q][0], file: r[W.img], lat: r[W.lat], lon: r[W.lon], radius: 200, words: r[W.name].split(/\s+/) });
       var near = d.rows.filter(function (x) { return x !== r; }).map(function (x) { var dy = x[W.lat] - r[W.lat], dx = (x[W.lon] - r[W.lon]) * Math.cos(r[W.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
         .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
-      $(".ob-near", box).innerHTML = near.map(function (n) { return '<li><a href="' + recUrl(c, n[1][W.q]) + '">' + esc(n[1][W.name]) + "</a> <small>" + n[0].toFixed(1) + " km" + (n[1][W.year] ? " · " + n[1][W.year] : "") + "</small></li>"; }).join("") || "<li>None in the catalogue.</li>";
+      if ($(".ob-near", box)) $(".ob-near", box).innerHTML = near.map(function (n) { return '<li><a href="' + recUrl(c, n[1][W.q]) + '">' + esc(n[1][W.name]) + "</a> <small>" + n[0].toFixed(1) + " km" + (n[1][W.year] ? " · " + n[1][W.year] : "") + "</small></li>"; }).join("") || "<li>None in the catalogue.</li>";
       leaflet(function (L) {
         var mm = L.map($(".ob-minimap", box), { scrollWheelZoom: false }).setView([r[W.lat], r[W.lon]], 14);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);

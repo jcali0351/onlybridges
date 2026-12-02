@@ -153,7 +153,70 @@
       g.insertAdjacentHTML("afterend", '<p class="ob-small">' + Math.min(items.length, 60) + " photograph" + (items.length > 1 ? "s" : "") + " from Wikimedia Commons; the author and licence are under each one.</p>");
     });
   }
-  window.OBX = { grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
+  // ------------------------------------------------------------------ around a bridge: the nearest bridges and the ones like it
+  // o: { lat, lon, type: "Truss"…, st: "PA" (the NBI state file) or "", iso: "FR" (the world country file) or "", nbi: "ST-id", q: "Q…", name }
+  // U.S. bridges come from both the NBI (every highway bridge) and Wikidata (railway, foot and famous ones); a Wikidata bridge
+  // within 80 m of an NBI one stands in for it, since it has the better name and its own page.
+  var WR = { q: 0, name: 1, lat: 2, lon: 3, year: 4, type: 5, h: 7, crosses: 9, place: 10, img: 11 };
+  function kindOf(s) { s = String(s || "").replace(/\s+bridge$/i, "").trim(); return TYPES.indexOf(s) >= 0 ? s : /girder|beam|slab|stringer|tee|box/i.test(s) ? "Beam or girder" : /cable/i.test(s) ? "Cable-stayed" : /bascule|lift|swing|movable/i.test(s) ? "Movable" : TYPES.filter(function (t) { return s.toLowerCase().indexOf(t.toLowerCase()) >= 0; })[0] || "Other"; }
+  function compass(lat1, lon1, lat2, lon2) {
+    var y = Math.sin((lon2 - lon1) * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180), x = Math.cos(lat1 * Math.PI / 180) * Math.sin(lat2 * Math.PI / 180) - Math.sin(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.cos((lon2 - lon1) * Math.PI / 180);
+    return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(((Math.atan2(y, x) * 180 / Math.PI + 360) % 360) / 45) % 8];
+  }
+  function km(lat1, lon1, lat2, lon2) { var dy = lat2 - lat1, dx = (lon2 - lon1) * Math.cos(lat1 * Math.PI / 180); return Math.sqrt(dx * dx + dy * dy) * 111.2; }
+  function around(host, o) {
+    if (!host || o.lat == null || o.lon == null) return;
+    host.innerHTML = '<h2 id="nearest">Nearest bridges</h2><p class="ob-small">Finding the bridges around it…</p>';
+    var asks = [o.st ? getJSON("nbi/" + o.st + ".json") : Promise.resolve(null), o.iso ? getJSON("world/" + o.iso + ".json").catch(function () { return null; }) : Promise.resolve(null),
+      o.iso ? getJSON("world/pages.json").catch(function () { return {}; }) : Promise.resolve({})];
+    Promise.all(asks).then(function (a) {
+      var N = a[0], Wd = a[1], PG = a[2] || {}, all = [], wd = [];
+      if (Wd) Wd.rows.forEach(function (r) {
+        if (r[WR.q] === o.q || r[WR.lat] == null) return;
+        wd.push({ name: r[WR.name], lat: r[WR.lat], lon: r[WR.lon], year: r[WR.year], type: TYPES[r[WR.type]] || "Other", href: PG[r[WR.q]] || "world-bridge.html?q=" + r[WR.q] + "&c=" + encodeURIComponent(Wd.iso),
+          sub: (r[WR.crosses] ? "over " + String(r[WR.crosses]).split("|")[0] : String(r[WR.place] || "").split("|")[0]), page: !!PG[r[WR.q]], img: !!r[WR.img], h: r[WR.h] });
+      });
+      all = all.concat(wd);
+      if (N) {
+        // a grid of the Wikidata bridges, to drop the NBI records they stand in for
+        var cell = {}; wd.forEach(function (b) { var k = Math.round(b.lat * 100) + ":" + Math.round(b.lon * 100); (cell[k] = cell[k] || []).push(b); });
+        N.rows.forEach(function (r) {
+          if (!r[C.lat] || o.st + "-" + r[C.id] === o.nbi) return;
+          var ci = Math.round(r[C.lat] * 100), cj = Math.round(r[C.lon] * 100), dup = false;
+          for (var i = -1; i <= 1 && !dup; i++) for (var j = -1; j <= 1 && !dup; j++) (cell[(ci + i) + ":" + (cj + j)] || []).forEach(function (b) { if (km(b.lat, b.lon, r[C.lat], r[C.lon]) < 0.08) dup = true; });
+          if (dup) return;
+          all.push({ name: rname(r), lat: r[C.lat], lon: r[C.lon], year: r[C.year], type: tg(r[C.type]), href: recUrl(o.st, r[C.id]), sub: N.counties[r[C.county]] || "", cond: r[C.cond], low: low(r), nbi: true });
+        });
+      }
+      all.forEach(function (b) { b.d = km(o.lat, o.lon, b.lat, b.lon); });
+      all = all.filter(function (b) { return b.d > 0.01 || b.name !== o.name; }).sort(function (x, y) { return x.d - y.d; });
+      var kind = kindOf(o.type), like = all.filter(function (b) { return b.type === kind; });
+      var where = o.st && STATES[o.st] ? STATES[o.st] : (Wd && Wd.country) || "the area";
+      function li(b) {
+        return '<li><span class="ob-ar-d"><b>' + (b.d < 1 ? Math.round(b.d * 1000) + " m" : b.d.toFixed(b.d < 10 ? 1 : 0) + " km") + "</b> " + compass(o.lat, o.lon, b.lat, b.lon) + "</span>" +
+          (b.nbi ? gradeHtml(b.cond, b.low) : "") + '<span class="ob-ar-t"><a href="' + esc(b.href) + '">' + esc(b.name) + "</a>" + (b.page ? ' <em class="ob-tag ob-tag-page">★ Own page</em>' : "") +
+          "<small>" + esc([b.year || "", b.type === "Other" ? "" : b.type, b.sub].filter(Boolean).join(" · ")) + "</small></span></li>";
+      }
+      function list(cls, items, empty) {
+        if (!items.length) return '<p class="ob-small">' + empty + "</p>";
+        return '<ol class="ob-around-list ' + cls + '">' + items.slice(0, 12).map(li).join("") + "</ol>" +
+          (items.length > 12 ? '<button type="button" class="ob-more" data-list="' + cls + '">Show more (' + fmt(Math.min(items.length, 60) - 12) + ")</button>" : "");
+      }
+      host.innerHTML = '<div class="ob-around-cols"><div><h2 id="nearest">Nearest bridges</h2><p class="ob-small">The closest of ' + fmt(all.length) + " bridges in " + esc(where) + ", with the distance and direction from this one.</p>" +
+        list("ob-ar-near", all, "No other bridges with a location in " + esc(where) + ".") + "</div>" +
+        '<div><h2 id="like">' + (kind === "Other" ? "Bridges like this one" : "More " + esc(kind.toLowerCase()) + (kind === "Culvert" ? "s" : " bridges")) + "</h2>" +
+        '<p class="ob-small">The nearest ' + fmt(like.length) + " " + (kind === "Other" ? "bridges of the same kind" : esc(kind.toLowerCase()) + (kind === "Culvert" ? "s" : " bridges")) + " in " + esc(where) + ".</p>" +
+        list("ob-ar-like", like, "No other bridges of this type in " + esc(where) + ".") + "</div></div>";
+      host.addEventListener("click", function (e) {
+        var bt = e.target.closest(".ob-more"); if (!bt) return;
+        var items = bt.getAttribute("data-list") === "ob-ar-near" ? all : like, ol = bt.previousElementSibling, n = ol.children.length;
+        ol.insertAdjacentHTML("beforeend", items.slice(n, Math.min(n + 12, 60)).map(li).join(""));
+        var left = Math.min(items.length, 60) - ol.children.length; if (left > 0) bt.textContent = "Show more (" + left + ")"; else bt.remove();
+      });
+    }).catch(function () { host.innerHTML = '<p class="ob-small">The bridges around it could not be loaded.</p>'; });
+  }
+  window.OBSTATES = STATES;
+  window.OBX = { around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
 
   // ------------------------------------------------------------------ the filter bar (shared by the map and the directory)
   function filterBar(host, opts) {
@@ -422,7 +485,7 @@
         (h >= 1 && h <= 3 ? '<p class="ob-histnote ob-tag-' + h + '">' + esc(HIST[h]) + ' (NBI item 37). <a href="https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?q=' + encodeURIComponent((r[C.crosses] || r[C.carries]) + " bridge " + STATES[st]) + '">Search HAER surveys at the Library of Congress</a>.</p>' : "") +
         '<div class="ob-rec-grid"><div><h2>The structure</h2>' + dl(facts) + "</div><div>" + (r[C.lat] ? '<div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div>' : "") +
         "<h2 id=\"condition\">Condition</h2>" + dl(cond) + '<p class="ob-small">Ratings run from 9 (excellent) to 0 (failed), from the state\'s latest inspection reported to the Federal Highway Administration.</p></div></div>' +
-        '<div class="ob-media"></div><h2>Nearby bridges</h2><ul class="ob-near"></ul>' +
+        '<div class="ob-around"></div><div class="ob-media"></div>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
       // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
       // the condition review, prominently under the introduction, then blueprints and drawings
@@ -431,18 +494,19 @@
         if (window.OBCondition) window.OBCondition($(".ob-lead", box), cc, { asof: asof, nbi: true });
         if (window.OBDrawings) window.OBDrawings($(".ob-histnote", box) || $(".ob-featured", box) || $(".ob-cr", box) || $(".ob-lead", box), { nbi: id, name: name, owner: OWNER[r[C.owner]] || "" });
       });
+      if (r[C.lat]) around($(".ob-around", box), { lat: r[C.lat], lon: r[C.lon], type: tg(r[C.type]), st: st, iso: "US", nbi: id, name: name });
       links().then(function (LK) { var ni = LK.ni[id]; media($(".ob-media", box), { nbi: id, q: ni && ni[0], file: (ni && ni[1]) || (f && f[11]), lat: r[C.lat], lon: r[C.lon], radius: 150, words: (r[C.carries] + " " + r[C.crosses]).split(/\s+/) }); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); } });
       if (r[C.lat]) {
         var near = d.rows.filter(function (x) { return x !== r && x[C.lat]; }).map(function (x) { var dy = x[C.lat] - r[C.lat], dx = (x[C.lon] - r[C.lon]) * Math.cos(r[C.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
           .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
-        $(".ob-near", box).innerHTML = near.map(function (n) { return '<li><a href="' + recUrl(st, n[1][C.id]) + '">' + esc(rname(n[1])) + "</a> <small>" + n[0].toFixed(1) + " km · " + (n[1][C.year] || "year unknown") + " · " + esc(tg(n[1][C.type])) + "</small></li>"; }).join("");
+        if ($(".ob-near", box)) $(".ob-near", box).innerHTML = near.map(function (n) { return '<li><a href="' + recUrl(st, n[1][C.id]) + '">' + esc(rname(n[1])) + "</a> <small>" + n[0].toFixed(1) + " km · " + (n[1][C.year] || "year unknown") + " · " + esc(tg(n[1][C.type])) + "</small></li>"; }).join("");
         leaflet(function (L) {
           var mm = L.map($(".ob-minimap", box), { scrollWheelZoom: false }).setView([r[C.lat], r[C.lon]], 14);
           L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);
           near.forEach(function (n) { L.circleMarker([n[1][C.lat], n[1][C.lon]], { radius: 5, color: "#fff", weight: 1, fillColor: hcol(n[1][C.hist] <= 3 ? n[1][C.hist] : 0), fillOpacity: .9 }).bindTooltip(rname(n[1])).on("click", function () { location.href = recUrl(st, n[1][C.id]); }).addTo(mm); });
           L.circleMarker([r[C.lat], r[C.lon]], { radius: 9, color: "#1F2A36", weight: 2, fillColor: "#D9A21B", fillOpacity: 1 }).bindTooltip(name, { permanent: false }).addTo(mm);
         });
-      } else $(".ob-near", box).innerHTML = "<li>No coordinates in the inventory for this bridge.</li>";
+      } else $(".ob-around", box).innerHTML = '<p class="ob-small">No coordinates in the inventory for this bridge, so its neighbours can\'t be found.</p>';
     }).catch(function (e) { box.innerHTML = "<p>The record could not be loaded (" + esc(e.message) + ").</p>"; });
   }
 
@@ -676,6 +740,7 @@
     L.className = "ob-col ob-col-l"; R.className = "ob-col ob-col-r";
     var ITEMS = ".tw-entry-pic, .ob-cr, .ob-emap, .tw-entry-facts, .ob-drawings";
     var map = entryMap(g);
+    entryAround(g);
     // the photo leads the left column and the condition card the right; the facts and the drawings each go to the shorter side
     function tidy() {
       var all = [].slice.call(g.querySelectorAll(ITEMS)).filter(function (el) { return el.parentNode === g || el.parentNode === L || el.parentNode === R; });
@@ -706,6 +771,23 @@
   });
 
   // a small map of the bridge for the right column, from the Latitude and Longitude in the page's facts
+  // the nearest bridges and the ones like it, after the grid (needs the shared module in the first part of this file)
+  function entryAround(g) {
+    var f = {};
+    [].forEach.call(g.querySelectorAll(".tw-entry-facts dt"), function (dt) { f[dt.textContent.trim().toLowerCase()] = ((dt.nextElementSibling || {}).textContent || "").trim(); });
+    var lat = parseFloat(f.latitude), lon = parseFloat(f.longitude);
+    if (isNaN(lat) || isNaN(lon) || !window.OBX) return;
+    var wq = document.querySelector('main a[href*="wikidata.org/wiki/Q"]'), q = wq ? (wq.getAttribute("href").match(/Q\d+/) || [""])[0] : "";
+    var nbi = (f["nbi structure"] || "").replace(/\s+/g, ""), box = document.createElement("div"); box.className = "ob-around ob-entry-around";
+    g.parentNode.insertBefore(box, g.nextSibling);
+    var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "";
+    var stCode = Object.keys(OBSTATES).filter(function (k) { return OBSTATES[k] === f.state; })[0] || "";
+    if (stCode) return window.OBX.around(box, { lat: lat, lon: lon, type: f.type, st: stCode, iso: "US", nbi: nbi, q: q, name: name });
+    window.OBX.getJSON("world/countries.json").then(function (cs) {
+      var c = cs.filter(function (x) { return x[1] === f.country; })[0];
+      window.OBX.around(box, { lat: lat, lon: lon, type: f.type, st: "", iso: c ? c[0] : "", q: q, name: name });
+    }).catch(function () { box.remove(); });
+  }
   function entryMap(g) {
     var ll = {};
     [].forEach.call(g.querySelectorAll(".tw-entry-facts dt"), function (dt) { var k = dt.textContent.trim().toLowerCase(), v = parseFloat((dt.nextElementSibling || {}).textContent); if (!isNaN(v)) ll[k] = v; });
