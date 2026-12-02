@@ -511,15 +511,27 @@
   document.querySelectorAll(".ob-record").forEach(initRecord);
 })();
 
-/* Header logo: the CMS emits the 320 px copy as src. Point 2x / srcset at the 1600 px file. */
+/* Header logo: the CMS emits the 320 px copy as src. On 2x screens (phones) use the 1600 px file only once it has
+   actually loaded: the published site doesn't always carry the 1600 px copy, and a 404 in srcset leaves a broken image.
+   If a srcset (ours or the CMS's) ever fails, drop it and fall back to the 320 px src. */
 (function () {
   var img = document.querySelector(".top .brand img, .tc-brand img");
   if (!img) return;
+  if (!(img.getAttribute("alt") || "").trim()) img.setAttribute("alt", "Only Bridges");
   var src = img.getAttribute("src") || "";
+  function fallback() {
+    if (!img.getAttribute("srcset")) return;
+    img.removeAttribute("srcset");
+    img.src = src;
+  }
+  img.addEventListener("error", fallback);
+  if (img.complete && img.getAttribute("srcset") && !img.naturalWidth) fallback();
+  if (img.getAttribute("srcset") || (window.devicePixelRatio || 1) < 1.5) return;
   var src1600 = src.replace(/-320(\.(?:webp|avif|png|jpe?g))/i, "-1600$1");
   if (src1600 === src) return;
-  if (!img.getAttribute("srcset")) img.setAttribute("srcset", src + " 1x, " + src1600 + " 2x");
-  if (!(img.getAttribute("alt") || "").trim()) img.setAttribute("alt", "Only Bridges");
+  var probe = new Image();
+  probe.onload = function () { if (probe.naturalWidth) img.setAttribute("srcset", src + " 1x, " + src1600 + " 2x"); };
+  probe.src = src1600;
 })();
 
 /* ===================== BLUEPRINTS AND DRAWINGS (data: nbi/drawings.json, tools/drawings.py) =====================

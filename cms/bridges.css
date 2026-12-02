@@ -21,6 +21,7 @@ body .style-bold .top, body .top.tc-header { background-color: var(--ob-header);
 .top-in { min-height: 72px; }
 .top .brand, .top .brand span, .top .brand b { color: #fff !important; font-weight: 800; letter-spacing: .03em; }
 .top .brand img { height: 48px; width: auto; display: block; }
+@media (max-width: 420px) { .top .brand img { height: 40px; max-width: calc(100vw - 150px); object-fit: contain; object-position: left center; } }
 .top .brand:has(img)::before { display: none; content: none; }
 .top .brand::before { content: ""; display: inline-block; width: 34px; height: 22px; margin-right: 10px; vertical-align: -4px;
   background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 44'%3E%3Cpath d='M2 30h64M2 30q32-34 64 0M12 30V19M22 30V12.5M34 30V10M46 30V12.5M56 30V19' fill='none' stroke='%23E07B39' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M0 38q8-4 17 0t17 0 17 0 17 0' fill='none' stroke='%237FB3D5' stroke-width='3'/%3E%3C/svg%3E"); }
