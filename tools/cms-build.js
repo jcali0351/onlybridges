@@ -3,7 +3,7 @@
      eval(await (await fetch(OB.raw + "tools/cms-build.js")).text())
    Progress: window.OB_LOG, window.OB_DONE. Safe to run again: it uploads only missing pictures and creates only missing
    entries; pages someone has edited in the CMS keep their text (refresh: true rewrites entries and pages from the data).
-   Options: dataOnly (template files only), skipData (template without the 99 MB of NBI files), pagesOnly. */
+   Options: thumb (Commons thumbnail width, 960), dataOnly (template files only), skipData (template without the 99 MB of NBI files), pagesOnly. */
 (async () => {
   const O = Object.assign({ deploy: true, refresh: false, leadFrom: 72 }, window.OB || {});
   const LOG = (window.OB_LOG = []); window.OB_DONE = false;
@@ -97,7 +97,7 @@
     let done = 0;
     await pool(up, 3, async (e) => {
       let blob = null;
-      for (let i = 0; i < 5 && !blob; i++) { const r = await fetch(e.photo.url); if (r.ok) blob = await r.blob(); else if (r.status === 404) break; else await sleep(4000 * (i + 1)); }
+      for (let i = 0; i < 5 && !blob; i++) { const r = await fetch(e.photo.url.replace(/\/1280px-/, "/" + (O.thumb || 960) + "px-")); if (r.ok) blob = await r.blob(); else if (r.status === 404) break; else await sleep(4000 * (i + 1)); }
       if (!blob) { say("picture not fetched " + e.photo.file); return; }
       const ext = (blob.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
       const fd = new FormData(); fd.append("files", new File([blob], e.photo.title + "." + ext, { type: blob.type || "image/jpeg" }));
