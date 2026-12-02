@@ -324,7 +324,12 @@
         '<h2>Nearby bridges</h2><ul class="ob-near"></ul>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
       // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
-      if (window.OBDrawings) window.OBDrawings($(".ob-histnote", box) || $(".ob-featured", box) || $(".ob-lead", box), { nbi: id, name: name, owner: OWNER[r[C.owner]] || "" });
+      // the condition review, prominently under the introduction, then blueprints and drawings
+      var cc = { cond: r[C.cond], deck: r[C.deck], sup: r[C.sup], sub: r[C.sub], culv: r[C.culv], insp: r[C.insp], year: r[C.year], rebuilt: r[C.rebuilt], adt: r[C.adt] };
+      (window.OBConditionAsOf ? window.OBConditionAsOf() : Promise.resolve("")).then(function (asof) {
+        if (window.OBCondition) window.OBCondition($(".ob-lead", box), cc, { asof: asof, nbi: true });
+        if (window.OBDrawings) window.OBDrawings($(".ob-histnote", box) || $(".ob-featured", box) || $(".ob-cr", box) || $(".ob-lead", box), { nbi: id, name: name, owner: OWNER[r[C.owner]] || "" });
+      });
       if (r[C.lat]) {
         var near = d.rows.filter(function (x) { return x !== r && x[C.lat]; }).map(function (x) { var dy = x[C.lat] - r[C.lat], dx = (x[C.lon] - r[C.lon]) * Math.cos(r[C.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
           .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
@@ -387,6 +392,50 @@
       ': <a href="https://www.loc.gov/item/' + esc(id) + '/">the full survey at the Library of Congress</a>' + (n > 8 ? " (all " + n + " sheets, full size and as TIFF)" : "") + ". Public domain.</p>";
     return html;
   }
+  // ---------- the condition review: a card at the top of every bridge page ----------
+  // c = { cond: "G"|"F"|"P", deck, sup, sub, culv (NBI 0-9 or "N"), insp: "YYYY-MM", year, rebuilt, adt } or null (no NBI record)
+  var RWORD = { 9: "excellent", 8: "very good", 7: "good", 6: "satisfactory", 5: "fair", 4: "poor", 3: "serious", 2: "critical", 1: "imminent failure", 0: "failed" };
+  var cond = null;
+  function loadCond() { return cond || (cond = fetch(root() + "nbi/condition.json").then(function (r) { return r.ok ? r.json() : { c: {} }; }).catch(function () { return { c: {} }; })); }
+  function months(a, b) { if (!a || !b) return 0; var x = a.split("-"), y = b.split("-"); return (+y[0] - +x[0]) * 12 + (+y[1] - +x[1]); }
+  window.OBCondition = function (after, c, opt) {
+    opt = opt || {};
+    if (!after || !after.parentNode) return null;
+    var box = document.createElement("section"), html;
+    box.setAttribute("aria-label", "Condition review");
+    if (!c || !c.cond) {
+      box.className = "ob-cr ob-cr-N";
+      html = '<div class="ob-cond-badge"><span class="ob-cond-word">Not rated</span></div><div class="ob-cond-body"><h2>Condition review</h2><p class="ob-cond-sum">' +
+        esc(opt.world ? "No public inspection record. Condition ratings are published for U.S. highway bridges only (the FHWA National Bridge Inventory); most other countries keep their inspections private." :
+          opt.nbi ? "This bridge's record carries no condition rating." :
+          "No public inspection record. This bridge is not in the National Bridge Inventory (it is not a public highway bridge, or it was not matched to one), so no condition ratings are published for it.") + "</p></div>";
+      box.innerHTML = html; after.parentNode.insertBefore(box, after.nextSibling); return box;
+    }
+    var parts = [["Deck", c.deck], ["Superstructure", c.sup], ["Substructure", c.sub], ["Culvert", c.culv]].filter(function (p) { return p[1] !== "N" && p[1] !== "" && p[1] != null && RWORD[p[1]]; });
+    var low = parts.reduce(function (m, p) { return !m || +p[1] < +m[1] ? p : m; }, null);
+    var word = { G: "Good", F: "Fair", P: "Poor" }[c.cond] || "Not rated";
+    var sum = c.cond === "G" ? "In good condition: every main part of the structure rates 7 (good) or better." :
+      c.cond === "F" ? "Fair: structurally sound, with some wear. The weakest part, the " + low[0].toLowerCase() + ", rates " + low[1] + " (" + RWORD[low[1]] + ")." :
+      c.cond === "P" ? "Poor: the " + (low ? low[0].toLowerCase() + " rates " + low[1] + " (" + RWORD[low[1]] + ")" : "structure shows advanced deterioration") +
+        ". A poor rating does not mean the bridge is unsafe (unsafe bridges are closed or weight-posted), but it needs major repair or replacement." : "";
+    if (low && +low[1] <= 2) sum += " A rating this low is critical: the bridge may be closed or under close watch.";
+    var age = c.year ? (2025 - c.year) : 0, notes = [];
+    if (c.year) notes.push("Built " + c.year + (age > 0 ? " (" + age + " years old)" : "") + (c.rebuilt ? ", reconstructed " + c.rebuilt : ""));
+    if (c.adt) notes.push(Number(c.adt).toLocaleString("en-US") + " vehicles a day");
+    var gap = months(c.insp, opt.asof);
+    var bars = parts.map(function (p) { var v = +p[1], k = v >= 7 ? "G" : v >= 5 ? "F" : "P";
+      return '<li><span class="ob-cb-l">' + esc(p[0]) + '</span><span class="ob-cb-t"><i class="ob-cb-' + k + '" style="width:' + Math.round(v / 9 * 100) + '%"></i></span><span class="ob-cb-v">' + v + "/9 · " + esc(RWORD[v]) + "</span></li>"; }).join("");
+    box.className = "ob-cr ob-cr-" + c.cond;
+    box.innerHTML = '<div class="ob-cond-badge"><span class="ob-cond-word">' + word + "</span>" + (low ? '<span class="ob-cond-score">' + low[1] + "/9</span>" : "") + '<span class="ob-cond-lab">overall condition</span></div>' +
+      '<div class="ob-cond-body"><h2>Condition review</h2><p class="ob-cond-sum">' + esc(sum) + "</p>" + (bars ? '<ul class="ob-cond-bars">' + bars + "</ul>" : "") +
+      (notes.length ? '<p class="ob-cond-notes">' + esc(notes.join(" · ")) + "</p>" : "") +
+      '<p class="ob-small">From the state\'s latest inspection on file' + (c.insp ? " (" + esc(c.insp) + ")" : "") + ", reported to the Federal Highway Administration (National Bridge Inventory, 2025). Ratings run from 9 (excellent) to 0 (failed); the overall rating is the lowest of the main parts." +
+      (gap > 24 ? " This inspection is " + gap + " months older than the newest in the inventory: the bridge may be on a longer inspection cycle, or a newer report is not yet published." : "") +
+      " A summary of public inspection data, not an engineering assessment.</p></div>";
+    after.parentNode.insertBefore(box, after.nextSibling);
+    return box;
+  };
+  window.OBConditionAsOf = function () { return loadCond().then(function (d) { return d.asof || ""; }); };
   window.OBDrawings = function (after, k) {
     if (!after || !after.parentNode) return;
     var box = document.createElement("section"); box.className = "ob-drawings"; box.setAttribute("aria-label", "Blueprints and drawings");
@@ -422,6 +471,11 @@
     var img = main.querySelector('img[src*="/media/bridge-"], img[src*="/media/world-"]') || main.querySelector("article img, .entry img");
     var h1 = main.querySelector("h1");
     var at = img ? (img.closest("figure") || img.closest("picture") || img) : h1;
-    if (at && (q || nbi)) window.OBDrawings(at, { q: q, nbi: nbi, name: h1 ? h1.textContent.trim() : document.title.split("|")[0].trim() });
+    var nm = h1 ? h1.textContent.trim() : document.title.split("|")[0].trim();
+    if (at) loadCond().then(function (d) {
+      var x = nbi && d.c[nbi], c = x ? { cond: x[0], deck: x[1], sup: x[2], sub: x[3], culv: x[4], insp: x[5], year: x[6], rebuilt: x[7], adt: x[8] } : null;
+      var card = window.OBCondition(at, c, { asof: d.asof, world: /^world-/.test(path), nbi: !!nbi }) || at;
+      if (q || nbi) window.OBDrawings(card, { q: q, nbi: nbi, name: nm });
+    });
   }
 })();

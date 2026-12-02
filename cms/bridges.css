@@ -179,3 +179,26 @@ footer h3, footer h4, .site-footer h3, .site-footer h4 { color: var(--ob-amber);
 .ob-sheet span { display: block; font-size: .78rem; padding: 4px 8px; border-top: 1px solid #E1E7ED; }
 .ob-sheet:hover, .ob-sheet:focus { border-color: #2E6F95; outline: none; box-shadow: 0 0 0 2px rgba(46, 111, 149, .25); }
 .ob-dsearch { margin-bottom: 0; }
+
+/* ---------- condition review (cms/bridges.js: OBCondition) ---------- */
+.ob-cr { color: #1B1F24; font-weight: 400; font-size: 1rem; display: grid; grid-template-columns: 150px 1fr; gap: 18px; margin: 18px 0 22px; padding: 18px; border-radius: 6px; border: 2px solid; background: #fff; }
+.ob-cr-G { border-color: #2E7D4F; } .ob-cr-F { border-color: #C98A0B; } .ob-cr-P { border-color: #B3261E; } .ob-cr-N { border-color: #9AA5B1; }
+.ob-cond-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 6px; padding: 14px 8px; color: #fff; }
+.ob-cr-G .ob-cond-badge { background: #2E7D4F; } .ob-cr-F .ob-cond-badge { background: #A86F00; } .ob-cr-P .ob-cond-badge { background: #B3261E; } .ob-cr-N .ob-cond-badge { background: #5E6B78; }
+.ob-cond-word { font-size: 1.7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; }
+.ob-cr-N .ob-cond-word { font-size: 1.15rem; }
+.ob-cond-score { font-size: 1.1rem; font-weight: 700; margin-top: 4px; }
+.ob-cond-lab { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; opacity: .9; margin-top: 4px; }
+.ob-cond-body h2 { margin: 0 0 6px; }
+.ob-cond-sum { font-size: 1.05rem; margin: 0 0 10px; }
+.ob-cond-bars { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+.ob-cond-bars li { display: grid; grid-template-columns: 120px 1fr 150px; gap: 10px; align-items: center; font-size: .9rem; }
+.ob-cb-t { height: 10px; background: #E6EAEE; border-radius: 5px; overflow: hidden; }
+.ob-cb-t i { display: block; height: 100%; border-radius: 5px; }
+.ob-cb-G { background: #2E7D4F; } .ob-cb-F { background: #C98A0B; } .ob-cb-P { background: #B3261E; }
+.ob-cond-notes { font-weight: 600; margin: 0 0 6px; }
+@media (max-width: 640px) {
+  .ob-cr { grid-template-columns: 1fr; }
+  .ob-cond-badge { flex-direction: row; gap: 10px; justify-content: flex-start; padding: 10px 14px; }
+  .ob-cond-bars li { grid-template-columns: 96px 1fr; } .ob-cb-v { grid-column: 1 / -1; font-size: .82rem; color: #555; margin-top: -4px; }
+}

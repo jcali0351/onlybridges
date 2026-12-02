@@ -221,7 +221,10 @@
         (r[W.wiki] ? '<li><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(r[W.wiki].replace(/ /g, "_")) + '">Wikipedia: ' + esc(r[W.wiki]) + "</a> (CC BY-SA 4.0)</li>" : "") +
         '<li><a href="https://www.openstreetmap.org/?mlat=' + r[W.lat] + "&mlon=" + r[W.lon] + '#map=16/' + r[W.lat] + "/" + r[W.lon] + '">OpenStreetMap</a></li></ul></div></div>';
       // blueprints and drawings, right under the photo
-      if (window.OBDrawings) window.OBDrawings($(".ob-wphoto", box) || $(".ob-featured", box) || $(".ob-lead", box), { q: q, name: r[W.name] });
+      // condition review (none published outside the U.S.), then blueprints and drawings, right under the photo
+      var top = $(".ob-wphoto", box) || $(".ob-featured", box) || $(".ob-lead", box);
+      var cd = window.OBCondition ? window.OBCondition(top, null, { world: true }) : null;
+      if (window.OBDrawings) window.OBDrawings(cd || top, { q: q, name: r[W.name] });
       // the photo's author and licence, from Commons
       if (r[W.img]) fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&titles=" + encodeURIComponent("File:" + r[W.img]))
         .then(function (x) { return x.json(); }).then(function (j) {

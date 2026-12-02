@@ -43,9 +43,11 @@
     await pool(files, 3, async (f) => { const t = await (await raw("data/site/" + f)).text(); await put(f, t); });
     say("template data: " + files.length + " files");
   }
-  // blueprints and drawings (tools/drawings.py): small, so it goes up even with skipData
-  try { await put("nbi/drawings.json", await (await raw("data/site/nbi/drawings.json")).text()); say("drawings uploaded"); }
-  catch (e) { say("drawings: " + e.message + " (run tools/drawings.py and commit data/site/nbi/drawings.json)"); }
+  // blueprints and drawings (tools/drawings.py) and the featured bridges' condition (tools/conditions.py): small, so they go up even with skipData
+  for (const f of ["drawings", "condition"]) {
+    try { await put("nbi/" + f + ".json", await (await raw("data/site/nbi/" + f + ".json")).text()); say(f + " uploaded"); }
+    catch (e) { say(f + ": " + e.message + " (run tools/" + (f === "drawings" ? "drawings" : "conditions") + ".py and commit data/site/nbi/" + f + ".json)"); }
+  }
   await api("PATCH", "/api/templates/" + TPL, { name: "Only Bridges", description: "Girder steel, river blue and rivet rust, for Only Bridges. Copied from Atlas." }).catch(() => {});
   say("template ready");
   if (O.dataOnly) { window.OB_DONE = true; return; }

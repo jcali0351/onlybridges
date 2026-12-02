@@ -14,6 +14,8 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
 3b. `python tools/drawings.py` → `data/site/nbi/drawings.json`: blueprints and measured drawings (HAER sheets at the Library of
    Congress for every survey, plus Wikidata plan/section/schematic files on Commons), tied to NBI records and Wikidata ids.
    One LoC request every 3 s (about 2.5 hours the first time; cached in `data/.drawings-cache`, so reruns are quick).
+3c. `python tools/conditions.py` → `data/site/nbi/condition.json` (no network; rerun after step 4): the featured bridges'
+   inspection ratings, for their condition card.
 4. `python tools/build_records.py` → `data/cms/bridges.json`, `counts.json`, `data/site/nbi/featured.json`.
 5. `python tools/wd_world.py` → `data/world/raw.json`; `python tools/build_world.py` → `data/site/world/*`, `data/cms/world.json`.
 6. Commit and push, then in the browser console of a tab signed in to https://cms.tenshisystems.com:
@@ -34,6 +36,13 @@ Every bridge page (featured pages, NBI records `bridge.html?id=`, world records 
 thumbnails of the HAER measured drawing sheets linking to the full-size sheets at the Library of Congress, and Commons
 drawings linked from Wikidata. Surveys matched only by site, not by the bridge's own road name, say the bridge shown may be
 an earlier one. Bridges with nothing on file say so, name who holds the construction plans (the NBI owner) and link searches.
+
+## Condition review
+A colour-coded card near the top of every bridge page (under the photo, or under the introduction on NBI records): the overall
+rating (Good / Fair / Poor, the lowest of deck, superstructure, substructure and culvert), a bar for each part out of 9, a
+plain-language summary naming the weakest part, age and traffic, and the inspection date (flagged when it is more than 24
+months older than the newest inspection in the inventory). Bridges outside the NBI and world bridges say that no public
+inspection is published. It summarises FHWA data and says it is not an engineering assessment.
 
 ## Logo
 White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the dark header (`#1E2430`, white on it is 15.55:1).
