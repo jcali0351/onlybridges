@@ -2,7 +2,7 @@
 
   python tools/build_history.py     (looks each bridge up on Wikidata for its picture, then Commons for the credit; cached)
 
-Writes data/cms/history.html, the page's one HTML block (installed by tools/cms-history.js). The animations and the
+Writes data/cms/history.html, the page's one HTML block (no <header>, <nav> or <svg>: the CMS strips them) (installed by tools/cms-history.js). The animations and the
 span-record chart are driven by cms/bridges.js (.ob-hist) and styled in cms/bridges.css ("A HISTORY OF BRIDGES").
 Pictures are Wikimedia Commons files shown at their Commons address, each credited with its author and licence.
 Each milestone links to the bridge's page or record on Only Bridges when the catalogue has it.
@@ -157,10 +157,10 @@ def main():
 
     out, report = [], []
     out.append('<div class="ob-hist">')
-    out.append('<header class="obh-hero">' + '<span class="obh-art obh-art-hero" aria-hidden="true"></span>' + '<p class="obh-kicker">From fallen logs to two-kilometre spans</p><h1>A history of bridges</h1>'
+    out.append('<div class="obh-hero">' + '<span class="obh-art obh-art-hero" aria-hidden="true"></span>' + '<p class="obh-kicker">From fallen logs to two-kilometre spans</p><h1>A history of bridges</h1>'
                '<p class="obh-lead">Every bridge answers the same question: how to carry a load across a gap without falling down. For about 3,500 years of recorded building, the answers have come in stone, timber, iron, steel, concrete and cable. This is how we got from the first stepping stones to the bridges of today.</p>'
-               '<nav class="obh-nav" aria-label="Eras">' + "".join('<a href="#era-' + e[0] + '"><b>' + esc(e[2]) + "</b><span>" + esc(e[1]) + "</span></a>" for e in ERAS) +
-               '<a href="#how"><b>How bridges stand up</b><span>Six ways to cross a gap</span></a><a href="#records"><b>The longest spans</b><span>Two centuries of records</span></a></nav></header>')
+               '<div class="obh-nav" role="navigation" aria-label="Eras">' + "".join('<a href="#era-' + e[0] + '"><b>' + esc(e[2]) + "</b><span>" + esc(e[1]) + "</span></a>" for e in ERAS) +
+               '<a href="#how"><b>How bridges stand up</b><span>Six ways to cross a gap</span></a><a href="#records"><b>The longest spans</b><span>Two centuries of records</span></a></div></div>')
     for eid, dates, title, intro, events in ERAS:
         out.append('<section class="obh-era" id="era-' + eid + '"><div class="obh-era-head"><span class="obh-dates">' + esc(dates) + "</span><h2>" + esc(title) + "</h2><p>" + esc(intro) + '</p></div><ol class="obh-tl">')
         for year, etitle, text, ask in events:
