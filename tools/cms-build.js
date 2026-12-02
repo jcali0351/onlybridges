@@ -71,7 +71,7 @@
     { name: "place", label: "County", type: "text", show: true },
     { name: "year", label: "Year built", type: "text", show: true },
     { name: "era", label: "Era", type: "select", options: ["Before 1900", "1900–1929", "1930–1959", "1960–1989", "1990 and later", "Unknown"], filter: true, show: false },
-    { name: "type", label: "Type", type: "select", options: ["Beam or girder", "Truss", "Arch", "Suspension", "Cable-stayed", "Movable", "Covered", "Culvert", "Other"], filter: true, show: true },
+    { name: "type", label: "Type", type: "select", options: ["Beam or girder bridge", "Truss bridge", "Arch bridge", "Suspension bridge", "Cable-stayed bridge", "Movable bridge", "Covered bridge", "Culvert", "Other bridge"], filter: true, show: true },
     { name: "material", label: "Material", type: "text", show: false },
     { name: "historic", label: "Historic status", type: "select", options: ["National Historic Landmark", "Listed on the National Register", "Eligible for the National Register", "Possibly eligible", "Not listed"], filter: true, show: true },
     { name: "length", label: "Length", type: "text", show: false },

@@ -15,14 +15,14 @@
   "Possibly eligible": 8
  },
  "by_type": {
-  "Suspension": 64,
-  "Beam or girder": 403,
-  "Movable": 80,
-  "Truss": 336,
-  "Arch": 353,
-  "Cable-stayed": 17,
-  "Other": 124,
-  "Covered": 587,
+  "Suspension bridge": 64,
+  "Beam or girder bridge": 403,
+  "Movable bridge": 80,
+  "Truss bridge": 336,
+  "Arch bridge": 353,
+  "Cable-stayed bridge": 17,
+  "Other bridge": 124,
+  "Covered bridge": 587,
   "Culvert": 36
  }
 }

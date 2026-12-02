@@ -30,6 +30,9 @@ NBI_TYPE = {1: "Slab", 2: "Stringer or multi-beam", 3: "Girder and floorbeam", 4
             18: "Tunnel", 19: "Culvert", 20: "Mixed types", 21: "Segmental box girder", 22: "Channel beam", 0: "Other"}
 TYPES = ["Beam or girder", "Truss", "Arch", "Suspension", "Cable-stayed", "Movable", "Covered", "Culvert", "Other"]
 ERAS = ["Before 1900", "1900–1929", "1930–1959", "1960–1989", "1990 and later", "Unknown"]
+# the Type field's wording: it also names the kind of bridge in each page's search title ("X: Truss bridge in Y County, Z")
+TYPE_LABEL = {"Beam or girder": "Beam or girder bridge", "Truss": "Truss bridge", "Arch": "Arch bridge", "Suspension": "Suspension bridge",
+              "Cable-stayed": "Cable-stayed bridge", "Movable": "Movable bridge", "Covered": "Covered bridge", "Culvert": "Culvert", "Other": "Other bridge"}
 HIST = ["National Historic Landmark", "Listed on the National Register", "Eligible for the National Register", "Possibly eligible", "Not listed"]
 
 
@@ -225,7 +228,7 @@ def main(limit=2000):
             src.append('<li>%s: <a href="https://www.loc.gov/item/%s/">%s</a> (Library of Congress; drawings, photographs and history)</li>'
                        % ("Historic American Engineering Record" if not h or h["survey"] == "HAER" else "HABS/HAER/HALS survey", b["haer"], html.escape(h["shelf"] if h else b["haer"])))
         if it: src.append('<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/%s">%s</a> (CC BY-SA 4.0)</li>' % (urllib.parse.quote(it["title"].replace(" ", "_")), html.escape(it["title"])))
-        data = {"summary": s, "state": state, "place": county, "year": str(year) if year else "", "era": era(year), "type": typ,
+        data = {"summary": s, "state": state, "place": county, "year": str(year) if year else "", "era": era(year), "type": TYPE_LABEL[typ],
                 "material": mat, "historic": hist, "length": fmt_len(length) if length else "", "crosses": crosses,
                 "lat": str(b["lat"]), "lon": str(b["lon"]), "nbi": (st + "-" + r[1]) if r else "",
                 "about": about, "record": rec, "photo_credit": credit, "sources": "<ul>" + "".join(src) + "</ul>"}
