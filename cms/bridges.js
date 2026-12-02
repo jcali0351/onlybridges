@@ -193,7 +193,8 @@
       var kind = kindOf(o.type), like = all.filter(function (b) { return b.type === kind; });
       var where = o.st && STATES[o.st] ? STATES[o.st] : (Wd && Wd.country) || "the area";
       function li(b) {
-        return '<li><span class="ob-ar-d"><b>' + (b.d < 1 ? Math.round(b.d * 1000) + " m" : b.d.toFixed(b.d < 10 ? 1 : 0) + " km") + "</b> " + compass(o.lat, o.lon, b.lat, b.lon) + "</span>" +
+        // within 50 m it is the same crossing (often this bridge's own Wikidata page, or its twin span)
+        return '<li><span class="ob-ar-d">' + (b.d < 0.05 ? "<b>Same spot</b>" : "<b>" + (b.d < 1 ? Math.round(b.d * 1000) + " m" : b.d.toFixed(b.d < 10 ? 1 : 0) + " km") + "</b> " + compass(o.lat, o.lon, b.lat, b.lon)) + "</span>" +
           (b.nbi ? gradeHtml(b.cond, b.low) : "") + '<span class="ob-ar-t"><a href="' + esc(b.href) + '">' + esc(b.name) + "</a>" + (b.page ? ' <em class="ob-tag ob-tag-page">★ Own page</em>' : "") +
           "<small>" + esc([b.year || "", b.type === "Other" ? "" : b.type, b.sub].filter(Boolean).join(" · ")) + "</small></span></li>";
       }
