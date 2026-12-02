@@ -123,12 +123,13 @@
 
   // ------------------------------------------------------------------ 1. the map
   function initMap(box) {
+    var redraw = function () {};      // set once Leaflet and the data are in
     var status = el("p", { class: "ob-map-status", "aria-live": "polite" });
     var bar = filterBar(box.parentNode.insertBefore(el("div", { class: "ob-map-tools" }), box), {
       label: "Filter the map",
       extra: '<label class="ob-check"><input type="checkbox" name="feat" checked> <span>Featured bridges</span></label>' +
         '<label class="ob-check"><input type="checkbox" name="haer"> <span>HAER surveys</span></label>',
-      change: function () { refresh(true); } });
+      change: function () { redraw(true); } });
     box.parentNode.insertBefore(status, box.nextSibling);
     var legend = el("div", { class: "ob-legend" }, '<span><i style="background:' + HCOL[1] + '"></i>Listed on the National Register</span><span><i style="background:' + HCOL[2] +
       '"></i>Eligible</span><span><i style="background:' + HCOL[3] + '"></i>Possibly eligible</span><span><i style="background:' + HCOL.other +
@@ -148,6 +149,7 @@
       function fit(st) { var g = S.geo[st]; map.fitBounds([[g[2], g[3]], [g[4], g[5]]]); }
       var lastSt = "";
       map.on("moveend", function () { refresh(); });
+      redraw = function (changed) { refresh(changed); };
       function popup(st, r) {
         return '<div class="ob-pop"><b><a href="' + recUrl(st, r[C.id]) + '">' + esc(rname(r)) + "</a></b><small>" +
           esc([r[C.year] || "", tg(r[C.type]), MATG[r[C.mat]], meters(r[C.len])].filter(Boolean).join(" · ")) + "</small>" +
@@ -158,6 +160,7 @@
         if (!S) return;
         var F = bar.get(); F._stName = STATES[F.st];
         if (filtersChanged && F.st && F.st !== lastSt) { lastSt = F.st; fit(F.st); return; }
+        if (filtersChanged && !F.st && lastSt) { lastSt = ""; map.setView([39, -96], 4); return; }
         lastSt = F.st;
         var z = map.getZoom(), b = map.getBounds().pad(0.15);
         bubbles.clearLayers(); hist.clearLayers(); feat.clearLayers(); haer.clearLayers();
