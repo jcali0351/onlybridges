@@ -399,3 +399,5 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
     .obh-js .obh-year, .obh-js .obh-ev.in .obh-year { transform: none; }
   }
 }
+/* the cards waiting to slide in must not widen the page */
+.ob-hist { overflow-x: clip; }
