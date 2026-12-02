@@ -1,0 +1,212 @@
+/* ===================== ONLY BRIDGES: THE WORLD (styles: the WORLD block of cms/bridges.css) =====================
+     .ob-wmap     every bridge outside the U.S. on Wikidata, on a world map; filters by country, era, type and heritage
+     .ob-wdir     the world directory: countries, then every bridge in one, searchable and filterable
+     .ob-wrecord  one bridge's record (world-bridge.html?q=<Wikidata id>&c=<country>): facts, photo and the Wikipedia
+                  summary, both fetched live with their credits, and the bridges near it
+   Data: world/points.json, world/<ISO>.json, world/pages.json (tools/build_world.py). */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function root() { var sj = [].filter.call(document.scripts, function (s) { return /site\.js(\?|$)/.test(s.src); })[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(n) { return Number(n).toLocaleString("en-US"); }
+  var cache = {};
+  function getJSON(p) { return cache[p] || (cache[p] = fetch(root() + p).then(function (r) { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); })); }
+  function leaflet(cb) {
+    if (window.L && window.L.map) return cb(window.L);
+    if (!$("link[href*='vendor/leaflet.css']")) { var c = document.createElement("link"); c.rel = "stylesheet"; c.href = root() + "vendor/leaflet.css"; document.head.appendChild(c); }
+    var s = document.querySelector("script[src*='vendor/leaflet.js']");
+    if (s) { s.addEventListener("load", function () { cb(window.L); }); return; }
+    s = document.createElement("script"); s.src = root() + "vendor/leaflet.js"; s.onload = function () { cb(window.L); }; document.head.appendChild(s);
+  }
+  function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  var TYPES = ["Beam or girder", "Truss", "Arch", "Suspension", "Cable-stayed", "Movable", "Covered", "Culvert", "Other"];
+  var HER = ["World Heritage Site", "Protected heritage", "Not listed"];
+  var HCOL = ["#7A1E0E", "#C2552B", "#2E6F95"];
+  var ERAS = [["a", "Before 1900"], ["b", "1900–1929"], ["c", "1930–1959"], ["d", "1960–1989"], ["e", "1990 and later"], ["u", "Year unknown"]];
+  function era(y) { return !y ? "u" : y < 1900 ? "a" : y < 1930 ? "b" : y < 1960 ? "c" : y < 1990 ? "d" : "e"; }
+  // row layout of world/<ISO>.json (tools/build_world.py)
+  var W = { q: 0, name: 1, lat: 2, lon: 3, year: 4, type: 5, len: 6, h: 7, her: 8, crosses: 9, place: 10, img: 11, dir: 12, wiki: 13, kinds: 14, links: 15 };
+  function thumb(r, w) {
+    if (!r[W.img]) return "";
+    var f = r[W.img].replace(/ /g, "_"), e = encodeURIComponent(f).replace(/%2F/g, "/");
+    var name = /\.tiff?$/i.test(f) ? "lossy-page1-" + w + "px-" + e + ".jpg" : /\.svg$/i.test(f) ? w + "px-" + e + ".png" : w + "px-" + e;
+    return "https://upload.wikimedia.org/wikipedia/commons/thumb/" + r[W.dir] + "/" + e + "/" + name;
+  }
+  function recUrl(c, q) { return "world-bridge.html?q=" + q + "&c=" + encodeURIComponent(c); }
+  function meters(m) { return m ? fmt(Math.round(m)) + " m (" + fmt(Math.round(m * 3.28084)) + " ft)" : ""; }
+  function kindWord(t) { return t === 8 ? "bridge" : TYPES[t] === "Culvert" ? "culvert" : TYPES[t].toLowerCase() + " bridge"; }
+
+  function filterBar(host, C, opts) {
+    var f = el("form", { class: "ob-filters", role: "search", "aria-label": opts.label });
+    f.innerHTML = (opts.search ? '<label class="ob-q"><span>Search</span><input type="search" name="q" placeholder="Bridge, river or place" autocomplete="off"></label>' : "") +
+      '<label><span>Country</span><select name="c"><option value="">' + (opts.all || "All countries") + "</option>" +
+      C.slice().sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }).map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(c[1]) + " (" + fmt(c[2]) + ")</option>"; }).join("") + "</select></label>" +
+      '<label><span>Era</span><select name="era"><option value="">Any year</option>' + ERAS.map(function (e) { return '<option value="' + e[0] + '">' + e[1] + "</option>"; }).join("") + "</select></label>" +
+      '<label><span>Type</span><select name="type"><option value="">Any type</option>' + TYPES.map(function (t, i) { return '<option value="' + i + '">' + (t === "Other" ? "Type not recorded" : t) + "</option>"; }).join("") + "</select></label>" +
+      '<label><span>Heritage</span><select name="h"><option value="">Any</option><option value="01">Heritage-listed (any)</option><option value="0">World Heritage Sites</option><option value="1">Protected heritage</option><option value="2">Not listed</option></select></label>' +
+      (opts.extra || "");
+    host.appendChild(f);
+    var q = new URLSearchParams(location.search);
+    ["c", "era", "type", "h", "q"].forEach(function (k) { if (q.get(k) && f.elements[k]) f.elements[k].value = q.get(k); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); });
+    var t; f.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { opts.change(); }, 220); });
+    f.addEventListener("change", function () { clearTimeout(t); opts.change(true); });
+    return function () { var o = {}; ["c", "era", "type", "h", "q", "pages", "sort"].forEach(function (k) { var x = f.elements[k]; if (x) o[k] = x.type === "checkbox" ? x.checked : x.value; }); return o; };
+  }
+  function hOk(h, want) { return !want || want.indexOf(String(h)) >= 0; }
+
+  // ------------------------------------------------------------------ 1. the world map
+  function initMap(box) {
+    var status = el("p", { class: "ob-map-status", "aria-live": "polite" }, "Loading the bridges of the world…");
+    box.parentNode.insertBefore(status, box.nextSibling);
+    Promise.all([getJSON("world/points.json"), getJSON("world/pages.json")]).then(function (a) {
+      var D = a[0], PG = a[1], C = D.countries, redraw = function () {};
+      var get = filterBar(box.parentNode.insertBefore(el("div", { class: "ob-map-tools" }), box), C, { label: "Filter the world map",
+        extra: '<label class="ob-check"><input type="checkbox" name="pages"> <span>Only bridges with their own page</span></label>', change: function (ch) { redraw(ch); } });
+      box.parentNode.insertBefore(el("div", { class: "ob-legend" }, '<span><i style="background:' + HCOL[0] + '"></i>World Heritage Site</span><span><i style="background:' + HCOL[1] +
+        '"></i>Protected heritage</span><span><i style="background:' + HCOL[2] + '"></i>Other bridges</span><span><i class="ob-star"></i>Bridge with its own page</span>'), status);
+      leaflet(function (L) {
+        var map = L.map(box, { preferCanvas: true, scrollWheelZoom: false, minZoom: 2, worldCopyJump: true }).setView([30, 10], 2);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Bridges: Wikidata' }).addTo(map);
+        map.on("focus", function () { map.scrollWheelZoom.enable(); });
+        var renderer = L.canvas({ padding: 0.3 }), layer = L.layerGroup().addTo(map), lastC = "";
+        function popup(p, latlng) {
+          var c = C[p[2]][0];
+          getJSON("world/" + c + ".json").then(function (d) {
+            var r = d.rows[p[6]], pg = PG[r[W.q]];
+            L.popup({ maxWidth: 260 }).setLatLng(latlng).setContent('<div class="ob-pop">' + (r[W.img] ? '<img class="ob-pop-img" src="' + esc(thumb(r, 330)) + '" alt="" loading="lazy">' : "") +
+              "<b>" + esc(r[W.name]) + "</b><small>" + esc([r[W.year] || "", TYPES[r[W.type]] === "Other" ? "" : TYPES[r[W.type]], d.country].filter(Boolean).join(" · ")) + "</small>" +
+              (r[W.h] < 2 ? '<small class="ob-h">' + esc(HER[r[W.h]]) + "</small>" : "") +
+              (pg ? '<a class="ob-pop-go" href="' + esc(pg) + '">Read its page →</a><br>' : "") + '<a class="ob-pop-go" href="' + recUrl(c, r[W.q]) + '">Open the record →</a></div>').openOn(map);
+          });
+        }
+        redraw = function (changed) {
+          var F = get(); layer.clearLayers();
+          var ci = -1; if (F.c) C.forEach(function (c, i) { if (c[0] === F.c) ci = i; });
+          var n = 0, b = [];
+          D.points.forEach(function (p) { // [lat, lon, country, type, heritage, year, row, has page]
+            if (ci >= 0 && p[2] !== ci) return; if (F.era && era(p[5]) !== F.era) return; if (F.type !== "" && F.type != null && String(p[3]) !== F.type) return;
+            if (!hOk(p[4], F.h)) return;
+            var pg = p[7];
+            if (F.pages && !pg) return;
+            n++; if (ci >= 0) b.push([p[0], p[1]]);
+            L.circleMarker([p[0], p[1]], { renderer: renderer, radius: pg ? 4.5 : p[4] < 2 ? 3.2 : 2.4, color: "#1F2A36", weight: pg ? 1.2 : 0,
+              fillColor: pg ? "#D9A21B" : HCOL[p[4]], fillOpacity: .9 }).on("click", function (e) { popup(p, e.latlng); }).addTo(layer);
+          });
+          if (changed && F.c !== lastC) { lastC = F.c; if (b.length) map.fitBounds(b, { maxZoom: 10, padding: [20, 20] }); else map.setView([30, 10], 2); }
+          status.textContent = fmt(n) + " bridges" + (ci >= 0 ? " in " + C[ci][1] : " in " + fmt(C.length) + " countries") + ". Click a dot for its photo and record.";
+        };
+        redraw(true);
+      });
+    }).catch(function (e) { status.textContent = "The world data could not be loaded (" + e.message + ")."; });
+  }
+
+  // ------------------------------------------------------------------ 2. the world directory
+  function initDir(box) {
+    Promise.all([getJSON("world/points.json"), getJSON("world/pages.json")]).then(function (a) {
+      var C = a[0].countries, PG = a[1], page = 0, PER = 48;
+      var get = filterBar(box, C, { label: "Search the world bridge directory", search: true, all: "Choose a country",
+        extra: '<label><span>Sort</span><select name="sort"><option value="fame">Best known first</option><option value="name">Name</option><option value="old">Oldest first</option><option value="long">Longest first</option></select></label>' +
+          '<label class="ob-check"><input type="checkbox" name="pages"> <span>Only bridges with their own page</span></label>',
+        change: function () { page = 0; draw(); } });
+      var out = el("div", { class: "ob-dir-out", "aria-live": "polite" }); box.appendChild(out);
+      out.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-p]"); if (b) { page = +b.getAttribute("data-p"); draw(); box.scrollIntoView({ behavior: "smooth" }); return; }
+        var c = e.target.closest("button[data-c]"); if (c) { box.querySelector("select[name=c]").value = c.getAttribute("data-c"); page = 0; draw(); }
+      });
+      function pager(n) {
+        if (n <= PER) return ""; var last = Math.ceil(n / PER) - 1;
+        return '<nav class="ob-pager" aria-label="Pages"><button type="button" data-p="' + (page - 1) + '"' + (page ? "" : " disabled") + '>← Previous</button><span>Page ' + (page + 1) + " of " + fmt(last + 1) +
+          '</span><button type="button" data-p="' + (page + 1) + '"' + (page < last ? "" : " disabled") + ">Next →</button></nav>";
+      }
+      function draw() {
+        var F = get();
+        if (!F.c) {
+          out.innerHTML = '<p class="ob-count"><b>' + fmt(C.reduce(function (s, c) { return s + c[2]; }, 0)) + "</b> bridges in " + fmt(C.length) + " countries and territories. Choose one:</p>" +
+            '<div class="ob-countries">' + C.map(function (c) { return '<button type="button" data-c="' + esc(c[0]) + '"><b>' + esc(c[1]) + "</b><span>" + fmt(c[2]) + "</span></button>"; }).join("") + "</div>";
+          return;
+        }
+        out.innerHTML = "<p class=\"ob-count\">Loading…</p>";
+        getJSON("world/" + F.c + ".json").then(function (d) {
+          var words = (F.q || "").toLowerCase().split(/\s+/).filter(Boolean);
+          var list = d.rows.filter(function (r) {
+            if (F.era && era(r[W.year]) !== F.era) return false; if (F.type !== "" && String(r[W.type]) !== F.type) return false; if (!hOk(r[W.h], F.h)) return false;
+            if (F.pages && !PG[r[W.q]]) return false;
+            if (words.length) { var s = (r[W.name] + " " + r[W.crosses] + " " + r[W.place]).toLowerCase(); for (var i = 0; i < words.length; i++) if (s.indexOf(words[i]) < 0) return false; }
+            return true;
+          });
+          if (F.sort === "name") list.sort(function (a, b) { return a[W.name].localeCompare(b[W.name]); });
+          else if (F.sort === "old") list.sort(function (a, b) { return (a[W.year] || 9999) - (b[W.year] || 9999); });
+          else if (F.sort === "long") list.sort(function (a, b) { return b[W.len] - a[W.len]; });
+          else list.sort(function (a, b) { return b[W.links] - a[W.links] || (b[W.img] ? 1 : 0) - (a[W.img] ? 1 : 0); });
+          out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> of " + fmt(d.rows.length) + " bridges in " + esc(d.country) + ".</p>" + pager(list.length) +
+            '<div class="ob-wcards">' + list.slice(page * PER, page * PER + PER).map(function (r) {
+              var pg = PG[r[W.q]];
+              return '<a class="ob-wcard" href="' + esc(pg || recUrl(d.iso, r[W.q])) + '">' + (r[W.img] ? '<img src="' + esc(thumb(r, 330)) + '" alt="" loading="lazy">' : '<span class="ob-noimg" aria-hidden="true"></span>') +
+                "<b>" + esc(r[W.name]) + "</b><span>" + esc([r[W.year] || "", TYPES[r[W.type]] === "Other" ? "" : TYPES[r[W.type]], r[W.place].split("|")[0]].filter(Boolean).join(" · ")) + "</span>" +
+                (r[W.h] < 2 ? '<em class="ob-tag ob-tag-' + (r[W.h] ? 1 : 0) + '">' + esc(HER[r[W.h]]) + "</em>" : "") + (pg ? '<em class="ob-tag ob-tag-page">★ Own page</em>' : "") + "</a>";
+            }).join("") + "</div>" + pager(list.length) + '<p class="ob-small">Photos from Wikimedia Commons; the credit for each is on its record. Data: Wikidata (CC0).</p>';
+        }).catch(function (e) { out.innerHTML = "<p>The list could not be loaded (" + esc(e.message) + ").</p>"; });
+      }
+      draw();
+    });
+  }
+
+  // ------------------------------------------------------------------ 3. one bridge's record
+  function initRecord(box) {
+    var p = new URLSearchParams(location.search), q = p.get("q") || "", c = p.get("c") || "";
+    if (!/^Q\d+$/.test(q) || !/^[A-Z0-9]{2,12}$/i.test(c)) { box.innerHTML = '<p>Open a bridge from the <a href="world-map.html">world map</a> or the <a href="world-directory.html">world directory</a> to see its record here.</p>'; return; }
+    box.innerHTML = "<p>Loading the record…</p>";
+    Promise.all([getJSON("world/" + c + ".json"), getJSON("world/pages.json")]).then(function (a) {
+      var d = a[0], PG = a[1], r = d.rows.find(function (x) { return x[0] === q; });
+      if (!r) { box.innerHTML = "<p>That bridge isn't in the catalogue.</p>"; return; }
+      var place = r[W.place].split("|")[0], where = (place && place !== d.country ? place + ", " : "") + d.country, kind = kindWord(r[W.type]);
+      document.title = r[W.name] + ": " + (r[W.year] ? r[W.year] + " " : "") + kind + " in " + where + " | Only Bridges";
+      var desc = r[W.name] + " is a" + (/^[aeiou]/.test(kind) ? "n " : " ") + kind + (r[W.year] ? " from " + r[W.year] : "") + (r[W.crosses] ? " over " + r[W.crosses].split("|").join(", ") : "") +
+        " in " + where + "." + (r[W.len] ? " It is " + meters(r[W.len]) + " long." : "") + (r[W.h] === 0 ? " Part of a UNESCO World Heritage Site." : r[W.h] === 1 ? " A protected heritage structure." : "");
+      var m = $('meta[name="description"]'); if (!m) { m = el("meta", { name: "description" }); document.head.appendChild(m); } m.setAttribute("content", desc);
+      var facts = [["Country", d.country], ["Place", r[W.place].split("|").join(", ")], ["Opened or built", r[W.year]], ["Type", TYPES[r[W.type]] === "Other" ? "" : TYPES[r[W.type]]],
+        ["Classified on Wikidata as", r[W.kinds].split("|").join(", ")], ["Crosses", r[W.crosses].split("|").join(", ")], ["Length", meters(r[W.len])],
+        ["Heritage", r[W.her].split("|").join("; ")], ["Coordinates", r[W.lat].toFixed(4) + ", " + r[W.lon].toFixed(4)]];
+      var pg = PG[q];
+      box.innerHTML = '<p class="ob-back"><a href="world-directory.html?c=' + encodeURIComponent(c) + '">← All bridges in ' + esc(d.country) + "</a></p>" +
+        '<p class="ob-kicker">' + esc(where) + "</p><h1>" + esc(r[W.name]) + '</h1><p class="ob-lead">' + esc(desc) + "</p>" +
+        (pg ? '<p class="ob-featured">★ This bridge has its own page: <a href="' + esc(pg) + '">' + esc(r[W.name]) + "</a>.</p>" : "") +
+        '<div class="ob-rec-grid"><div>' + (r[W.img] ? '<figure class="ob-wphoto"><img src="' + esc(thumb(r, 960)) + '" alt="' + esc(r[W.name] + ", " + where) + '"><figcaption class="ob-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(r[W.img].replace(/ /g, "_")) + '">' + esc(r[W.img]) + "</a>, Wikimedia Commons</figcaption></figure>" : "") +
+        '<div class="ob-wiki"></div><h2>Facts</h2><dl class="ob-facts">' + facts.filter(function (x) { return x[1]; }).map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl></div>" +
+        '<div><div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div><h2>Nearby bridges</h2><ul class="ob-near"></ul>' +
+        '<h2>Sources</h2><ul><li><a href="https://www.wikidata.org/wiki/' + q + '">Wikidata ' + q + "</a> (CC0)</li>" +
+        (r[W.wiki] ? '<li><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(r[W.wiki].replace(/ /g, "_")) + '">Wikipedia: ' + esc(r[W.wiki]) + "</a> (CC BY-SA 4.0)</li>" : "") +
+        '<li><a href="https://www.openstreetmap.org/?mlat=' + r[W.lat] + "&mlon=" + r[W.lon] + '#map=16/' + r[W.lat] + "/" + r[W.lon] + '">OpenStreetMap</a></li></ul></div></div>';
+      // the photo's author and licence, from Commons
+      if (r[W.img]) fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&titles=" + encodeURIComponent("File:" + r[W.img]))
+        .then(function (x) { return x.json(); }).then(function (j) {
+          var pgs = j.query.pages, ii = pgs[Object.keys(pgs)[0]].imageinfo; if (!ii) return; var em = ii[0].extmetadata || {};
+          var who = (em.Artist ? em.Artist.value : "").replace(/<[^>]+>/g, "").trim(), lic = em.LicenseShortName ? em.LicenseShortName.value : "";
+          var cap = $(".ob-credit", box); if (cap) cap.innerHTML = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(r[W.img].replace(/ /g, "_")) + '">' + esc(r[W.img]) + "</a>" +
+            (who ? " by " + esc(who) : "") + (lic ? ", " + (em.LicenseUrl ? '<a href="' + esc(em.LicenseUrl.value) + '">' + esc(lic) + "</a>" : esc(lic)) : "") + ", via Wikimedia Commons";
+        }).catch(function () {});
+      // the opening of the English Wikipedia article
+      if (r[W.wiki]) fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(r[W.wiki].replace(/ /g, "_")))
+        .then(function (x) { return x.ok ? x.json() : null; }).then(function (j) {
+          if (!j || !j.extract) return;
+          $(".ob-wiki", box).innerHTML = "<h2>About the bridge</h2><p>" + esc(j.extract) + '</p><p class="ob-small">From the Wikipedia article <a href="' + esc((j.content_urls && j.content_urls.desktop.page) || "") + '">' + esc(j.title) +
+            '</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>';
+        }).catch(function () {});
+      var near = d.rows.filter(function (x) { return x !== r; }).map(function (x) { var dy = x[W.lat] - r[W.lat], dx = (x[W.lon] - r[W.lon]) * Math.cos(r[W.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
+        .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
+      $(".ob-near", box).innerHTML = near.map(function (n) { return '<li><a href="' + recUrl(c, n[1][W.q]) + '">' + esc(n[1][W.name]) + "</a> <small>" + n[0].toFixed(1) + " km" + (n[1][W.year] ? " · " + n[1][W.year] : "") + "</small></li>"; }).join("") || "<li>None in the catalogue.</li>";
+      leaflet(function (L) {
+        var mm = L.map($(".ob-minimap", box), { scrollWheelZoom: false }).setView([r[W.lat], r[W.lon]], 14);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);
+        near.forEach(function (n) { L.circleMarker([n[1][W.lat], n[1][W.lon]], { radius: 5, color: "#fff", weight: 1, fillColor: HCOL[n[1][W.h]], fillOpacity: .9 }).bindTooltip(n[1][W.name]).on("click", function () { location.href = recUrl(c, n[1][W.q]); }).addTo(mm); });
+        L.circleMarker([r[W.lat], r[W.lon]], { radius: 9, color: "#1F2A36", weight: 2, fillColor: "#D9A21B", fillOpacity: 1 }).bindTooltip(r[W.name]).addTo(mm);
+      });
+    }).catch(function (e) { box.innerHTML = "<p>The record could not be loaded (" + esc(e.message) + ").</p>"; });
+  }
+
+  document.querySelectorAll(".ob-wmap").forEach(initMap);
+  document.querySelectorAll(".ob-wdir").forEach(initDir);
+  document.querySelectorAll(".ob-wrecord").forEach(initRecord);
+})();

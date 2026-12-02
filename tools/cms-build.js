@@ -31,7 +31,7 @@
   if (!(await (await fetch("/templates")).text()).includes('/templates/' + TPL + '"')) say("template " + (await api("POST", "/api/templates", { name: "Only Bridges", from: "atlas" })).id);
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   await put("style.css", atlasCss + "\n" + await (await raw("cms/bridges.css")).text());
-  await put("site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text());
+  await put("site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text());
   for (const f of ["leaflet.js", "leaflet.css"]) {
     const r = await fetch("https://unpkg.com/leaflet@1.9.4/dist/" + f); if (!r.ok) throw new Error("leaflet " + f + " " + r.status);
     await put("vendor/" + f, "/* Leaflet 1.9.4, BSD-2-Clause, https://leafletjs.com */\n" + await r.text());
@@ -55,7 +55,7 @@
   const theme = (h) => ({ template: TPL, theme: { colors: { primary: "#1F2A36", accent: "#C2552B", surface: "#F5F3EE", ink: "#1B1F24" }, fonts: { heading: h, body: "inter" }, radius: 4, style: "bold" } });
   await api("POST", "/api/sites/" + sid + "/settings", theme("oswald"));
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org"]))], report_only: !!st.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "upload.wikimedia.org", "commons.wikimedia.org", "en.wikipedia.org"]))], report_only: !!st.report_only });
   if (O.leadFrom) {
     try { const le = await api("GET", "/api/sites/" + O.leadFrom + "/lead-email"); if (le.settings) await api("PUT", "/api/sites/" + sid + "/lead-email", le.settings); }
     catch (e) { say("lead email: " + e.message); }

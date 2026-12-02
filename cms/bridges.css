@@ -70,7 +70,7 @@ footer h3, footer h4, .site-footer h3, .site-footer h4 { color: var(--ob-amber);
 .ob-filters .ob-check input { width: 18px; height: 18px; accent-color: var(--ob-rust); }
 
 /* the map */
-.ob-map { height: min(72vh, 640px); border-radius: 6px; overflow: hidden; border: 1px solid var(--ob-line); background: #C9D6DF; }
+.ob-map, .ob-wmap { height: min(72vh, 640px); border-radius: 6px; overflow: hidden; border: 1px solid var(--ob-line); background: #C9D6DF; }
 .ob-map-status { font-size: .92rem; color: #444; margin: 8px 0 0; }
 .ob-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; margin: 0 0 8px; color: #333; }
 .ob-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
@@ -130,3 +130,24 @@ footer h3, footer h4, .site-footer h3, .site-footer h4 { color: var(--ob-amber);
 /* entry pages (the featured bridges) */
 .tw-entry .tw-entry-facts dt { color: var(--ob-steel); }
 .tw-entry .tw-cl-long h2 { border-bottom: 2px solid var(--ob-line); padding-bottom: 4px; }
+
+/* ===================== THE WORLD (world.js) ===================== */
+.ob-countries { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.ob-countries button { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; font: inherit; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid var(--ob-line); border-left: 4px solid var(--ob-river); border-radius: 4px; }
+.ob-countries button:hover { border-left-color: var(--ob-rust); background: #FFFDF8; }
+.ob-countries span { color: #666; font-size: .88rem; }
+.ob-wcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.ob-wcard { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid var(--ob-line); border-radius: 6px; overflow: hidden; text-decoration: none; color: inherit; padding-bottom: 10px; }
+.ob-wcard:hover { border-color: var(--ob-rust); box-shadow: 0 6px 18px -10px rgba(0,0,0,.4); }
+.ob-wcard img, .ob-wcard .ob-noimg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #DDE3E8; }
+.ob-wcard .ob-noimg { background: linear-gradient(60deg, transparent 49%, rgba(31,42,54,.12) 50%, transparent 51%), linear-gradient(-60deg, transparent 49%, rgba(31,42,54,.12) 50%, transparent 51%), #E4E8EC; background-size: 40px 70px; }
+.ob-wcard b, .ob-wcard span, .ob-wcard em { margin: 0 12px; }
+.ob-wcard b { color: #1F5F84; }
+.ob-wcard span { font-size: .86rem; color: #555; }
+.ob-wcard .ob-tag { align-self: flex-start; }
+.ob-tag-page { background: var(--ob-gold); color: #2b2100; }
+.ob-pop-img { display: block; width: 100%; max-height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 6px; }
+.ob-wphoto { margin: 0 0 16px; }
+.ob-wphoto img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.ob-wphoto figcaption { font-size: .82rem; color: #555; margin-top: 6px; }

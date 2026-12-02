@@ -3,3 +3,5 @@ data/.cache/
 data/.haer-cache/
 data/haer.log
 __pycache__/
+data/world/.cache/
+data/world/gather.log
