@@ -1,10 +1,12 @@
 {
- "world": 64991,
- "countries": 184,
+ "world": 71336,
+ "abroad": 64991,
+ "us_wikidata": 6345,
+ "countries": 185,
  "pages": 2000,
  "whs": 66,
- "heritage": 20427,
- "with_photo": 39876,
+ "heritage": 23189,
+ "with_photo": 45221,
  "top": [
   [
    "GB",
@@ -20,6 +22,11 @@
    "DE",
    "Germany",
    7173
+  ],
+  [
+   "US",
+   "United States",
+   6345
   ],
   [
    "ES",
@@ -60,11 +67,6 @@
    "TR",
    "Turkey",
    1381
-  ],
-  [
-   "CH",
-   "Switzerland",
-   1358
   ]
  ],
  "by_type": {

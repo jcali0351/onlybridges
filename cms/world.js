@@ -122,18 +122,19 @@
       }
       function draw() {
         var F = get();
+        if (!F.c && (F.q || "").trim().length >= 2) { search(F); return; }
         if (!F.c) {
-          out.innerHTML = '<p class="ob-count"><b>' + fmt(C.reduce(function (s, c) { return s + c[2]; }, 0)) + "</b> bridges in " + fmt(C.length) + " countries and territories. Choose one:</p>" +
+          out.innerHTML = '<p class="ob-count"><b>' + fmt(C.reduce(function (s, c) { return s + c[2]; }, 0)) + "</b> bridges in " + fmt(C.length) + " countries and territories. Type in the search box to search all of them, or choose a country:</p>" +
             '<div class="ob-countries">' + C.map(function (c) { return '<button type="button" data-c="' + esc(c[0]) + '"><b>' + esc(c[1]) + "</b><span>" + fmt(c[2]) + "</span></button>"; }).join("") + "</div>";
           return;
         }
         out.innerHTML = "<p class=\"ob-count\">Loading…</p>";
         getJSON("world/" + F.c + ".json").then(function (d) {
-          var words = (F.q || "").toLowerCase().split(/\s+/).filter(Boolean);
+          var words = fold(F.q).split(/\s+/).filter(Boolean);
           var list = d.rows.filter(function (r) {
             if (F.era && era(r[W.year]) !== F.era) return false; if (F.type !== "" && String(r[W.type]) !== F.type) return false; if (!hOk(r[W.h], F.h)) return false;
             if (F.pages && !PG[r[W.q]]) return false;
-            if (words.length) { var s = (r[W.name] + " " + r[W.crosses] + " " + r[W.place]).toLowerCase(); for (var i = 0; i < words.length; i++) if (s.indexOf(words[i]) < 0) return false; }
+            if (words.length) { var s = fold(r[W.name] + " " + r[W.crosses] + " " + r[W.place]); for (var i = 0; i < words.length; i++) if (s.indexOf(words[i]) < 0) return false; }
             return true;
           });
           if (F.sort === "name") list.sort(function (a, b) { return a[W.name].localeCompare(b[W.name]); });
@@ -149,8 +150,48 @@
             }).join("") + "</div>" + pager(list.length) + '<p class="ob-small">Photos from Wikimedia Commons; the credit for each is on its record. Data: Wikidata (CC0).</p>';
         }).catch(function (e) { out.innerHTML = "<p>The list could not be loaded (" + esc(e.message) + ").</p>"; });
       }
+      // every bridge at once: world/search.json, [q, name, place, crosses, country, year, type, heritage, sitelinks, page]
+      function search(F) {
+        out.innerHTML = '<p class="ob-count">Searching every bridge…</p>';
+        getJSON("world/search.json").then(function (S) {
+          var words = fold(F.q).split(/\s+/).filter(Boolean);
+          if (!S._t) S._t = S.rows.map(function (r) { return fold(r[1] + " " + r[2] + " " + r[3] + " " + S.countries[r[4]][1]); });
+          var list = [];
+          for (var i = 0; i < S.rows.length; i++) {
+            var r = S.rows[i], t = S._t[i], ok = true;
+            for (var k = 0; k < words.length && ok; k++) if (t.indexOf(words[k]) < 0) ok = false;
+            if (!ok) continue;
+            if (F.era && era(r[5]) !== F.era) continue; if (F.type !== "" && String(r[6]) !== F.type) continue; if (!hOk(r[7], F.h)) continue;
+            if (F.pages && !r[9]) continue;
+            list.push(r);
+          }
+          var name = fold(F.q).trim();
+          if (F.sort === "name") list.sort(function (a, b) { return a[1].localeCompare(b[1]); });
+          else if (F.sort === "old") list.sort(function (a, b) { return (a[5] || 9999) - (b[5] || 9999); });
+          else list.sort(function (a, b) { return (fold(b[1]).indexOf(name) === 0) - (fold(a[1]).indexOf(name) === 0) || b[8] - a[8]; });   // names that start with the words first, then best known
+          out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> of " + fmt(S.rows.length) + ' bridges match “' + esc(F.q.trim()) + '”, in every country. Choose a country to narrow it down.</p>' + pager(list.length) +
+            (list.length ? '<ol class="ob-results" start="' + (page * PER + 1) + '">' + list.slice(page * PER, page * PER + PER).map(function (r) {
+              var c = S.countries[r[4]], href = r[9] || recUrl(c[0], r[0]);
+              return '<li><a href="' + esc(href) + '"><b>' + esc(r[1]) + "</b></a><span>" + esc([r[2] && r[2] !== c[1] ? r[2] : "", c[1]].filter(Boolean).join(", ")) +
+                (r[3] ? " · over " + esc(r[3]) : "") + (r[5] ? " · " + r[5] : "") + (TYPES[r[6]] !== "Other" ? " · " + esc(TYPES[r[6]]) : "") + "</span>" +
+                (r[7] < 2 ? '<em class="ob-tag ob-tag-' + (r[7] ? 1 : 0) + '">' + esc(HER[r[7]]) + "</em>" : "") + (r[9] ? '<em class="ob-tag ob-tag-page">★ Own page</em>' : "") + "</li>";
+            }).join("") + "</ol>" : "<p>No bridge matches. Try fewer words, or another spelling.</p>") + pager(list.length) +
+            '<p class="ob-small">Names, places and rivers from Wikidata (CC0). For every highway bridge in the United States by road, river or structure number, use the <a href="directory.html">U.S. directory</a>.</p>';
+        }).catch(function (e) { out.innerHTML = "<p>The search could not be loaded (" + esc(e.message) + ").</p>"; });
+      }
       draw();
     });
+  }
+  // lower case without accents, so "pont saint benezet" finds "Pont Saint-Bénézet"
+  function fold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[-‐–—'’.,()]/g, " "); }
+
+  // ------------------------------------------------------------------ 4. the search box (.ob-search): goes to the world directory's search
+  function initSearch(box) {
+    var f = el("form", { class: "ob-searchbar", role: "search", "aria-label": "Search every bridge" });
+    f.innerHTML = '<label for="ob-sq" class="ob-sr">Search every bridge in the world</label><input id="ob-sq" type="search" name="q" placeholder="Search 71,000 bridges: name, river, city or country" autocomplete="off" required>' +
+      '<button type="submit">Search</button>';
+    box.appendChild(f);
+    f.addEventListener("submit", function (e) { e.preventDefault(); var q = f.elements.q.value.trim(); if (q) location.href = "world-directory.html?q=" + encodeURIComponent(q); });
   }
 
   // ------------------------------------------------------------------ 3. one bridge's record
@@ -209,4 +250,5 @@
   document.querySelectorAll(".ob-wmap").forEach(initMap);
   document.querySelectorAll(".ob-wdir").forEach(initDir);
   document.querySelectorAll(".ob-wrecord").forEach(initRecord);
+  document.querySelectorAll(".ob-search").forEach(initSearch);
 })();

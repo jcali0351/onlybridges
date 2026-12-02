@@ -36,7 +36,7 @@
   const WC = await (await raw("data/cms/world_counts.json")).json();
   if (!O.skipData) {
     const pts = await (await raw("data/site/world/points.json")).text();
-    const files = ["pages"].concat(JSON.parse(pts).countries.map((c) => c[0])).map((s) => "world/" + s + ".json");
+    const files = ["pages", "search"].concat(JSON.parse(pts).countries.map((c) => c[0])).map((s) => "world/" + s + ".json");
     await put("world/points.json", pts);
     let n = 0;
     await pool(files, 4, async (f) => { await put(f, await (await raw("data/site/" + f)).text()); if (++n % 25 === 0) say("world files " + n + " / " + files.length); });
@@ -103,10 +103,11 @@
   // 3. pages (new ones only, unless refresh)
   const P = {};
   (await (await fetch("/sites/" + sid + "/pages", { cache: "no-store" })).text()).replace(/data-id="(\d+)"[\s\S]*?<small>\/([a-z0-9-]*?)(?:\.html)? ·/g, (_, id, s) => { P[s || "index"] = +id; return ""; });
+  const ALWAYS = new Set(["world-map", "world-directory"]);     // the installer's own pages whose text carries the counts
   async function page(slug, title, blocks, opts) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || O.refresh) await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks, in_menu: false }, opts || {}));
+    if (isNew || O.refresh || ALWAYS.has(slug)) await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks, in_menu: false }, opts || {}));
   }
   const top = WC.top.slice(0, 6).map((c) => c[1] + " (" + fmt(c[2]) + ")").join(", ");
   await page("world", "World bridges", [nb("text", { heading: "Bridges of the world", body: "<p>" + fmt(WC.pages) + " of the best-known bridges outside the United States, each with a photograph from Wikimedia Commons and the opening of its Wikipedia article: Roman aqueducts and medieval stone arches, the great suspension and cable-stayed spans, swing and bascule bridges, covered bridges and viaducts. Filter by country, era, type or heritage status, or search by name. For every one of the " + fmt(WC.world) + " bridges in the world catalogue, use the <a href=\"world-directory.html\">world directory</a> or the <a href=\"world-map.html\">world map</a>.</p>" }),
@@ -115,8 +116,8 @@
   await page("world-map", "World map", [nb("html", { html: "<h1>Bridges of the world</h1><p>" + fmt(WC.world) + " bridges in " + fmt(WC.countries) + " countries and territories, from Wikidata. Rust dots are heritage-listed, dark red ones part of a World Heritage Site, gold ones have their own page. Click a dot for its photograph and record; filter by country, era, type and heritage. For the United States, see the <a href=\"map.html\">U.S. map</a> of every highway bridge.</p>" +
     '<div class="ob-wmap" role="region" aria-label="World map of bridges"></div>' })],
     { seo_title: "World map of bridges | Only Bridges", seo_description: "An interactive map of " + fmt(WC.world) + " bridges in " + fmt(WC.countries) + " countries, with heritage bridges highlighted." });
-  await page("world-directory", "World directory", [nb("html", { html: "<h1>World bridge directory</h1><p>Choose a country to browse and search all of its bridges in the catalogue. The largest collections: " + top + ".</p><div class=\"ob-wdir\"></div>" })],
-    { seo_title: "Bridges by country: a world directory | Only Bridges", seo_description: "Browse " + fmt(WC.world) + " bridges by country, with photographs, searchable by name, river and place, and filterable by era, type and heritage." });
+  await page("world-directory", "World directory", [nb("html", { html: "<h1>Search every bridge</h1><p>Search all " + fmt(WC.world) + " bridges in " + fmt(WC.countries) + " countries at once, by name, river, city or country (accents don't matter), or choose a country to browse it. The largest collections: " + top + ".</p><div class=\"ob-wdir\"></div>" })],
+    { seo_title: "Search every bridge in the world | Only Bridges", seo_description: "Search and browse " + fmt(WC.world) + " bridges by country, with photographs, searchable by name, river and place, and filterable by era, type and heritage." });
   await page("world-bridge", "World bridge record", [nb("html", { html: '<div class="ob-wrecord"><p>Open a bridge from the <a href="world-map.html">world map</a> or the <a href="world-directory.html">world directory</a> to see its record.</p></div>' })],
     { seo_title: "Bridge record | Only Bridges", seo_description: "A bridge's record: when it was built, its type, length and heritage status, with its photograph and the bridges near it." });
   // the homepage gets a World section after the map (once)
@@ -131,7 +132,14 @@
     await api("PATCH", "/api/pages/" + home, { blocks });
     say("homepage: World section added");
   }
-  const ids = Object.values(P);
+  // and a search box for every bridge right under the hero (once)
+  const bd2 = JSON.parse(new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + home, { cache: "no-store" })).text(), "text/html").querySelector("#builder-data").textContent);
+  if (!JSON.stringify(bd2.blocks).includes("ob-search")) {
+    const blocks = bd2.blocks.slice(), at = blocks.findIndex((b) => b.type === "hero");
+    blocks.splice(at + 1, 0, nb("html", { html: '<h2 class="ob-sr">Search</h2><div class="ob-search"></div><p class="ob-small" style="text-align:center">Every bridge in the catalogue, in ' + fmt(WC.countries) + ' countries. For U.S. highway bridges by road or structure number, use the <a href="directory.html">U.S. directory</a>.</p>' }));
+    await api("PATCH", "/api/pages/" + home, { blocks });
+    say("homepage: search box added");
+  }
   say("pages: " + Object.keys(P).join(", "));
 
   // 4. menu and footer
@@ -142,9 +150,10 @@
     links.splice(at < 0 ? links.length : at, 0, { label: "World", link: "world-map" });
     ch.header.links = links;
   }
+  ch.header.cta_text = "Search"; ch.header.cta_link = "world-directory";
   ch.footer = ch.footer || {}; ch.footer.columns = ch.footer.columns || [];
   if (!ch.footer.columns.some((c) => c.heading === "The world")) {
-    ch.footer.columns.splice(1, 0, { heading: "The world", links: [["World map", "world-map"], ["World directory", "world-directory"], ["Famous world bridges", "world"]].map(([label, link]) => ({ label, link })) });
+    ch.footer.columns.splice(1, 0, { heading: "The world", links: [["World map", "world-map"], ["Search every bridge", "world-directory"], ["Famous world bridges", "world"]].map(([label, link]) => ({ label, link })) });
   }
   ch.footer.copyright = "© {year} Tenshi Systems · Bridge data: FHWA National Bridge Inventory (public domain) and Wikidata (CC0) · Text from Wikipedia under CC BY-SA 4.0 · Pictures under the licence on each file";
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);

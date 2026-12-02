@@ -36,6 +36,21 @@ def thumbdir(f):
 
 def main(limit=2000):
     raw = json.load(open(os.path.join(ROOT, "data", "world", "raw.json"), encoding="utf-8"))
+    # the U.S. bridges on Wikidata (tools/wd_bridges.py) join the catalogue, so one search covers every bridge;
+    # their pages are the featured U.S. pages (the Bridges collection), never a second World page
+    us = json.load(open(os.path.join(ROOT, "data", "wd_bridges.json"), encoding="utf-8"))
+    for b in us:
+        raw.append({"q": b["q"], "label": b["label"], "lat": b["lat"], "lon": b["lon"], "cq": "Q30", "iso": "US", "country": "United States",
+                    "links": b.get("links", 0), "wiki": b.get("wiki"), "img": b.get("img"), "inc": b.get("inc"), "open": b.get("open"), "len": b.get("len"),
+                    "kinds": b.get("kind", []), "her": b.get("heritage", []), "crosses": b.get("crosses", []), "place": b.get("place", []), "us": True})
+    for b in raw:
+        for k in [k for k, v in b.items() if v is None]: del b[k]
+    us_pages = {}
+    for e in json.load(open(os.path.join(ROOT, "data", "cms", "bridges.json"), encoding="utf-8")):
+        m = re.search(r"wikidata\.org/wiki/(Q\d+)", e["data"]["sources"])
+        if m: us_pages[m.group(1)] = "bridges-" + e["slug"] + ".html"
+    for b in raw:
+        if b.get("us") and b["q"] in us_pages: b["page"] = us_pages[b["q"]]
     for b in raw:
         b["year"] = b.get("open") or b.get("inc") or 0
         if b["year"] and not (100 <= b["year"] <= 2030): b["year"] = 0
@@ -65,7 +80,7 @@ def main(limit=2000):
     # the pages: best known first (Wikipedia article and a picture required)
     def score(b):
         return b.get("links", 0) * 3 + (20 if b["h"] == 0 else 8 if b["h"] == 1 else 0) + (5 if b.get("len") else 0)
-    pool = sorted([b for b in raw if b.get("img") and b.get("wiki")], key=lambda b: -score(b))
+    pool = sorted([b for b in raw if b.get("img") and b.get("wiki") and not b.get("us")], key=lambda b: -score(b))
     picks = pool[:int(limit * 1.08)]
     files = sorted({b["img"] for b in picks})
     info = {}
@@ -133,10 +148,16 @@ def main(limit=2000):
     json.dump({"countries": countries, "types": TYPES, "points": [p + [1 if b.get("page") else 0] for p, b in points]},
               open(os.path.join(OUT, "points.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     # which catalogue records have a page
-    pages = {b["q"]: b["page"] for b in picks if b.get("page")}
+    pages = {b["q"]: b["page"] for b in raw if b.get("page")}
     json.dump(pages, open(os.path.join(OUT, "pages.json"), "w", encoding="utf-8"), separators=(",", ":"))
+    # the search index: every bridge, by name, place and what it crosses, without opening the country files
+    # row: [Wikidata id, name, place, crosses, country index, year, type, heritage, sitelinks, page or ""] (best known first)
+    cidx = {c[0]: i for i, c in enumerate(countries)}
+    search = [[b["q"], b["label"], (b.get("place") or [""])[0], (b.get("crosses") or [""])[0], cidx[b["key"]], b["year"],
+               TYPES.index(b["t"]), b["h"], b.get("links", 0), b.get("page", "")] for b in sorted(raw, key=lambda b: -b.get("links", 0))]
+    json.dump({"countries": countries, "rows": search}, open(os.path.join(OUT, "search.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(entries, open(os.path.join(ROOT, "data", "cms", "world.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    counts = {"world": len(raw), "countries": len(countries), "pages": len(entries), "whs": sum(1 for b in raw if b["h"] == 0),
+    counts = {"world": len(raw), "abroad": sum(1 for b in raw if not b.get("us")), "us_wikidata": sum(1 for b in raw if b.get("us")), "countries": len(countries), "pages": len(entries), "whs": sum(1 for b in raw if b["h"] == 0),
               "heritage": sum(1 for b in raw if b["h"] < 2), "with_photo": sum(1 for b in raw if b.get("img")),
               "top": countries[:12], "by_type": dict(collections.Counter(e["data"]["type"] for e in entries))}
     json.dump(counts, open(os.path.join(ROOT, "data", "cms", "world_counts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

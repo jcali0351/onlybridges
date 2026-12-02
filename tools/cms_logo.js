@@ -75,8 +75,8 @@
     say("uploaded " + title + " (" + media[title] + ")");
     return media[title];
   }
-  const logoId = await upload("only-bridges-logo", "img/brand/only-bridges-logo.png", "Only Bridges", "Only Bridges logo (white wordmark, for the dark header)");
-  await upload("only-bridges-logo-400", "img/brand/only-bridges-logo-400.png", "Only Bridges", "Only Bridges logo, 400 px web size");
+  const logoId = await upload("only-bridges-logo-v2", "img/brand/only-bridges-logo.png", "Only Bridges", "Only Bridges logo (white wordmark, for the dark header)");
+  await upload("only-bridges-logo-400-v2", "img/brand/only-bridges-logo-400.png", "Only Bridges", "Only Bridges logo, 400 px web size");
   await upload("only-bridges-icon-512", "img/brand/icon-512.png", "Only Bridges", "Only Bridges tab icon: cable-stayed bridge badge");
 
   // 3. point the header and the business profile at the new logo (profile POST replaces the document, so read first)
