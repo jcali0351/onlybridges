@@ -662,21 +662,22 @@
   document.querySelectorAll(".tw-entry-grid").forEach(function (g) {
     var L = document.createElement("div"), R = document.createElement("div");
     L.className = "ob-col ob-col-l"; R.className = "ob-col ob-col-r";
-    var ITEMS = ".tw-entry-pic, .ob-cr, .tw-entry-facts, .ob-drawings";
+    var ITEMS = ".tw-entry-pic, .ob-cr, .ob-emap, .tw-entry-facts, .ob-drawings";
+    var map = entryMap(g);
     // the photo leads the left column and the condition card the right; the facts and the drawings each go to the shorter side
     function tidy() {
       var all = [].slice.call(g.querySelectorAll(ITEMS)).filter(function (el) { return el.parentNode === g || el.parentNode === L || el.parentNode === R; });
       var pick = function (sel) { return all.filter(function (el) { return el.matches(sel); })[0]; };
-      var pic = pick(".tw-entry-pic"), card = pick(".ob-cr"), facts = pick(".tw-entry-facts"), draw = pick(".ob-drawings");
+      var pic = pick(".tw-entry-pic"), card = pick(".ob-cr"), facts = pick(".tw-entry-facts"), draw = pick(".ob-drawings"), emap = map && pick(".ob-emap");
       if (L.parentNode !== g) g.insertBefore(L, g.firstChild);
       if (R.parentNode !== g) g.insertBefore(R, L.nextSibling);
       var h = function (el) { return el ? el.getBoundingClientRect().height : 0; };
-      var hl = h(pic), hr = h(card), want = { l: [pic], r: [card] };
+      var hl = h(pic), hr = h(card) + h(emap), want = { l: [pic], r: [card, emap] };   // the map always sits in the right column
       [facts, draw].filter(Boolean).sort(function (a, b) { return h(b) - h(a); }).forEach(function (el) {
         if (hl <= hr) { want.l.push(el); hl += h(el); } else { want.r.push(el); hr += h(el); }
       });
-      // keep the page order inside each column: photo/card, then facts, then drawings
-      var rank = function (el) { return el === pic || el === card ? 0 : el === facts ? 1 : 2; };
+      // keep the page order inside each column: photo/card, the map, then facts, then drawings
+      var rank = function (el) { return el === pic || el === card ? 0 : el === emap ? 0.5 : el === facts ? 1 : 2; };
       [[L, want.l], [R, want.r]].forEach(function (c) {
         c[1].filter(Boolean).sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (el, k) {
           if (c[0].children[k] !== el) c[0].insertBefore(el, c[0].children[k] || null);
@@ -691,4 +692,29 @@
     [].forEach.call(g.querySelectorAll("img"), function (im) { if (!im.complete) im.addEventListener("load", tidy); });
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(tidy, 200); });
   });
+
+  // a small map of the bridge for the right column, from the Latitude and Longitude in the page's facts
+  function entryMap(g) {
+    var ll = {};
+    [].forEach.call(g.querySelectorAll(".tw-entry-facts dt"), function (dt) { var k = dt.textContent.trim().toLowerCase(), v = parseFloat((dt.nextElementSibling || {}).textContent); if (!isNaN(v)) ll[k] = v; });
+    var lat = ll.latitude, lon = ll.longitude;
+    if (lat == null || lon == null || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+    var box = document.createElement("section"); box.className = "ob-emap"; box.setAttribute("aria-label", "Map of the bridge");
+    box.innerHTML = '<div class="ob-emap-map"></div><p class="ob-small">' + lat.toFixed(4) + ", " + lon.toFixed(4) + ' · <a href="https://www.openstreetmap.org/?mlat=' + lat + "&mlon=" + lon + "#map=16/" + lat + "/" + lon + '">Open in OpenStreetMap</a></p>';
+    g.appendChild(box);
+    var root = (function () { var sj = [].filter.call(document.scripts, function (s) { return /site\.js(\?|$)/.test(s.src); })[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; })();
+    function draw(L) {
+      var m = L.map(box.querySelector(".ob-emap-map"), { scrollWheelZoom: false, attributionControl: true }).setView([lat, lon], 14);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+      L.circleMarker([lat, lon], { radius: 9, color: "#1F2A36", weight: 2, fillColor: "#D9A21B", fillOpacity: 1 }).addTo(m);
+      // the column may move the map after it is drawn: keep the tiles filling the box
+      if (window.ResizeObserver) new ResizeObserver(function () { m.invalidateSize(); }).observe(box);
+    }
+    if (window.L && window.L.map) draw(window.L);
+    else {
+      if (!document.querySelector("link[href*='vendor/leaflet.css']")) { var c = document.createElement("link"); c.rel = "stylesheet"; c.href = root + "vendor/leaflet.css"; document.head.appendChild(c); }
+      var sc = document.createElement("script"); sc.src = root + "vendor/leaflet.js"; sc.onload = function () { draw(window.L); }; document.head.appendChild(sc);
+    }
+    return box;
+  }
 })();

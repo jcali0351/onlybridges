@@ -286,3 +286,8 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
   .tw-entry-grid > .ob-col { display: contents; }
   .tw-entry-grid .tw-entry-pic { order: 1; } .tw-entry-grid .ob-cr { order: 2; } .tw-entry-grid .tw-entry-facts { order: 3; } .tw-entry-grid .ob-drawings { order: 4; }
 }
+/* the small map in the right column of a bridge page */
+.ob-emap { margin: 0; }
+.ob-emap-map { height: 260px; border-radius: 6px; border: 1px solid var(--ob-line); overflow: hidden; background: #DDE3E8; z-index: 0; }
+.ob-emap .ob-small { margin: 6px 0 0; }
+@media (max-width: 760px) { .tw-entry-grid .ob-emap { order: 2; } .tw-entry-grid .ob-cr { order: 1; } .tw-entry-grid .tw-entry-pic { order: 0; } }
