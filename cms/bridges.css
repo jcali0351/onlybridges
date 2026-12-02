@@ -263,3 +263,15 @@ span.ob-grade { color: #fff !important; font-size: .8rem !important; }
 span.ob-grade small { color: inherit !important; font-size: .7rem !important; }
 span.ob-grade.ob-grade-x { color: #4A5560 !important; }
 span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
+
+/* the condition review card fits whatever column it lands in (featured pages put it in the narrow photo column):
+   the badge sits beside the text when there is room and on top when there isn't, and the bars fold by the card's own width */
+.ob-cr { display: flex; flex-wrap: wrap; gap: 14px 18px; box-sizing: border-box; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.ob-cr > .ob-cond-badge { flex: 1 1 140px; min-width: 0; }
+.ob-cr > .ob-cond-body { flex: 999 1 300px; min-width: 0; container-type: inline-size; }
+.ob-cond-body h2 { overflow-wrap: normal; }
+.ob-cond-bars li { grid-template-columns: minmax(90px, 120px) minmax(60px, 1fr) auto; }
+@container (max-width: 420px) {
+  .ob-cond-bars li { grid-template-columns: minmax(84px, 110px) 1fr; }
+  .ob-cond-bars .ob-cb-v { grid-column: 1 / -1; font-size: .82rem; color: #555; margin-top: -4px; }
+}
