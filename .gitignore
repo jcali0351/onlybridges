@@ -1,0 +1,5 @@
+data/nbi_index.json
+data/.cache/
+data/.haer-cache/
+data/haer.log
+__pycache__/

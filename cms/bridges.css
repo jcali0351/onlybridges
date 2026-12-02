@@ -1,0 +1,132 @@
+/* ===================== ONLY BRIDGES (bridges.js) =====================
+   Ironwork over a river: a deep girder-steel header, hero and footer crossed by a faint truss lattice, warm paper
+   pages, river blue for the everyday and rivet-rust for the historic. Tokens: girder #1F2A36, steel #34495E,
+   river #2E6F95, rust #C2552B, ember #E07B39, amber #E8B04A, gold #D9A21B, paper #F5F3EE, line #DCD8CE. */
+:root { --ob-girder: #1F2A36; --ob-steel: #34495E; --ob-river: #2E6F95; --ob-rust: #C2552B; --ob-ember: #E07B39; --ob-amber: #E8B04A;
+  --ob-gold: #D9A21B; --ob-paper: #F5F3EE; --ob-line: #DCD8CE; }
+body { background: var(--ob-paper); }
+a { color: #1F5F84; }
+:focus-visible { outline: 3px solid var(--ob-gold); outline-offset: 2px; }
+
+/* the ironwork: header, hero and footer share a truss lattice */
+.ob-iron, body .style-bold .top, body .top.tc-header, footer, .site-footer, .hero {
+  background-color: var(--ob-girder);
+  background-image: linear-gradient(60deg, transparent 49.2%, rgba(255,255,255,.05) 49.6%, rgba(255,255,255,.05) 50.4%, transparent 50.8%),
+    linear-gradient(-60deg, transparent 49.2%, rgba(255,255,255,.05) 49.6%, rgba(255,255,255,.05) 50.4%, transparent 50.8%),
+    linear-gradient(0deg, transparent 96%, rgba(255,255,255,.06) 96%);
+  background-size: 64px 110px;
+}
+body .style-bold .top, body .top.tc-header { border-bottom: 3px solid var(--ob-rust); box-shadow: 0 8px 24px -16px rgba(0,0,0,.8); }
+.top .brand, .top .brand span, .top .brand b { color: #fff !important; font-weight: 800; letter-spacing: .03em; }
+.top .brand::before { content: ""; display: inline-block; width: 34px; height: 22px; margin-right: 10px; vertical-align: -4px;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 44'%3E%3Cpath d='M2 30h64M2 30q32-34 64 0M12 30V19M22 30V12.5M34 30V10M46 30V12.5M56 30V19' fill='none' stroke='%23E07B39' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M0 38q8-4 17 0t17 0 17 0 17 0' fill='none' stroke='%237FB3D5' stroke-width='3'/%3E%3C/svg%3E"); }
+.menu a { color: #E9EDF2; font-weight: 600; letter-spacing: .02em; border-bottom: 3px solid transparent; }
+.menu a:hover, .menu a[aria-current="page"] { color: #fff; background: none; border-bottom-color: var(--ob-ember); }
+.style-bold .menu a:hover, .style-bold .menu a[aria-current="page"] { color: #fff; }
+body .top .menu a.tc-cta, body .top .menu a.btn { align-self: center; margin-left: 10px; padding: 9px 16px; border: 2px solid var(--ob-ember); border-radius: 4px;
+  background: rgba(224,123,57,.14); color: #fff !important; font-weight: 700; }
+body .top .menu a.tc-cta:hover, body .top .menu a.btn:hover { background: var(--ob-ember); color: var(--ob-girder) !important; }
+@media (max-width: 1180px) {
+  .menu-btn { display: block; color: #fff; border-color: rgba(255,255,255,.5); }
+  .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 18px;
+    background: var(--ob-girder) !important; box-shadow: 0 18px 30px -18px rgba(0,0,0,.7); }
+  .menu.open, .menu-btn[aria-expanded="true"] + .menu { display: flex; }
+  .menu a { padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .menu a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--ob-ember); padding-left: 14px; border-bottom-color: rgba(255,255,255,.1); }
+  body .top .menu a.tc-cta, body .top .menu a.btn { margin: 12px 0 0; justify-content: center; text-align: center; }
+}
+
+/* the hero */
+.hero, .hero h1, .hero p, .hero .lead { color: #fff; }
+.hero .kicker { text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: .82rem; color: var(--ob-amber) !important; }
+.hero .btn { background: var(--ob-ember); color: var(--ob-girder); border-color: var(--ob-ember); font-weight: 700; border-radius: 4px; }
+.hero .btn:hover { background: var(--ob-amber); border-color: var(--ob-amber); }
+
+/* sections */
+.band:nth-of-type(even) { background: #ECE8DF; }
+.band > .wrap > h2::after { background: var(--ob-rust); }
+.btn { border-radius: 4px; }
+.card, .entry-card, .tw-cl-item { border-color: var(--ob-line); }
+footer, .site-footer { color: #C9D1DB; }
+footer a, .site-footer a { color: #fff; }
+footer h3, footer h4, .site-footer h3, .site-footer h4 { color: var(--ob-amber); }
+
+/* the numbers (.ob-stats) */
+.ob-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 18px 0; }
+.ob-stats a { display: block; padding: 18px; border-radius: 6px; background: var(--ob-girder); color: #fff; text-decoration: none; border-top: 4px solid var(--ob-river); }
+.ob-stats a.h { border-top-color: var(--ob-rust); }
+.ob-stats a:hover { background: var(--ob-steel); }
+.ob-stats b { display: block; font-size: 2rem; line-height: 1.05; color: #fff; }
+.ob-stats span { font-size: .9rem; color: #C9D1DB; }
+
+/* filters (map and directory) */
+.ob-filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; margin: 14px 0; padding: 14px; background: #fff; border: 1px solid var(--ob-line); border-radius: 6px; }
+.ob-filters label { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ob-steel); }
+.ob-filters select, .ob-filters input[type=search] { font: inherit; font-size: .95rem; text-transform: none; letter-spacing: 0; font-weight: 400; color: #1b1b1b;
+  padding: 8px 10px; border: 1px solid #BDB7A9; border-radius: 4px; background: #fff; min-width: 150px; max-width: 100%; }
+.ob-filters .ob-q { flex: 1 1 280px; }
+.ob-filters .ob-q input { width: 100%; }
+.ob-filters .ob-check { flex-direction: row; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: .92rem; padding-bottom: 8px; }
+.ob-filters .ob-check input { width: 18px; height: 18px; accent-color: var(--ob-rust); }
+
+/* the map */
+.ob-map { height: min(72vh, 640px); border-radius: 6px; overflow: hidden; border: 1px solid var(--ob-line); background: #C9D6DF; }
+.ob-map-status { font-size: .92rem; color: #444; margin: 8px 0 0; }
+.ob-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; margin: 0 0 8px; color: #333; }
+.ob-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.ob-legend i.ob-star { background: var(--ob-gold); box-shadow: 0 0 0 1.5px var(--ob-girder); }
+.ob-pop b { display: block; margin-bottom: 3px; font-size: .98rem; }
+.ob-pop small { display: block; color: #555; }
+.ob-pop .ob-h { color: var(--ob-rust); font-weight: 700; }
+.ob-pop-go { display: inline-block; margin-top: 6px; font-weight: 700; }
+.leaflet-container a.ob-pop-go { color: #1F5F84; }
+
+/* the directory */
+.ob-count { margin: 6px 0 10px; }
+.ob-note { padding: 10px 14px; background: #FFF6E5; border-left: 4px solid var(--ob-amber); }
+.ob-pager { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.ob-pager button { font: inherit; padding: 7px 14px; border: 1px solid var(--ob-steel); background: #fff; border-radius: 4px; cursor: pointer; }
+.ob-pager button:disabled { opacity: .4; cursor: default; }
+.ob-tablewrap { overflow-x: auto; border: 1px solid var(--ob-line); border-radius: 6px; background: #fff; }
+.ob-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.ob-table th, .ob-table td { padding: 9px 10px; border-bottom: 1px solid #ECE8DF; text-align: left; vertical-align: top; }
+.ob-table thead th { background: var(--ob-girder); color: #fff; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; position: sticky; top: 0; }
+.ob-table tbody th { font-weight: 600; min-width: 220px; }
+.ob-table tbody th small { display: block; color: #777; font-weight: 400; font-size: .78rem; }
+.ob-table tbody tr:hover { background: #FAF8F3; }
+.ob-star-link { display: inline-block; font-size: .8rem; color: #8A5A00; text-decoration: none; }
+.ob-tag { display: inline-block; font-style: normal; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; color: #fff; background: var(--ob-rust); white-space: nowrap; }
+.ob-tag-0 { background: #7A1E0E; } .ob-tag-2 { background: var(--ob-ember); } .ob-tag-3 { background: var(--ob-amber); color: #2b2100; }
+.ob-cond { font-weight: 700; font-size: .85rem; }
+.ob-cond-G { color: #2E7D32; } .ob-cond-F { color: #9A6700; } .ob-cond-P { color: #B3261E; }
+.ob-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ob-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #fff; border: 1px solid var(--ob-line); border-left: 4px solid var(--ob-river); border-radius: 4px; text-decoration: none; color: inherit; }
+.ob-card:hover { border-left-color: var(--ob-rust); background: #FFFDF8; }
+.ob-card b { color: #1F5F84; }
+.ob-card span { font-size: .86rem; color: #555; }
+.ob-card .ob-tag { align-self: flex-start; }
+
+/* one bridge's record */
+.ob-record h1 { margin: .1em 0 .3em; }
+.ob-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--ob-rust); margin: 0; }
+.ob-lead { font-size: 1.12rem; max-width: 70ch; }
+.ob-back { margin: 0 0 10px; font-size: .92rem; }
+.ob-featured { padding: 12px 16px; background: #FFF6E0; border-left: 4px solid var(--ob-gold); }
+.ob-histnote { padding: 10px 14px; color: #fff; border-radius: 4px; display: block; }
+.ob-histnote a { color: #fff; text-decoration: underline; }
+.ob-rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; }
+@media (max-width: 860px) { .ob-rec-grid { grid-template-columns: 1fr; } }
+.ob-facts { display: grid; grid-template-columns: 1fr; margin: 0; border: 1px solid var(--ob-line); border-radius: 6px; background: #fff; }
+.ob-facts > div { display: grid; grid-template-columns: 42% 1fr; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #ECE8DF; }
+.ob-facts > div:last-child { border-bottom: 0; }
+.ob-facts dt { font-weight: 700; color: var(--ob-steel); font-size: .9rem; }
+.ob-facts dd { margin: 0; }
+.ob-minimap { height: 300px; border-radius: 6px; border: 1px solid var(--ob-line); margin-bottom: 14px; }
+.ob-small { font-size: .86rem; color: #555; }
+.ob-near { padding-left: 1.1em; }
+.ob-near li { margin: 4px 0; }
+.ob-near small { color: #666; }
+
+/* entry pages (the featured bridges) */
+.tw-entry .tw-entry-facts dt { color: var(--ob-steel); }
+.tw-entry .tw-cl-long h2 { border-bottom: 2px solid var(--ob-line); padding-bottom: 4px; }

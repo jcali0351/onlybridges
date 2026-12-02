@@ -1,0 +1,28 @@
+{
+ "featured": 2000,
+ "nbi": 624193,
+ "listed": 1898,
+ "eligible": 4577,
+ "possibly": 40166,
+ "haer": 2443,
+ "states": 53,
+ "with_wiki": 1999,
+ "by_hist": {
+  "Eligible for the National Register": 30,
+  "National Historic Landmark": 18,
+  "Not listed": 119,
+  "Listed on the National Register": 1825,
+  "Possibly eligible": 8
+ },
+ "by_type": {
+  "Suspension": 64,
+  "Beam or girder": 403,
+  "Movable": 80,
+  "Truss": 336,
+  "Arch": 353,
+  "Cable-stayed": 17,
+  "Other": 124,
+  "Covered": 587,
+  "Culvert": 36
+ }
+}
