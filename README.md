@@ -25,6 +25,7 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
    - The world: `window.OW = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OW.raw + "tools/cms-world.js")).text())`
    - The logo: `window.OBL = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OBL.raw + "tools/cms_logo.js")).text())`
    - World-first wording (homepage, About, U.S. page titles, menu, footer, profile): `window.OWF = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OWF.raw + "tools/cms-world-first.js")).text())`. Run it after cms-build.js or cms-world.js, which still write the older U.S.-first homepage sections and menu.
+   - The history page (history.html): `python tools/build_history.py` (the story is in that file; pictures from Wikidata/Commons, credited), then `window.OHI = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OHI.raw + "tools/cms-history.js")).text())`. The CMS strips `<svg>`, `<header>` and `<nav>` from page HTML, so the drawings live in cms/bridges.js (ART).
    - Condition badges, blueprints and galleries: `window.OM = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OM.raw + "tools/cms-media.js")).text())`
    All three are safe to run again: they upload only missing pictures and create only missing entries.
 
