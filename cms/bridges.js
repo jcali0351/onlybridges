@@ -730,3 +730,38 @@
     return box;
   }
 })();
+
+/* ===================== A HISTORY OF BRIDGES (.ob-hist on history.html; markup: tools/build_history.py) =====================
+   Things rise into view as they scroll in, the timeline's spine fills as you read, the span records grow and count up.
+   Without JavaScript, or for people who ask for less motion, everything is simply there. */
+(function () {
+  "use strict";
+  var box = document.querySelector(".ob-hist");
+  if (!box) return;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) return;
+  box.classList.add("obh-js");
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in"); io.unobserve(e.target);
+      var m = e.target.querySelector(".obh-bar-m");
+      if (m) count(m);
+    });
+  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+  [].forEach.call(box.querySelectorAll(".obh-era-head, .obh-ev, .obh-type, .obh-bars li, .obh-end"), function (el) { io.observe(el); });
+  function count(m) {
+    var to = parseInt(m.textContent.replace(/\D/g, ""), 10), t0 = null;
+    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - k, 3))); m.textContent = v.toLocaleString("en-US") + " m"; if (k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  // each era's spine fills as you scroll through it
+  var tls = [].slice.call(box.querySelectorAll(".obh-tl")), ticking = false;
+  function fill() {
+    ticking = false;
+    var vh = window.innerHeight * 0.6;
+    tls.forEach(function (tl) { var r = tl.getBoundingClientRect(); tl.style.setProperty("--p", Math.max(0, Math.min(1, (vh - r.top) / r.height)).toFixed(3)); });
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(fill); } }, { passive: true });
+  fill();
+})();

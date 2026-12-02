@@ -292,3 +292,110 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 .ob-emap-map { height: 260px; border-radius: 6px; border: 1px solid var(--ob-line); overflow: hidden; background: #DDE3E8; z-index: 0; }
 .ob-emap .ob-small { margin: 6px 0 0; }
 @media (max-width: 760px) { .tw-entry-grid .ob-emap { order: 2; } .tw-entry-grid .ob-cr { order: 1; } .tw-entry-grid .tw-entry-pic { order: 0; } }
+
+/* ================= A HISTORY OF BRIDGES (history.html; markup from tools/build_history.py, motion from bridges.js .ob-hist) ================= */
+.ob-hist { --h-line: var(--ob-river); color: #1B1F24; }
+.ob-hist h1, .ob-hist h2, .ob-hist h3 { color: var(--ob-girder); }
+/* the hero: a bridge drawing itself over the water */
+.obh-hero { position: relative; margin: 0 0 40px; padding: 34px 28px 30px; border-radius: 10px; color: #EEF2F6; overflow: hidden;
+  background: radial-gradient(120% 90% at 80% 0%, #2B4A66 0%, var(--ob-girder) 55%, #121820 100%); }
+.obh-hero h1 { color: #fff !important; font-size: clamp(2.2rem, 6vw, 4rem); margin: 4px 0 12px; line-height: 1; }
+.obh-kicker { text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: .8rem; color: var(--ob-amber); margin: 0; }
+.obh-lead { max-width: 760px; font-size: 1.1rem; line-height: 1.6; color: #D8E0E8; margin: 0 0 22px; }
+.obh-hero-art { display: block; width: 100%; max-width: 820px; height: auto; margin: -6px 0 6px; }
+.obh-line { fill: none; stroke: #F2C46A; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.obh-w { fill: none; stroke: #5FA2CF; stroke-width: 3; opacity: .7; }
+.obh-nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+.obh-nav a { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 6px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #fff; text-decoration: none; transition: background .2s, transform .2s; }
+.obh-nav a:hover, .obh-nav a:focus-visible { background: rgba(242,196,106,.18); transform: translateY(-2px); }
+.obh-nav b { font-size: .92rem; } .obh-nav span { font-size: .76rem; color: #B8C4D0; }
+/* an era */
+.obh-era, .obh-how, .obh-records, .obh-end { margin: 0 0 56px; scroll-margin-top: 90px; }
+.obh-era-head { max-width: 780px; margin: 0 0 22px; }
+.obh-dates { display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--ob-rust); padding: 4px 10px; border-radius: 3px; }
+.obh-era-head h2 { margin: 10px 0 8px; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+.obh-era-head p { font-size: 1.06rem; line-height: 1.65; color: #333; margin: 0; }
+/* the timeline: a spine down the middle, cards alternating either side */
+.obh-tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.obh-tl::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--ob-line); border-radius: 2px; }
+.obh-tl::after { content: ""; position: absolute; left: 50%; top: 0; width: 4px; margin-left: -2px; height: calc(var(--p, 1) * 100%); background: linear-gradient(var(--ob-river), var(--ob-rust)); border-radius: 2px; }
+.obh-ev { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 0 0 26px; }
+.obh-ev .obh-card { grid-column: 1; }
+.obh-ev:nth-child(even) .obh-card { grid-column: 2; }
+.obh-year { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 1; white-space: nowrap; font-weight: 800; font-size: .82rem; color: #fff; background: var(--ob-girder); border: 3px solid var(--ob-paper); padding: 5px 10px; border-radius: 999px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.4); }
+.obh-card { background: #fff; border: 1px solid var(--ob-line); border-radius: 8px; overflow: hidden; box-shadow: 0 10px 24px -18px rgba(0,0,0,.45); }
+.obh-card h3 { margin: 14px 18px 6px; font-size: 1.2rem; }
+.obh-card p { margin: 0 18px 14px; line-height: 1.6; }
+.obh-go { display: inline-block; margin: 0 18px 16px; font-weight: 700; font-size: .9rem; color: var(--ob-river); }
+.obh-pic { margin: 0; overflow: hidden; background: #DDE3E8; }
+.obh-pic img { display: block; width: 100%; height: 230px; object-fit: cover; }
+.obh-pic figcaption { font-size: .72rem; color: #666; padding: 5px 18px 0; line-height: 1.35; }
+.obh-pic figcaption a { color: #555; }
+/* how bridges stand up */
+.obh-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.obh-type { background: #fff; border: 1px solid var(--ob-line); border-radius: 8px; padding: 14px 16px; }
+.obh-type svg { display: block; width: 100%; height: auto; background: linear-gradient(#EEF4F9, #fff); border-radius: 6px; }
+.obh-type h3 { margin: 10px 0 4px; } .obh-type p { margin: 0; font-size: .94rem; line-height: 1.55; }
+.obh-type svg path, .obh-type svg rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.obh-type .g { stroke: #8A9AA8; stroke-width: 3; }
+.obh-type .p, .obh-type .s { stroke: #34495E; stroke-width: 3; }
+.obh-type .p { fill: #C9D3DD; }
+.obh-type .d { stroke: #1F2A36; stroke-width: 4; fill: #DCE3EA; }
+.obh-type .h { stroke: #34495E; stroke-width: 1.5; }
+.obh-type .c { stroke: var(--ob-rust); stroke-width: 4; stroke-dasharray: 10 8; }
+.obh-type .t { stroke: var(--ob-river); stroke-width: 4; stroke-dasharray: 10 8; }
+.obh-type .l, .obh-type .lh { stroke: var(--ob-gold); stroke-width: 3; }
+.obh-type .f { stroke: var(--ob-rust); stroke-width: 3; }
+.k-c { color: var(--ob-rust); } .k-t { color: var(--ob-river); }
+/* the longest spans */
+.obh-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.obh-bars li { display: grid; grid-template-columns: 50px minmax(150px, 230px) 1fr 76px; gap: 12px; align-items: center; }
+.obh-bar-y { font-weight: 800; color: var(--ob-rust); }
+.obh-bar-n { font-weight: 600; font-size: .92rem; } .obh-bar-n small { display: block; font-weight: 400; color: #777; }
+.obh-bar-t { height: 16px; background: #E6EAEE; border-radius: 8px; overflow: hidden; }
+.obh-bar-t i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--ob-river), var(--ob-rust)); }
+.obh-bar-m { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.obh-end { text-align: center; padding: 30px 20px; border-radius: 10px; background: #fff; border: 1px solid var(--ob-line); }
+.obh-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.obh-btn { display: inline-block; padding: 11px 18px; border-radius: 5px; background: var(--ob-girder); color: #fff !important; font-weight: 700; text-decoration: none; }
+.obh-btn:hover, .obh-btn:focus-visible { background: var(--ob-rust); }
+/* phones: one column, the spine on the left */
+@media (max-width: 760px) {
+  .obh-tl::before, .obh-tl::after { left: 14px; }
+  .obh-ev { grid-template-columns: 1fr; padding-left: 40px; }
+  .obh-ev .obh-card, .obh-ev:nth-child(even) .obh-card { grid-column: 1; }
+  .obh-year { position: static; transform: none; display: inline-block; margin: 0 0 8px -6px; }
+  .obh-ev::before { content: ""; position: absolute; left: 8px; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--ob-girder); border: 3px solid var(--ob-paper); }
+  .obh-pic img { height: 190px; }
+  .obh-bars li { grid-template-columns: 44px 1fr 64px; } .obh-bar-t { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* motion, only with JavaScript on (.obh-js) and only for people who have not asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .obh-js .obh-line { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: obhDraw 1.6s ease forwards; }
+  .obh-js .obh-line.a2 { animation-delay: .5s; } .obh-js .obh-line.a3 { animation-delay: .9s; } .obh-js .obh-line.a4 { animation-delay: 1.4s; }
+  .obh-js .obh-line.a5 { animation-delay: 1.7s; } .obh-js .obh-line.a6 { animation-delay: 2s; }
+  .obh-js .obh-w { animation: obhWave 6s linear infinite; }
+  @keyframes obhDraw { to { stroke-dashoffset: 0; } }
+  @keyframes obhWave { 50% { transform: translateX(-30px); } }
+  .obh-js .obh-era-head, .obh-js .obh-ev .obh-card, .obh-js .obh-type, .obh-js .obh-bars li, .obh-js .obh-end { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .obh-js .obh-ev .obh-card { transform: translateX(-40px); }
+  .obh-js .obh-ev:nth-child(even) .obh-card { transform: translateX(40px); }
+  .obh-js .obh-year { transform: translateX(-50%) scale(.4); opacity: 0; transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .4s; }
+  .obh-js .in.obh-era-head, .obh-js .in .obh-card, .obh-js .in.obh-type, .obh-js .obh-bars li.in, .obh-js .in.obh-end { opacity: 1; transform: none !important; }
+  .obh-js .obh-ev.in .obh-year { transform: translateX(-50%) scale(1); opacity: 1; }
+  .obh-js .obh-pic img { transform: scale(1.12); transition: transform 2.4s ease; }
+  .obh-js .in .obh-pic img { transform: scale(1); }
+  .obh-js .obh-ev:hover .obh-pic img { transform: scale(1.05); }
+  .obh-js .obh-bars li .obh-bar-t i { transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.2,.7,.2,1) .2s; }
+  .obh-js .obh-bars li.in .obh-bar-t i { transform: scaleX(1); }
+  .obh-type .c, .obh-type .t { animation: obhFlow 1.2s linear infinite; }
+  .obh-type .t { animation-direction: reverse; }
+  .obh-type .l, .obh-type .lh { animation: obhLoad 1.8s ease-in-out infinite; }
+  @keyframes obhFlow { to { stroke-dashoffset: -36; } }
+  @keyframes obhLoad { 50% { transform: translateY(6px); } }
+  @media (max-width: 760px) {
+    .obh-js .obh-ev .obh-card, .obh-js .obh-ev:nth-child(even) .obh-card { transform: translateY(26px); }
+    .obh-js .obh-year, .obh-js .obh-ev.in .obh-year { transform: none; }
+  }
+}
