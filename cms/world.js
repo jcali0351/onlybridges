@@ -33,6 +33,18 @@
     var name = /\.tiff?$/i.test(f) ? "lossy-page1-" + w + "px-" + e + ".jpg" : /\.svg$/i.test(f) ? w + "px-" + e + ".png" : w + "px-" + e;
     return "https://upload.wikimedia.org/wikipedia/commons/thumb/" + r[W.dir] + "/" + e + "/" + name;
   }
+  var X = window.OBX || { grade: function () { return ""; }, links: function () { return Promise.resolve({ wd: {}, bp: {}, ni: {} }); }, media: function () {} };
+  // condition: U.S. bridges matched to the National Bridge Inventory carry its rating; elsewhere there is no public rating on file
+  function gradeOf(LK, q, big) { var w = LK.wd[q]; return X.grade(w ? w[1] : "", w ? w[2] : -1, big); }
+  // thumbnails for a page of search results, from Wikidata's picture of each bridge (one request for the page)
+  function fillThumbs(host) {
+    var imgs = [].slice.call(host.querySelectorAll("img.ob-sr-pic[data-q]")); if (!imgs.length) return;
+    fetch("https://www.wikidata.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=160&titles=" + imgs.map(function (i) { return i.getAttribute("data-q"); }).join("|"))
+      .then(function (r) { return r.json(); }).then(function (j) {
+        var by = {}, pg = (j.query && j.query.pages) || {}; Object.keys(pg).forEach(function (k) { if (pg[k].thumbnail) by[pg[k].title] = pg[k].thumbnail.source; });
+        imgs.forEach(function (i) { var u = by[i.getAttribute("data-q")]; if (u) { i.src = u; i.classList.add("ob-has"); } else i.parentNode.classList.add("ob-sr-nopic"); });
+      }).catch(function () {});
+  }
   function recUrl(c, q) { return "world-bridge.html?q=" + q + "&c=" + encodeURIComponent(c); }
   function meters(m) { return m ? fmt(Math.round(m)) + " m (" + fmt(Math.round(m * 3.28084)) + " ft)" : ""; }
   function kindWord(t) { return t === 8 ? "bridge" : TYPES[t] === "Culvert" ? "culvert" : TYPES[t].toLowerCase() + " bridge"; }
@@ -107,7 +119,7 @@
     Promise.all([getJSON("world/points.json"), getJSON("world/pages.json")]).then(function (a) {
       var C = a[0].countries, PG = a[1], page = 0, PER = 48;
       var get = filterBar(box, C, { label: "Search the world bridge directory", search: true, all: "Choose a country",
-        extra: '<label><span>Sort</span><select name="sort"><option value="fame">Best known first</option><option value="name">Name</option><option value="old">Oldest first</option><option value="long">Longest first</option></select></label>' +
+        extra: '<label><span>Sort</span><select name="sort"><option value="fame">Best known first</option><option value="name">Name</option><option value="old">Oldest first</option><option value="long">Longest first</option><option value="worst">Worst condition first</option></select></label>' +
           '<label class="ob-check"><input type="checkbox" name="pages"> <span>Only bridges with their own page</span></label>',
         change: function () { page = 0; draw(); } });
       var out = el("div", { class: "ob-dir-out", "aria-live": "polite" }); box.appendChild(out);
@@ -129,7 +141,8 @@
           return;
         }
         out.innerHTML = "<p class=\"ob-count\">Loading…</p>";
-        getJSON("world/" + F.c + ".json").then(function (d) {
+        Promise.all([getJSON("world/" + F.c + ".json"), X.links()]).then(function (A) {
+          var d = A[0], LK = A[1];
           var words = fold(F.q).split(/\s+/).filter(Boolean);
           var list = d.rows.filter(function (r) {
             if (F.era && era(r[W.year]) !== F.era) return false; if (F.type !== "" && String(r[W.type]) !== F.type) return false; if (!hOk(r[W.h], F.h)) return false;
@@ -140,20 +153,23 @@
           if (F.sort === "name") list.sort(function (a, b) { return a[W.name].localeCompare(b[W.name]); });
           else if (F.sort === "old") list.sort(function (a, b) { return (a[W.year] || 9999) - (b[W.year] || 9999); });
           else if (F.sort === "long") list.sort(function (a, b) { return b[W.len] - a[W.len]; });
+          else if (F.sort === "worst") list.sort(function (a, b) { return cond(LK, a[W.q]) - cond(LK, b[W.q]); });
           else list.sort(function (a, b) { return b[W.links] - a[W.links] || (b[W.img] ? 1 : 0) - (a[W.img] ? 1 : 0); });
           out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> of " + fmt(d.rows.length) + " bridges in " + esc(d.country) + ".</p>" + pager(list.length) +
             '<div class="ob-wcards">' + list.slice(page * PER, page * PER + PER).map(function (r) {
               var pg = PG[r[W.q]];
               return '<a class="ob-wcard" href="' + esc(pg || recUrl(d.iso, r[W.q])) + '">' + (r[W.img] ? '<img src="' + esc(thumb(r, 330)) + '" alt="" loading="lazy">' : '<span class="ob-noimg" aria-hidden="true"></span>') +
-                "<b>" + esc(r[W.name]) + "</b><span>" + esc([r[W.year] || "", TYPES[r[W.type]] === "Other" ? "" : TYPES[r[W.type]], r[W.place].split("|")[0]].filter(Boolean).join(" · ")) + "</span>" +
-                (r[W.h] < 2 ? '<em class="ob-tag ob-tag-' + (r[W.h] ? 1 : 0) + '">' + esc(HER[r[W.h]]) + "</em>" : "") + (pg ? '<em class="ob-tag ob-tag-page">★ Own page</em>' : "") + "</a>";
-            }).join("") + "</div>" + pager(list.length) + '<p class="ob-small">Photos from Wikimedia Commons; the credit for each is on its record. Data: Wikidata (CC0).</p>';
+                gradeOf(LK, r[W.q]) + "<b>" + esc(r[W.name]) + "</b><span>" + esc([r[W.year] || "", TYPES[r[W.type]] === "Other" ? "" : TYPES[r[W.type]], r[W.place].split("|")[0]].filter(Boolean).join(" · ")) + "</span>" +
+                (r[W.h] < 2 ? '<em class="ob-tag ob-tag-' + (r[W.h] ? 1 : 0) + '">' + esc(HER[r[W.h]]) + "</em>" : "") + (pg ? '<em class="ob-tag ob-tag-page">★ Own page</em>' : "") + (LK.bp[r[W.q]] ? '<em class="ob-tag ob-tag-bp">📐 Blueprints</em>' : "") + "</a>";
+            }).join("") + "</div>" + pager(list.length) + '<p class="ob-small">Condition ratings come from the U.S. National Bridge Inventory; other countries\' bridges have no public rating on file here. Photos from Wikimedia Commons; the credit for each is on its record. Data: Wikidata (CC0).</p>';
         }).catch(function (e) { out.innerHTML = "<p>The list could not be loaded (" + esc(e.message) + ").</p>"; });
       }
       // every bridge at once: world/search.json, [q, name, place, crosses, country, year, type, heritage, sitelinks, page]
+      function cond(LK, q) { var w = LK.wd[q]; if (!w) return 1e3; return ({ P: 0, F: 1, G: 2 }[w[1]] || 0) * 10 + (w[2] < 0 ? 5 : w[2]); }
       function search(F) {
         out.innerHTML = '<p class="ob-count">Searching every bridge…</p>';
-        getJSON("world/search.json").then(function (S) {
+        Promise.all([getJSON("world/search.json"), X.links()]).then(function (A) {
+          var S = A[0], LK = A[1];
           var words = fold(F.q).split(/\s+/).filter(Boolean);
           if (!S._t) S._t = S.rows.map(function (r) { return fold(r[1] + " " + r[2] + " " + r[3] + " " + S.countries[r[4]][1]); });
           var list = [];
@@ -168,15 +184,17 @@
           var name = fold(F.q).trim();
           if (F.sort === "name") list.sort(function (a, b) { return a[1].localeCompare(b[1]); });
           else if (F.sort === "old") list.sort(function (a, b) { return (a[5] || 9999) - (b[5] || 9999); });
+          else if (F.sort === "worst") list.sort(function (a, b) { return cond(LK, a[0]) - cond(LK, b[0]); });
           else list.sort(function (a, b) { return (fold(b[1]).indexOf(name) === 0) - (fold(a[1]).indexOf(name) === 0) || b[8] - a[8]; });   // names that start with the words first, then best known
           out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> of " + fmt(S.rows.length) + ' bridges match “' + esc(F.q.trim()) + '”, in every country. Choose a country to narrow it down.</p>' + pager(list.length) +
             (list.length ? '<ol class="ob-results" start="' + (page * PER + 1) + '">' + list.slice(page * PER, page * PER + PER).map(function (r) {
               var c = S.countries[r[4]], href = r[9] || recUrl(c[0], r[0]);
-              return '<li><a href="' + esc(href) + '"><b>' + esc(r[1]) + "</b></a><span>" + esc([r[2] && r[2] !== c[1] ? r[2] : "", c[1]].filter(Boolean).join(", ")) +
+              return '<li>' + gradeOf(LK, r[0]) + '<a class="ob-sr-thumb" href="' + esc(href) + '" tabindex="-1" aria-hidden="true"><img class="ob-sr-pic" data-q="' + r[0] + '" alt=""></a><div class="ob-sr-body"><a href="' + esc(href) + '"><b>' + esc(r[1]) + "</b></a><span>" + esc([r[2] && r[2] !== c[1] ? r[2] : "", c[1]].filter(Boolean).join(", ")) +
                 (r[3] ? " · over " + esc(r[3]) : "") + (r[5] ? " · " + r[5] : "") + (TYPES[r[6]] !== "Other" ? " · " + esc(TYPES[r[6]]) : "") + "</span>" +
-                (r[7] < 2 ? '<em class="ob-tag ob-tag-' + (r[7] ? 1 : 0) + '">' + esc(HER[r[7]]) + "</em>" : "") + (r[9] ? '<em class="ob-tag ob-tag-page">★ Own page</em>' : "") + "</li>";
+                (r[7] < 2 ? '<em class="ob-tag ob-tag-' + (r[7] ? 1 : 0) + '">' + esc(HER[r[7]]) + "</em>" : "") + (r[9] ? '<em class="ob-tag ob-tag-page">★ Own page</em>' : "") + (LK.bp[r[0]] ? '<em class="ob-tag ob-tag-bp">📐 Blueprints</em>' : "") + "</div></li>";
             }).join("") + "</ol>" : "<p>No bridge matches. Try fewer words, or another spelling.</p>") + pager(list.length) +
-            '<p class="ob-small">Names, places and rivers from Wikidata (CC0). For every highway bridge in the United States by road, river or structure number, use the <a href="directory.html">U.S. directory</a>.</p>';
+            '<p class="ob-small">Condition: U.S. National Bridge Inventory 2025, for the U.S. bridges matched to it; no public rating is on file for the others. Names, places and rivers from Wikidata (CC0). For every highway bridge in the United States by road, river or structure number, use the <a href="directory.html">U.S. directory</a>.</p>';
+          fillThumbs(out);
         }).catch(function (e) { out.innerHTML = "<p>The search could not be loaded (" + esc(e.message) + ").</p>"; });
       }
       draw();
@@ -199,8 +217,8 @@
     var p = new URLSearchParams(location.search), q = p.get("q") || "", c = p.get("c") || "";
     if (!/^Q\d+$/.test(q) || !/^[A-Z0-9]{2,12}$/i.test(c)) { box.innerHTML = '<p>Open a bridge from the <a href="world-map.html">world map</a> or the <a href="world-directory.html">world directory</a> to see its record here.</p>'; return; }
     box.innerHTML = "<p>Loading the record…</p>";
-    Promise.all([getJSON("world/" + c + ".json"), getJSON("world/pages.json")]).then(function (a) {
-      var d = a[0], PG = a[1], r = d.rows.find(function (x) { return x[0] === q; });
+    Promise.all([getJSON("world/" + c + ".json"), getJSON("world/pages.json"), X.links()]).then(function (a) {
+      var d = a[0], PG = a[1], LK = a[2], r = d.rows.find(function (x) { return x[0] === q; });
       if (!r) { box.innerHTML = "<p>That bridge isn't in the catalogue.</p>"; return; }
       var place = r[W.place].split("|")[0], where = (place && place !== d.country ? place + ", " : "") + d.country, kind = kindWord(r[W.type]);
       document.title = r[W.name] + ": " + (r[W.year] ? r[W.year] + " " : "") + kind + " in " + where + " | Only Bridges";
@@ -240,6 +258,8 @@
           $(".ob-wiki", box).innerHTML = "<h2>About the bridge</h2><p>" + esc(j.extract) + '</p><p class="ob-small">From the Wikipedia article <a href="' + esc((j.content_urls && j.content_urls.desktop.page) || "") + '">' + esc(j.title) +
             '</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>';
         }).catch(function () {});
+      var mbox = el("div", { class: "ob-media" }); box.appendChild(mbox);
+      X.media(mbox, { q: q, nbi: LK.wd[q] && LK.wd[q][0], file: r[W.img], lat: r[W.lat], lon: r[W.lon], radius: 200, words: r[W.name].split(/\s+/) });
       var near = d.rows.filter(function (x) { return x !== r; }).map(function (x) { var dy = x[W.lat] - r[W.lat], dx = (x[W.lon] - r[W.lon]) * Math.cos(r[W.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
         .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
       $(".ob-near", box).innerHTML = near.map(function (n) { return '<li><a href="' + recUrl(c, n[1][W.q]) + '">' + esc(n[1][W.name]) + "</a> <small>" + n[0].toFixed(1) + " km" + (n[1][W.year] ? " · " + n[1][W.year] : "") + "</small></li>"; }).join("") || "<li>None in the catalogue.</li>";
@@ -252,6 +272,16 @@
     }).catch(function (e) { box.innerHTML = "<p>The record could not be loaded (" + esc(e.message) + ").</p>"; });
   }
 
+  // the World bridges' own pages (world-bridges-*.html): the photo gallery at the end
+  function initEntry(art) {
+    if (!/^world-bridges-.+\.html$/.test(location.pathname.split("/").pop())) return;
+    var a = $('a[href*="wikidata.org/wiki/Q"]', art), q = a ? (a.getAttribute("href").match(/Q\d+/) || [""])[0] : ""; if (!q) return;
+    X.links().then(function (LK) {
+      var box = el("section", { class: "wrap ob-media ob-entry-media" }); art.appendChild(box);
+      X.media(box, { q: q, nbi: LK.wd[q] && LK.wd[q][0] });
+    });
+  }
+  document.querySelectorAll(".tw-entry").forEach(initEntry);
   document.querySelectorAll(".ob-wmap").forEach(initMap);
   document.querySelectorAll(".ob-wdir").forEach(initDir);
   document.querySelectorAll(".ob-wrecord").forEach(initRecord);

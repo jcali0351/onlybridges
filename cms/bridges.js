@@ -57,11 +57,101 @@
   // the row layout of nbi/<ST>.json (tools/nbi.py COLS)
   var C = { id: 0, lat: 1, lon: 2, year: 3, rebuilt: 4, mat: 5, type: 6, len: 7, span: 8, spans: 9, hist: 10, cond: 11, county: 12, carries: 13, crosses: 14,
     loc: 15, adt: 16, owner: 17, lanes: 18, insp: 19, toll: 20, deck: 21, sup: 22, sub: 23, culv: 24 };
+  function low(r) { var m = -1; for (var i = C.deck; i <= C.culv; i++) if (/^\d$/.test(r[i])) m = m < 0 ? +r[i] : Math.min(m, +r[i]); return m; }
   function rname(r) { return (r[C.carries] || "Bridge") + (r[C.crosses] ? " over " + r[C.crosses] : ""); }
   function meters(m) { return m ? fmt(Math.round(m * 10) / 10) + " m (" + fmt(Math.round(m * 3.28084)) + " ft)" : ""; }
   function recUrl(st, id) { return "bridge.html?id=" + encodeURIComponent(st + "-" + id); }
   var HCOL = { 1: "#C2552B", 2: "#E07B39", 3: "#E8B04A", feat: "#D9A21B", nhl: "#7A1E0E", other: "#2E6F95" };
   function hcol(h) { return HCOL[h] || HCOL.other; }
+
+  // ------------------------------------------------------------------ shared with world.js (window.OBX): condition, photos, blueprints
+  // the condition badge every result leads with: NBI overall condition (good / fair / poor) and the lowest component rating
+  function gradeHtml(c, low, big) {
+    low = low == null ? -1 : +low;
+    if (!COND[c] && low < 0) return '<span class="ob-grade ob-grade-x' + (big ? " ob-grade-big" : "") + '" title="No public inspection rating on file"><b>Not rated</b><small>' + (big ? "No public inspection rating on file" : "No rating on file") + "</small></span>";
+    var cc = COND[c] ? c : low >= 7 ? "G" : low >= 5 ? "F" : "P";
+    return '<span class="ob-grade ob-grade-' + cc + (big ? " ob-grade-big" : "") + '" title="Overall condition: ' + COND[cc] + (low >= 0 ? ". Lowest component rating " + low + " of 9 (" + RATING[low] + ")" : "") + '"><b>' + COND[cc] + "</b>" +
+      (low >= 0 ? "<small>" + low + "/9 · " + esc(RATING[low]) + "</small>" : "<small>NBI condition</small>") + "</span>";
+  }
+  function fileThumb(f, w) { return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(String(f).replace(/ /g, "_")) + "?width=" + (w || 320); }
+  var links = function () { return getJSON("nbi/links.json"); };
+  var blueprints = function () { return getJSON("nbi/blueprints.json"); };
+
+  // the viewer: one picture at a time, arrows and Esc, with its credit
+  var LB;
+  function lightbox(items, i) {
+    if (!LB) {
+      LB = el("div", { class: "ob-lb", role: "dialog", "aria-modal": "true", "aria-label": "Picture viewer", hidden: "" },
+        '<button type="button" class="ob-lb-x" aria-label="Close">×</button><button type="button" class="ob-lb-p" aria-label="Previous picture">‹</button>' +
+        '<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="ob-lb-n" aria-label="Next picture">›</button>');
+      document.body.appendChild(LB);
+      LB.addEventListener("click", function (e) {
+        if (e.target === LB || e.target.closest(".ob-lb-x")) close();
+        else if (e.target.closest(".ob-lb-p")) show(LB._i - 1); else if (e.target.closest(".ob-lb-n")) show(LB._i + 1);
+      });
+      document.addEventListener("keydown", function (e) { if (LB.hidden) return; if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(LB._i - 1); else if (e.key === "ArrowRight") show(LB._i + 1); });
+    }
+    function close() { LB.hidden = true; document.body.style.overflow = ""; if (LB._from) LB._from.focus(); }
+    function show(k) {
+      var n = LB._items.length; LB._i = (k + n) % n; var it = LB._items[LB._i];
+      var img = $("img", LB); img.src = it.big; img.alt = it.alt || "";
+      $("figcaption", LB).innerHTML = (it.cap || "") + ' <span class="ob-lb-k">' + (LB._i + 1) + " / " + n + "</span>";
+      $(".ob-lb-p", LB).hidden = $(".ob-lb-n", LB).hidden = n < 2;
+    }
+    LB._items = items; LB._from = document.activeElement; LB.hidden = false; document.body.style.overflow = "hidden"; show(i); $(".ob-lb-x", LB).focus();
+  }
+  function strip(host, items) {
+    host.innerHTML = items.map(function (it, i) { return '<button type="button" class="ob-gal-i" data-i="' + i + '" aria-label="' + esc(it.alt || "Open picture " + (i + 1)) + '"><img src="' + esc(it.thumb) + '" alt="" loading="lazy"></button>'; }).join("");
+    host.addEventListener("click", function (e) { var b = e.target.closest(".ob-gal-i"); if (b) lightbox(items, +b.getAttribute("data-i")); });
+  }
+
+  // photos from Wikimedia Commons: pictures that depict the bridge (Wikidata id), then pictures taken within a few hundred metres of it
+  function commonsPhotos(o) {
+    var api = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=480&iiextmetadatafilter=Artist|LicenseShortName|ImageDescription&";
+    var asks = [];
+    if (o.q) asks.push(fetch(api + "generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=" + encodeURIComponent("haswbstatement:P180=" + o.q)).then(function (r) { return r.json(); }));
+    if (o.file) asks.push(fetch(api + "titles=" + encodeURIComponent("File:" + o.file)).then(function (r) { return r.json(); }));
+    if (o.lat) asks.push(fetch(api + "generator=geosearch&ggsnamespace=6&ggslimit=50&ggsradius=" + (o.radius || 250) + "&ggscoord=" + o.lat + "|" + o.lon).then(function (r) { return r.json(); }));
+    var near = new RegExp("bridge|brücke|pont|puente|ponte|brug|most|viaduct|viaduc|trestle|span|truss|arch|river|creek|" + (o.words || []).filter(function (w) { return w.length > 3; }).map(function (w) { return w.replace(/[^\w]/g, ""); }).join("|"), "i");
+    return Promise.all(asks.map(function (p) { return p.catch(function () { return {}; }); })).then(function (res) {
+      var seen = {}, out = [];
+      res.forEach(function (j, k) {
+        var geo = o.lat && k === res.length - 1, pages = (j.query && j.query.pages) || {};
+        Object.keys(pages).map(function (id) { return pages[id]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }).forEach(function (p) {
+          var ii = (p.imageinfo || [])[0]; if (!ii || !ii.thumburl || seen[p.title] || !/^image\/(jpeg|png|webp|gif|tiff)/.test(ii.mime)) return;
+          if (geo && !near.test(p.title)) return;   // nearby pictures only if they look like the bridge
+          seen[p.title] = 1;
+          var em = ii.extmetadata || {}, who = (em.Artist ? em.Artist.value : "").replace(/<[^>]+>/g, "").trim(), lic = em.LicenseShortName ? em.LicenseShortName.value : "";
+          var name = p.title.replace(/^File:/, "");
+          out.push({ thumb: ii.thumburl, big: fileThumb(name, 1600), alt: name.replace(/\.[a-z]+$/i, "").replace(/_/g, " "),
+            cap: '<a href="' + esc(ii.descriptionurl) + '">' + esc(name) + "</a>" + (who ? " · " + esc(who.slice(0, 120)) : "") + (lic ? " · " + esc(lic) : "") + " · Wikimedia Commons" });
+        });
+      });
+      return out;
+    });
+  }
+
+  // the HABS/HAER survey sheets (measured drawings, "the blueprints") and photographs at the Library of Congress
+  function sheetItems(b) {
+    var out = [];
+    for (var k = 1; k <= Math.min(b[3], 120); k++) {
+      var n = ("0000" + k).slice(-5);
+      out.push({ thumb: b[4] + n + "_150px.jpg", big: b[4] + n + "v.jpg", alt: "Sheet " + k + " of " + b[3] + ", " + b[2],
+        cap: '<a href="https://www.loc.gov/resource/hhh.' + esc(b[0]) + '.sheet/?sp=' + k + '">Sheet ' + k + " of " + b[3] + "</a> · " + esc(b[2]) + " · Historic American Engineering Record, Library of Congress (public domain)" });
+    }
+    return out;
+  }
+  // fill a box with a bridge's photo gallery. o: {nbi: "ST-id", q: "Q…", lat, lon, file, words}
+  function media(host, o) {
+    host.innerHTML = '<h2 id="photos">Photo gallery</h2><div class="ob-gal ob-gal-ph"><p class="ob-small">Gathering photographs…</p></div>';
+    commonsPhotos(o).then(function (items) {
+      var g = $(".ob-gal-ph", host);
+      if (!items.length) { g.outerHTML = '<p class="ob-small">No free photographs of this bridge are on Wikimedia Commons yet. <a href="https://commons.wikimedia.org/wiki/Special:UploadWizard">Add yours</a>.</p>'; return; }
+      strip(g, items.slice(0, 60));
+      g.insertAdjacentHTML("afterend", '<p class="ob-small">' + Math.min(items.length, 60) + " photograph" + (items.length > 1 ? "s" : "") + " from Wikimedia Commons; the author and licence are under each one.</p>");
+    });
+  }
+  window.OBX = { grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
 
   // ------------------------------------------------------------------ the filter bar (shared by the map and the directory)
   function filterBar(host, opts) {
@@ -82,7 +172,7 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); });
     var t; f.addEventListener("input", function () { clearTimeout(t); t = setTimeout(opts.change, 220); });
     f.addEventListener("change", function () { clearTimeout(t); opts.change(); });
-    return { form: f, get: function () { var o = {}; ["st", "era", "type", "hist", "q", "sort", "mat", "cond", "feat", "haer"].forEach(function (k) { var x = f.elements[k]; if (x) o[k] = x.type === "checkbox" ? x.checked : x.value; }); return o; } };
+    return { form: f, get: function () { var o = {}; ["st", "era", "type", "hist", "q", "sort", "mat", "cond", "feat", "haer", "bp"].forEach(function (k) { var x = f.elements[k]; if (x) o[k] = x.type === "checkbox" ? x.checked : x.value; }); return o; } };
   }
   function histOk(h, want) {           // h: NBI item 37 code
     if (!want) return true;
@@ -154,7 +244,7 @@
         return '<div class="ob-pop"><b><a href="' + recUrl(st, r[C.id]) + '">' + esc(rname(r)) + "</a></b><small>" +
           esc([r[C.year] || "", tg(r[C.type]), MATG[r[C.mat]], meters(r[C.len])].filter(Boolean).join(" · ")) + "</small>" +
           (r[C.hist] >= 1 && r[C.hist] <= 3 ? '<small class="ob-h">' + esc(HIST[r[C.hist]]) + "</small>" : "") +
-          (COND[r[C.cond]] ? "<small>Condition: " + COND[r[C.cond]] + "</small>" : "") + '<a class="ob-pop-go" href="' + recUrl(st, r[C.id]) + '">Open the record →</a></div>';
+          gradeHtml(r[C.cond], low(r)) + '<a class="ob-pop-go" href="' + recUrl(st, r[C.id]) + '">Open the record →</a></div>';
       }
       function refresh(filtersChanged) {
         if (!S) return;
@@ -229,11 +319,14 @@
   }
 
   // ------------------------------------------------------------------ 2. the directory
+  // sort key for condition: unrated bridges always last
+  function condKey(c, lo, s) { lo = lo == null ? -1 : +lo; var g = { P: 0, F: 1, G: 2 }[c]; if (g == null && lo < 0) return 1e3; var k = (g == null ? (lo >= 7 ? 2 : lo >= 5 ? 1 : 0) : g) * 10 + (lo < 0 ? 5 : lo); return s === "best" ? 100 - k : k; }
   function initDir(box) {
     var bar = filterBar(box, { search: true, featuredChoice: true, label: "Search the bridge directory",
       extra: '<label><span>Material</span><select name="mat"><option value="">Any material</option>' + ["Concrete", "Prestressed concrete", "Steel", "Wood", "Masonry", "Iron or aluminum", "Other"].map(function (m) { return "<option>" + m + "</option>"; }).join("") + "</select></label>" +
         '<label><span>Condition</span><select name="cond"><option value="">Any condition</option><option value="G">Good</option><option value="F">Fair</option><option value="P">Poor</option></select></label>' +
-        '<label><span>Sort</span><select name="sort"><option value="name">Name</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="long">Longest first</option><option value="busy">Busiest first</option></select></label>',
+        '<label><span>Sort</span><select name="sort"><option value="name">Name</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="long">Longest first</option><option value="busy">Busiest first</option><option value="worst">Worst condition first</option><option value="best">Best condition first</option></select></label>' +
+        '<label class="ob-check"><input type="checkbox" name="bp"> <span>Only bridges with blueprints</span></label>',
       change: function () { page = 0; draw(); } });
     var out = el("div", { class: "ob-dir-out", "aria-live": "polite" }); box.appendChild(out);
     var page = 0, PER = 50;
@@ -248,43 +341,49 @@
       var F = bar.get();
       if (!F.st) {
         // no state chosen: the featured bridges, each with its own page
-        getJSON("nbi/featured.json").then(function (FT) {
-          var list = FT.filter(function (p) { if (!featOk(p, F)) return false; if (F.mat || F.cond) return false; return true; });
+        if (F.bp) { bpList(out, F, page, PER, pager); return; }
+        Promise.all([getJSON("nbi/featured.json"), links()]).then(function (A) {
+          var FT = A[0], LK = A[1];
+          var list = FT.filter(function (p) { if (!featOk(p, F)) return false; if (F.mat) return false; if (F.cond && p[9] !== F.cond) return false; return true; });
           sortF(list, F.sort);
           var nbiHit = "";
           if (F.q && /\d/.test(F.q)) nbiHit = '<p class="ob-note">Looking for a structure number? Choose its state first: the directory then searches every bridge there.</p>';
-          out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> featured bridges" + (F.mat || F.cond ? " (material and condition apply to a state's full list: choose a state)" : "") +
+          out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> featured bridges" + (F.mat ? " (material applies to a state's full list: choose a state)" : "") +
             '. Choose a state to search all of its bridges in the National Bridge Inventory.</p>' + nbiHit + pager(list.length) +
             '<div class="ob-cards">' + list.slice(page * PER, page * PER + PER).map(function (p) {
-              return '<a class="ob-card" href="' + esc(p[3]) + '"><b>' + esc(p[2]) + "</b><span>" + esc([p[6] || "", p[5]].filter(Boolean).join(" · ")) + "</span>" +
-                (p[4] <= 3 ? '<em class="ob-tag ob-tag-' + p[4] + '">' + esc(FEAT_HIST[p[4]]) + "</em>" : "") + "</a>"; }).join("") + "</div>" + pager(list.length);
+              var bp = p[7] && LK.bp[p[7]];
+              return '<a class="ob-card ob-card-pic" href="' + esc(p[3]) + '">' + (p[11] ? '<img src="' + esc(fileThumb(p[11], 330)) + '" alt="" loading="lazy">' : '<span class="ob-noimg" aria-hidden="true"></span>') +
+                gradeHtml(p[9], p[10]) + "<b>" + esc(p[2]) + "</b><span>" + esc([p[6] || "", p[5], STATES[p[8]] || ""].filter(Boolean).join(" · ")) + "</span>" +
+                (p[4] <= 3 ? '<em class="ob-tag ob-tag-' + p[4] + '">' + esc(FEAT_HIST[p[4]]) + "</em>" : "") + (bp ? '<em class="ob-tag ob-tag-bp">📐 Blueprints</em>' : "") + "</a>"; }).join("") + "</div>" + pager(list.length);
         });
         return;
       }
       out.innerHTML = '<p class="ob-count">Loading every bridge in ' + esc(STATES[F.st]) + "…</p>";
-      Promise.all([getJSON("nbi/" + F.st + ".json"), getJSON("nbi/featured.json")]).then(function (a) {
-        var d = a[0], feat = {}; a[1].forEach(function (p) { if (p[7]) feat[p[7]] = p; });
-        var list = d.rows.filter(function (r) { return rowOk(r, F, d.counties); });
+      Promise.all([getJSON("nbi/" + F.st + ".json"), getJSON("nbi/featured.json"), links()]).then(function (a) {
+        var d = a[0], feat = {}, LK = a[2]; a[1].forEach(function (p) { if (p[7]) feat[p[7]] = p; });
+        var list = d.rows.filter(function (r) { return rowOk(r, F, d.counties) && (!F.bp || LK.bp[F.st + "-" + r[C.id]]); });
         var key = { name: function (r) { return rname(r).toLowerCase(); } };
         if (F.sort === "old") list.sort(function (a, b) { return (a[C.year] || 9999) - (b[C.year] || 9999); });
         else if (F.sort === "new") list.sort(function (a, b) { return b[C.year] - a[C.year]; });
         else if (F.sort === "long") list.sort(function (a, b) { return b[C.len] - a[C.len]; });
         else if (F.sort === "busy") list.sort(function (a, b) { return b[C.adt] - a[C.adt]; });
+        else if (F.sort === "worst" || F.sort === "best") list.sort(function (a, b) { return condKey(a[C.cond], low(a), F.sort) - condKey(b[C.cond], low(b), F.sort); });
         else list.sort(function (a, b) { return key.name(a) < key.name(b) ? -1 : key.name(a) > key.name(b) ? 1 : 0; });
         var rows = list.slice(page * PER, page * PER + PER).map(function (r) {
-          var f = feat[F.st + "-" + r[C.id]], h = r[C.hist];
-          return "<tr><th scope=\"row\"><a href=\"" + recUrl(F.st, r[C.id]) + "\">" + esc(rname(r)) + "</a>" + (f ? ' <a class="ob-star-link" href="' + esc(f[3]) + '" title="Featured: ' + esc(f[2]) + '">★ ' + esc(f[2]) + "</a>" : "") +
+          var key = F.st + "-" + r[C.id], f = feat[key], h = r[C.hist], pic = (LK.ni[key] || [])[1] || (f && f[11]), bp = LK.bp[key];
+          return "<tr><td class=\"ob-td-grade\">" + gradeHtml(r[C.cond], low(r)) + "</td><th scope=\"row\">" + (pic ? '<img class="ob-row-pic" src="' + esc(fileThumb(pic, 120)) + '" alt="" loading="lazy">' : "") + "<a href=\"" + recUrl(F.st, r[C.id]) + "\">" + esc(rname(r)) + "</a>" + (bp ? ' <a class="ob-bp-link" href="' + recUrl(F.st, r[C.id]) + '#blueprints" title="Measured drawings on file">📐 Blueprints</a>' : "") + (f ? ' <a class="ob-star-link" href="' + esc(f[3]) + '" title="Featured: ' + esc(f[2]) + '">★ ' + esc(f[2]) + "</a>" : "") +
             "<small>" + esc(r[C.id]) + "</small></th><td>" + esc(d.counties[r[C.county]] || "") + "</td><td>" + (r[C.year] || "") + "</td><td>" + esc(tg(r[C.type])) + "</td><td>" + esc(MATG[r[C.mat]] || "") +
             "</td><td>" + (r[C.len] ? fmt(r[C.len]) + " m" : "") + "</td><td>" + (h >= 1 && h <= 3 ? '<em class="ob-tag ob-tag-' + h + '">' + ["", "Listed", "Eligible", "Possibly"][h] + "</em>" : "") +
-            "</td><td>" + (COND[r[C.cond]] ? '<span class="ob-cond ob-cond-' + r[C.cond] + '">' + COND[r[C.cond]] + "</span>" : "") + "</td></tr>";
+            "</td></tr>";
         }).join("");
         out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> of " + fmt(d.rows.length) + " bridges in " + esc(STATES[F.st]) + ".</p>" + pager(list.length) +
-          (list.length ? '<div class="ob-tablewrap"><table class="ob-table"><thead><tr><th scope="col">Bridge</th><th scope="col">County</th><th scope="col">Built</th><th scope="col">Type</th><th scope="col">Material</th><th scope="col">Length</th><th scope="col">Historic</th><th scope="col">Condition</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : "<p>No bridges match. Try fewer filters.</p>") + pager(list.length);
+          (list.length ? '<div class="ob-tablewrap"><table class="ob-table"><thead><tr><th scope="col">Condition</th><th scope="col">Bridge</th><th scope="col">County</th><th scope="col">Built</th><th scope="col">Type</th><th scope="col">Material</th><th scope="col">Length</th><th scope="col">Historic</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : "<p>No bridges match. Try fewer filters.</p>") + pager(list.length);
       }).catch(function (e) { out.innerHTML = "<p>The list could not be loaded (" + esc(e.message) + ").</p>"; });
     }
     function sortF(list, s) {
       if (s === "old") list.sort(function (a, b) { return (a[6] || 9999) - (b[6] || 9999); });
       else if (s === "new") list.sort(function (a, b) { return b[6] - a[6]; });
+      else if (s === "worst" || s === "best") list.sort(function (a, b) { return condKey(a[9], a[10], s) - condKey(b[9], b[10], s); });
       else list.sort(function (a, b) { return a[2] < b[2] ? -1 : 1; });
     }
     draw();
@@ -320,8 +419,8 @@
         (f ? '<p class="ob-featured">★ This is <a href="' + esc(f[3]) + '">' + esc(f[2]) + "</a>: read its story, photographs and sources on its own page.</p>" : "") +
         (h >= 1 && h <= 3 ? '<p class="ob-histnote ob-tag-' + h + '">' + esc(HIST[h]) + ' (NBI item 37). <a href="https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?q=' + encodeURIComponent((r[C.crosses] || r[C.carries]) + " bridge " + STATES[st]) + '">Search HAER surveys at the Library of Congress</a>.</p>' : "") +
         '<div class="ob-rec-grid"><div><h2>The structure</h2>' + dl(facts) + "</div><div>" + (r[C.lat] ? '<div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div>' : "") +
-        "<h2>Condition</h2>" + dl(cond) + '<p class="ob-small">Ratings run from 9 (excellent) to 0 (failed), from the state\'s latest inspection reported to the Federal Highway Administration.</p></div></div>' +
-        '<h2>Nearby bridges</h2><ul class="ob-near"></ul>' +
+        "<h2 id=\"condition\">Condition</h2>" + dl(cond) + '<p class="ob-small">Ratings run from 9 (excellent) to 0 (failed), from the state\'s latest inspection reported to the Federal Highway Administration.</p></div></div>' +
+        '<div class="ob-media"></div><h2>Nearby bridges</h2><ul class="ob-near"></ul>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
       // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
       // the condition review, prominently under the introduction, then blueprints and drawings
@@ -330,6 +429,7 @@
         if (window.OBCondition) window.OBCondition($(".ob-lead", box), cc, { asof: asof, nbi: true });
         if (window.OBDrawings) window.OBDrawings($(".ob-histnote", box) || $(".ob-featured", box) || $(".ob-cr", box) || $(".ob-lead", box), { nbi: id, name: name, owner: OWNER[r[C.owner]] || "" });
       });
+      links().then(function (LK) { var ni = LK.ni[id]; media($(".ob-media", box), { nbi: id, q: ni && ni[0], file: (ni && ni[1]) || (f && f[11]), lat: r[C.lat], lon: r[C.lon], radius: 150, words: (r[C.carries] + " " + r[C.crosses]).split(/\s+/) }); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); } });
       if (r[C.lat]) {
         var near = d.rows.filter(function (x) { return x !== r && x[C.lat]; }).map(function (x) { var dy = x[C.lat] - r[C.lat], dx = (x[C.lon] - r[C.lon]) * Math.cos(r[C.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
           .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
@@ -344,7 +444,67 @@
     }).catch(function (e) { box.innerHTML = "<p>The record could not be loaded (" + esc(e.message) + ").</p>"; });
   }
 
+
+  // ------------------------------------------------------------------ 4. the blueprints: every HABS/HAER bridge survey with drawings or photographs
+  // used by the directory ("Only bridges with blueprints" with no state) and the .ob-bpdir block (blueprints.html)
+  function bpList(out, F, page, PER, pager) {
+    out.innerHTML = '<p class="ob-count">Loading the surveys…</p>';
+    blueprints().then(function (D) {
+      var words = (F.q || "").toLowerCase().split(/\s+/).filter(Boolean);
+      var list = D.rows.map(function (b, i) { return [b, i]; }).filter(function (x) {
+        var b = x[0]; if (F.st && b[9] !== F.st) return false; if (F.drawings !== false && !F.photosToo && !b[3]) return false;
+        if (words.length) { var t = (b[1] + " " + b[2] + " " + b[12]).toLowerCase(); for (var k = 0; k < words.length; k++) if (t.indexOf(words[k]) < 0) return false; }
+        return true;
+      });
+      out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> bridge surveys with measured drawings" + (F.st ? " in " + esc(STATES[F.st]) : "") + ", " + fmt(list.reduce(function (s, x) { return s + x[0][3]; }, 0)) +
+        ' sheets in all. Many of these bridges have since been replaced: the drawings are their record.</p>' + pager(list.length) +
+        '<div class="ob-wcards ob-bpcards">' + list.slice(page * PER, page * PER + PER).map(function (x) {
+          var b = x[0], st = b[10] ? b[10].split("-")[0] : "";
+          return '<div class="ob-wcard ob-bpcard"><button type="button" class="ob-bp-open" data-bp="' + x[1] + '" aria-label="Open the drawings of ' + esc(b[1].split(",")[0]) + '">' +
+            (b[3] ? '<img src="' + esc(b[4] + "00001_150px.jpg") + '" alt="" loading="lazy">' : b[6] ? '<img src="' + esc(b[6]) + '" alt="" loading="lazy">' : '<span class="ob-noimg"></span>') + "</button>" +
+            "<b>" + esc(b[1].split(",")[0]) + "</b><span>" + esc([b[12] ? b[12] + " County" : "", STATES[b[9]] || ""].filter(Boolean).join(", ")) + " · " + esc(b[2]) + "</span>" +
+            '<em class="ob-tag ob-tag-bp">📐 ' + b[3] + " sheet" + (b[3] === 1 ? "" : "s") + (b[5] ? " · " + b[5] + " photos" : "") + "</em>" +
+            "<span>" + (b[10] ? '<a href="' + recUrl(st, b[10].slice(st.length + 1)) + '#blueprints">Bridge record and condition</a> · ' : "") + '<a href="https://www.loc.gov/item/' + esc(b[0]) + '/">Library of Congress</a></span></div>';
+        }).join("") + "</div>" + pager(list.length) +
+        '<p class="ob-small">Drawings and photographs: Historic American Buildings Survey / Historic American Engineering Record, Library of Congress Prints and Photographs Division (public domain).</p>';
+      if (!out._bp) { out._bp = 1; out.addEventListener("click", function (e) { var b = e.target.closest(".ob-bp-open"); if (!b) return; var row = D.rows[+b.getAttribute("data-bp")]; if (row[3]) lightbox(sheetItems(row), 0); else location.href = "https://www.loc.gov/item/" + row[0] + "/"; }); }
+    }).catch(function (e) { out.innerHTML = "<p>The surveys could not be loaded (" + esc(e.message) + ").</p>"; });
+  }
+  function initBpDir(box) {
+    var f = el("form", { class: "ob-filters", role: "search", "aria-label": "Search the blueprints" });
+    f.innerHTML = '<label class="ob-q"><span>Search</span><input type="search" name="q" placeholder="Bridge, river, county or survey number" autocomplete="off"></label>' +
+      '<label><span>State</span><select name="st"><option value="">All states</option>' + Object.keys(STATES).sort(function (a, b) { return STATES[a] < STATES[b] ? -1 : 1; }).map(function (k) { return '<option value="' + k + '">' + STATES[k] + "</option>"; }).join("") + "</select></label>";
+    box.appendChild(f);
+    var out = el("div", { class: "ob-dir-out", "aria-live": "polite" }); box.appendChild(out);
+    var page = 0, PER = 48, t;
+    function pager(n) {
+      if (n <= PER) return ""; var last = Math.ceil(n / PER) - 1;
+      return '<nav class="ob-pager" aria-label="Pages"><button type="button" data-p="' + (page - 1) + '"' + (page ? "" : " disabled") + '>← Previous</button><span>Page ' + (page + 1) + " of " + fmt(last + 1) + '</span><button type="button" data-p="' + (page + 1) + '"' + (page < last ? "" : " disabled") + ">Next →</button></nav>";
+    }
+    function draw() { bpList(out, { q: f.elements.q.value, st: f.elements.st.value }, page, PER, pager); }
+    f.addEventListener("submit", function (e) { e.preventDefault(); });
+    f.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { page = 0; draw(); }, 200); });
+    out.addEventListener("click", function (e) { var b = e.target.closest("button[data-p]"); if (!b) return; page = +b.getAttribute("data-p"); draw(); box.scrollIntoView({ behavior: "smooth" }); });
+    var q = new URLSearchParams(location.search); if (q.get("st")) f.elements.st.value = q.get("st"); if (q.get("q")) f.elements.q.value = q.get("q");
+    draw();
+  }
+
+  // ------------------------------------------------------------------ 5. the featured bridges' own pages (bridges-*.html): the photo gallery at the end
+  function initEntry(art) {
+    var file = location.pathname.split("/").pop();
+    if (!/^bridges-.+\.html$/.test(file)) return;
+    var wq = $('a[href*="wikidata.org/wiki/Q"]', art), q = wq ? (wq.getAttribute("href").match(/Q\d+/) || [""])[0] : "";
+    Promise.all([getJSON("nbi/featured.json"), links()]).then(function (a) {
+      var p = a[0].find(function (x) { return x[3] === file; }); if (!p) return;
+      var nbiRow = p[7];
+      var box = el("section", { class: "wrap ob-media ob-entry-media" }); art.appendChild(box);
+      media(box, { nbi: nbiRow, q: q, file: p[11], lat: p[0], lon: p[1], radius: 200, words: p[2].split(/\s+/) });
+    }).catch(function () {});
+  }
+
   document.querySelectorAll(".ob-map").forEach(initMap);
+  document.querySelectorAll(".ob-bpdir").forEach(initBpDir);
+  document.querySelectorAll(".tw-entry").forEach(initEntry);
   document.querySelectorAll(".ob-dir").forEach(initDir);
   document.querySelectorAll(".ob-record").forEach(initRecord);
 })();
@@ -438,7 +598,7 @@
   window.OBConditionAsOf = function () { return loadCond().then(function (d) { return d.asof || ""; }); };
   window.OBDrawings = function (after, k) {
     if (!after || !after.parentNode) return;
-    var box = document.createElement("section"); box.className = "ob-drawings"; box.setAttribute("aria-label", "Blueprints and drawings");
+    var box = document.createElement("section"); box.className = "ob-drawings"; box.id = "blueprints"; box.setAttribute("aria-label", "Blueprints and drawings");
     box.innerHTML = "<h2>Blueprints and drawings</h2><p class=\"ob-small\">Looking for drawings…</p>";
     after.parentNode.insertBefore(box, after.nextSibling);
     load().then(function (D) {
