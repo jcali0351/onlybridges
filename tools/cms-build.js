@@ -182,7 +182,10 @@
   await page("privacy", "Privacy", [nb("text", { heading: "Privacy", body: "<p>Only Bridges has no accounts and no advertising and doesn't track you across sites. Messages sent through the contact form reach the project inbox; your email address is used only to reply. The maps load their tiles from OpenStreetMap, which sees your IP address as any website does.</p>" })]);
   await page("terms", "Terms", [nb("text", { heading: "Terms", body: "<p>Only Bridges is provided as is, for information and enjoyment; for engineering or safety decisions use the state's own records. Wikipedia text stays under CC BY-SA 4.0 and pictures under the licence on each file; reuse them on those terms, with credit. The bridge data is public domain.</p>" })]);
   for (const s of ["services", "work"]) if (P[s] && fresh.has(s)) { await api("DELETE", "/api/pages/" + P[s]); delete P[s]; }
-  await api("POST", "/api/sites/" + sid + "/pages/order", { ids: order.concat(Object.values(P).filter((i) => !order.includes(i))) }).catch((e) => say("order: " + e.message));
+  // entry pages link back ("← All bridges") to the first page holding the collection, so Featured bridges comes before Home
+  const ids = order.concat(Object.values(P).filter((i) => !order.includes(i)));
+  ids.splice(ids.indexOf(P.bridges), 1); ids.unshift(P.bridges);
+  await api("POST", "/api/sites/" + sid + "/pages/order", { ids }).catch((e) => say("order: " + e.message));
   say("pages: " + Object.keys(P).join(", "));
 
   // 5. business profile, header and footer
