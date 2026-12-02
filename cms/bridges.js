@@ -531,7 +531,17 @@
   function root() { var sj = [].filter.call(document.scripts, function (s) { return /site\.js(\?|$)/.test(s.src); })[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var data = null;
-  function load() { return data || (data = fetch(root() + "nbi/drawings.json").then(function (r) { return r.ok ? r.json() : { items: {}, nbi: {}, wd: {} }; }).catch(function () { return { items: {}, nbi: {}, wd: {} }; })); }
+  // without nbi/drawings.json (tools/drawings.py), the HAER sheets come from nbi/blueprints.json + nbi/links.json (tools/link_nbi.py)
+  function fromBlueprints() {
+    var get = function (p) { return fetch(root() + p).then(function (r) { if (!r.ok) throw new Error(p); return r.json(); }); };
+    return Promise.all([get("nbi/blueprints.json"), get("nbi/links.json")]).then(function (a) {
+      var B = a[0].rows, L = a[1], D = { items: {}, nbi: {}, wd: {} };
+      B.forEach(function (b) { D.items[b[0]] = [b[2], b[1], b[3], b[4] ? b[4].replace(TILE, "").replace(/\/sheet\/$/, "") : "", b[5], "", 0]; });
+      Object.keys(L.bp).forEach(function (k) { var ids = L.bp[k].map(function (i) { return B[i][0]; }); if (/^Q\d+$/.test(k)) D.wd[k] = { haer: ids, files: [] }; else D.nbi[k] = ids; });
+      return D;
+    }).catch(function () { return { items: {}, nbi: {}, wd: {} }; });
+  }
+  function load() { return data || (data = fetch(root() + "nbi/drawings.json").then(function (r) { return r.ok ? r.json() : fromBlueprints(); }).catch(fromBlueprints)); }
   var TILE = "https://tile.loc.gov/storage-services/service/pnp/habshaer/";
   var KIND = { plan: "Plan view", section: "Sectional view", schematic: "Schematic drawing" };
   function survey(id, it, site) {
