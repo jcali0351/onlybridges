@@ -64,7 +64,7 @@
 
   // OpenStreetMap's licence asks for credit wherever its data appears: the footer says so on every page
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
-  ch.footer.copyright = "© {year} Tenshi Systems · Bridge data: Wikidata (CC0), the FHWA National Bridge Inventory (public domain) and © OpenStreetMap contributors (ODbL) · Text from Wikipedia under CC BY-SA 4.0 · Pictures under the licence on each file";
+  ch.footer.copyright = "© {year} Tenshi Systems · Data: Wikidata (CC0), FHWA NBI (public domain), © OpenStreetMap contributors (ODbL) · Text: Wikipedia, CC BY-SA 4.0 · Pictures: licence on each file";  // the CMS allows 200 characters
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("footer credit set");
 
