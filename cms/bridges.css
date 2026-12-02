@@ -275,3 +275,5 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
   .ob-cond-bars li { grid-template-columns: minmax(84px, 110px) 1fr; }
   .ob-cond-bars .ob-cb-v { grid-column: 1 / -1; font-size: .82rem; color: #555; margin-top: -4px; }
 }
+/* more room inside the condition review card: 18px + 15px all around */
+.ob-cr { padding: 33px; }
