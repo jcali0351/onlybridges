@@ -419,3 +419,10 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 .ob-more:hover, .ob-more:focus-visible { border-color: var(--ob-rust); }
 .ob-entry-around { margin-top: 34px; }
 @media (max-width: 560px) { .ob-around-list .ob-grade { display: none; } }
+
+/* ---------- OpenStreetMap bridges ---------- */
+.ob-tag-osm { background: #DDF2EF !important; color: #1E6F66 !important; }
+.ob-sr-osm { background: radial-gradient(circle at 50% 55%, #2A9D8F 0 5px, transparent 6px), linear-gradient(#E7F4F2, #D5ECE8); }
+.ob-osm-list { margin-top: 30px; }
+.ob-osm-results li { flex-wrap: wrap; }
+.ob-osm-list .ob-more { margin-top: 10px; }

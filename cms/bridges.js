@@ -168,13 +168,21 @@
     if (!host || o.lat == null || o.lon == null) return;
     host.innerHTML = '<h2 id="nearest">Nearest bridges</h2><p class="ob-small">Finding the bridges around it…</p>';
     var asks = [o.st ? getJSON("nbi/" + o.st + ".json") : Promise.resolve(null), o.iso ? getJSON("world/" + o.iso + ".json").catch(function () { return null; }) : Promise.resolve(null),
-      o.iso ? getJSON("world/pages.json").catch(function () { return {}; }) : Promise.resolve({})];
+      o.iso ? getJSON("world/pages.json").catch(function () { return {}; }) : Promise.resolve({}),
+      o.iso ? getJSON("osm/" + o.iso + ".json").catch(function () { return null; }) : Promise.resolve(null)];
     Promise.all(asks).then(function (a) {
-      var N = a[0], Wd = a[1], PG = a[2] || {}, all = [], wd = [];
+      var N = a[0], Wd = a[1], PG = a[2] || {}, OSM = a[3], all = [], wd = [];
       if (Wd) Wd.rows.forEach(function (r) {
         if (r[WR.q] === o.q || r[WR.lat] == null) return;
         wd.push({ name: r[WR.name], lat: r[WR.lat], lon: r[WR.lon], year: r[WR.year], type: TYPES[r[WR.type]] || "Other", href: PG[r[WR.q]] || "world-bridge.html?q=" + r[WR.q] + "&c=" + encodeURIComponent(Wd.iso),
           sub: (r[WR.crosses] ? "over " + String(r[WR.crosses]).split("|")[0] : String(r[WR.place] || "").split("|")[0]), page: !!PG[r[WR.q]], img: !!r[WR.img], h: r[WR.h] });
+      });
+      // OpenStreetMap's named bridges (tools/osm_bridges.py), [id, name, lat, lon, year, type, length, carries, …]; the catalogue already left out the ones it has
+      var osm = [];
+      if (OSM) OSM.rows.forEach(function (r) {
+        if (r[0] === o.osm) return;
+        osm.push({ name: r[1], lat: r[2], lon: r[3], year: r[4], type: TYPES[r[5]] || "Other", href: "osm-bridge.html?id=" + r[0] + "&c=" + encodeURIComponent(OSM.iso),
+          sub: { road: "road bridge", rail: "railway bridge", foot: "footbridge", water: "aqueduct" }[r[7]] || "", osm: true });
       });
       all = all.concat(wd);
       if (N) {
@@ -188,6 +196,15 @@
           all.push({ name: rname(r), lat: r[C.lat], lon: r[C.lon], year: r[C.year], type: tg(r[C.type]), href: recUrl(o.st, r[C.id]), sub: N.counties[r[C.county]] || "", cond: r[C.cond], low: low(r), nbi: true });
         });
       }
+      // an OpenStreetMap bridge steps aside for a catalogue or inventory bridge within 80 m (that one has the record and the rating)
+      if (osm.length) {
+        var g2 = {}; all.forEach(function (b) { var k = Math.round(b.lat * 100) + ":" + Math.round(b.lon * 100); (g2[k] = g2[k] || []).push(b); });
+        osm.forEach(function (b) {
+          var ci = Math.round(b.lat * 100), cj = Math.round(b.lon * 100);
+          for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) if ((g2[(ci + i) + ":" + (cj + j)] || []).some(function (x) { return km(x.lat, x.lon, b.lat, b.lon) < 0.08; })) return;
+          all.push(b);
+        });
+      }
       all.forEach(function (b) { b.d = km(o.lat, o.lon, b.lat, b.lon); });
       all = all.filter(function (b) { return b.d > 0.01 || b.name !== o.name; }).sort(function (x, y) { return x.d - y.d; });
       var kind = kindOf(o.type), like = all.filter(function (b) { return b.type === kind; });
@@ -195,7 +212,7 @@
       function li(b) {
         // within 50 m it is the same crossing (often this bridge's own Wikidata page, or its twin span)
         return '<li><span class="ob-ar-d">' + (b.d < 0.05 ? "<b>Same spot</b>" : "<b>" + (b.d < 1 ? Math.round(b.d * 1000) + " m" : b.d.toFixed(b.d < 10 ? 1 : 0) + " km") + "</b> " + compass(o.lat, o.lon, b.lat, b.lon)) + "</span>" +
-          (b.nbi ? gradeHtml(b.cond, b.low) : "") + '<span class="ob-ar-t"><a href="' + esc(b.href) + '">' + esc(b.name) + "</a>" + (b.page ? ' <em class="ob-tag ob-tag-page">★ Own page</em>' : "") +
+          (b.nbi ? gradeHtml(b.cond, b.low) : "") + '<span class="ob-ar-t"><a href="' + esc(b.href) + '">' + esc(b.name) + "</a>" + (b.page ? ' <em class="ob-tag ob-tag-page">★ Own page</em>' : "") + (b.osm ? ' <em class="ob-tag ob-tag-osm">OSM</em>' : "") +
           "<small>" + esc([b.year || "", b.type === "Other" ? "" : b.type, b.sub].filter(Boolean).join(" · ")) + "</small></span></li>";
       }
       function list(cls, items, empty) {
@@ -203,11 +220,12 @@
         return '<ol class="ob-around-list ' + cls + '">' + items.slice(0, 12).map(li).join("") + "</ol>" +
           (items.length > 12 ? '<button type="button" class="ob-more" data-list="' + cls + '">Show more (' + fmt(Math.min(items.length, 60) - 12) + ")</button>" : "");
       }
+      var osmNote = OSM ? '<p class="ob-small">Bridges marked OSM: data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</p>' : "";
       host.innerHTML = '<div class="ob-around-cols"><div><h2 id="nearest">Nearest bridges</h2><p class="ob-small">The closest of ' + fmt(all.length) + " bridges in " + esc(where) + ", with the distance and direction from this one.</p>" +
         list("ob-ar-near", all, "No other bridges with a location in " + esc(where) + ".") + "</div>" +
         '<div><h2 id="like">' + (kind === "Other" ? "Bridges like this one" : "More " + esc(kind.toLowerCase()) + (kind === "Culvert" ? "s" : " bridges")) + "</h2>" +
         '<p class="ob-small">The nearest ' + fmt(like.length) + " " + (kind === "Other" ? "bridges of the same kind" : esc(kind.toLowerCase()) + (kind === "Culvert" ? "s" : " bridges")) + " in " + esc(where) + ".</p>" +
-        list("ob-ar-like", like, "No other bridges of this type in " + esc(where) + ".") + "</div></div>";
+        list("ob-ar-like", like, "No other bridges of this type in " + esc(where) + ".") + "</div></div>" + osmNote;
       host.addEventListener("click", function (e) {
         var bt = e.target.closest(".ob-more"); if (!bt) return;
         var items = bt.getAttribute("data-list") === "ob-ar-near" ? all : like, ol = bt.previousElementSibling, n = ol.children.length;

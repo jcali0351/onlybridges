@@ -26,9 +26,18 @@
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const sid = O.siteId;
   const W = await (await raw("data/cms/world_counts.json")).json(), U = await (await raw("data/cms/counts.json")).json();
+  // OpenStreetMap's named bridges (tools/osm_bridges.py) join the totals: every bridge and every country across both
+  let OSMI = []; try { OSMI = await (await raw("data/site/osm/index.json")).json(); } catch (e) {}
+  const osmN = OSMI.reduce((s, c) => s + c[2], 0), CAT = W.world;
+  W.world = CAT + osmN;
+  try { const wc = (await (await raw("data/site/world/countries.json")).json()).map((c) => c[0]); W.countries = new Set(wc.concat(OSMI.map((c) => c[0]))).size; } catch (e) {}
   const BP = (await (await raw("data/site/nbi/blueprints.json")).json()).rows;
   const sheets = BP.reduce((s, b) => s + b[3], 0), surveys = BP.filter((b) => b[3]).length;
-  const top = W.top.filter((c) => c[0] !== "US").slice(0, 8).map((c) => c[1]).join(", ");
+  // the biggest countries across both sources (the catalogue's top list plus OpenStreetMap's counts)
+  const merged = {}; W.top.forEach((c) => { merged[c[0]] = [c[1], c[2]]; });
+  OSMI.forEach((c) => { merged[c[0]] = [merged[c[0]] ? merged[c[0]][0] : c[1], (merged[c[0]] ? merged[c[0]][1] : 0) + c[2]]; });
+  const big = Object.keys(merged).map((k) => [k, merged[k][0], merged[k][1]]).sort((a, b) => b[2] - a[2]);
+  const top = big.filter((c) => c[0] !== "US").slice(0, 8).map((c) => c[1]).join(", ");
 
   const P = {};
   (await (await fetch("/sites/" + sid + "/pages", { cache: "no-store" })).text()).replace(/data-id="(\d+)"[\s\S]*?<small>\/([a-z0-9-]*?)(?:\.html)? ·/g, (_, id, s) => { P[s || "index"] = +id; return ""; });
@@ -59,7 +68,7 @@
     nb("collection", { heading: "Famous bridges of the world", intro: "From the Pont du Gard to the Millau Viaduct: the best-known bridges on every continent, each with a photograph, its story, a map and its blueprints where they exist.",
       type_id: 38, layout: "cards", columns: "3", limit: 6, sort: "manual", filters: false, search: false, with_picture: false }),
     cards("Around the world", [
-      [fmt(W.countries) + " countries", "Browse any country, from the " + fmt(W.top[0][2]) + " bridges of the United Kingdom to the single crossings of the smallest islands. The biggest collections: " + top + ".", "By country", "world-directory"],
+      [fmt(W.countries) + " countries", "Browse any country, from the " + fmt(big[0][2]) + " bridges of " + big[0][1] + " to the single crossings of the smallest islands. The biggest collections: " + top + ".", "By country", "world-directory"],
       [fmt(W.whs) + " World Heritage bridges", "Bridges inside UNESCO World Heritage Sites, and " + fmt(W.heritage) + " protected heritage bridges in all, highlighted on the map.", "World map", "world-map"],
       [fmt(W.pages * 2) + " bridges with their own page", "Two thousand famous bridges abroad and two thousand in the United States, each with photographs, its story, its condition where it is inspected, and a map.", "Famous bridges", "world"] ]),
     cards("The United States, bridge by bridge", [
@@ -77,13 +86,14 @@
   if (P.about) await api("PATCH", "/api/pages/" + P.about, { title: "About", blocks: [nb("text", { heading: "About Only Bridges", body:
     "<p>Only Bridges is a guide to the bridges of the world: " + fmt(W.world) + " of them in " + fmt(W.countries) + " countries and territories, on one map and in one search. It is built entirely from open data and free pictures, and it goes deepest where the public records do: in the United States, every highway bridge comes with its latest inspection.</p>" +
     "<h3>What is in it</h3><ul>" +
-    "<li><strong>" + fmt(W.world) + " bridges worldwide</strong>, every bridge on Wikidata with a location: road and railway bridges, footbridges, viaducts, aqueducts and covered bridges, " + fmt(W.with_photo) + " of them with a photograph. Each has a record with its place, date, type, length and heritage status.</li>" +
+    "<li><strong>" + fmt(CAT) + " bridges from Wikidata</strong>, every bridge on Wikidata with a location: road and railway bridges, footbridges, viaducts, aqueducts and covered bridges, " + fmt(W.with_photo) + " of them with a photograph. Each has a record with its place, date, type, length and heritage status.</li>" +
+    (osmN ? "<li><strong>" + fmt(osmN) + " more named bridges from OpenStreetMap</strong>, mapped by its volunteers in " + fmt(OSMI.length) + " countries (data &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, ODbL). Each has a record with what it carries, and its type and date where they are mapped.</li>" : "") +
     "<li><strong>" + fmt(W.pages * 2) + " famous bridges with their own page</strong>: " + fmt(W.pages) + " around the world and " + fmt(U.featured) + " in the United States, chosen by how well known and well documented they are, each with a photograph, the opening of its Wikipedia article, a map and a gallery.</li>" +
     "<li><strong>" + fmt(W.whs) + " bridges in UNESCO World Heritage Sites</strong> and " + fmt(W.heritage) + " protected heritage bridges.</li>" +
     "<li><strong>" + fmt(U.nbi) + " U.S. highway bridges</strong> from the 2025 National Bridge Inventory, every public-road bridge longer than 20 feet (6.1 m), each with its own record and its condition ratings. No other country publishes its bridge inspections this openly, so ratings appear only for U.S. bridges.</li>" +
     "<li><strong>" + fmt(sheets) + " sheets of blueprints</strong>: the measured drawings of " + fmt(surveys) + " bridges by the Historic American Engineering Record, at the Library of Congress.</li></ul>" +
     "<h3>Finding a bridge</h3><p>Use the search box on any page for any bridge in any country (accents don't matter), the <a href=\"world-map.html\">world map</a>, or browse <a href=\"world-directory.html\">by country</a>. For U.S. highway bridges by road, river or structure number, use the <a href=\"directory.html\">U.S. directory</a>.</p>" +
-    "<h3>Where it comes from</h3><p>Wikidata (CC0) for the world catalogue; Wikipedia (CC BY-SA 4.0) for the stories; Wikimedia Commons for the photographs, each credited with its author and licence; the Federal Highway Administration's National Bridge Inventory and the Library of Congress (public domain) for U.S. records and drawings. See <a href=\"sources.html\">Sources</a>. A free public project from Tenshi Systems, not connected with any government agency.</p>" })],
+    "<h3>Where it comes from</h3><p>Wikidata (CC0) for the world catalogue; OpenStreetMap (ODbL) for the further named bridges; Wikipedia (CC BY-SA 4.0) for the stories; Wikimedia Commons for the photographs, each credited with its author and licence; the Federal Highway Administration's National Bridge Inventory and the Library of Congress (public domain) for U.S. records and drawings. See <a href=\"sources.html\">Sources</a>. A free public project from Tenshi Systems, not connected with any government agency.</p>" })],
     seo_title: "About Only Bridges: the bridges of the world", seo_description: "What is in Only Bridges: " + fmt(W.world) + " bridges in " + fmt(W.countries) + " countries, famous bridges with their own pages, World Heritage bridges, U.S. inspection ratings and HAER blueprints." });
   say("about rewritten");
 
@@ -121,7 +131,7 @@
     { heading: "United States", text: "", links: [["U.S. map", "map"], ["U.S. directory", "directory"], ["Famous American bridges", "bridges"], ["Historic U.S. bridges", "historic"]] },
     { heading: "About", text: "", links: [["About", "about"], ["Sources", "sources"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]] }
   ].map((c) => Object.assign(c, { links: c.links.map(([label, link]) => ({ label, link })) }));
-  ch.footer.copyright = "© {year} Tenshi Systems · Bridge data: Wikidata (CC0) and the FHWA National Bridge Inventory (public domain) · Text from Wikipedia under CC BY-SA 4.0 · Pictures under the licence on each file";
+  ch.footer.copyright = "© {year} Tenshi Systems · Bridge data: Wikidata (CC0), the FHWA National Bridge Inventory (public domain) and © OpenStreetMap contributors (ODbL) · Text from Wikipedia under CC BY-SA 4.0 · Pictures under the licence on each file";
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("menu and footer set");
 
