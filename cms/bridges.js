@@ -112,7 +112,7 @@
     if (o.q) asks.push(fetch(api + "generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=" + encodeURIComponent("haswbstatement:P180=" + o.q)).then(function (r) { return r.json(); }));
     if (o.file) asks.push(fetch(api + "titles=" + encodeURIComponent("File:" + o.file)).then(function (r) { return r.json(); }));
     if (o.lat) asks.push(fetch(api + "generator=geosearch&ggsnamespace=6&ggslimit=50&ggsradius=" + (o.radius || 250) + "&ggscoord=" + o.lat + "|" + o.lon).then(function (r) { return r.json(); }));
-    var near = new RegExp("bridge|brücke|pont|puente|ponte|brug|most|viaduct|viaduc|trestle|span|truss|arch|river|creek|" + (o.words || []).filter(function (w) { return w.length > 3; }).map(function (w) { return w.replace(/[^\w]/g, ""); }).join("|"), "i");
+    var near = new RegExp("bridge|brücke|pont|puente|ponte|brug|most|viaduct|viaduc|trestle|span|truss|arch|river|creek|" + (o.words || []).map(function (w) { return w.replace(/[^\w]/g, ""); }).filter(function (w) { return w.length > 3; }).join("|"), "i");
     return Promise.all(asks.map(function (p) { return p.catch(function () { return {}; }); })).then(function (res) {
       var seen = {}, out = [];
       res.forEach(function (j, k) {
@@ -123,11 +123,13 @@
           seen[p.title] = 1;
           var em = ii.extmetadata || {}, who = (em.Artist ? em.Artist.value : "").replace(/<[^>]+>/g, "").trim(), lic = em.LicenseShortName ? em.LicenseShortName.value : "";
           var name = p.title.replace(/^File:/, "");
-          out.push({ thumb: ii.thumburl, big: fileThumb(name, 1600), alt: name.replace(/\.[a-z]+$/i, "").replace(/_/g, " "),
+          var main = o.file && name.replace(/_/g, " ") === String(o.file).replace(/_/g, " ");
+          out.push({ rank: main ? 0 : near.test(name) ? 1 : 2, thumb: ii.thumburl, big: fileThumb(name, 1600), alt: name.replace(/\.[a-z]+$/i, "").replace(/_/g, " "),
             cap: '<a href="' + esc(ii.descriptionurl) + '">' + esc(name) + "</a>" + (who ? " · " + esc(who.slice(0, 120)) : "") + (lic ? " · " + esc(lic) : "") + " · Wikimedia Commons" });
         });
       });
-      return out;
+      // the bridge's own photo first, then pictures named for a bridge or this one, then the rest (order kept within each)
+      return out.map(function (x, i) { x.i = i; return x; }).sort(function (a, b) { return a.rank - b.rank || a.i - b.i; });
     });
   }
 
