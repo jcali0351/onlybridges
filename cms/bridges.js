@@ -323,6 +323,8 @@
         "<h2>Condition</h2>" + dl(cond) + '<p class="ob-small">Ratings run from 9 (excellent) to 0 (failed), from the state\'s latest inspection reported to the Federal Highway Administration.</p></div></div>' +
         '<h2>Nearby bridges</h2><ul class="ob-near"></ul>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
+      // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
+      if (window.OBDrawings) window.OBDrawings($(".ob-histnote", box) || $(".ob-featured", box) || $(".ob-lead", box), { nbi: id, name: name, owner: OWNER[r[C.owner]] || "" });
       if (r[C.lat]) {
         var near = d.rows.filter(function (x) { return x !== r && x[C.lat]; }).map(function (x) { var dy = x[C.lat] - r[C.lat], dx = (x[C.lon] - r[C.lon]) * Math.cos(r[C.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
           .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
@@ -351,4 +353,75 @@
   if (src1600 === src) return;
   if (!img.getAttribute("srcset")) img.setAttribute("srcset", src + " 1x, " + src1600 + " 2x");
   if (!(img.getAttribute("alt") || "").trim()) img.setAttribute("alt", "Only Bridges");
+})();
+
+/* ===================== BLUEPRINTS AND DRAWINGS (data: nbi/drawings.json, tools/drawings.py) =====================
+   window.OBDrawings(after, keys) puts a "Blueprints and drawings" panel right after the element `after` (the bridge's photo,
+   or the heading on a record without one). keys: { nbi: "ST-structure", q: "Q…", name, owner }.
+   HAER measured drawings (Library of Congress, public domain) show as sheet thumbnails linking to the full-size sheets;
+   Wikidata plan/section/schematic files come from Wikimedia Commons. With nothing on file the panel says so and links the
+   searches, and who holds the construction plans. Featured pages (bridges-*.html, world-bridges-*.html) get it by themselves. */
+(function () {
+  "use strict";
+  function root() { var sj = [].filter.call(document.scripts, function (s) { return /site\.js(\?|$)/.test(s.src); })[0]; return sj ? sj.src.replace(/site\.js(\?.*)?$/, "") : ""; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var data = null;
+  function load() { return data || (data = fetch(root() + "nbi/drawings.json").then(function (r) { return r.ok ? r.json() : { items: {}, nbi: {}, wd: {} }; }).catch(function () { return { items: {}, nbi: {}, wd: {} }; })); }
+  var TILE = "https://tile.loc.gov/storage-services/service/pnp/habshaer/";
+  var KIND = { plan: "Plan view", section: "Sectional view", schematic: "Schematic drawing" };
+  function survey(id, it, site) {
+    // it = [shelf, title, sheets, sheet_dir, photos, data_pdf, stems]
+    var n = it[2], name = (it[1] || "").split(",")[0], shelf = it[0] || id.toUpperCase(), html = "";
+    if (n && it[3]) {
+      var stems = it[6] || [], show = Math.min(n, 8), cells = "";
+      for (var i = 0; i < show; i++) {
+        var stem = stems[i] || ("0000" + (i + 1)).slice(-5);
+        cells += '<a class="ob-sheet" href="https://www.loc.gov/resource/hhh.' + esc(id) + '.sheet/?sp=' + (i + 1) + '" title="Sheet ' + (i + 1) + " of " + n + '">' +
+          '<img src="' + TILE + esc(it[3]) + "/sheet/" + esc(stem) + 'r.jpg" alt="' + esc(name) + ", drawing sheet " + (i + 1) + " of " + n + '" loading="lazy"><span>Sheet ' + (i + 1) + "</span></a>";
+      }
+      html += '<div class="ob-sheets">' + cells + "</div>";
+    }
+    html += '<p class="ob-small">' + (site ? "<b>Drawn for the bridge at this site</b> under another name; the present bridge may be a later replacement. " : "") +
+      (n ? "<b>" + n + " measured drawing sheet" + (n > 1 ? "s" : "") + "</b>" : "No drawing sheets") + (it[4] ? ", " + it[4] + " photograph" + (it[4] > 1 ? "s" : "") : "") +
+      (it[5] ? ' and a <a href="' + esc(it[5]) + '">written history (PDF)</a>' : "") + " from " + esc(shelf) + ", " + esc(name) +
+      ': <a href="https://www.loc.gov/item/' + esc(id) + '/">the full survey at the Library of Congress</a>' + (n > 8 ? " (all " + n + " sheets, full size and as TIFF)" : "") + ". Public domain.</p>";
+    return html;
+  }
+  window.OBDrawings = function (after, k) {
+    if (!after || !after.parentNode) return;
+    var box = document.createElement("section"); box.className = "ob-drawings"; box.setAttribute("aria-label", "Blueprints and drawings");
+    box.innerHTML = "<h2>Blueprints and drawings</h2><p class=\"ob-small\">Looking for drawings…</p>";
+    after.parentNode.insertBefore(box, after.nextSibling);
+    load().then(function (D) {
+      var ids = [], seen = {};
+      (D.nbi[k.nbi] || []).concat(((D.wd[k.q] || {}).haer) || []).forEach(function (x) { var id = x.replace(/^~/, ""); if (seen[id] !== undefined) { if (x[0] !== "~") seen[id] = false; return; } seen[id] = x[0] === "~"; ids.push(id); });
+      var files = ((D.wd[k.q] || {}).files) || [], html = "";
+      ids.forEach(function (id) { if (D.items[id]) html += survey(id, D.items[id], seen[id]); });
+      if (files.length) {
+        html += '<div class="ob-sheets">' + files.slice(0, 8).map(function (f) {
+          var page = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f[0].replace(/ /g, "_"));
+          return '<a class="ob-sheet" href="' + page + '"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f[0].replace(/ /g, "_")) + '?width=330" alt="' +
+            esc((k.name || "Bridge") + ", " + (KIND[f[1]] || "drawing").toLowerCase()) + '" loading="lazy"><span>' + esc(KIND[f[1]] || "Drawing") + "</span></a>";
+        }).join("") + '</div><p class="ob-small">From Wikimedia Commons, linked from <a href="https://www.wikidata.org/wiki/' + esc(k.q) + '">Wikidata ' + esc(k.q) + "</a>; follow a drawing for its author and licence.</p>";
+      }
+      var name = k.name || "", qs = encodeURIComponent(name);
+      if (!html) html = "<p>No published blueprints or measured drawings are on file for this bridge." +
+        (k.owner ? " Its construction plans are held by its owner (" + esc(k.owner) + "), which may share them on request; many state transportation departments keep plan archives." :
+          " Construction plans are usually held by the bridge's owner or builder.") + "</p>";
+      html += '<p class="ob-small ob-dsearch">Search for more: <a href="https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?q=' + qs + '&fa=online-format:image">HAER and HABS drawings</a> · ' +
+        '<a href="https://commons.wikimedia.org/w/index.php?ns6=1&search=' + encodeURIComponent(name + " drawing OR plan OR elevation") + '">drawings on Wikimedia Commons</a></p>';
+      box.innerHTML = "<h2>Blueprints and drawings</h2>" + html;
+    });
+  };
+  // featured pages: the CMS renders the photo; the panel goes right under it
+  var path = location.pathname.split("/").pop() || "";
+  if (/^(world-)?bridges-.+\.html$/.test(path)) {
+    var main = document.querySelector("main") || document.body;
+    var wd = main.querySelector('a[href*="wikidata.org/wiki/Q"]'), q = wd ? (wd.getAttribute("href").match(/Q\d+/) || [""])[0] : "";
+    var rec = main.querySelector('a[href*="bridge.html?id="]'), nbi = rec ? decodeURIComponent((rec.getAttribute("href").match(/id=([^&#]+)/) || ["", ""])[1]) : "";
+    var img = main.querySelector('img[src*="/media/bridge-"], img[src*="/media/world-"]') || main.querySelector("article img, .entry img");
+    var h1 = main.querySelector("h1");
+    var at = img ? (img.closest("figure") || img.closest("picture") || img) : h1;
+    if (at && (q || nbi)) window.OBDrawings(at, { q: q, nbi: nbi, name: h1 ? h1.textContent.trim() : document.title.split("|")[0].trim() });
+  }
 })();

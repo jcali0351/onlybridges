@@ -43,7 +43,7 @@
     say("world data: " + (files.length + 1) + " files");
   }
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "upload.wikimedia.org", "commons.wikimedia.org", "en.wikipedia.org"]))], report_only: !!st.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "upload.wikimedia.org", "commons.wikimedia.org", "en.wikipedia.org", "tile.loc.gov"]))], report_only: !!st.report_only });
   say("template and security ready");
 
   // 2. the World bridges collection

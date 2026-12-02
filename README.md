@@ -11,6 +11,9 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
    → `data/site/nbi/<ST>.json`, `hist.json`, `summary.json` (+ `data/nbi_index.json`, not committed).
 2. `python tools/wd_bridges.py` → `data/wd_bridges.json` (U.S. bridges on Wikidata).
 3. `python tools/haer.py` → `data/haer.json`, `data/site/nbi/haer.json` (HAER/HABS bridge surveys, Library of Congress).
+3b. `python tools/drawings.py` → `data/site/nbi/drawings.json`: blueprints and measured drawings (HAER sheets at the Library of
+   Congress for every survey, plus Wikidata plan/section/schematic files on Commons), tied to NBI records and Wikidata ids.
+   One LoC request every 3 s (about 2.5 hours the first time; cached in `data/.drawings-cache`, so reruns are quick).
 4. `python tools/build_records.py` → `data/cms/bridges.json`, `counts.json`, `data/site/nbi/featured.json`.
 5. `python tools/wd_world.py` → `data/world/raw.json`; `python tools/build_world.py` → `data/site/world/*`, `data/cms/world.json`.
 6. Commit and push, then in the browser console of a tab signed in to https://cms.tenshisystems.com:
@@ -24,6 +27,13 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
 `cms/bridges.css` and `cms/bridges.js` + `cms/world.js` are appended to the Atlas template's style.css and site.js
 (all three installers write them the same way, so none reverts another): `.ob-map`, `.ob-dir`, `.ob-record` (U.S.),
 `.ob-wmap`, `.ob-wdir`, `.ob-wrecord` (world), and the header logo's 2x srcset.
+
+## Blueprints and drawings
+Every bridge page (featured pages, NBI records `bridge.html?id=`, world records `world-bridge.html?q=`) shows a
+"Blueprints and drawings" panel under the bridge's photo (under the introduction on NBI records, which have no photo):
+thumbnails of the HAER measured drawing sheets linking to the full-size sheets at the Library of Congress, and Commons
+drawings linked from Wikidata. Surveys matched only by site, not by the bridge's own road name, say the bridge shown may be
+an earlier one. Bridges with nothing on file say so, name who holds the construction plans (the NBI owner) and link searches.
 
 ## Logo
 White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the dark header (`#1E2430`, white on it is 15.55:1).

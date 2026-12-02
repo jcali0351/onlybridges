@@ -3,6 +3,7 @@
      eval(await (await fetch(OB.raw + "tools/cms-build.js")).text())
    Progress: window.OB_LOG, window.OB_DONE. Safe to run again: it uploads only missing pictures and creates only missing
    entries; pages someone has edited in the CMS keep their text (refresh: true rewrites entries and pages from the data).
+   Blueprints panel: also uploads nbi/drawings.json (tools/drawings.py) and allows tile.loc.gov pictures.
    Options: thumb (Commons thumbnail width, 960), dataOnly (template files only), skipData (template without the 99 MB of NBI files), pagesOnly. */
 (async () => {
   const O = Object.assign({ deploy: true, refresh: false, leadFrom: 72 }, window.OB || {});
@@ -42,6 +43,9 @@
     await pool(files, 3, async (f) => { const t = await (await raw("data/site/" + f)).text(); await put(f, t); });
     say("template data: " + files.length + " files");
   }
+  // blueprints and drawings (tools/drawings.py): small, so it goes up even with skipData
+  try { await put("nbi/drawings.json", await (await raw("data/site/nbi/drawings.json")).text()); say("drawings uploaded"); }
+  catch (e) { say("drawings: " + e.message + " (run tools/drawings.py and commit data/site/nbi/drawings.json)"); }
   await api("PATCH", "/api/templates/" + TPL, { name: "Only Bridges", description: "Girder steel, river blue and rivet rust, for Only Bridges. Copied from Atlas." }).catch(() => {});
   say("template ready");
   if (O.dataOnly) { window.OB_DONE = true; return; }
@@ -56,7 +60,7 @@
   const theme = (h) => ({ template: TPL, theme: { colors: { primary: "#1F2A36", accent: "#C2552B", surface: "#F5F3EE", ink: "#1B1F24" }, fonts: { heading: h, body: "inter" }, radius: 4, style: "bold" } });
   await api("POST", "/api/sites/" + sid + "/settings", theme("oswald"));
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "upload.wikimedia.org", "commons.wikimedia.org", "en.wikipedia.org"]))], report_only: !!st.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st.extra_hosts || []).concat(["tile.openstreetmap.org", "upload.wikimedia.org", "commons.wikimedia.org", "en.wikipedia.org", "tile.loc.gov"]))], report_only: !!st.report_only });
   if (O.leadFrom) {
     try { const le = await api("GET", "/api/sites/" + O.leadFrom + "/lead-email"); if (le.settings) await api("PUT", "/api/sites/" + sid + "/lead-email", le.settings); }
     catch (e) { say("lead email: " + e.message); }

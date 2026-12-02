@@ -1,6 +1,7 @@
 data/nbi_index.json
 data/.cache/
 data/.haer-cache/
+data/.drawings-cache/
 data/haer.log
 data/world/.cache/
 data/world/gather.log

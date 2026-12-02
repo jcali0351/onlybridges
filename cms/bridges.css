@@ -169,3 +169,13 @@ footer h3, footer h4, .site-footer h3, .site-footer h4 { color: var(--ob-amber);
 .ob-results li:hover { background: #FAF8F3; }
 .ob-results b { color: #1F5F84; }
 .ob-results span { color: #555; font-size: .9rem; }
+
+/* ---------- blueprints and drawings (cms/bridges.js: OBDrawings) ---------- */
+.ob-drawings { margin: 18px 0 22px; padding: 16px 18px; background: #EEF2F6; border-left: 4px solid #2E6F95; border-radius: 4px; }
+.ob-drawings h2 { margin: 0 0 10px; }
+.ob-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 0 0 8px; }
+.ob-sheet { display: block; background: #fff; border: 1px solid #C9D3DD; border-radius: 4px; overflow: hidden; text-decoration: none; color: #1B1F24; }
+.ob-sheet img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+.ob-sheet span { display: block; font-size: .78rem; padding: 4px 8px; border-top: 1px solid #E1E7ED; }
+.ob-sheet:hover, .ob-sheet:focus { border-color: #2E6F95; outline: none; box-shadow: 0 0 0 2px rgba(46, 111, 149, .25); }
+.ob-dsearch { margin-bottom: 0; }
