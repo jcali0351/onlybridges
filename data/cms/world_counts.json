@@ -1,0 +1,80 @@
+{
+ "world": 64991,
+ "countries": 184,
+ "pages": 2000,
+ "whs": 66,
+ "heritage": 20427,
+ "with_photo": 39876,
+ "top": [
+  [
+   "GB",
+   "United Kingdom",
+   11910
+  ],
+  [
+   "CZ",
+   "Czech Republic",
+   11240
+  ],
+  [
+   "DE",
+   "Germany",
+   7173
+  ],
+  [
+   "ES",
+   "Spain",
+   4149
+  ],
+  [
+   "NL",
+   "Netherlands",
+   3898
+  ],
+  [
+   "FR",
+   "France",
+   2954
+  ],
+  [
+   "CA",
+   "Canada",
+   2678
+  ],
+  [
+   "JP",
+   "Japan",
+   2532
+  ],
+  [
+   "IE",
+   "Ireland",
+   1619
+  ],
+  [
+   "IT",
+   "Italy",
+   1488
+  ],
+  [
+   "TR",
+   "Turkey",
+   1381
+  ],
+  [
+   "CH",
+   "Switzerland",
+   1358
+  ]
+ ],
+ "by_type": {
+  "Suspension bridge": 168,
+  "Arch bridge": 437,
+  "Cable-stayed bridge": 171,
+  "Truss bridge": 112,
+  "Covered bridge": 29,
+  "Other bridge": 868,
+  "Beam or girder bridge": 160,
+  "Movable bridge": 55
+ }
+}
