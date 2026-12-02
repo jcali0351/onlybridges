@@ -2,6 +2,9 @@ data/nbi_index.json
 data/.cache/
 data/.haer-cache/
 data/haer.log
-__pycache__/
 data/world/.cache/
 data/world/gather.log
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

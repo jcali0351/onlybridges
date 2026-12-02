@@ -1,6 +1,6 @@
 /* Only Bridges: the world → Tenshi CMS (additive: leaves the U.S. pages and anything edited in the CMS alone).
    Run in a tab signed in to the CMS:
-     window.OW = { siteId: 96, raw: "https://raw.githubusercontent.com/jcali0351/open-hangar/<commit>/", deploy: true };
+     window.OW = { siteId: 96, raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true };
      eval(await (await fetch(OW.raw + "tools/cms-world.js")).text())
    It updates the template's style.css/site.js (bridges.js + world.js) and uploads world/*.json, makes the World bridges
    collection (photos uploaded only when missing, entries created only when missing; refresh: true rewrites them), the
@@ -32,6 +32,7 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   await put("style.css", atlasCss + "\n" + await (await raw("cms/bridges.css")).text());
   await put("site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text());
+  await put("favicon.svg", await (await raw("img/brand/favicon.svg")).text());   // the logo badge (tools/cms_logo.js)
   const WC = await (await raw("data/cms/world_counts.json")).json();
   if (!O.skipData) {
     const pts = await (await raw("data/site/world/points.json")).text();

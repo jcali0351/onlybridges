@@ -341,3 +341,14 @@
   document.querySelectorAll(".ob-dir").forEach(initDir);
   document.querySelectorAll(".ob-record").forEach(initRecord);
 })();
+
+/* Header logo: the CMS emits the 320 px copy as src. Point 2x / srcset at the 1600 px file. */
+(function () {
+  var img = document.querySelector(".top .brand img, .tc-brand img");
+  if (!img) return;
+  var src = img.getAttribute("src") || "";
+  var src1600 = src.replace(/-320(\.(?:webp|avif|png|jpe?g))/i, "-1600$1");
+  if (src1600 === src) return;
+  if (!img.getAttribute("srcset")) img.setAttribute("srcset", src + " 1x, " + src1600 + " 2x");
+  if (!(img.getAttribute("alt") || "").trim()) img.setAttribute("alt", "Only Bridges");
+})();

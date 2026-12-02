@@ -1,5 +1,5 @@
 /* Only Bridges → Tenshi CMS. Run in a tab signed in to the CMS (cms.tenshisystems.com):
-     window.OB = { raw: "https://raw.githubusercontent.com/jcali0351/open-hangar/<commit>/", deploy: true };   // add siteId once the site exists
+     window.OB = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true };   // add siteId once the site exists
      eval(await (await fetch(OB.raw + "tools/cms-build.js")).text())
    Progress: window.OB_LOG, window.OB_DONE. Safe to run again: it uploads only missing pictures and creates only missing
    entries; pages someone has edited in the CMS keep their text (refresh: true rewrites entries and pages from the data).
@@ -32,6 +32,7 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   await put("style.css", atlasCss + "\n" + await (await raw("cms/bridges.css")).text());
   await put("site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text());
+  await put("favicon.svg", await (await raw("img/brand/favicon.svg")).text());   // the logo badge (tools/cms_logo.js links it in the layout)
   for (const f of ["leaflet.js", "leaflet.css"]) {
     const r = await fetch("https://unpkg.com/leaflet@1.9.4/dist/" + f); if (!r.ok) throw new Error("leaflet " + f + " " + r.status);
     await put("vendor/" + f, "/* Leaflet 1.9.4, BSD-2-Clause, https://leafletjs.com */\n" + await r.text());

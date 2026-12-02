@@ -1,8 +1,9 @@
 # Only Bridges
 
-Data tools and the Tenshi CMS builder for **Only Bridges** (https://onlybridges.tenshisystems.com): every bridge in the
-U.S. National Bridge Inventory on a map and in a searchable directory, historic bridges highlighted, and 2,000 featured
-bridges with their own pages.
+Data tools and the Tenshi CMS installers for **Only Bridges** (https://onlybridges.tenshisystems.com, CMS site 96):
+every bridge in the U.S. National Bridge Inventory on a map and in a searchable directory with the historic ones
+highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 bridges in 184 other countries with
+2,000 world bridge pages.
 
 ## Pipeline
 1. `python tools/nbi.py <2025HwyBridgesDelimitedAllStates.txt> <census national_county2020.txt>`
@@ -10,9 +11,20 @@ bridges with their own pages.
    → `data/site/nbi/<ST>.json`, `hist.json`, `summary.json` (+ `data/nbi_index.json`, not committed).
 2. `python tools/wd_bridges.py` → `data/wd_bridges.json` (U.S. bridges on Wikidata).
 3. `python tools/haer.py` → `data/haer.json`, `data/site/nbi/haer.json` (HAER/HABS bridge surveys, Library of Congress).
-4. `python tools/build_records.py` → `data/cms/bridges.json`, `data/cms/counts.json`, `data/site/nbi/featured.json`
-   (picks 2,000 bridges, matches them to the NBI, Commons credits, Wikipedia intros).
-5. Commit, push, then in a tab signed in to cms.tenshisystems.com:
-   `window.OB = { siteId: <id>, raw: "https://raw.githubusercontent.com/<repo>/<commit>/", deploy: true }; eval(await (await fetch(OB.raw + "tools/cms-build.js")).text())`
+4. `python tools/build_records.py` → `data/cms/bridges.json`, `counts.json`, `data/site/nbi/featured.json`.
+5. `python tools/wd_world.py` → `data/world/raw.json`; `python tools/build_world.py` → `data/site/world/*`, `data/cms/world.json`.
+6. Commit and push, then in the browser console of a tab signed in to https://cms.tenshisystems.com:
+   - U.S. site and pages: `window.OB = { siteId: 96, raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", skipData: true, deploy: true }; eval(await (await fetch(OB.raw + "tools/cms-build.js")).text())`
+     (drop `skipData` to re-upload the 99 MB of NBI files; `refresh: true` rewrites entries and pages)
+   - The world: `window.OW = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OW.raw + "tools/cms-world.js")).text())`
+   - The logo: `window.OBL = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OBL.raw + "tools/cms_logo.js")).text())`
+   All three are safe to run again: they upload only missing pictures and create only missing entries.
 
-Front-end: `cms/bridges.js` + `cms/bridges.css` (appended to the Atlas template's site.js/style.css): `.ob-map`, `.ob-dir`, `.ob-record`.
+## Front-end
+`cms/bridges.css` and `cms/bridges.js` + `cms/world.js` are appended to the Atlas template's style.css and site.js
+(all three installers write them the same way, so none reverts another): `.ob-map`, `.ob-dir`, `.ob-record` (U.S.),
+`.ob-wmap`, `.ob-wdir`, `.ob-wrecord` (world), and the header logo's 2x srcset.
+
+## Logo
+White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the dark header (`#1E2430`, white on it is 15.55:1).
+Files in `img/brand/`; the tab icon is `img/brand/favicon.svg` (the badge).
