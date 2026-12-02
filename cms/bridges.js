@@ -651,3 +651,32 @@
     });
   }
 })();
+
+/* Featured pages (bridges-*.html, world-bridges-*.html): the CMS lays out the photo and the facts as a two-column grid.
+   The condition card and the drawings panel land in that grid as cells of their own, so each row grew to the tallest cell
+   and left holes. Group them into two columns instead: photo and drawings on the left, condition card and facts on the right.
+   On one-column screens the groups dissolve (display: contents) and CSS orders photo, card, facts, drawings. */
+(function () {
+  "use strict";
+  document.querySelectorAll(".tw-entry-grid").forEach(function (g) {
+    var L = document.createElement("div"), R = document.createElement("div");
+    L.className = "ob-col ob-col-l"; R.className = "ob-col ob-col-r";
+    var LEFT = ".tw-entry-pic, .ob-drawings", RIGHT = ".ob-cr, .tw-entry-facts";
+    function tidy() {
+      var moved = false;
+      [].slice.call(g.querySelectorAll(LEFT + ", " + RIGHT)).forEach(function (el) {
+        var to = el.matches(LEFT) ? L : R;
+        if (el.parentNode === to) return;
+        if (el.parentNode !== g && el.parentNode !== L && el.parentNode !== R) return;   // something nested deeper: leave it
+        moved = true;
+        // keep the order: photo before drawings; card before facts
+        if (el.matches(".tw-entry-pic, .ob-cr")) to.insertBefore(el, to.firstChild); else to.appendChild(el);
+      });
+      if (moved || !L.parentNode) { if (L.parentNode !== g) g.insertBefore(L, g.firstChild); if (R.parentNode !== g) g.insertBefore(R, L.nextSibling); }
+    }
+    tidy();
+    // the card and the panel arrive later (after their data loads): regroup whenever the grid changes
+    var mo = new MutationObserver(function () { mo.disconnect(); tidy(); mo.observe(g, { childList: true, subtree: true }); });
+    mo.observe(g, { childList: true, subtree: true });
+  });
+})();

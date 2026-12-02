@@ -277,3 +277,12 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 }
 /* more room inside the condition review card: 18px + 15px all around */
 .ob-cr { padding: 33px; }
+
+/* featured pages: photo + drawings on the left, condition card + facts on the right (grouped by bridges.js), no holes */
+.tw-entry-grid > .ob-col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.tw-entry-grid > .ob-col > * { margin-top: 0; margin-bottom: 0; }
+@media (max-width: 760px) {
+  /* one column: photo, condition card, facts, then drawings */
+  .tw-entry-grid > .ob-col { display: contents; }
+  .tw-entry-grid .tw-entry-pic { order: 1; } .tw-entry-grid .ob-cr { order: 2; } .tw-entry-grid .tw-entry-facts { order: 3; } .tw-entry-grid .ob-drawings { order: 4; }
+}
