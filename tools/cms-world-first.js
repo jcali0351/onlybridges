@@ -2,7 +2,8 @@
    with the United States as one (very deep) country in it. Run in a tab signed in to the CMS:
      window.OWF = { siteId: 96, raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true };
      eval(await (await fetch(OWF.raw + "tools/cms-world-first.js")).text())
-   It rewrites: the homepage (hero, search, stats, the world map, famous bridges of the world, then the U.S. in depth),
+   It rewrites: the homepage (hero, search, stats, the world map, the feature "The bridges we cross", famous bridges of the world,
+   then the U.S. in depth),
    the About page, the titles and descriptions of the U.S. pages (now "U.S. map", "U.S. directory", "Famous American
    bridges"), the World bridges page, the menu, the footer and the business profile (tagline, description, SEO).
    The counts come from data/cms/world_counts.json and data/cms/counts.json. Progress: window.OWF_LOG, window.OWF_DONE. */
@@ -65,6 +66,8 @@
       '<a href="blueprints.html"><b>' + fmt(sheets) + "</b><span>sheets of bridge blueprints</span></a></div>" }),
     nb("html", { html: "<h2>The world map</h2><p>Every bridge in the catalogue, on one map: rust dots are heritage-listed, dark red ones stand inside a World Heritage Site, gold ones have their own page. Zoom in anywhere, filter by country, era, type and heritage, and click a dot for its photograph and record.</p>" +
       '<div class="ob-wmap" role="region" aria-label="World map of bridges"></div>' }),
+    // the feature "The bridges we cross" (tools/build_essay.py), between the map and the famous bridges
+    nb("html", { html: await (await raw("data/cms/home_essay.html")).text() }),
     nb("collection", { heading: "Famous bridges of the world", intro: "From the Pont du Gard to the Millau Viaduct: the best-known bridges on every continent, each with a photograph, its story, a map and its blueprints where they exist.",
       type_id: 38, layout: "cards", columns: "3", limit: 6, sort: "manual", filters: false, search: false, with_picture: false }),
     cards("Around the world", [
