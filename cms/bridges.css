@@ -655,3 +655,11 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
   body .top .menu a.tc-cta, body .top .menu a.btn { margin: 12px 0 0; justify-content: center; text-align: center; }
 }
 .ob-essay .obe-lead { max-width: none; margin-left: 0; margin-right: 0; }   /* the opening paragraph on the text column's edges too */
+
+/* ---------- features: one left edge, the site's own. Text at reading width, pictures the full content width ---------- */
+.ob-essay { max-width: none; margin-left: 0; margin-right: 0; }
+.ob-essay > p, .ob-essay > h3, .ob-essay > .obe-quote, .ob-essay > .obe-kicker, .ob-essay > .obe-title, .ob-essay > .obe-lead, .ob-essay > .obe-ways { max-width: 760px; margin-left: 0; margin-right: 0; text-align: left; }
+.ob-essay .obe-wide, .ob-essay .obe-band, .ob-essay .obe-pair, .ob-essay .obe-mosaic, .ob-essay .obe-stats, .ob-essay .obe-hero,
+.ob-essay > .obe-fig { margin-left: 0 !important; margin-right: 0 !important; max-width: none; }
+.ob-essay .obe-quote { text-align: left; padding-left: 0; padding-right: 0; }
+@media (max-width: 1060px) { .ob-essay .obe-wide, .ob-essay .obe-band, .ob-essay .obe-pair, .ob-essay .obe-mosaic, .ob-essay .obe-stats, .ob-essay .obe-hero { margin-left: 0 !important; margin-right: 0 !important; } }
