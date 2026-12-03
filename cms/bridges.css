@@ -667,3 +667,6 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 /* ---------- text blocks share the site's left edge: full width box, text at reading width ---------- */
 .text-block .narrow { width: min(1160px, 100% - 40px); }
 .text-block .narrow > * { max-width: 760px; }
+/* text the same width as the pictures: features and text blocks run the full content width */
+.ob-essay > p, .ob-essay > h3, .ob-essay > .obe-quote, .ob-essay > .obe-kicker, .ob-essay > .obe-title, .ob-essay > .obe-lead, .ob-essay > .obe-ways { max-width: none; }
+.text-block .narrow > * { max-width: none; }
