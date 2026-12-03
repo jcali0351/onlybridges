@@ -663,3 +663,7 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 .ob-essay > .obe-fig { margin-left: 0 !important; margin-right: 0 !important; max-width: none; }
 .ob-essay .obe-quote { text-align: left; padding-left: 0; padding-right: 0; }
 @media (max-width: 1060px) { .ob-essay .obe-wide, .ob-essay .obe-band, .ob-essay .obe-pair, .ob-essay .obe-mosaic, .ob-essay .obe-stats, .ob-essay .obe-hero { margin-left: 0 !important; margin-right: 0 !important; } }
+
+/* ---------- text blocks share the site's left edge: full width box, text at reading width ---------- */
+.text-block .narrow { width: min(1160px, 100% - 40px); }
+.text-block .narrow > * { max-width: 760px; }

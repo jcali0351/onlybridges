@@ -25,6 +25,7 @@
   const nb = (type, data) => ({ id: Math.random().toString(16).slice(2, 10), type, data });
   const sid = O.siteId, TPL = "only-bridges";
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
+  const TOP = ["world", "bridges"];   // pages whose feature goes first, before the long list of bridges
   const SLUGS = ["world-map", "world-directory", "world", "map", "directory", "bridges", "historic", "blueprints", "webcams"];
 
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
@@ -38,8 +39,12 @@
     if (!P[slug]) { say("no page " + slug + ", skipped"); continue; }
     const html = await (await raw("data/cms/essays/" + slug + ".html")).text();
     const d = JSON.parse(new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + P[slug], { cache: "no-store" })).text(), "text/html").querySelector("#builder-data").textContent);
-    const blocks = (d.blocks || []).filter((b) => !(b.type === "html" && /ob-essay-page/.test((b.data || {}).html || "")));
-    blocks.push(nb("html", { html }));
+    let blocks = (d.blocks || []).filter((b) => !(b.type === "html" && /ob-essay-page/.test((b.data || {}).html || "")));
+    if (TOP.includes(slug)) {
+      // the famous-bridges pages open with the feature (it replaces their short intro) and the bridge cards follow
+      blocks = blocks.filter((b) => b.type !== "text");
+      blocks.unshift(nb("html", { html }));
+    } else blocks.push(nb("html", { html }));
     await api("PATCH", "/api/pages/" + P[slug], { blocks });
     say("feature on " + slug + " (" + blocks.length + " blocks)");
   }
