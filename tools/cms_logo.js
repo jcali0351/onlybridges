@@ -1,4 +1,5 @@
 /* Only Bridges: set the white wordmark logo and the cable-stayed badge favicon in the Tenshi CMS.
+   Superseded for John's Golden Gate wordmark: use tools/cms_logo2.js (OBL2_DONE / OBL2_LOG).
    Run in a browser tab signed in to https://cms.tenshisystems.com
 
    Staging only (writes the CMS, does not publish):

@@ -18,10 +18,12 @@ a { color: #1F5F84; }
 }
 /* header and mobile menu: #1E2430 so the white wordmark reads (15.55:1). The CSS truss icon hides once the logo image is present. */
 body .style-bold .top, body .top.tc-header { background-color: var(--ob-header); border-bottom: 3px solid var(--ob-rust); box-shadow: 0 8px 24px -16px rgba(0,0,0,.8); }
-.top-in { min-height: 72px; }
+.top-in { min-height: 76px; }
 .top .brand, .top .brand span, .top .brand b { color: #fff !important; font-weight: 800; letter-spacing: .03em; }
-.top .brand img { height: 48px; width: auto; display: block; padding: 15px 0; box-sizing: content-box; }   /* 15px above and below the logo */
-@media (max-width: 420px) { .top .brand img { height: 40px; max-width: calc(100vw - 150px); object-fit: contain; object-position: left center; } }
+/* John's wide Golden Gate wordmark: a little taller than the old badge lockup so the type stays readable. Header stays #1E2430. */
+.top .brand img { height: 58px; width: auto; display: block; padding: 8px 0; box-sizing: content-box; }
+@media (max-width: 1360px) { .top .brand img { height: 52px; } }
+@media (max-width: 600px) { .top .brand img { height: 46px; max-width: calc(100vw - 140px); object-fit: contain; object-position: left center; padding: 6px 0; } }
 .top .brand:has(img)::before { display: none; content: none; }
 .top .brand::before { content: ""; display: inline-block; width: 34px; height: 22px; margin-right: 10px; vertical-align: -4px;
   background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 44'%3E%3Cpath d='M2 30h64M2 30q32-34 64 0M12 30V19M22 30V12.5M34 30V10M46 30V12.5M56 30V19' fill='none' stroke='%23E07B39' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M0 38q8-4 17 0t17 0 17 0 17 0' fill='none' stroke='%237FB3D5' stroke-width='3'/%3E%3C/svg%3E"); }

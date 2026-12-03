@@ -23,7 +23,7 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
    - U.S. site and pages: `window.OB = { siteId: 96, raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", skipData: true, deploy: true }; eval(await (await fetch(OB.raw + "tools/cms-build.js")).text())`
      (drop `skipData` to re-upload the 99 MB of NBI files; `refresh: true` rewrites entries and pages)
    - The world: `window.OW = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OW.raw + "tools/cms-world.js")).text())`
-   - The logo: `window.OBL = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OBL.raw + "tools/cms_logo.js")).text())`
+   - The logo: `window.OBL2 = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OBL2.raw + "tools/cms_logo2.js")).text())`
    - World-first wording (homepage, About, U.S. page titles, menu, footer, profile): `window.OWF = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OWF.raw + "tools/cms-world-first.js")).text())`. Run it after cms-build.js or cms-world.js, which still write the older U.S.-first homepage sections and menu.
    - The history page (history.html): `python tools/build_history.py` (the story is in that file; pictures from Wikidata/Commons, credited), then `window.OHI = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OHI.raw + "tools/cms-history.js")).text())`. The CMS strips `<svg>`, `<header>` and `<nav>` from page HTML, so the drawings live in cms/bridges.js (ART).
    - OpenStreetMap bridges: `pip install shapely`, put Natural Earth's ne_10m_admin_0_countries.geojson in data/osm/.cache/, `python tools/osm_bridges.py` (QLever's OSM planet endpoint, cached; `--offline` rebuilds from the cache) → data/site/osm/ (201,841 named bridges, ODbL: keep the credit), then `window.OSMI = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OSMI.raw + "tools/cms-osm.js")).text())` and rerun cms-world-first.js for the counts. The CMS footer copyright allows 200 characters.
@@ -54,5 +54,11 @@ months older than the newest inspection in the inventory). Bridges outside the N
 inspection is published. It summarises FHWA data and says it is not an engineering assessment.
 
 ## Logo
-White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the dark header (`#1E2430`, white on it is 15.55:1).
-Files in `img/brand/`; the tab icon is `img/brand/favicon.svg` (the badge).
+John's Golden Gate wordmark: a white suspension bridge, "Only" in white and "Bridges" in a blue-to-cyan gradient, for the dark header (`#1E2430`). Files in `img/brand/` (1600, 400 and 320 px wide, trimmed, transparent). The tab icon is still `img/brand/favicon.svg` (the earlier cable-stayed badge); a square crop of this wordmark's bridge is not a complete icon.
+
+To replace the live header logo, sign in at https://cms.tenshisystems.com, open the browser console (not a server terminal), and paste:
+
+    window.OBL2 = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true };
+    eval(await (await fetch(OBL2.raw + "tools/cms_logo2.js")).text());
+
+It is done when `OBL2_DONE` is `true`. Omit `deploy: true` to write the CMS without publishing. The installer finds the site by the `onlybridges` subdomain, will not create a site, and is safe to run twice. It points the header at this wordmark in place of the previous logo and leaves the favicon as it is.
