@@ -620,3 +620,12 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 @media (max-width: 560px) {
   .ob-around-list li { padding: 14px; gap: 12px; } .ob-ar-d { width: 58px; } .ob-around-list .ob-grade { display: none; }
 }
+/* more breathing room in the nearest-bridge cards */
+.ob-around { margin: 64px 0; }
+.ob-around-list { gap: 16px; margin: 22px 0 22px; }
+.ob-around-list li { padding: 28px 24px; }
+.ob-ar-t { row-gap: 10px; }
+.ob-ar-t a { line-height: 1.4; }
+.ob-ar-t small { line-height: 1.6; }
+.ob-ar-d { padding: 12px 6px; }
+@media (max-width: 560px) { .ob-around-list li { padding: 22px 16px; } }
