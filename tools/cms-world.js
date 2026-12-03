@@ -26,6 +26,8 @@
   const nb = (type, data) => ({ id: Math.random().toString(16).slice(2, 10), type, data });
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const sid = O.siteId, TPL = "only-bridges";
+  // a page's feature (tools/cms-essays.js) survives this installer rewriting the page
+  const keepEssay = async (pid, blocks) => { try { const d = JSON.parse(new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + pid, { cache: "no-store" })).text(), "text/html").querySelector("#builder-data").textContent); return blocks.concat((d.blocks || []).filter((b) => b.type === "html" && /ob-essay-page/.test((b.data || {}).html || ""))); } catch (e) { return blocks; } };
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
 
   // 1. template: styles, scripts and the world catalogue
@@ -107,7 +109,7 @@
   async function page(slug, title, blocks, opts) {
     let id = P[slug], isNew = !id;
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    if (isNew || O.refresh || ALWAYS.has(slug)) await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks, in_menu: false }, opts || {}));
+    if (isNew || O.refresh || ALWAYS.has(slug)) await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks: isNew ? blocks : await keepEssay(id, blocks), in_menu: false }, opts || {}));
   }
   const top = WC.top.slice(0, 6).map((c) => c[1] + " (" + fmt(c[2]) + ")").join(", ");
   await page("world", "World bridges", [nb("text", { heading: "Bridges of the world", body: "<p>" + fmt(WC.pages) + " of the best-known bridges outside the United States, each with a photograph from Wikimedia Commons and the opening of its Wikipedia article: Roman aqueducts and medieval stone arches, the great suspension and cable-stayed spans, swing and bascule bridges, covered bridges and viaducts. Filter by country, era, type or heritage status, or search by name. For every one of the " + fmt(WC.world) + " bridges in the world catalogue, use the <a href=\"world-directory.html\">world directory</a> or the <a href=\"world-map.html\">world map</a>.</p>" }),

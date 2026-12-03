@@ -508,3 +508,31 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
   .obe-js .in.obe-fig img { transform: none; }
   .obe-js .obe-stats > div:nth-child(2) { transition-delay: .12s; } .obe-js .obe-stats > div:nth-child(3) { transition-delay: .24s; }
 }
+
+/* ================= THE PAGE FEATURES (tools/build_page_essays.py): hero photo, mosaics, sheets ================= */
+.ob-essay-page { margin-top: 50px; }
+.obe-hero { position: relative; margin: 0 -120px 26px; border-radius: 10px; overflow: hidden; background: var(--ob-girder); }
+.obe-hero img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+.obe-hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 34px 26px; background: linear-gradient(transparent, rgba(10,14,20,.82)); }
+.obe-hero-text .obe-kicker { text-align: left; color: var(--ob-amber); }
+.ob-essay .obe-hero .obe-title { text-align: left; color: #fff !important; margin: 0; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+.obe-hero-credit { position: absolute; top: 10px; right: 12px; margin: 0; padding: 3px 8px; border-radius: 3px; background: rgba(10,14,20,.55); color: #D8E0E8; font-size: .68rem; line-height: 1.4; max-width: 60%; }
+.obe-hero-credit a { color: #fff !important; }
+.ob-essay-page .obe-lead { text-align: left; margin-left: 0; }
+.obe-mosaic { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 14px; margin: 30px -120px; }
+.obe-mosaic .obe-fig { margin: 0; }
+.obe-mosaic .obe-tall { grid-row: 1 / span 2; }
+.obe-tall img { aspect-ratio: auto; height: 100%; min-height: 380px; object-fit: cover; }
+.obe-mosaic .obe-tall a { display: block; height: calc(100% - 64px); }
+.obe-mosaic .obe-half img { aspect-ratio: 16 / 9; }
+.obe-sheet img { background: #F6F4EE; object-fit: contain !important; aspect-ratio: 4 / 3; padding: 8px; border: 1px solid var(--ob-line); }
+@media (prefers-reduced-motion: no-preference) {
+  .obe-js .obe-hero img { transform: scale(1.06); transition: transform 2.4s ease; }
+  .obe-js .obe-hero.in img { transform: none; }
+}
+@media (max-width: 1060px) { .obe-hero, .obe-mosaic { margin-left: -40px; margin-right: -40px; } }
+@media (max-width: 820px) { .obe-hero, .obe-mosaic { margin-left: 0; margin-right: 0; } .obe-hero img { aspect-ratio: 16 / 10; } }
+@media (max-width: 600px) {
+  .obe-mosaic { grid-template-columns: 1fr; } .obe-mosaic .obe-tall { grid-row: auto; } .obe-tall img { min-height: 0; aspect-ratio: 4 / 3; height: auto; } .obe-mosaic .obe-tall a { height: auto; }
+  .obe-hero-text { padding: 50px 16px 14px; } .obe-hero-credit { position: static; max-width: none; border-radius: 0; }
+}

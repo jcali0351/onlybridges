@@ -26,6 +26,8 @@
   const nb = (type, data) => ({ id: Math.random().toString(16).slice(2, 10), type, data });
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const sid = O.siteId, TPL = "only-bridges";
+  // a page's feature (tools/cms-essays.js) survives this installer rewriting the page
+  const keepEssay = async (pid, blocks) => { try { const d = JSON.parse(new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + pid, { cache: "no-store" })).text(), "text/html").querySelector("#builder-data").textContent); return blocks.concat((d.blocks || []).filter((b) => b.type === "html" && /ob-essay-page/.test((b.data || {}).html || ""))); } catch (e) { return blocks; } };
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
 
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
@@ -51,7 +53,7 @@
   (await (await fetch("/sites/" + sid + "/pages", { cache: "no-store" })).text()).replace(/data-id="(\d+)"[\s\S]*?<small>\/([a-z0-9-]*?)(?:\.html)? ·/g, (_, id, s) => { P[s || "index"] = +id; return ""; });
   const page = async (slug, title, blocks, opts) => {
     let id = P[slug]; if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
-    await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks, in_menu: false }, opts || {}));
+    await api("PATCH", "/api/pages/" + id, Object.assign({ title, blocks: await keepEssay(id, blocks), in_menu: false }, opts || {}));
   };
   await page("osm-bridge", "Bridge record", [nb("html", { html: '<div class="ob-orecord"><p>Open a bridge from the <a href="world-map.html">world map</a> or the <a href="world-directory.html">search</a> to see its record.</p></div>' })],
     { seo_title: "Bridge record | Only Bridges", seo_description: "A bridge mapped by OpenStreetMap: where it is, what it carries, its type and the bridges near it." });

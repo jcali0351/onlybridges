@@ -24,6 +24,8 @@
   const nb = (type, data) => ({ id: Math.random().toString(16).slice(2, 10), type, data });
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const sid = O.siteId, TPL = "only-bridges";
+  // a page's feature (tools/cms-essays.js) survives this installer rewriting the page
+  const keepEssay = async (pid, blocks) => { try { const d = JSON.parse(new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + pid, { cache: "no-store" })).text(), "text/html").querySelector("#builder-data").textContent); return blocks.concat((d.blocks || []).filter((b) => b.type === "html" && /ob-essay-page/.test((b.data || {}).html || ""))); } catch (e) { return blocks; } };
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
 
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
@@ -42,9 +44,9 @@
   let id = P.webcams;
   if (!id) id = (await api("POST", "/api/sites/" + sid + "/pages", { title: "Webcams", slug: "webcams" })).id;
   const nb_br = Object.keys(CAMS.by).length;
-  await api("PATCH", "/api/pages/" + id, { title: "Webcams", in_menu: false, blocks: [nb("html", { html:
+  await api("PATCH", "/api/pages/" + id, { title: "Webcams", in_menu: false, blocks: await keepEssay(id, [nb("html", { html:
     "<h1>Bridge webcams</h1><p>" + fmt(CAMS.cams.length) + " live cameras watching " + fmt(nb_br) + " bridges: the Brooklyn, Queensboro and Williamsburg bridges in New York, the Bay Bridge and the San Mateo Bridge in California, and bridges from Norway to Croatia with webcams of their own. The pictures come straight from the cameras' servers and refresh every minute. Every bridge page also shows its weather, wind and river right now.</p>" +
-    '<div class="ob-camdir"></div>' })],
+    '<div class="ob-camdir"></div>' })]),
     seo_title: "Live bridge webcams | Only Bridges", seo_description: fmt(CAMS.cams.length) + " live webcams on " + fmt(nb_br) + " bridges, from the Brooklyn Bridge to the San Mateo Bridge, refreshed every minute." });
   say("webcams page " + id);
 

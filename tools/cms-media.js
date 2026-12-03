@@ -25,6 +25,8 @@
   const nb = (type, data) => ({ id: Math.random().toString(16).slice(2, 10), type, data });
   const fmt = (n) => Number(n).toLocaleString("en-US");
   const sid = O.siteId, TPL = "only-bridges";
+  // a page's feature (tools/cms-essays.js) survives this installer rewriting the page
+  const keepEssay = async (pid, blocks) => { try { const d = JSON.parse(new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + pid, { cache: "no-store" })).text(), "text/html").querySelector("#builder-data").textContent); return blocks.concat((d.blocks || []).filter((b) => b.type === "html" && /ob-essay-page/.test((b.data || {}).html || ""))); } catch (e) { return blocks; } };
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
 
   // 1. template: styles, scripts and data
@@ -52,9 +54,9 @@
   (await (await fetch("/sites/" + sid + "/pages", { cache: "no-store" })).text()).replace(/data-id="(\d+)"[\s\S]*?<small>\/([a-z0-9-]*?)(?:\.html)? ·/g, (_, id, s) => { P[s || "index"] = +id; return ""; });
   let id = P.blueprints;
   if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title: "Blueprints", slug: "blueprints" })).id; P.blueprints = id; }
-  await api("PATCH", "/api/pages/" + id, { title: "Blueprints", in_menu: false, blocks: [nb("html", { html:
+  await api("PATCH", "/api/pages/" + id, { title: "Blueprints", in_menu: false, blocks: await keepEssay(id, [nb("html", { html:
     "<h1>Bridge blueprints</h1><p>The measured drawings of " + fmt(nDraw) + " American bridges, " + fmt(nSheets) + " sheets in all: elevations, plans, sections and details drawn by the Historic American Engineering Record and the Historic American Buildings Survey, kept at the Library of Congress and free of copyright. Tap a bridge to page through its sheets; where the bridge still stands, its record carries its latest inspection rating. Search by bridge, river, county or survey number.</p>" +
-    '<div class="ob-bpdir"></div>' })],
+    '<div class="ob-bpdir"></div>' })]),
     seo_title: "Bridge blueprints: " + fmt(nSheets) + " HAER measured drawings | Only Bridges",
     seo_description: "Measured drawings of " + fmt(nDraw) + " American bridges from the Historic American Engineering Record at the Library of Congress, searchable by state, bridge and river." });
   say("blueprints page " + id);

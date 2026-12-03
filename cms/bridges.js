@@ -1002,9 +1002,11 @@
 /* The homepage feature (.ob-essay, tools/build_essay.py): photographs, quotes and numbers rise in as they scroll into view. */
 (function () {
   "use strict";
-  var box = document.querySelector(".ob-essay");
-  if (!box || !("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-  box.classList.add("obe-js");
+  var boxes = document.querySelectorAll(".ob-essay");   // the homepage feature and the page features (tools/build_page_essays.py)
+  if (!boxes.length || !("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
-  [].forEach.call(box.querySelectorAll(".obe-fig, .obe-quote, .obe-stats > div, h3"), function (el) { io.observe(el); });
+  [].forEach.call(boxes, function (box) {
+    box.classList.add("obe-js");
+    [].forEach.call(box.querySelectorAll(".obe-fig, .obe-quote, .obe-stats > div, h3, .obe-hero"), function (el) { io.observe(el); });
+  });
 })();
