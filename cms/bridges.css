@@ -654,3 +654,4 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
   .menu a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--ob-ember); padding-left: 14px; border-bottom-color: rgba(255,255,255,.1); }
   body .top .menu a.tc-cta, body .top .menu a.btn { margin: 12px 0 0; justify-content: center; text-align: center; }
 }
+.ob-essay .obe-lead { max-width: none; margin-left: 0; margin-right: 0; }   /* the opening paragraph on the text column's edges too */
