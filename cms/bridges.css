@@ -20,7 +20,7 @@ a { color: #1F5F84; }
 body .style-bold .top, body .top.tc-header { background-color: var(--ob-header); border-bottom: 3px solid var(--ob-rust); box-shadow: 0 8px 24px -16px rgba(0,0,0,.8); }
 .top-in { min-height: 72px; }
 .top .brand, .top .brand span, .top .brand b { color: #fff !important; font-weight: 800; letter-spacing: .03em; }
-.top .brand img { height: 48px; width: auto; display: block; }
+.top .brand img { height: 48px; width: auto; display: block; padding: 15px 0; box-sizing: content-box; }   /* 15px above and below the logo */
 @media (max-width: 420px) { .top .brand img { height: 40px; max-width: calc(100vw - 150px); object-fit: contain; object-position: left center; } }
 .top .brand:has(img)::before { display: none; content: none; }
 .top .brand::before { content: ""; display: inline-block; width: 34px; height: 22px; margin-right: 10px; vertical-align: -4px;
