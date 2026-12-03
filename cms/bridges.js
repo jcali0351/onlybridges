@@ -234,8 +234,110 @@
       });
     }).catch(function () { host.innerHTML = '<p class="ob-small">The bridges around it could not be loaded.</p>'; });
   }
+  // ------------------------------------------------------------------ live at the bridge: weather and wind, the river, webcams
+  // Read by the visitor's browser from free, keyless services: Open-Meteo (weather; river flow modelled by GloFAS),
+  // USGS Water Services (U.S. river gauges) and the cameras' own servers (live/webcams.json, tools/webcams.py).
+  // o: { lat, lon, us: true for U.S. bridges, keys: ["ST-id", "Q…", "osm:w123"] }
+  var WX = { 0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Freezing fog", 51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle",
+    56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain", 71: "Light snow", 73: "Snow",
+    75: "Heavy snow", 77: "Snow grains", 80: "Rain showers", 81: "Rain showers", 82: "Violent rain showers", 85: "Snow showers", 86: "Heavy snow showers",
+    95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with hail" };
+  function live(host, o) {
+    if (!host || o.lat == null) return;
+    host.innerHTML = '<h2 id="live">Live at the bridge</h2><div class="ob-live-row"><div class="ob-live-card ob-live-wx"><p class="ob-small">Checking the weather…</p></div>' +
+      '<div class="ob-live-card ob-live-river"><p class="ob-small">Looking for the river…</p></div></div><div class="ob-cams"></div>';
+    var wx = $(".ob-live-wx", host), rv = $(".ob-live-river", host);
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + o.lat + "&longitude=" + o.lon + "&current=temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,is_day&wind_speed_unit=kmh&timezone=auto")
+      .then(function (r) { return r.json(); }).then(function (j) {
+        var c = j.current, f = function (t) { return Math.round(t * 9 / 5 + 32); }, mph = function (k) { return Math.round(k * 0.621371); };
+        var dir = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(((c.wind_direction_10m % 360) / 45)) % 8], gust = c.wind_gusts_10m;
+        wx.innerHTML = '<span class="ob-live-k">Weather now</span><b class="ob-live-big">' + Math.round(c.temperature_2m) + " °C <small>" + f(c.temperature_2m) + " °F</small></b>" +
+          "<span>" + esc(WX[c.weather_code] || "") + (c.is_day ? "" : " · night") + "</span>" +
+          '<span class="ob-live-wind' + (gust >= 75 ? " ob-live-warn" : "") + '"><b>Wind</b> ' + Math.round(c.wind_speed_10m) + " km/h (" + mph(c.wind_speed_10m) + " mph) from the " + dir +
+          ", gusts " + Math.round(gust) + " km/h (" + mph(gust) + " mph)" + (gust >= 75 ? ". Strong enough that some bridges close to high-sided vehicles." : "") + "</span>" +
+          '<small class="ob-live-src">Open-Meteo, ' + esc((c.time || "").replace("T", " ")) + " local time</small>";
+      }).catch(function () { wx.innerHTML = '<p class="ob-small">The weather could not be loaded.</p>'; });
+    function modelled() {
+      return fetch("https://flood-api.open-meteo.com/v1/flood?latitude=" + o.lat + "&longitude=" + o.lon + "&daily=river_discharge&past_days=7&forecast_days=1").then(function (r) { return r.json(); }).then(function (j) {
+        var v = (j.daily && j.daily.river_discharge || []).filter(function (x) { return x != null; });
+        if (!v.length || v[v.length - 1] < 1) { rv.innerHTML = '<span class="ob-live-k">River</span><p class="ob-small">No river large enough to model runs under this spot.</p>'; return; }
+        var now = v[v.length - 1], avg = v.slice(0, -1).reduce(function (s, x) { return s + x; }, 0) / Math.max(1, v.length - 1), ratio = avg ? now / avg : 1;
+        rv.innerHTML = '<span class="ob-live-k">River flow (modelled)</span><b class="ob-live-big">' + fmt(Math.round(now)) + " m³/s</b><span>" +
+          (ratio > 1.5 ? "Running high: " + Math.round(ratio * 100) + "% of the past week's average" : ratio < 0.67 ? "Running low: " + Math.round(ratio * 100) + "% of the past week's average" : "Close to the past week's average (" + fmt(Math.round(avg)) + " m³/s)") +
+          '</span><small class="ob-live-src">Open-Meteo flood model (GloFAS), daily, for the river nearest this point</small>';
+      });
+    }
+    if (o.us) {
+      var d = 0.08, bb = [(o.lon - d).toFixed(4), (o.lat - d).toFixed(4), (o.lon + d).toFixed(4), (o.lat + d).toFixed(4)].join(",");
+      fetch("https://waterservices.usgs.gov/nwis/iv/?format=json&siteStatus=active&parameterCd=00060,00065&bBox=" + bb).then(function (r) { return r.json(); }).then(function (j) {
+        var sites = {};
+        (j.value && j.value.timeSeries || []).forEach(function (t) {
+          var s = t.sourceInfo, id = s.siteCode[0].value, gl = s.geoLocation.geogLocation, v = (t.values[0].value || []).slice(-1)[0];
+          if (!v || +v.value < -9000) return;
+          var x = sites[id] = sites[id] || { name: s.siteName, lat: gl.latitude, lon: gl.longitude, id: id };
+          if (t.variable.variableCode[0].value === "00060") x.q = +v.value; else x.h = +v.value;
+          x.t = v.dateTime;
+        });
+        var best = Object.keys(sites).map(function (k) { var s = sites[k]; s.d = km(o.lat, o.lon, s.lat, s.lon); return s; }).sort(function (a, b) { return a.d - b.d; })[0];
+        if (!best) return modelled();
+        rv.innerHTML = '<span class="ob-live-k">River gauge</span><b class="ob-live-big">' + (best.h != null ? best.h.toFixed(2) + " ft" : fmt(Math.round(best.q)) + " ft³/s") + "</b>" +
+          "<span>" + (best.h != null && best.q != null ? "Flow " + fmt(Math.round(best.q)) + " ft³/s (" + fmt(Math.round(best.q * 0.0283168)) + " m³/s) · " : "") +
+          '<a href="https://waterdata.usgs.gov/monitoring-location/' + esc(best.id) + '/">' + esc(best.name.toLowerCase().replace(/\b\w/g, function (m) { return m.toUpperCase(); })) + "</a>, " + (best.d < 1 ? Math.round(best.d * 1000) + " m" : best.d.toFixed(1) + " km") + " away</span>" +
+          '<small class="ob-live-src">USGS, ' + esc((best.t || "").replace("T", " ").slice(0, 16)) + "</small>";
+      }).catch(modelled);
+    } else modelled().catch(function () { rv.innerHTML = '<p class="ob-small">The river could not be loaded.</p>'; });
+    // webcams
+    getJSON("live/webcams.json").then(function (WC) {
+      var idx = [];
+      (o.keys || []).forEach(function (k) { (k && WC.by[k] || []).forEach(function (i) { if (idx.indexOf(i) < 0) idx.push(i); }); });
+      var box = $(".ob-cams", host);
+      if (!idx.length) { box.innerHTML = '<p class="ob-small">No public webcam watches this bridge. <a href="webcams.html">See the bridges that have one</a>.</p>'; return; }
+      box.innerHTML = '<h3>Webcams</h3><div class="ob-cam-grid">' + idx.slice(0, 12).map(camHtml).join("") + "</div>" +
+        '<p class="ob-small">Live pictures from the cameras\' own servers, refreshed every minute. ' + (idx.length > 12 ? fmt(idx.length) + " cameras in all; the first 12 are shown. " : "") + '<a href="webcams.html">All bridge webcams</a>.</p>';
+      tick(box);
+      function camHtml(i) { return cam(WC.cams[i]); }
+    }).catch(function () { $(".ob-cams", host).innerHTML = ""; });
+  }
+  // one camera: a refreshing picture, or a link for webcams that live on their own pages
+  function cam(c) {
+    if (c[5]) return '<figure class="ob-cam"><a href="' + esc(c[5]) + '"><img data-src="' + esc(c[5]) + '" src="' + esc(c[5]) + '" alt="' + esc(c[2] || "Webcam") + '" loading="lazy"></a><figcaption>' + esc(c[2]) + " <span>" + esc(c[1]) + "</span></figcaption></figure>";
+    return '<a class="ob-cam ob-cam-link" href="' + esc(c[6]) + '"><b>Watch the webcam →</b><span>' + esc(c[1] === "Wikidata" ? "The bridge's own webcam page" : "Webcam listed on OpenStreetMap") + "</span></a>";
+  }
+  function tick(box) {
+    setInterval(function () {
+      if (document.hidden) return;
+      [].forEach.call(box.querySelectorAll("img[data-src]"), function (im) { var u = im.getAttribute("data-src"); im.src = u + (u.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(); });
+    }, 60000);
+  }
+  // the Webcams page (.ob-camdir): every camera tied to a bridge, 24 at a time
+  function initCamDir(box) {
+    box.innerHTML = '<p class="ob-small">Loading the webcams…</p>';
+    getJSON("live/webcams.json").then(function (WC) {
+      var all = WC.cams.map(function (c, i) { return { c: c, i: i, b: WC.bridges[i] || ["", ""] }; }).filter(function (x) { return x.c[5] || x.c[6]; });
+      var f = el("form", { class: "ob-filters", role: "search" }, '<label class="ob-q"><span>Search</span><input type="search" name="q" placeholder="Bridge, road or place"></label>' +
+        '<label><span>Source</span><select name="s"><option value="">All cameras</option>' + ["Caltrans", "NYC DOT", "Wikidata", "OpenStreetMap"].map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></label>");
+      box.innerHTML = ""; box.appendChild(f);
+      var out = el("div", {}); box.appendChild(out);
+      var page = 0, PER = 24;
+      function draw() {
+        var q = f.elements.q.value.toLowerCase().trim(), s = f.elements.s.value;
+        var list = all.filter(function (x) { return (!s || x.c[1] === s) && (!q || (x.c[2] + " " + x.b[0]).toLowerCase().indexOf(q) >= 0); });
+        var last = Math.max(0, Math.ceil(list.length / PER) - 1); page = Math.min(page, last);
+        out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> webcams on bridges" + (s ? " from " + esc(s) : "") + ".</p>" +
+          '<div class="ob-cam-grid">' + list.slice(page * PER, page * PER + PER).map(function (x) {
+            return '<div class="ob-cam-item">' + cam(x.c) + (x.b[0] ? '<a class="ob-cam-bridge" href="' + esc(x.b[1]) + '">' + esc(x.b[0]) + " →</a>" : "") + "</div>";
+          }).join("") + "</div>" +
+          (last ? '<nav class="ob-pager"><button type="button" data-p="' + (page - 1) + '"' + (page ? "" : " disabled") + '>← Previous</button><span>Page ' + (page + 1) + " of " + (last + 1) + '</span><button type="button" data-p="' + (page + 1) + '"' + (page < last ? "" : " disabled") + ">Next →</button></nav>" : "") +
+          '<p class="ob-small">Pictures straight from Caltrans and New York City DOT traffic cameras, refreshed every minute; other bridges link to their own webcam pages (from Wikidata and OpenStreetMap).</p>';
+      }
+      var t; f.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { page = 0; draw(); }, 200); });
+      f.addEventListener("submit", function (e) { e.preventDefault(); });
+      out.addEventListener("click", function (e) { var b = e.target.closest("button[data-p]"); if (b) { page = +b.getAttribute("data-p"); draw(); box.scrollIntoView({ behavior: "smooth" }); } });
+      draw(); tick(out);
+    }).catch(function () { box.innerHTML = "<p>The webcams could not be loaded.</p>"; });
+  }
   window.OBSTATES = STATES;
-  window.OBX = { around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
+  window.OBX = { live: live, around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
 
   // ------------------------------------------------------------------ the filter bar (shared by the map and the directory)
   function filterBar(host, opts) {
@@ -504,7 +606,7 @@
         (h >= 1 && h <= 3 ? '<p class="ob-histnote ob-tag-' + h + '">' + esc(HIST[h]) + ' (NBI item 37). <a href="https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?q=' + encodeURIComponent((r[C.crosses] || r[C.carries]) + " bridge " + STATES[st]) + '">Search HAER surveys at the Library of Congress</a>.</p>' : "") +
         '<div class="ob-rec-grid"><div><h2>The structure</h2>' + dl(facts) + "</div><div>" + (r[C.lat] ? '<div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div>' : "") +
         "<h2 id=\"condition\">Condition</h2>" + dl(cond) + '<p class="ob-small">Ratings run from 9 (excellent) to 0 (failed), from the state\'s latest inspection reported to the Federal Highway Administration.</p></div></div>' +
-        '<div class="ob-around"></div><div class="ob-media"></div>' +
+        '<div class="ob-live"></div><div class="ob-around"></div><div class="ob-media"></div>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
       // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
       // the condition review, prominently under the introduction, then blueprints and drawings
@@ -513,6 +615,7 @@
         if (window.OBCondition) window.OBCondition($(".ob-lead", box), cc, { asof: asof, nbi: true });
         if (window.OBDrawings) window.OBDrawings($(".ob-histnote", box) || $(".ob-featured", box) || $(".ob-cr", box) || $(".ob-lead", box), { nbi: id, name: name, owner: OWNER[r[C.owner]] || "" });
       });
+      if (r[C.lat]) links().then(function (LK) { var ni = LK.ni[id]; live($(".ob-live", box), { lat: r[C.lat], lon: r[C.lon], us: true, keys: [id, ni && ni[0]] }); });
       if (r[C.lat]) around($(".ob-around", box), { lat: r[C.lat], lon: r[C.lon], type: tg(r[C.type]), st: st, iso: "US", nbi: id, name: name });
       links().then(function (LK) { var ni = LK.ni[id]; media($(".ob-media", box), { nbi: id, q: ni && ni[0], file: (ni && ni[1]) || (f && f[11]), lat: r[C.lat], lon: r[C.lon], radius: 150, words: (r[C.carries] + " " + r[C.crosses]).split(/\s+/) }); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); } });
       if (r[C.lat]) {
@@ -589,6 +692,7 @@
 
   document.querySelectorAll(".ob-map").forEach(initMap);
   document.querySelectorAll(".ob-bpdir").forEach(initBpDir);
+  document.querySelectorAll(".ob-camdir").forEach(initCamDir);
   document.querySelectorAll(".tw-entry").forEach(initEntry);
   document.querySelectorAll(".ob-dir").forEach(initDir);
   document.querySelectorAll(".ob-record").forEach(initRecord);
@@ -799,6 +903,8 @@
     var wq = document.querySelector('main a[href*="wikidata.org/wiki/Q"]'), q = wq ? (wq.getAttribute("href").match(/Q\d+/) || [""])[0] : "";
     var nbi = (f["nbi structure"] || "").replace(/\s+/g, ""), box = document.createElement("div"); box.className = "ob-around ob-entry-around";
     g.parentNode.insertBefore(box, g.nextSibling);
+    var lv = document.createElement("div"); lv.className = "ob-live ob-entry-live"; g.parentNode.insertBefore(lv, box);
+    window.OBX.live(lv, { lat: lat, lon: lon, us: !!f.state, keys: [nbi, q] });
     var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "";
     var stCode = Object.keys(OBSTATES).filter(function (k) { return OBSTATES[k] === f.state; })[0] || "";
     if (stCode) return window.OBX.around(box, { lat: lat, lon: lon, type: f.type, st: stCode, iso: "US", nbi: nbi, q: q, name: name });

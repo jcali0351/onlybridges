@@ -302,6 +302,8 @@
         '<h2>Sources</h2><ul><li><a href="' + osmLink(id) + '">This bridge on OpenStreetMap</a> (' + OSMCREDIT + ")</li>" + (r[OS.wd] ? '<li><a href="https://www.wikidata.org/wiki/' + esc(r[OS.wd]) + '">Wikidata ' + esc(r[OS.wd]) + "</a> (CC0)</li>" : "") +
         '<li><a href="https://www.openstreetmap.org/edit?' + ({ w: "way", r: "relation", n: "node" }[id[0]]) + "=" + id.slice(1) + '">Improve this bridge on OpenStreetMap</a>: add its date, structure or material and it will appear here.</li></ul></div>' +
         '<div><div class="ob-minimap" role="region" aria-label="Map of the bridge"></div></div></div>';
+      var lbox = el("div", { class: "ob-live" }); box.appendChild(lbox);
+      if (X.live) X.live(lbox, { lat: r[OS.lat], lon: r[OS.lon], us: c === "US", keys: ["osm:" + id, r[OS.wd]] });
       var abox = el("div", { class: "ob-around" }); box.appendChild(abox);
       if (X.around) X.around(abox, { lat: r[OS.lat], lon: r[OS.lon], type: TYPES[r[OS.type]], st: "", iso: c, osm: id, q: r[OS.wd], name: r[OS.name] });
       var mbox = el("div", { class: "ob-media" }); box.appendChild(mbox);
@@ -372,6 +374,8 @@
           $(".ob-wiki", box).innerHTML = "<h2>About the bridge</h2><p>" + esc(j.extract) + '</p><p class="ob-small">From the Wikipedia article <a href="' + esc((j.content_urls && j.content_urls.desktop.page) || "") + '">' + esc(j.title) +
             '</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>';
         }).catch(function () {});
+      var lbox = el("div", { class: "ob-live" }); box.appendChild(lbox);
+      if (X.live) X.live(lbox, { lat: r[W.lat], lon: r[W.lon], us: c === "US", keys: [q, LK.wd[q] && LK.wd[q][0]] });
       var abox = el("div", { class: "ob-around" }); box.appendChild(abox);
       if (X.around) X.around(abox, { lat: r[W.lat], lon: r[W.lon], type: TYPES[r[W.type]], st: c === "US" && LK.wd[q] ? LK.wd[q][0].split("-")[0] : "", iso: c, q: q, nbi: LK.wd[q] && LK.wd[q][0], name: r[W.name] });
       var mbox = el("div", { class: "ob-media" }); box.appendChild(mbox);
