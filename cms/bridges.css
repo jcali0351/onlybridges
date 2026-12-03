@@ -462,11 +462,10 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 .tw-cols-cards .tw-col:has(.ob-home-pic) { overflow: hidden; }
 
 /* ================= THE HOMEPAGE FEATURE ("The bridges we cross"; markup from tools/build_essay.py) ================= */
-.ob-essay { max-width: 760px; margin: 10px auto 30px; font-size: 1.08rem; line-height: 1.75; color: #22272D; overflow-x: clip; }
+.ob-essay { max-width: 760px; margin: 10px auto 30px; font-size: 1.08rem; line-height: 1.75; color: #22272D; }
 .obe-kicker { text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: .78rem; color: var(--ob-rust); margin: 0 0 4px; text-align: center; }
 .ob-essay .obe-title { text-align: center; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1; margin: 0 0 18px; color: var(--ob-girder); }
 .obe-lead { font-size: 1.28rem; line-height: 1.6; color: #333; text-align: center; margin: 0 auto 30px; max-width: 680px; }
-.ob-essay > p:first-of-type:not(.obe-kicker):not(.obe-lead) { }
 .ob-essay .obe-lead + p::first-letter { float: left; font-size: 4.2rem; line-height: .82; font-weight: 800; color: var(--ob-rust); margin: 8px 10px 0 0; font-family: inherit; }
 .ob-essay h3 { font-size: 1.5rem; margin: 40px 0 10px; color: var(--ob-girder); }
 .ob-essay h3::after { content: ""; display: block; width: 46px; height: 3px; background: var(--ob-rust); margin-top: 8px; }
