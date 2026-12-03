@@ -1004,7 +1004,8 @@
     var lv = document.createElement("div"); lv.className = "ob-live ob-entry-live"; g.parentNode.insertBefore(lv, box);
     window.OBX.live(lv, { lat: lat, lon: lon, us: !!f.state, keys: [nbi, q] });
     var wl = document.createElement("div"); wl.className = "ob-wall ob-entry-wall"; g.parentNode.insertBefore(wl, box);
-    window.OBX.wall(wl, { key: q || (nbi ? "nbi:" + nbi : ""), label: name, url: location.pathname.split("/").pop() });
+    var ttl = document.querySelector("main h1");   // the page's own title: "name" is only set further down
+    window.OBX.wall(wl, { key: q || (nbi ? "nbi:" + nbi : ""), label: ttl ? ttl.textContent.trim() : "", url: location.pathname.split("/").pop() });
     var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "";
     var stCode = Object.keys(OBSTATES).filter(function (k) { return OBSTATES[k] === f.state; })[0] || "";
     if (stCode) return window.OBX.around(box, { lat: lat, lon: lon, type: f.type, st: stCode, iso: "US", nbi: nbi, q: q, name: name });
