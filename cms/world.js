@@ -304,6 +304,8 @@
         '<div><div class="ob-minimap" role="region" aria-label="Map of the bridge"></div></div></div>';
       var lbox = el("div", { class: "ob-live" }); box.appendChild(lbox);
       if (X.live) X.live(lbox, { lat: r[OS.lat], lon: r[OS.lon], us: c === "US", keys: ["osm:" + id, r[OS.wd]] });
+      var wbox = el("div", { class: "ob-wall" }); box.appendChild(wbox);
+      if (X.wall) X.wall(wbox, { key: r[OS.wd] || "osm:" + id, label: r[OS.name], url: osmUrl(c, id) });
       var abox = el("div", { class: "ob-around" }); box.appendChild(abox);
       if (X.around) X.around(abox, { lat: r[OS.lat], lon: r[OS.lon], type: TYPES[r[OS.type]], st: "", iso: c, osm: id, q: r[OS.wd], name: r[OS.name] });
       var mbox = el("div", { class: "ob-media" }); box.appendChild(mbox);
@@ -376,6 +378,8 @@
         }).catch(function () {});
       var lbox = el("div", { class: "ob-live" }); box.appendChild(lbox);
       if (X.live) X.live(lbox, { lat: r[W.lat], lon: r[W.lon], us: c === "US", keys: [q, LK.wd[q] && LK.wd[q][0]] });
+      var wbox = el("div", { class: "ob-wall" }); box.appendChild(wbox);
+      if (X.wall) X.wall(wbox, { key: q, label: r[W.name], url: PG[q] || recUrl(c, q) });
       var abox = el("div", { class: "ob-around" }); box.appendChild(abox);
       if (X.around) X.around(abox, { lat: r[W.lat], lon: r[W.lon], type: TYPES[r[W.type]], st: c === "US" && LK.wd[q] ? LK.wd[q][0].split("-")[0] : "", iso: c, q: q, nbi: LK.wd[q] && LK.wd[q][0], name: r[W.name] });
       var mbox = el("div", { class: "ob-media" }); box.appendChild(mbox);

@@ -358,8 +358,80 @@
       });
     }).catch(function () {});
   }
+  // ------------------------------------------------------------------ leave your mark: graffiti and star ratings (tools/wall-worker)
+  // o: { key: "Q…" | "nbi:ST-id" | "osm:w123", label, url }. Graffiti is public at once and may say anything; no links; a tag
+  // reported by three visitors is hidden. One rating per visitor per bridge; rating again replaces it.
+  var WALL = "https://onlybridges-wall.jcali0351.workers.dev";
+  var SPRAY = ["red", "blue", "yellow", "green", "pink", "white", "orange", "purple"];
+  function ago(t) { var s = (Date.now() - t) / 1000; return s < 90 ? "just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 129600 ? Math.round(s / 3600) + " h ago" : s < 5184000 ? Math.round(s / 86400) + " days ago" : new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric" }); }
+  function tagHtml(g, fresh) {
+    var tilt = ((g.id * 37) % 11) - 5;   // the same slant for the same tag every time
+    return '<li class="ob-tag-spray ob-spray-' + esc(g.color) + (fresh ? " ob-spray-new" : "") + '" style="--tilt:' + tilt + 'deg" data-id="' + g.id + '"><p>' + esc(g.msg) + "</p>" +
+      '<span class="ob-spray-by">' + (g.name ? "— " + esc(g.name) + " · " : "") + esc(ago(g.t)) + (g.label ? ' · <a href="' + esc(g.url || "#") + '">' + esc(g.label) + "</a>" : "") + "</span>" +
+      (g.id && !g.label ? '<button type="button" class="ob-spray-report" data-report="' + g.id + '" title="Report this tag" aria-label="Report this tag">⚑</button>' : "") + "</li>";
+  }
+  function starsHtml(avg) { var s = ""; for (var i = 1; i <= 5; i++) s += '<i class="' + (avg >= i - 0.25 ? "on" : avg >= i - 0.75 ? "half" : "") + '">★</i>'; return s; }
+  function wall(host, o) {
+    if (!host || !o.key) return;
+    host.innerHTML = '<h2 id="graffiti">Leave your mark</h2><div class="ob-wall-cols"><div class="ob-rate"><p class="ob-small">Loading…</p></div>' +
+      '<form class="ob-spray-form" autocomplete="off"><label class="ob-sr" for="ob-spray-msg">Your message</label>' +
+      '<textarea id="ob-spray-msg" name="msg" maxlength="140" rows="3" placeholder="Write on the bridge… (140 characters)" required></textarea>' +
+      '<div class="ob-spray-row"><input name="name" maxlength="24" placeholder="Your name or tag (optional)" aria-label="Your name or tag, optional">' +
+      '<span class="ob-spray-left" aria-live="polite">140</span></div><div class="ob-spray-row"><span class="ob-spray-colors" role="radiogroup" aria-label="Paint color">' +
+      SPRAY.map(function (c, i) { return '<label class="ob-swatch ob-spray-' + c + '"><input type="radio" name="color" value="' + c + '"' + (i ? "" : " checked") + '><span class="ob-sr">' + c + "</span></label>"; }).join("") +
+      '</span><input class="ob-hp" name="hp" tabindex="-1" aria-hidden="true"><button type="submit">Spray it</button></div><p class="ob-spray-msg" role="status"></p></form></div>' +
+      '<ul class="ob-spray-wall" aria-label="Graffiti on this bridge"></ul>' +
+      '<p class="ob-small ob-wall-note">Graffiti goes up for everyone straight away and can say anything; links are not allowed. Tags that three visitors report are taken down. <a href="graffiti.html">The latest graffiti on every bridge</a>.</p>';
+    var rate = $(".ob-rate", host), form = $(".ob-spray-form", host), list = $(".ob-spray-wall", host), say = $(".ob-spray-msg", host);
+    function drawRating(R) {
+      var max = Math.max.apply(null, R.dist.concat([1]));
+      rate.innerHTML = '<span class="ob-live-k">Visitors\' rating</span><div class="ob-rate-big"><b>' + (R.count ? R.avg.toFixed(1) : "–") + '</b><span class="ob-stars" aria-hidden="true">' + starsHtml(R.avg) + "</span></div>" +
+        '<p class="ob-small">' + (R.count ? fmt(R.count) + " rating" + (R.count > 1 ? "s" : "") : "No ratings yet: be the first.") + "</p>" +
+        (R.count ? '<ol class="ob-rate-dist" reversed>' + [5, 4, 3, 2, 1].map(function (s) { return "<li><span>" + s + '★</span><i style="width:' + Math.round(R.dist[s - 1] / max * 100) + '%"></i><em>' + R.dist[s - 1] + "</em></li>"; }).join("") + "</ol>" : "") +
+        '<div class="ob-rate-mine"><span>' + (R.mine ? "Your rating" : "Rate this bridge") + '</span><span class="ob-rate-pick" role="radiogroup" aria-label="Your rating">' +
+        [1, 2, 3, 4, 5].map(function (s) { return '<button type="button" role="radio" aria-checked="' + (R.mine === s) + '" data-stars="' + s + '" class="' + (R.mine >= s ? "on" : "") + '" aria-label="' + s + ' star' + (s > 1 ? "s" : "") + '">★</button>'; }).join("") + "</span></div>";
+    }
+    function post(path, body) { return fetch(WALL + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+    fetch(WALL + "/wall?b=" + encodeURIComponent(o.key)).then(function (r) { return r.json(); }).then(function (W) {
+      if (W.error) throw new Error(W.error);
+      drawRating(W.rating);
+      list.innerHTML = W.graffiti.length ? W.graffiti.map(function (g) { return tagHtml(g); }).join("") : '<li class="ob-spray-empty">No graffiti yet. The wall is all yours.</li>';
+    }).catch(function () { rate.innerHTML = '<p class="ob-small">The wall could not be loaded right now.</p>'; });
+    rate.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-stars]"); if (!b) return;
+      post("/rate", { b: o.key, label: o.label, url: o.url, stars: +b.getAttribute("data-stars") }).then(function (r) { if (r.rating) drawRating(r.rating); });
+    });
+    form.addEventListener("input", function () { $(".ob-spray-left", host).textContent = 140 - form.elements.msg.value.length; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bt = $("button[type=submit]", form); bt.disabled = true; say.textContent = "";
+      post("/graffiti", { b: o.key, label: o.label, url: o.url, msg: form.elements.msg.value, name: form.elements.name.value, color: (form.querySelector("input[name=color]:checked") || {}).value, hp: form.elements.hp.value })
+        .then(function (r) {
+          bt.disabled = false;
+          if (!r.ok) { say.textContent = r.error || "That didn't work."; return; }
+          var empty = $(".ob-spray-empty", list); if (empty) empty.remove();
+          if (r.tag) list.insertAdjacentHTML("afterbegin", tagHtml(r.tag, true));
+          form.elements.msg.value = ""; $(".ob-spray-left", host).textContent = 140; say.textContent = "Sprayed. Your tag is on the bridge.";
+        }).catch(function () { bt.disabled = false; say.textContent = "That didn't work. Try again."; });
+    });
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-report]"); if (!b) return;
+      post("/report", { id: +b.getAttribute("data-report") }).then(function () { b.closest("li").classList.add("ob-spray-reported"); b.remove(); });
+    });
+  }
+  // the graffiti page (.ob-wallfeed): the newest tags everywhere, the best-rated and the most-tagged bridges
+  function initWallFeed(box) {
+    box.innerHTML = '<p class="ob-small">Loading the wall…</p>';
+    Promise.all([fetch(WALL + "/recent").then(function (r) { return r.json(); }), fetch(WALL + "/top").then(function (r) { return r.json(); })]).then(function (a) {
+      var G = a[0].graffiti || [], T = a[1];
+      var top = function (rows, f) { return rows.length ? '<ol class="ob-wall-top">' + rows.map(function (r) { return '<li><a href="' + esc(r.url || "#") + '">' + esc(r.label || r.bridge) + "</a><span>" + f(r) + "</span></li>"; }).join("") + "</ol>" : '<p class="ob-small">Nothing yet.</p>'; };
+      box.innerHTML = '<ul class="ob-spray-wall ob-spray-feed">' + (G.length ? G.map(function (g) { return tagHtml(g); }).join("") : '<li class="ob-spray-empty">No graffiti yet. Open any bridge and leave the first mark.</li>') + "</ul>" +
+        '<div class="ob-wall-cols"><div><h2>Best-rated bridges</h2>' + top(T.best || [], function (r) { return '<b class="ob-stars-inline">' + r.avg.toFixed(1) + " ★</b> " + r.n + " ratings"; }) + "</div>" +
+        "<div><h2>Most-tagged bridges</h2>" + top(T.tagged || [], function (r) { return r.n + " tag" + (r.n > 1 ? "s" : ""); }) + "</div></div>";
+    }).catch(function () { box.innerHTML = "<p>The wall could not be loaded right now.</p>"; });
+  }
   window.OBSTATES = STATES;
-  window.OBX = { live: live, around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
+  window.OBX = { wall: wall, live: live, around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
 
   // ------------------------------------------------------------------ the filter bar (shared by the map and the directory)
   function filterBar(host, opts) {
@@ -628,7 +700,7 @@
         (h >= 1 && h <= 3 ? '<p class="ob-histnote ob-tag-' + h + '">' + esc(HIST[h]) + ' (NBI item 37). <a href="https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?q=' + encodeURIComponent((r[C.crosses] || r[C.carries]) + " bridge " + STATES[st]) + '">Search HAER surveys at the Library of Congress</a>.</p>' : "") +
         '<div class="ob-rec-grid"><div><h2>The structure</h2>' + dl(facts) + "</div><div>" + (r[C.lat] ? '<div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div>' : "") +
         "<h2 id=\"condition\">Condition</h2>" + dl(cond) + '<p class="ob-small">Ratings run from 9 (excellent) to 0 (failed), from the state\'s latest inspection reported to the Federal Highway Administration.</p></div></div>' +
-        '<div class="ob-live"></div><div class="ob-around"></div><div class="ob-media"></div>' +
+        '<div class="ob-live"></div><div class="ob-wall"></div><div class="ob-around"></div><div class="ob-media"></div>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
       // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
       // the condition review, prominently under the introduction, then blueprints and drawings
@@ -638,6 +710,8 @@
         if (window.OBDrawings) window.OBDrawings($(".ob-histnote", box) || $(".ob-featured", box) || $(".ob-cr", box) || $(".ob-lead", box), { nbi: id, name: name, owner: OWNER[r[C.owner]] || "" });
       });
       if (r[C.lat]) links().then(function (LK) { var ni = LK.ni[id]; live($(".ob-live", box), { lat: r[C.lat], lon: r[C.lon], us: true, keys: [id, ni && ni[0]] }); });
+      links().then(function (LK) { var q = Object.keys(LK.wd).filter(function (k) { return LK.wd[k][0] === id; })[0];
+        wall($(".ob-wall", box), { key: q || "nbi:" + id, label: f ? f[2] : name, url: f ? f[3] : "bridge.html?id=" + encodeURIComponent(id) }); });
       if (r[C.lat]) around($(".ob-around", box), { lat: r[C.lat], lon: r[C.lon], type: tg(r[C.type]), st: st, iso: "US", nbi: id, name: name });
       links().then(function (LK) { var ni = LK.ni[id]; media($(".ob-media", box), { nbi: id, q: ni && ni[0], file: (ni && ni[1]) || (f && f[11]), lat: r[C.lat], lon: r[C.lon], radius: 150, words: (r[C.carries] + " " + r[C.crosses]).split(/\s+/) }); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); } });
       if (r[C.lat]) {
@@ -715,6 +789,7 @@
   document.querySelectorAll(".ob-map").forEach(initMap);
   document.querySelectorAll(".ob-bpdir").forEach(initBpDir);
   document.querySelectorAll(".ob-camdir").forEach(initCamDir);
+  document.querySelectorAll(".ob-wallfeed").forEach(initWallFeed);
   if (/(^|\/)(index\.html)?$/.test(location.pathname)) initHomePics();
   document.querySelectorAll(".tw-entry").forEach(initEntry);
   document.querySelectorAll(".ob-dir").forEach(initDir);
@@ -928,6 +1003,8 @@
     g.parentNode.insertBefore(box, g.nextSibling);
     var lv = document.createElement("div"); lv.className = "ob-live ob-entry-live"; g.parentNode.insertBefore(lv, box);
     window.OBX.live(lv, { lat: lat, lon: lon, us: !!f.state, keys: [nbi, q] });
+    var wl = document.createElement("div"); wl.className = "ob-wall ob-entry-wall"; g.parentNode.insertBefore(wl, box);
+    window.OBX.wall(wl, { key: q || (nbi ? "nbi:" + nbi : ""), label: name, url: location.pathname.split("/").pop() });
     var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "";
     var stCode = Object.keys(OBSTATES).filter(function (k) { return OBSTATES[k] === f.state; })[0] || "";
     if (stCode) return window.OBX.around(box, { lat: lat, lon: lon, type: f.type, st: stCode, iso: "US", nbi: nbi, q: q, name: name });

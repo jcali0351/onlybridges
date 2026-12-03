@@ -1,0 +1,9 @@
+# Only Bridges graffiti and ratings. Deploy: npx wrangler deploy (from this folder). SALT is a secret: see README.md.
+name = "onlybridges-wall"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "onlybridges-wall"
+database_id = "1ca7a44a-9cbb-43d8-aac8-5526830fdfc9"
