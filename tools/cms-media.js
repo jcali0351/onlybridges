@@ -37,6 +37,7 @@
     if (text) await put("nbi/" + f + ".json", text);
   }
   await put("world/countries.json", await (await raw("data/site/world/countries.json")).text());   // tools/link_nbi.py
+  await put("home/photos.json", await (await raw("data/site/home/photos.json")).text());   // tools/home_photos.py: the homepage cards' photos
   const BP = (await (await raw("data/site/nbi/blueprints.json")).json()).rows;
   const nDraw = BP.filter((b) => b[3]).length, nSheets = BP.reduce((s, b) => s + b[3], 0);
   say("template and data ready (" + nDraw + " surveys with drawings, " + nSheets + " sheets)");

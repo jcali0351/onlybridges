@@ -336,6 +336,28 @@
       draw(); tick(out);
     }).catch(function () { box.innerHTML = "<p>The webcams could not be loaded.</p>"; });
   }
+
+  // ------------------------------------------------------------------ the homepage cards: a random bridge photo on top of each (home/photos.json, tools/home_photos.py)
+  // "Around the world" gets world bridges, "The United States…" American ones; a new pick on every visit, each credited and linked to its page.
+  function initHomePics() {
+    var secs = [].slice.call(document.querySelectorAll("main section.tw-columns")).map(function (s) {
+      var h = s.querySelector("h2"), t = h ? h.textContent : "";
+      return /around the world/i.test(t) ? [s, "world"] : /united states/i.test(t) ? [s, "us"] : null;
+    }).filter(Boolean);
+    if (!secs.length) return;
+    getJSON("home/photos.json").then(function (P) {
+      secs.forEach(function (x) {
+        var pool = (P[x[1]] || []).slice();
+        [].forEach.call(x[0].querySelectorAll(".tw-col"), function (col) {
+          if (!pool.length || col.querySelector(".ob-home-pic")) return;
+          var b = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+          var fig = el("figure", { class: "ob-home-pic" }, '<a href="' + esc(b[1]) + '"><img src="' + esc(fileThumb(b[2], 640)) + '" alt="' + esc(b[0]) + '" loading="lazy"></a>' +
+            '<figcaption><a href="' + esc(b[1]) + '">' + esc(b[0]) + '</a><span>Photo: ' + esc(b[3]) + ', <a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(b[2].replace(/ /g, "_")) + '">Wikimedia Commons</a></span></figcaption>');
+          col.insertBefore(fig, col.firstChild);
+        });
+      });
+    }).catch(function () {});
+  }
   window.OBSTATES = STATES;
   window.OBX = { live: live, around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
 
@@ -693,6 +715,7 @@
   document.querySelectorAll(".ob-map").forEach(initMap);
   document.querySelectorAll(".ob-bpdir").forEach(initBpDir);
   document.querySelectorAll(".ob-camdir").forEach(initCamDir);
+  if (/(^|\/)(index\.html)?$/.test(location.pathname)) initHomePics();
   document.querySelectorAll(".tw-entry").forEach(initEntry);
   document.querySelectorAll(".ob-dir").forEach(initDir);
   document.querySelectorAll(".ob-record").forEach(initRecord);
