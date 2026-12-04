@@ -35,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD", "OBWOW", "OBADP"].includes(m[1])).map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD", "OBWOW", "OBADP", "OBSTO"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBWOW", "wow"], ["OBADP", "adopt"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBWOW", "wow"], ["OBADP", "adopt"], ["OBSTO", "store"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
@@ -196,6 +196,17 @@
   await page("adopt", "Adopt a bridge", "<h1>Adopt a bridge</h1><p class=\"ob-lead\">Every bridge deserves someone who cares. Become a bridge's guardian: visit it, keep its logbook, raise the alarm when it needs help, and earn points, badges and a certificate to frame. Free, and open to everyone.</p><div class=\"ob-adopt-hub\"></div>",
     "Adopt a bridge: become a bridge's guardian | Only Bridges", "Adopt any bridge for free: keep its logbook, report its condition, earn badges and a guardian certificate, and find the bridges near you that need someone.");
   say("adopt page");
+  // the bridge shop (cms/store.*; tools/build_store.py): its artwork module and data, and its pages
+  await put("store/art.js", await (await raw("cms/store-art.js")).text());
+  for (const f of ["catalog", "products"]) await put("store/" + f + ".json", await (await raw("data/site/store/" + f + ".json")).text());
+  await page("shop", "The bridge shop", "<h1>The bridge shop</h1><div class=\"ob-shop\"></div>",
+    "The bridge shop: T-shirts, mugs, magnets and posters of any bridge | Only Bridges", "Bridge T-shirts, coffee mugs, fridge magnets and posters of almost 900,000 bridges, drawn from each bridge's real data, printed to order and shipped worldwide.");
+  await page("product", "Bridge gifts", "<h1>Bridge gifts</h1><div class=\"ob-product\"></div>",
+    "Bridge T-shirts, mugs, magnets and posters | Only Bridges", "Your bridge on a T-shirt, coffee mug, fridge magnet or poster, in blueprint, line drawing or badge style. Printed to order and shipped worldwide.");
+  await page("cart", "Your cart", "<h1>Your cart</h1><div class=\"ob-cart\"></div>", "Your cart | Only Bridges", "Your bridge shop cart.");
+  await page("order", "Your order", "<h1>Your order</h1><div class=\"ob-order\"></div>", "Your order | Only Bridges", "Your Only Bridges order.");
+  await page("shop-admin", "Shop orders", "<h1>Shop orders</h1><p>For the site's moderators: every order, its payment and its progress at Printful. The moderator key stays in this browser tab.</p><div class=\"ob-shop-admin\"></div>", "Shop orders | Only Bridges", "Shop orders for moderators.");
+  say("shop pages");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
   say("forum, profile, passport and " + G.length + " guides");
@@ -216,6 +227,7 @@
   }
   // the main menu: Games & Extras before Forum (header.js turns it into a dropdown)
   const hl = ch.header.links || (ch.header.links = []);
+  if (!hl.some((x) => x.link === "shop")) { const ei = hl.findIndex((x) => x.link === "extras" || x.link === "forum"); hl.splice(ei < 0 ? hl.length : ei, 0, { label: "Shop", link: "shop" }); }
   if (!hl.some((x) => x.link === "extras")) { const fi = hl.findIndex((x) => x.link === "forum"); hl.splice(fi < 0 ? hl.length : fi, 0, { label: "Games & Extras", link: "extras" }); }
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("footer and menu set");

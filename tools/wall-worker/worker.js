@@ -33,7 +33,7 @@
    POST /cross               { bridge, label, url, lat, lon, kind, year, place, on }  add (on) or remove a bridge from your passport
    GET  /cross?bridge=<key>  how many travellers crossed it, and whether you did
    /flag and /mod also take kind "thread" and "post".
-   Adopt a Bridge: /adopt, /adopt/* (adopt.js, adopt.sql).
+   Adopt a Bridge: /adopt, /adopt/* (adopt.js, adopt.sql). The bridge shop: /store/* (store.js, store.sql).
 
    Pictures in forum posts and profile photos (pics.sql):
    POST /forum/pic           { img, thumb, w, h }   (profile needed) a picture for a post; returns its id, which the post's text
@@ -55,6 +55,7 @@ import { live, collectNews } from "./live.js";
 import { roads } from "./roads.js";
 import { wow } from "./wow.js";
 import { adopt } from "./adopt.js";
+import { store } from "./store.js";
 
 const ORIGINS = ["https://onlybridges.tenshisystems.com"];
 const COLORS = ["red", "blue", "yellow", "green", "pink", "white", "orange", "purple"];
@@ -122,6 +123,7 @@ export default {
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
       if (path === "/sounds" || path === "/bornot" || /^\/snd\/\d+$/.test(path)) { const r = await wow(req, env, url, path, json, visitor, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
+      if (path.startsWith("/store/")) { const r = await store(req, env, url, path, { json, visitor, isMod: (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY) }); if (r) return r; }
       if (path === "/adopt" || path.startsWith("/adopt/")) { const r = await adopt(req, env, url, path, { json, me, AV, clean, relUrl, URLISH, KEY, visitor, logEvent }); if (r) return r; }
       if (path === "/strikes" || path === "/lifts") { const r = await roads(req, env, url, path, json, visitor); if (r) return r; }
       if (path === "/news" || path === "/challenge" || path === "/news/collect") { const r = await live(req, env, url, path, json, me, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }

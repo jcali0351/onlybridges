@@ -1,0 +1,161 @@
+"""The bridge shop's data and its artwork module (cms/store.js, tools/wall-worker/store.js).
+
+  python tools/build_store.py
+
+Writes
+  data/site/store/catalog.json      the famous bridges the shop sells designs of: [key, name, form, year, length m, place,
+                                    country, page, picture, lat, lon], most famous first (fun/bridgle.json's order, joined with
+                                    the world catalogue for the type, length and coordinates)
+  data/site/store/products.json     what can be ordered: each product's Printful variants (from Printful's public catalogue,
+                                    with their cost to us) and our retail prices in cents
+  cms/store-art.js                  the artwork generator for the browser (window.OBART), from tools/store/art.src.js
+  tools/wall-worker/store-art.js    the same generator for the Worker (export ART), which serves the print files Printful
+                                    prints from: every design is drawn from bridge data, so nobody can put their own picture
+                                    or words on a product
+The lettering is the Hershey stroke font (public domain; hersheytext's SVG fonts, MIT): lines, no font files needed.
+"""
+import html, json, os, re, sys, unicodedata, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "site", "store")
+FONTDIR = os.path.join(ROOT, "tools", "store", "fonts")
+UA = {"User-Agent": "OnlyBridgesBuilder/1.0 (https://onlybridges.tenshisystems.com)"}
+
+# how each form is recognised in the world catalogue's kinds (first match wins) and its fallback by broad type
+FORMS = [(r"bascule", "bascule"), (r"vertical-lift|lift bridge", "lift"), (r"swing bridge", "swing"), (r"suspension", "suspension"),
+         (r"cable-stayed", "stayed"), (r"cantilever", "cantilever"), (r"through arch|tied-arch|tied arch", "through-arch"),
+         (r"stone arch|roman bridge|stone bridge|masonry|ancient roman|aqueduct", "stone-arch"), (r"covered", "covered"),
+         (r"deck arch|arch bridge|concrete arch", "deck-arch"), (r"truss", "truss"), (r"viaduct", "viaduct"),
+         (r"girder|beam|box girder|prestressed|slab", "girder")]
+BROAD = {"Suspension": "suspension", "Cable-stayed": "stayed", "Arch": "deck-arch", "Truss": "truss", "Covered": "covered",
+         "Movable": "bascule", "Beam or girder": "girder", "Culvert": "girder", "Other": "girder"}
+
+# retail prices (cents) and the Printful variants; shirts: Bella + Canvas 3001 in these colours
+SHIRT_COLORS = ["Black", "Navy", "Heather Midnight Navy", "Dark Grey Heather", "Forest", "Maroon", "Steel Blue", "Athletic Heather", "Natural", "White"]
+SHIRT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"]
+SHIRT_PRICE = {"XS": 2900, "S": 2900, "M": 2900, "L": 2900, "XL": 2900, "2XL": 3100, "3XL": 3300, "4XL": 3500}
+PRODUCTS = [
+    {"id": "tee", "name": "T-shirt", "pf": 71, "kind": "shirt", "blurb": "Bella + Canvas 3001: soft, lightweight 100% ring-spun cotton (heathers are blended), unisex fit, printed to order.", "file": "default"},
+    {"id": "mug", "name": "Coffee mug", "pf": 19, "kind": "mug", "blurb": "White glossy ceramic, printed all the way around. Dishwasher and microwave safe.", "file": "default",
+     "variants": [[1320, "11 oz", 1900], [4830, "15 oz", 2200]]},
+    {"id": "mug-black", "name": "Black coffee mug", "pf": 300, "kind": "mug", "dark": True, "blurb": "Black glossy ceramic, printed all the way around. Dishwasher and microwave safe.", "file": "default",
+     "variants": [[9323, "11 oz", 2200], [9324, "15 oz", 2500]]},
+    {"id": "magnet", "name": "Fridge magnet", "pf": 656, "kind": "magnet", "blurb": "Die-cut vinyl magnet, cut to the shape of the design. Strong enough for a fridge, a car door or a filing cabinet.", "file": "default",
+     "variants": [[16366, "3″ × 3″", 900], [16367, "4″ × 4″", 1100], [16465, "6″ × 6″", 1600]]},
+    {"id": "poster", "name": "Poster", "pf": 1, "kind": "poster", "blurb": "Museum-quality enhanced matte paper, 189 g/m², printed with archival inks. Ships rolled in a tube.", "file": "default",
+     "variants": [[1349, "12″ × 16″", 2900], [1, "18″ × 24″", 3900], [48500, "24″ × 32″", 5500]]},
+    {"id": "framed", "name": "Framed poster", "pf": 2, "kind": "poster", "framed": True, "blurb": "The enhanced matte poster in a hardwood frame with shatterproof acrylic glass, ready to hang.", "file": "default",
+     "variants": [[1350, "12″ × 16″ · Black frame", 6900], [10751, "12″ × 16″ · White frame", 6900], [15025, "12″ × 16″ · Red oak frame", 6900],
+                  [3, "18″ × 24″ · Black frame", 9900], [10749, "18″ × 24″ · White frame", 9900], [15031, "18″ × 24″ · Red oak frame", 9900]]},
+]
+
+
+def get(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120))
+
+
+def ascii_name(s):
+    s = s.replace("Ø", "O").replace("ø", "o").replace("Æ", "AE").replace("æ", "ae").replace("ß", "ss").replace("Ł", "L").replace("ł", "l").replace("Đ", "D").replace("đ", "d").replace("ı", "i")
+    s = unicodedata.normalize("NFKD", s)
+    return re.sub(r"\s+", " ", "".join(c for c in s if ord(c) < 128 and not unicodedata.combining(c))).strip()
+
+
+def fonts():
+    """{sans, serif}: each {glyph: [advance, "x y x y;x y …"]} in font units (cap height 662, baseline 0, y up)."""
+    out = {}
+    for key, f in [("sans", "HersheySans1.svg"), ("serif", "HersheySerifMed.svg")]:
+        s = open(os.path.join(FONTDIR, f), encoding="utf-8").read()
+        g = {}
+        for m in re.finditer(r"<glyph\s+([^>]*?)/>", s, re.S):
+            a = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
+            if "unicode" not in a: continue
+            ch = html.unescape(a["unicode"])
+            if len(ch) != 1: continue
+            strokes = []
+            for part in re.split(r"\s*M\s*", a.get("d", "")):
+                nums = re.findall(r"-?[\d.]+", part)
+                if len(nums) >= 4: strokes.append(" ".join(str(round(float(n))) for n in nums))
+            g[ch] = [round(float(a.get("horiz-adv-x", 500))), ";".join(strokes)]
+        out[key] = g
+    return out
+
+
+def catalog():
+    pool = json.load(open(os.path.join(ROOT, "data", "site", "fun", "bridgle.json"), encoding="utf-8"))["pool"]
+    world = {}
+    wdir = os.path.join(ROOT, "data", "site", "world")
+    for f in os.listdir(wdir):
+        if not re.match(r"^[A-Z]{2}\.json$", f): continue
+        d = json.load(open(os.path.join(wdir, f), encoding="utf-8"))
+        if not isinstance(d, dict) or "rows" not in d: continue
+        for r in d["rows"]:
+            if len(r) > 14 and r[1] not in world: world[r[1]] = (r, d["iso"], d.get("country", ""))
+    out, seen = [], set()
+    for p in pool:
+        name, page, img, country, year, broad = p[0], p[1], p[2], p[3], p[4], p[5]
+        w = world.get(name)
+        if not w: continue
+        r, iso, _ = w
+        if r[0] in seen: continue
+        kinds = (r[14] or "").lower()
+        form = next((f for rx, f in FORMS if re.search(rx, kinds)), BROAD.get(broad, "girder"))
+        nm = ascii_name(name)
+        if not nm or len(nm) > 48: continue
+        seen.add(r[0])
+        out.append([r[0], nm, form, int(year or r[4] or 0), round(float(r[6] or 0)), ascii_name(r[10] or ""), ascii_name(country or ""), page, img, r[2], r[3]])
+        if len(out) >= 1500: break
+    return out
+
+
+def products():
+    out = []
+    for p in PRODUCTS:
+        d = get("https://api.printful.com/products/%d" % p["pf"])["result"]
+        cost = {v["id"]: float(v["price"]) for v in d["variants"]}
+        q = {k: p[k] for k in p if k != "variants"}
+        if p["id"] == "tee":
+            colors = []
+            for c in SHIRT_COLORS:
+                vs = [v for v in d["variants"] if v["color"] == c and v["size"] in SHIRT_SIZES and v.get("in_stock", True)]
+                if not vs: continue
+                vs.sort(key=lambda v: SHIRT_SIZES.index(v["size"]))
+                colors.append({"name": c, "hex": vs[0]["color_code"], "sizes": [[v["id"], v["size"], SHIRT_PRICE[v["size"]], float(v["price"])] for v in vs]})
+            q["colors"] = colors
+        else:
+            q["variants"] = [[vid, label, price, cost.get(vid, 0)] for vid, label, price in p["variants"]]
+            missing = [vid for vid, _, _ in p["variants"] if vid not in cost]
+            if missing: print("missing Printful variants for", p["id"], missing, file=sys.stderr)
+        out.append(q)
+    for q in out:   # never sell below cost: at least $5 over Printful's price before shipping
+        rows = [s for c in q.get("colors", []) for s in c["sizes"]] + q.get("variants", [])
+        for r in rows:
+            if r[2] < r[3] * 100 + 500: raise SystemExit("price too low: %s %s" % (q["id"], r))
+    return out
+
+
+def modules(font):
+    src = open(os.path.join(ROOT, "tools", "store", "art.src.js"), encoding="utf-8").read()
+    fj = json.dumps(font, separators=(",", ":"))
+    head = "/* Only Bridges shop artwork, built by tools/build_store.py from tools/store/art.src.js: edit that file, not this one. */\n"
+    open(os.path.join(ROOT, "cms", "store-art.js"), "w", encoding="utf-8").write(head + "(function () {\n" + src + "\nwindow.OBART = makeArt(" + fj + ");\n})();\n")
+    open(os.path.join(ROOT, "tools", "wall-worker", "store-art.js"), "w", encoding="utf-8").write(head + src + "\nexport const ART = makeArt(" + fj + ");\n")
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    font = fonts()
+    print("font glyphs:", {k: len(v) for k, v in font.items()})
+    cat = catalog()
+    json.dump(cat, open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    from collections import Counter
+    print("catalog:", len(cat), Counter(c[2] for c in cat).most_common())
+    if "--no-printful" not in sys.argv:
+        pr = products()
+        json.dump(pr, open(os.path.join(OUT, "products.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print("products:", [(p["id"], len(p.get("variants") or p.get("colors"))) for p in pr])
+    modules(font)
+    # the Worker keeps the catalogue (to trust a famous bridge's details) and the products (to trust prices)
+    open(os.path.join(ROOT, "tools", "wall-worker", "store-data.js"), "w", encoding="utf-8").write(
+        "/* Built by tools/build_store.py. */\nexport const CATALOG = " + json.dumps([c[:7] + c[9:11] for c in cat], ensure_ascii=False, separators=(",", ":")) +
+        ";\nexport const PRODUCTS = " + open(os.path.join(OUT, "products.json"), encoding="utf-8").read() + ";\n")
+    print("modules written")
