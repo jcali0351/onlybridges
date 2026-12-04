@@ -3,8 +3,9 @@
   var MENU = /*OBG_MENU*/[];
   window.OBGS_MENU = MENU;
   function build() {
-    var nav = document.getElementById("menu"); if (!nav || nav.querySelector(".obgs-dd") || nav.querySelector(".obnb-dd")) return;
+    var nav = document.getElementById("menu"); if (!nav || nav.querySelector(".obgs-dd")) return;
     var link = nav.querySelector('a[href="how-to.html"], a[href$="/how-to.html"], a[href="how-to"], a[href$="/how-to"]'); if (!link || !MENU.length) return;
+    if (link.closest(".obnb-dd")) return; // already wrapped by tools/cms-nav-five.js; do not add a second caret
     var wrap = document.createElement("div"); wrap.className = "obgs-dd";
     link.parentNode.insertBefore(wrap, link); wrap.appendChild(link);
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "obgs-dd-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Show the How To guides");

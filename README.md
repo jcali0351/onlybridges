@@ -35,7 +35,7 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
    All three are safe to run again: they upload only missing pictures and create only missing entries.
 
 ## Top menu
-The header is five items, in this order: Home, About, Bridges (dropdown), How To (dropdown), Contact, with Search kept as the CTA. The CMS chrome is a flat list, so `tools/cms-nav-five.js` writes those five links and patches the live `style.css` / `site.js` in place (the OBNB section): `window.N5 = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(N5.raw + "tools/cms-nav-five.js")).text())`. Other installers, including `tools/cms-nav-bridges.js` and `tools/cms_guides.js`, leave this structure in place if they see it.
+The header is five items, in this order: Home, About, Bridges (dropdown), How To (dropdown), Contact, with Search kept as the CTA. The CMS chrome is a flat list, so `tools/cms-nav-five.js` writes those five links and patches the live `style.css` / `site.js` in place (the OBNB section): `window.N5 = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(N5.raw + "tools/cms-nav-five.js")).text())`. Other installers, including `tools/cms-nav-bridges.js` and `tools/cms_guides.js`, leave this structure in place if they see it. A later How To caret fix (`tools/cms-nav-howto-caret.js`) stops the guides script adding a second chevron beside How To.
 
 ## Front-end
 `cms/bridges.css` and `cms/bridges.js` + `cms/world.js` are appended to the Atlas template's style.css and site.js

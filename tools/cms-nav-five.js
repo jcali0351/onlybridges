@@ -155,16 +155,19 @@
 
   // 1. chrome: exactly five items, in this order. Logo, CTA and footer untouched.
   header.menu = "custom";
-  header.links = [
+  const five = [
     { label: "Home", link: "index" },
     { label: "About", link: "about" },
     { label: "Bridges", link: "world-map" },
     { label: "How To", link: "how-to" },
     { label: "Contact", link: "contact" }
   ];
+  const core = new Set(["index", "about", "world-map", "how-to", "contact", "bridges", "home"]);
+  const extras = liveLinks.filter((l) => !core.has(slug(l.link)) && !core.has(lab(l)));
+  header.links = five.slice(0, 4).concat(extras, five.slice(4));
   ch.header = header;
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
-  say("header set to Home, About, Bridges, How To, Contact (Search CTA, logo and footer left as they were)");
+  say("header set to Home, About, Bridges, How To" + (extras.length ? ", " + extras.map((x) => x.label).join(", ") : "") + ", Contact (Search CTA, logo and footer left as they were)");
 
   // 2. replace the OBNB block on the live template (the previous single Bridges dropdown goes away)
   const cssNew = await (await raw("cms/nav-five.css")).text();

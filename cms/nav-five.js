@@ -67,12 +67,28 @@
       return slugs.some(function (s) { return h === s; });
     });
   }
+  function cleanHowTo() {
+    // The How To guides block (OBGS) used to wrap How To again, which added a second caret.
+    // Remove a nested .obgs-dd inside our How To (or any) OBNB dropdown; leave Games/Forum alone.
+    var nav = document.getElementById("menu");
+    if (!nav) return;
+    nav.querySelectorAll(".obnb-dd .obgs-dd").forEach(function (extra) {
+      var host = extra.closest(".obnb-dd");
+      var link = extra.querySelector(":scope > a");
+      if (host && link) host.insertBefore(link, extra);
+      extra.parentNode && extra.parentNode.removeChild(extra);
+    });
+  }
   function build() {
     var nav = document.getElementById("menu");
-    if (!nav || nav.getAttribute("data-obnb") === "five") return;
+    if (!nav || nav.getAttribute("data-obnb") === "five") { cleanHowTo(); return; }
     nav.setAttribute("data-obnb", "five");
     bindDropdown(findLink(nav, ["world-map", "bridges"], "Bridges"), MENU.bridges, "Bridges");
     bindDropdown(findLink(nav, ["how-to"], "How To"), MENU.howto, "How To");
+    cleanHowTo();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  document.addEventListener("DOMContentLoaded", cleanHowTo);
+  window.addEventListener("load", cleanHowTo);
+  setTimeout(cleanHowTo, 0);
 })();
