@@ -388,7 +388,8 @@
     var level = share * open >= .5 ? "busy" : share * open >= .1 ? "some" : "quiet";
     var n = function (x) { return x >= 10 ? Math.round(x) : x >= 1 ? Math.round(x * 10) / 10 : x > 0 ? "under 1" : "0"; };
     var bars = a.hours.map(function (x, i) { return '<span title="' + hm(i * 60) + ": " + Math.round(x * 100) + '% of boats" style="height:' + Math.max(4, Math.round(x / Math.max.apply(null, a.hours) * 100)) + "%" + (i === now.hour ? ";background:#E07B39" : "") + '"></span>'; }).join("");
-    return '<div class="ob-li-ais"><span>⛴ About <b>' + n(a.per_day) + "</b> boat" + (a.per_day === 1 ? "" : "s") + " a day pass, busiest around " + hm(peak * 60) + "; about <b>" + n(open) + "</b> a day are tugs, cargo ships, tankers or sailboats that usually need it to open. " +
+    var ab = function (x) { return x > 0 && x < 1 ? "Fewer than <b>1</b>" : "About <b>" + n(x) + "</b>"; };
+    return '<div class="ob-li-ais"><span>⛴ ' + ab(a.per_day) + " boat" + (a.per_day === 1 ? "" : "s") + " a day pass, busiest around " + hm(peak * 60) + "; " + ab(open).replace(/^F/, "f").replace(/^A/, "a") + " a day are tugs, cargo ships, tankers or sailboats that usually need it to open. " +
       "Right now is usually " + (level === "busy" ? "<b>a busy time</b>" : level === "some" ? "<b>a fairly quiet time</b>" : "<b>quiet</b>") + " for openings.</span><span class=\"ob-li-bars\" aria-hidden=\"true\">" + bars + "</span></div>";
   }
   function initLifts(box) {

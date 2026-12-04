@@ -35,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD"].includes(m[1])).map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD", "OBWOW"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBWOW", "wow"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
@@ -140,8 +140,11 @@
     ["repair-bill", "💸", "The repair bill", "What fixing every poor U.S. bridge would cost, state by state."], ["bridges-in-film", "🎬", "Bridges in film", "Famous movie scenes on real bridges, on a map."],
     ["downloads", "📊", "Free data", "The rankings and tables as free CSV files, and the embed badge."], ["news", "🚧", "Bridge news", "Closures, collapses, openings and demolitions, updated every few hours."],
     ["challenge", "🏁", "Spotter challenge", "A new theme every month and a leaderboard. Get crossing."], ["inspection-changes", "📉", "Inspection changes", "Which bridges got worse, and which got better, in the newest inventory."],
-    ["guide", "🤖", "Ask the bridge guide", "An AI that looks up the answer in 620,000 bridges."], ["bridges-in-3d", "🧭", "Bridges in 3D", "Fly between the world's great bridges over real terrain."],
-    ["timeline", "⏳", "The bridge timeline", "Watch America's bridges appear, decade by decade."], ["engineering", "📐", "The engineer's view", "How each bridge type carries its load, animated."]];
+    ["bridges-in-3d", "🧭", "Bridges in 3D", "Fly between the world's great bridges over real terrain."],
+    ["timeline", "⏳", "The bridge timeline", "Watch America's bridges appear, decade by decade."], ["engineering", "📐", "The engineer's view", "How each bridge type carries its load, animated."],
+    ["bridge-or-not", "🤔", "Bridge or not?", "Ten photos: a bridge, or a dam, pier or lock? Beat the leaderboard."], ["street-view", "🌐", "Bridge Street View", "Stand on famous bridges in 360° and look around."],
+    ["camwall", "📹", "Live bridge wall", "Two thousand live webcams pointed at bridges, refreshing."], ["city", "🏙", "Your city's bridge story", "Every bridge in your town: oldest, worst, when they were built."],
+    ["poster", "🖼", "Bridge posters", "Make a free print-ready poster of any bridge."], ["sounds", "🔊", "Bridge sounds", "Listen to bridges hum, sing and rumble, and add your own."]];
   await page("extras", "Games & Extras", "<h1>Games &amp; Extras</h1><p>Play, vote, build and dig into the numbers.</p><div class=\"ob-extras\">" +
     EXTRAS.map((e) => '<a href="' + e[0] + '.html"><span aria-hidden="true">' + e[1] + "</span><b>" + e[2] + "</b><small>" + e[3] + "</small></a>").join("") + "</div>",
     "Games & Extras: bridge games, votes and free data | Only Bridges", "Bridgle, Bridge Madness, the truss builder, the bridge passport, the repair bill, bridges in film and free data downloads.");
@@ -166,7 +169,7 @@
   const CH = await (await raw("data/cms/changes.json")).json();
   await page(CH.slug, CH.title, CH.html, CH.seo_title, CH.seo_description);
   say("news, challenge and inspection changes pages");
-  // explore (cms/explore.*): the timeline, the force diagrams, 3D and the AI guide
+  // explore (cms/explore.*): the timeline, the force diagrams and 3D
   for (const f of ["maplibre-gl-csp.js", "maplibre-gl-csp-worker.js", "maplibre-gl.css", "maplibre-gl-LICENSE.txt"]) await put("vendor/" + f, await (await raw("vendor/" + f)).text());
   await put("live/timeline.json", await (await raw("data/site/live/timeline.json")).text());
   await put("nbi/pages.json", await (await raw("data/cms/seo/pages.json")).text());
@@ -176,9 +179,23 @@
     "How bridges carry loads: beam, truss, arch, suspension and cable-stayed | Only Bridges", "Animated diagrams of how each bridge type carries its load: which parts are squeezed, which are stretched, and where the weight goes.");
   await page("bridges-in-3d", "Bridges in 3D", "<h1>Bridges in 3D</h1><p>Fly between the world's great bridges over real terrain and satellite imagery. Pick a bridge; drag to turn, tilt with the right mouse button or two fingers. Every bridge page with coordinates also has a <b>View in 3D</b> button.</p><div class=\"ob-tour3d\"></div>",
     "Bridges in 3D: fly between the world's great bridges | Only Bridges", "A 3D flying tour of famous bridges over real terrain and satellite imagery: Golden Gate, Millau, Akashi Kaikyō, Royal Gorge and more.");
-  await page("guide", "Ask the bridge guide", "<h1>Ask the bridge guide</h1><p>Ask anything about bridges: the oldest bridge near you, which bridges in a county are in poor condition, how a suspension bridge works. The guide looks up the answer in Only Bridges' own data and links you to each bridge's page.</p><div class=\"ob-guide\"></div>",
-    "Ask the bridge guide: an AI that knows 620,000 bridges | Only Bridges", "Ask questions about bridges and get answers from Only Bridges' data: bridges near any U.S. place, famous bridges, condition ratings and how bridges work.");
   say("explore pages");
+  // wow (cms/wow.*): the bridge wall, posters, city stories, Bridge or not?, street view and sounds
+  for (const f of ["pannellum.js", "pannellum.css", "pannellum-LICENSE.txt"]) await put("vendor/" + f, await (await raw("vendor/" + f)).text());
+  for (const f of ["wall", "panos", "sounds", "game"]) await put("wow/" + f + ".json", await (await raw("data/site/wow/" + f + ".json")).text());
+  await page("camwall", "Live bridge wall", "<h1>The live bridge wall</h1><p class=\"ob-lead\">Right now, on bridges everywhere: every public webcam we know that looks at a bridge, refreshed every minute. Filter by bridge, road or state, or put it on full screen.</p><div class=\"ob-camwall\"></div>",
+    "Live bridge webcams: 2,000 cameras on bridges right now | Only Bridges", "A wall of live traffic and port webcams pointed at bridges across the United States, refreshed every minute.");
+  await page("poster", "Bridge posters", "<h1>Make a bridge poster</h1><p class=\"ob-lead\">Your bridge, from above, ready to print and frame. Search any bridge in the world, pick a style and download it free. Every bridge page has a <b>Make a poster</b> button too.</p><div class=\"ob-poster\"></div>",
+    "Free bridge posters: print any bridge from above | Only Bridges", "Make a free print-ready poster of any bridge in the world from satellite imagery, in satellite, blueprint or minimal style.");
+  await page("city", "Your city's bridge story", "<h1>Your city's bridge story</h1><p class=\"ob-lead\">Every town is held together by its bridges. Type a U.S. city or town to see how many it has, when they were built, the oldest one still standing and the ones that need help, then take the tour.</p><div class=\"ob-city\"></div>",
+    "Your city's bridge story: every bridge in your town | Only Bridges", "How many bridges does your city have, how old are they and which need repair? A bridge story for any U.S. city or town, with a map tour.");
+  await page("bridge-or-not", "Bridge or not?", "<h1>Bridge or not?</h1><p class=\"ob-lead\">Ten photos. Some are famous bridges; some are dams, piers, locks and weirs dressed up as bridges. How sharp is your eye? Fastest perfect score tops the leaderboard.</p><div class=\"ob-bornot\"></div>",
+    "Bridge or not? The photo game | Only Bridges", "Can you tell a bridge from a dam, pier or lock? Ten photos, one leaderboard.");
+  await page("street-view", "Bridge Street View", "<h1>Bridge Street View</h1><p class=\"ob-lead\">Stand in the middle of famous bridges and look around: 360° photos taken on and around bridges, shared by photographers on Wikimedia Commons.</p><div class=\"ob-street\"></div>",
+    "Bridge Street View: 360° panoramas of famous bridges | Only Bridges", "Look around from the middle of famous bridges in 360° panoramas from Wikimedia Commons.");
+  await page("sounds", "Bridge sounds", "<h1>Bridge sounds</h1><p class=\"ob-lead\">Bridges are never silent. The Golden Gate sings in the wind, steel grates hum under tires, trains thunder over the Øresund. Listen on the map, and record the bridges near you.</p><div class=\"ob-sounds\"></div>",
+    "Bridge sounds: a map of what bridges sound like | Only Bridges", "Listen to bridges: the singing Golden Gate, humming grated decks, trains and horses crossing. Add your own recordings to the map.");
+  say("wow pages");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
   say("forum, profile, passport and " + G.length + " guides");

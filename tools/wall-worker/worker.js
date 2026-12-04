@@ -52,6 +52,7 @@ import { fun } from "./fun.js";
 import { share } from "./share.js";
 import { live, collectNews } from "./live.js";
 import { roads } from "./roads.js";
+import { wow } from "./wow.js";
 
 const ORIGINS = ["https://onlybridges.tenshisystems.com"];
 const COLORS = ["red", "blue", "yellow", "green", "pink", "white", "orange", "purple"];
@@ -118,6 +119,7 @@ export default {
         const tagged = await env.DB.prepare("SELECT bridge, MAX(label) AS label, MAX(url) AS url, COUNT(*) AS n FROM graffiti WHERE hidden = 0 GROUP BY bridge ORDER BY n DESC LIMIT 20").all();
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
+      if (path === "/sounds" || path === "/bornot" || /^\/snd\/\d+$/.test(path)) { const r = await wow(req, env, url, path, json, visitor, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
       if (path === "/strikes" || path === "/lifts") { const r = await roads(req, env, url, path, json, visitor); if (r) return r; }
       if (path === "/news" || path === "/challenge" || path === "/news/collect") { const r = await live(req, env, url, path, json, me, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
       if (path.startsWith("/s/") || path.startsWith("/card/") || path === "/shell") { const r = await share(req, env, url, path); if (r) return r; }
@@ -165,6 +167,7 @@ export default {
           post: ["posts", "id, thread, body AS msg, uid, (SELECT name FROM users WHERE users.id = posts.uid) AS name, created AS t, reports, hidden"],
           user: ["users", "id, name, bio AS msg, created AS t, 0 AS reports, hidden"],
           news: ["news", "id, title AS msg, domain AS name, url, label, kind AS bridge, seen AS created, seen AS t, 0 AS reports, hidden"],
+          sound: ["sounds", "id, label, caption AS msg, name, created AS t, reports, hidden"],
           strike: ["strikes", "id, label, url, kind AS bridge, note AS msg, name, created AS t, reports, hidden"],
           fpic: ["forum_pics", "id, uid, (SELECT name FROM users WHERE users.id = forum_pics.uid) AS name, '' AS msg, created AS t, reports, hidden"] };
         if (req.method === "GET") {

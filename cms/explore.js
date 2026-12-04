@@ -3,8 +3,7 @@
    .ob-forces      how-bridges-work.html and engineering.html: animated diagrams of how each bridge type carries its load
                    (squeezed parts blue, stretched parts red, the load path flowing to the ground); records show their own type
    3D              "View in 3D" on every bridge page with coordinates: satellite imagery over real terrain (MapLibre GL,
-                   vendor/maplibre-gl-csp*.js; Esri World Imagery; AWS terrain tiles), and bridges-in-3d.html, a flying tour
-   .ob-guide       guide.html: the AI bridge guide (Worker /guide, guide.js) */
+                   vendor/maplibre-gl-csp*.js; Esri World Imagery; AWS terrain tiles), and bridges-in-3d.html, a flying tour */
 (function () {
   "use strict";
   var WALL = "https://onlybridges-wall.jcali0351.workers.dev";
@@ -247,52 +246,9 @@
     }).catch(function () { $(".ob-tour-map", box).innerHTML = "<p>3D needs WebGL, which this browser doesn't offer.</p>"; });
   }
 
-  // ------------------------------------------------------------------ the AI guide
-  function md(t) {
-    var h = esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, url) {
-      var ok = /^https?:\/\//.test(url) ? /^https:\/\/onlybridges\.tenshisystems\.com\//.test(url) : /^[a-z0-9-]+\.html(\?[^"<>]*)?(#[\w-]*)?$/i.test(url.replace(/&amp;/g, "&"));
-      return ok ? '<a href="' + url + '">' + label + "</a>" : label;
-    }).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-    var out = [], list = null;
-    h.split("\n").forEach(function (ln) {
-      var m = /^\s*(?:[-*•]|\d+\.)\s+(.*)$/.exec(ln);
-      if (m) { if (!list) { list = []; } list.push("<li>" + m[1] + "</li>"); return; }
-      if (list) { out.push("<ul>" + list.join("") + "</ul>"); list = null; }
-      if (ln.trim()) out.push("<p>" + ln + "</p>");
-    });
-    if (list) out.push("<ul>" + list.join("") + "</ul>");
-    return out.join("");
-  }
-  var IDEAS = ["What's the oldest bridge still standing in Pennsylvania?", "Are there truss bridges near Pittsburgh in poor condition?", "Which is longer, the Golden Gate or the Akashi Kaikyō Bridge?", "Historic truss bridges near Burlington, Vermont?", "How does a cable-stayed bridge work?"];
-  function initGuide(box) {
-    var hist = []; try { hist = JSON.parse(sessionStorage.getItem("ob-guide") || "[]"); } catch (e) {}
-    box.innerHTML = '<div class="ob-gd-log" aria-live="polite"></div><form class="ob-gd-form"><label class="ob-sr" for="ob-gd-q">Ask about bridges</label><textarea id="ob-gd-q" rows="2" maxlength="500" placeholder="Ask anything about bridges…" required></textarea><button type="submit" class="ob-fan-post">Ask</button></form>' +
-      '<p class="ob-gd-ideas">' + IDEAS.map(function (q) { return '<button type="button">' + esc(q) + "</button>"; }).join("") + '</p><p class="ob-small">The guide is an AI (Claude, by Anthropic). It looks things up in Only Bridges\' own data, but it can make mistakes: check the bridge\'s page. Questions are sent to Anthropic to be answered and aren\'t stored by Only Bridges. <button type="button" class="ob-gd-clear">Start over</button></p>';
-    var log = $(".ob-gd-log", box), f = $("form", box), ta = $("textarea", box);
-    function paint() { log.innerHTML = hist.map(function (m) { return '<div class="ob-gd-m ob-gd-' + m.role + '">' + (m.role === "user" ? "<p>" + esc(m.text) + "</p>" : md(m.text)) + "</div>"; }).join(""); log.scrollTop = log.scrollHeight; }
-    function ask(q) {
-      hist.push({ role: "user", text: q }); paint();
-      log.insertAdjacentHTML("beforeend", '<div class="ob-gd-m ob-gd-assistant ob-gd-wait"><p>Looking it up…</p></div>'); log.scrollTop = log.scrollHeight;
-      f.querySelector("button").disabled = true;
-      fetch(WALL + "/guide", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q, history: hist.slice(0, -1).slice(-6) }) })
-        .then(function (r) { return r.json(); }).then(function (j) {
-          hist.push({ role: "assistant", text: j.answer || j.error || "Sorry, something went wrong." });
-        }).catch(function () { hist.push({ role: "assistant", text: "The guide isn't answering right now. Try again in a minute." }); })
-        .then(function () { f.querySelector("button").disabled = false; try { sessionStorage.setItem("ob-guide", JSON.stringify(hist.slice(-20))); } catch (e) {} paint(); });
-    }
-    f.addEventListener("submit", function (e) { e.preventDefault(); var q = ta.value.trim(); if (q) { ta.value = ""; ask(q); } });
-    ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest(".ob-gd-ideas button"); if (b) ask(b.textContent);
-      if (e.target.closest(".ob-gd-clear")) { hist = []; try { sessionStorage.removeItem("ob-guide"); } catch (er) {} paint(); }
-    });
-    paint();
-  }
-
   document.querySelectorAll(".ob-timeline").forEach(initTimeline);
   document.querySelectorAll(".ob-forces:not(.ob-forces-rec)").forEach(function (b) { forces(b); });
   document.querySelectorAll(".ob-tour3d").forEach(initTour);
-  document.querySelectorAll(".ob-guide").forEach(initGuide);
   recordForces();
   button3d();
 })();

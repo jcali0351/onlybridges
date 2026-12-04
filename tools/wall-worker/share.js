@@ -67,10 +67,12 @@ export async function share(req, env, url, path) {
     }
     if (path === "/card/sat.jpg") {
       const lat = +url.searchParams.get("lat"), lon = +url.searchParams.get("lon"), m = Math.min(6000, Math.max(250, +url.searchParams.get("m") || 600));
+      // posters ask for other sizes: w and h up to 2000 px (the default is the 1200 x 630 link preview)
+      const W = Math.min(2000, Math.max(200, parseInt(url.searchParams.get("w"), 10) || 1200)), Hh = Math.min(2000, Math.max(200, parseInt(url.searchParams.get("h"), 10) || 630));
       if (!(Math.abs(lat) <= 85 && Math.abs(lon) <= 180)) return new Response("Bad point", { status: 400 });
-      const dlon = m / 2 / (111320 * Math.max(.05, Math.cos(lat * Math.PI / 180))), dlat = (m / 2) * (630 / 1200) / 110540;
+      const dlon = m / 2 / (111320 * Math.max(.05, Math.cos(lat * Math.PI / 180))), dlat = (m / 2) * (Hh / W) / 110540;
       const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=" + [lon - dlon, lat - dlat, lon + dlon, lat + dlat].map((v) => v.toFixed(6)).join(",") +
-        "&bboxSR=4326&imageSR=3857&size=1200,630&format=jpg&f=image";
+        "&bboxSR=4326&imageSR=3857&size=" + W + "," + Hh + "&format=jpg&f=image";
       const r = await fetch(esri, { cf: { cacheTtl: 604800, cacheEverything: true } });
       if (!r.ok || !/image/.test(r.headers.get("Content-Type") || "")) return Response.redirect(origin + "/card/site.jpg", 302);
       return new Response(r.body, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=604800", "Access-Control-Allow-Origin": "*" } });
