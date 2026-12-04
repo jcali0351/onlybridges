@@ -34,12 +34,3 @@
 .ob-3d-head .ob-small { color: #C9D3DD; flex: 1; }
 .ob-3d-x { background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; line-height: 1; }
 .ob-3d-map { width: 100%; height: 100%; }
-.ob-tour { display: grid; grid-template-columns: 1fr 240px; gap: 14px; }
-.ob-tour-map { height: min(70vh, 640px); border-radius: 16px; overflow: hidden; background: #000; }
-.ob-tour-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; align-content: start; max-height: min(70vh, 640px); overflow: auto; }
-.ob-tour-list button { width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid #E1E6EB; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-.ob-tour-list button.on, .ob-tour-list button:hover { border-color: #E8B04A; background: #FFF8E8; }
-@media (max-width: 760px) { .ob-tour { grid-template-columns: 1fr; } .ob-tour-list { grid-template-columns: repeat(2, 1fr); max-height: none; } }
-
-/* bridges-in-3d.html is named like a famous bridge's page: keep the famous-bridge panels off it */
-main:has(.ob-tour3d) .ob-cr, main:has(.ob-tour3d) .ob-drawings { display: none !important; }

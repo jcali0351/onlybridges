@@ -140,7 +140,6 @@
     ["repair-bill", "💸", "The repair bill", "What fixing every poor U.S. bridge would cost, state by state."], ["bridges-in-film", "🎬", "Bridges in film", "Famous movie scenes on real bridges, on a map."],
     ["downloads", "📊", "Free data", "The rankings and tables as free CSV files, and the embed badge."], ["news", "🚧", "Bridge news", "Closures, collapses, openings and demolitions, updated every few hours."],
     ["challenge", "🏁", "Spotter challenge", "A new theme every month and a leaderboard. Get crossing."], ["inspection-changes", "📉", "Inspection changes", "Which bridges got worse, and which got better, in the newest inventory."],
-    ["bridges-in-3d", "🧭", "Bridges in 3D", "Fly between the world's great bridges over real terrain."],
     ["timeline", "⏳", "The bridge timeline", "Watch America's bridges appear, decade by decade."], ["engineering", "📐", "The engineer's view", "How each bridge type carries its load, animated."],
     ["bridge-or-not", "🤔", "Bridge or not?", "Ten photos: a bridge, or a dam, pier or lock? Beat the leaderboard."], ["street-view", "🌐", "Bridge Street View", "Stand on famous bridges in 360° and look around."],
     ["camwall", "📹", "Live bridge wall", "Two thousand live webcams pointed at bridges, refreshing."], ["city", "🏙", "Your city's bridge story", "Every bridge in your town: oldest, worst, when they were built."],
@@ -177,8 +176,6 @@
     "How America built its bridges: a decade-by-decade map | Only Bridges", "Watch more than 620,000 U.S. highway bridges appear on the map, decade by decade, from the 1800s to today.");
   await page("engineering", "How bridge types carry loads", "<h1>The engineer's view</h1><p>Every bridge does one job: carry a load across a gap and down into the ground. Each type does it differently. Pick one and watch a truck cross: blue parts are being squeezed, red parts stretched, and the dashes show the load flowing to the supports.</p><div class=\"ob-forces\"></div><p>More on <a href=\"how-bridges-work.html\">how bridges work</a>, or try building one in the <a href=\"truss-builder.html\">truss builder</a>.</p>",
     "How bridges carry loads: beam, truss, arch, suspension and cable-stayed | Only Bridges", "Animated diagrams of how each bridge type carries its load: which parts are squeezed, which are stretched, and where the weight goes.");
-  await page("bridges-in-3d", "Bridges in 3D", "<h1>Bridges in 3D</h1><p>Fly between the world's great bridges over real terrain and satellite imagery. Pick a bridge; drag to turn, tilt with the right mouse button or two fingers. Every bridge page with coordinates also has a <b>View in 3D</b> button.</p><div class=\"ob-tour3d\"></div>",
-    "Bridges in 3D: fly between the world's great bridges | Only Bridges", "A 3D flying tour of famous bridges over real terrain and satellite imagery: Golden Gate, Millau, Akashi Kaikyō, Royal Gorge and more.");
   say("explore pages");
   // wow (cms/wow.*): the bridge wall, posters, city stories, Bridge or not?, street view and sounds
   for (const f of ["pannellum.js", "pannellum.css", "pannellum-LICENSE.txt"]) await put("vendor/" + f, await (await raw("vendor/" + f)).text());

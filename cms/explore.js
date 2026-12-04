@@ -3,7 +3,7 @@
    .ob-forces      how-bridges-work.html and engineering.html: animated diagrams of how each bridge type carries its load
                    (squeezed parts blue, stretched parts red, the load path flowing to the ground); records show their own type
    3D              "View in 3D" on every bridge page with coordinates: satellite imagery over real terrain (MapLibre GL,
-                   vendor/maplibre-gl-csp*.js; Esri World Imagery; AWS terrain tiles), and bridges-in-3d.html, a flying tour */
+                   vendor/maplibre-gl-csp*.js; Esri World Imagery; AWS terrain tiles) */
 (function () {
   "use strict";
   var WALL = "https://onlybridges-wall.jcali0351.workers.dev";
@@ -223,32 +223,8 @@
     tryIt();
     var mo = new MutationObserver(tryIt); mo.observe(document.body, { childList: true, subtree: true }); setTimeout(function () { mo.disconnect(); }, 20000);
   }
-  // bridges-in-3d.html: a flying tour of famous bridges
-  var TOUR = [["Golden Gate Bridge", 37.8199, -122.4783, "bridges-golden-gate-bridge.html", 14.8], ["Tower Bridge", 51.5055, -0.0754, "world-bridges-tower-bridge.html", 16.2], ["Millau Viaduct", 44.0794, 3.0222, "", 14.2],
-    ["Akashi Kaikyō Bridge", 34.6167, 135.0214, "", 13.6], ["Sydney Harbour Bridge", -33.8523, 151.2108, "", 15.6], ["Brooklyn Bridge", 40.7061, -73.9969, "bridges-brooklyn-bridge.html", 15.6],
-    ["Royal Gorge Bridge", 38.4614, -105.3253, "", 15], ["New River Gorge Bridge", 38.0688, -81.0827, "", 15], ["Rialto Bridge", 45.438, 12.336, "", 17], ["Charles Bridge", 50.0865, 14.4114, "", 16.6],
-    ["Duge Bridge", 26.3842, 104.6964, "", 14], ["Øresund Bridge", 55.5755, 12.8331, "", 13.4], ["Ponte Vecchio", 43.768, 11.2531, "", 17.2], ["Mackinac Bridge", 45.8174, -84.7278, "", 13.4]];
-  function initTour(box) {
-    box.innerHTML = '<div class="ob-tour"><div class="ob-tour-map"></div><ol class="ob-tour-list">' + TOUR.map(function (t, i) { return '<li><button type="button" data-i="' + i + '">' + esc(t[0]) + "</button></li>"; }).join("") + '</ol></div><p class="ob-small ob-tour-link"></p>';
-    getJSON("fun/bridgle.json").then(function (d) {
-      var by = {}; d.pool.forEach(function (p) { by[p[0].toLowerCase()] = p[1]; });
-      TOUR.forEach(function (t) { if (!t[3]) t[3] = by[t[0].toLowerCase()] || ""; });
-    }).catch(function () {});
-    view3d($(".ob-tour-map", box), TOUR[0][1], TOUR[0][2], TOUR[0][0], { still: true, zoom: TOUR[0][4] }).then(function (map) {
-      function go(i) {
-        var t = TOUR[i];
-        [].forEach.call(box.querySelectorAll(".ob-tour-list button"), function (b) { b.classList.toggle("on", +b.getAttribute("data-i") === i); });
-        map.flyTo({ center: [t[2], t[1]], zoom: t[4], pitch: 68, bearing: (i * 47) % 360 - 180, duration: reduce ? 0 : 6000, essential: true });
-        $(".ob-tour-link", box).innerHTML = "<b>" + esc(t[0]) + "</b>" + (t[3] ? ' · <a href="' + esc(t[3]) + '">Read about it</a>' : "");
-      }
-      box.addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (b) go(+b.getAttribute("data-i")); });
-      go(0);
-    }).catch(function () { $(".ob-tour-map", box).innerHTML = "<p>3D needs WebGL, which this browser doesn't offer.</p>"; });
-  }
-
   document.querySelectorAll(".ob-timeline").forEach(initTimeline);
   document.querySelectorAll(".ob-forces:not(.ob-forces-rec)").forEach(function (b) { forces(b); });
-  document.querySelectorAll(".ob-tour3d").forEach(initTour);
   recordForces();
   button3d();
 })();
