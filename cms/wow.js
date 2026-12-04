@@ -310,7 +310,7 @@
       leaflet(function (L) {
         var geo = panos.filter(function (p) { return p.lat; }); if (!geo.length) return;
         var map = L.map($(".ob-sv-map", box), { scrollWheelZoom: false }); osm(L, map);
-        geo.forEach(function (p) { L.marker([p.lat, p.lon]).bindTooltip(p.title).on("click", function () { open(p); window.scrollTo({ top: box.offsetTop - 80, behavior: "smooth" }); }).addTo(map); });
+        geo.forEach(function (p) { L.circleMarker([p.lat, p.lon], { radius: 8, color: "#fff", weight: 2, fillColor: "#eb6834", fillOpacity: 1 }).bindTooltip(p.title).on("click", function () { open(p); window.scrollTo({ top: box.offsetTop - 80, behavior: "smooth" }); }).addTo(map); });
         map.fitBounds(geo.map(function (p) { return [p.lat, p.lon]; }), { padding: [30, 30], maxZoom: 6 });
       });
     }).catch(function () { $(".ob-sv-pano", box).innerHTML = "<p>The 360° viewer couldn't load.</p>"; });
@@ -345,7 +345,7 @@
         });
         map.on("click", function (e) {
           spot = { lat: e.latlng.lat, lon: e.latlng.lng };
-          if (pin) map.removeLayer(pin); pin = L.marker([spot.lat, spot.lon]).addTo(map);
+          if (pin) map.removeLayer(pin); pin = L.circleMarker([spot.lat, spot.lon], { radius: 10, color: "#fff", weight: 3, fillColor: "#0ca30c", fillOpacity: 1 }).addTo(map);
           $(".ob-sn-where", f).textContent = "Recording place set: " + spot.lat.toFixed(4) + ", " + spot.lon.toFixed(4);
         });
       });
