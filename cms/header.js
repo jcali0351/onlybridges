@@ -74,6 +74,8 @@
   var fitT; window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fit, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener("load", fit);
+  // the dropdown arrows and the profile chip arrive a moment later: measure again when the bar changes
+  if (window.MutationObserver) new MutationObserver(function () { clearTimeout(fitT); fitT = setTimeout(fit, 60); }).observe(inner, { childList: true, subtree: true, characterData: true });
   // the slim header once the page has scrolled
   var ticking = false;
   function onScroll() { ticking = false; document.body.classList.toggle("ob-scrolled", window.scrollY > 40); }
