@@ -864,3 +864,5 @@ main:has(.ob-about-pic) h2 { clear: both; }
 @media (max-width: 640px) { .ob-st-row { grid-template-columns: 110px 1fr; } .ob-st-xs span { font-size: .6rem; } }
 .ob-st-key { display: flex; flex-wrap: wrap; gap: 16px; margin: 6px 0 0; font-size: .9rem; color: #0b0b0b; }
 .ob-st-key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+/* "More bridges in this county" on the bridges' own pages shares its name with the site's Load more buttons (.ob-more): undo the button look */
+section.ob-more, section.ob-more:hover, section.ob-more:focus-visible { display: block; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-weight: inherit; letter-spacing: normal; cursor: auto; margin: 26px 0; transition: none; }
