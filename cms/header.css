@@ -1,9 +1,9 @@
 /* ===== Only Bridges · the header (installers put this last, between the OBHDR markers, after the menu's OBNB block) =====
-   A sticky glass bar with an accent line, the menu as rounded pills with frosted dropdowns, a search field for every bridge
+   A solid dark sticky bar with an accent line, the menu as rounded pills with frosted dropdowns, a search field for every bridge
    and a "Near me" button (both added by cms/header.js), slimming down once the page scrolls. */
 body .top.tc-header, body .style-bold .top {
   position: sticky; top: 0; z-index: 900; border-bottom: 0 !important;
-  background: rgba(14, 19, 26, .88) !important; -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  background: #0E131A !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; opacity: 1 !important;
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .75);
 }
 body .top.tc-header::after {
@@ -29,7 +29,7 @@ body.ob-scrolled .top .brand img { height: 36px; padding: 10px 0; }
   body .top .menu a.tc-cta, body .top .menu a.btn { display: none !important; }   /* the search field below replaces the Search button */
   .obnb-menu, .obgs-dd-menu {
     top: calc(100% + 10px) !important; padding: 8px !important; border-radius: 14px !important; border: 1px solid rgba(255, 255, 255, .1) !important;
-    background: rgba(17, 23, 31, .96) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    background: #11171F !important; -webkit-backdrop-filter: none; backdrop-filter: none;
     box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8) !important;
   }
   .obnb-menu a, .obgs-dd-menu a { border-radius: 9px; padding: 10px 14px !important; }
