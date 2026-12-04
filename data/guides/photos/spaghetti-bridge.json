@@ -1,0 +1,110 @@
+{
+ "hero": {
+  "file": "Spaghetti bridge (8870385849).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_(8870385849).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Dijkma from Groningen",
+  "w": 1200,
+  "h": 900
+ },
+ "calhoun": {
+  "file": "Calhoun Street Bridge 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Calhoun_Street_Bridge_2.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Aerolin55",
+  "w": 1400,
+  "h": 1048
+ },
+ "adding-weight": {
+  "file": "Spaghetti bridge 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_2.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Michelle Lowry",
+  "w": 1400,
+  "h": 1698
+ },
+ "calhoun-2025": {
+  "file": "Calhoun Street Bridge, Trenton, NJ - looking southwest, 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Calhoun_Street_Bridge,_Trenton,_NJ_-_looking_southwest,_2025.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Zeete",
+  "w": 1400,
+  "h": 933
+ },
+ "neshanic": {
+  "file": "Through Pratt Truss Bridge, Neshanic Station, NJ.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Through_Pratt_Truss_Bridge,_Neshanic_Station,_NJ.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Zeete",
+  "w": 1400,
+  "h": 934
+ },
+ "arc-2": {
+  "file": "Spaghetti bridge arc 2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_arc_2.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Dgilliland",
+  "w": 1400,
+  "h": 1050
+ },
+ "arc-4": {
+  "file": "Spaghetti bridge arc 4.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_arc_4.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Dgilliland",
+  "w": 1400,
+  "h": 1050
+ },
+ "spag-bridge": {
+  "file": "Spaghetti bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Michelle Lowry",
+  "w": 1400,
+  "h": 723
+ },
+ "drying": {
+  "file": "Drying Spaghetti in Gragnano.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Drying_Spaghetti_in_Gragnano.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Italy's Best Foods : Pasta Faella",
+  "w": 990,
+  "h": 743
+ },
+ "chesterville": {
+  "file": "Chesterville iron truss bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chesterville_iron_truss_bridge.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Daniel Schwen",
+  "w": 1400,
+  "h": 902
+ },
+ "toothpick": {
+  "file": "Testing a toothpick bridge (6935645741).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Testing_a_toothpick_bridge_(6935645741).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Oregon Department of Transportation",
+  "w": 1400,
+  "h": 930
+ },
+ "pasta": {
+  "file": "Various types of noodles- Spaghetti, somen, udon, fedelini, soba.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Various_types_of_noodles-_Spaghetti,_somen,_udon,_fedelini,_soba.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Syced",
+  "w": 1400,
+  "h": 1867
+ }
+}

@@ -426,6 +426,14 @@ def mini(s, k, ok, x, y):
         s.text(x + 140, y + 75, "24 h" if ok else "10 min", 24, INK, "start", 800)
     elif k == "level":
         s.line(x, y + (60 if ok else 40), x + 240, y + (60 if ok else 90), INK, 10)
+    elif k == "cut":
+        s.line(x, y + 60, x + 200, y + 60, "#E8C66A", 12, "butt")
+        if ok: s.line(x + 200, y + 50, x + 200, y + 70, INK, 2)
+        else: s.path(f"M{x+200},{y+54} L{x+215},{y+44} M{x+200},{y+60} L{x+222},{y+60} M{x+200},{y+66} L{x+214},{y+78}", "#E8C66A", 5)
+    elif k == "butt":
+        s.line(x, y + 60, x + 115, y + 60, INK, 10)
+        if ok: s.line(x + 95, y + 52, x + 240, y + 52, STEEL, 10); s.rect(x + 80, y + 40, 50, 32, "none", AMBER, 4, 4)
+        else: s.line(x + 125, y + 60, x + 240, y + 60, STEEL, 10); s.circle(x + 120, y + 60, 6, AMBER)
     else:
         s.rect(x, y + 30, 240, 70, "#E5E8EB", INK, 2)
 
@@ -467,6 +475,14 @@ def section(title, kind, sub=None, notes=()):
         s.rect(200, 430, 800, 200, "#B9A88E", "none", 0); s.rect(200, 380, 800, 60, "#A9A39A", INK, 2)
         s.rect(350, 320, 500, 60, "#B08850", INK, 3); s.rect(380, 230, 440, 90, "#D9C6A3", INK, 3)
         s.label(600, 410, 760, 470, "4-6 in compacted gravel", INK); s.label(600, 350, 900, 340, "pressure-treated sill", INK); s.label(600, 275, 300, 210, "stringer end", INK)
+    elif kind == "bundle":
+        for j, (n, lab) in enumerate(((1, "1 strand"), (3, "3 strands"), (5, "5 strands"), (7, "7 strands"))):
+            cx = 200 + j * 270; r = 26
+            pts = {1: [(0, 0)], 3: [(-1, .58), (1, .58), (0, -1.15)], 5: [(-2, 0), (0, 0), (2, 0), (-1, -1.73), (1, -1.73)], 7: [(0, 0), (2, 0), (-2, 0), (1, 1.73), (-1, 1.73), (1, -1.73), (-1, -1.73)]}[n]
+            for (a, b) in pts: s.circle(cx + a * r, 340 + b * r, r, "#E8C66A", INK, 2)
+            s.text(cx, 470, lab, 22, INK, "middle", 700)
+        s.text(600, 560, "a bundle of glued strands acts like one thicker, stiffer bar", 22, INK, "middle", 700)
+        s.text(600, 595, "buckling resistance grows much faster than the strand count", 20, STEEL, "middle", 600)
     for i, n in enumerate(notes): s.text(60, 640 - (len(notes) - 1 - i) * 26, n, 18, STEEL, "start", 600)
     return s.svg()
 

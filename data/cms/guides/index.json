@@ -1,7 +1,8 @@
 {
  "pages": [
   "how-to",
-  "how-to-popsicle-stick-truss-bridge"
+  "how-to-popsicle-stick-truss-bridge",
+  "how-to-spaghetti-bridge"
  ],
  "menu": [
   {
@@ -11,10 +12,15 @@
   {
    "label": "Popsicle-stick truss bridge",
    "link": "how-to-popsicle-stick-truss-bridge"
+  },
+  {
+   "label": "Spaghetti bridge",
+   "link": "how-to-spaghetti-bridge"
   }
  ],
  "john": "how-to-build-a-bridge",
  "stubs": {
-  "popsicle-stick-truss-bridge": "how-to-popsicle-stick-truss-bridge"
+  "popsicle-stick-truss-bridge": "how-to-popsicle-stick-truss-bridge",
+  "spaghetti-bridge": "how-to-spaghetti-bridge"
  }
 }

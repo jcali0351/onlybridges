@@ -1,0 +1,755 @@
+{
+ "slug": "how-to-spaghetti-bridge",
+ "title": "Spaghetti bridge",
+ "h1": "How to Build a Spaghetti Bridge",
+ "seo_title": "How to Build a Spaghetti Bridge | Only Bridges",
+ "seo_description": "A Pratt truss built from bundles of dry spaghetti and glue, light enough to weigh in grams. Parts list with store links, step-by-step photos and illustrations, and a load test.",
+ "blocks": [
+  {
+   "type": "html",
+   "html": "<div class=\"obg-head\"><p class=\"obg-kicker\"><a href=\"how-to.html\">How To</a> · Guide 2 of 8</p><h1>How to Build a Spaghetti Bridge</h1><p class=\"obg-lead\">A Pratt truss built from bundles of dry spaghetti and glue, light enough to weigh in grams.</p><dl class=\"obg-facts\"><div><dt>Difficulty</dt><dd>Moderate to challenging</dd></div><div><dt>Time</dt><dd>4 to 6 hours over 2-3 days</dd></div><div><dt>Parts cost</dt><dd>about $31 at checked prices</dd></div><div><dt>Bridge type</dt><dd>Truss</dd></div><div><dt>Pictures</dt><dd>35</dd></div><div><dt>Reading time</dt><dd>27 min</dd></div></dl><nav class=\"obg-toc\" aria-label=\"On this page\"><b>On this page</b><ol><li><a href=\"#how-a-spaghetti-bridge-works\">How a spaghetti bridge works</a></li><li><a href=\"#at-a-glance\">At a glance</a></li><li><a href=\"#what-you-will-make\">What you will make</a></li><li><a href=\"#tools\">Tools</a></li><li><a href=\"#safety-notes\">Safety notes</a></li><li><a href=\"#plan-the-bridge\">Plan the bridge</a></li><li><a href=\"#build-a-jig-and-make-the-member-bundles\">Build a jig and make the member bundles</a></li><li><a href=\"#glue-the-two-side-trusses\">Glue the two side trusses</a></li><li><a href=\"#assemble-the-bridge\">Assemble the bridge</a></li><li><a href=\"#load-test-the-bridge\">Load-test the bridge</a></li><li><a href=\"#how-to-read-your-results\">How to read your results</a></li><li><a href=\"#tips\">Tips</a></li><li><a href=\"#common-mistakes\">Common mistakes</a></li><li><a href=\"#variations\">Variations</a></li><li><a href=\"#troubleshooting\">Troubleshooting</a></li><li><a href=\"#faq\">FAQ</a></li><li><a href=\"#what-to-do-next\">What to do next</a></li></ol></nav></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><p>A spaghetti bridge is a small truss made of dry pasta and glue. The material looks almost too fragile for the job, and in some ways it is: a single long strand buckles if you press on it, and a finished model can fail in a sudden, brittle snap. You will laminate pasta into bundles, build two matching Pratt-style sides, brace them into a box, and load-test the bridge in recorded steps.</p>\n<p>The same triangle pattern shows up on real railroad and highway trusses. A good full-size cousin is the Calhoun Street Bridge, a wrought-iron Pratt through-truss that has crossed the Delaware River between Trenton, New Jersey, and Morrisville, Pennsylvania, since 1884. Your model is much smaller and more fragile, but it uses the same idea: short members that mainly push or pull, joined so a load on the deck can travel out to the supports.</p>\n<p>This is a model for learning, display, and careful testing. It is not a full-size structure, and it is not meant to carry a person. How much weight yours can hold will vary. Test it using the method at the end of this guide, and treat every result as specific to that bridge.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "hero",
+   "caption": "A spaghetti truss bridge built for a classroom contest. Yours will follow the Pratt pattern in this guide. Photo: Dijkma from Groningen, CC BY 2.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"how-a-spaghetti-bridge-works\">How a spaghetti bridge works</h2>\n<p>Dry pasta is hard and brittle. It does not yield and sag the way a green twig does. When it has had enough, it usually snaps with little warning, and the break can throw sharp shards. That is why this project is different from the popsicle-stick truss in this series, even when the drawing looks similar.</p>\n<p>Try one quick demonstration before you draw anything. Stand a single long strand on end and press gently on the top. It will bow sideways and then break. That is buckling: a slender member in compression folding out of line. Now try to pull another strand apart with your fingers. A continuous piece of dry spaghetti is often surprisingly hard to snap in pure tension. The weak points in a model are usually the joints, where glue has to transfer a pull, and any long, skinny compression member left as a single strand.</p>\n<p>A truss puts those facts to work. Instead of one long, bending beam, you build a shallow framework of triangles, with a <strong>top chord</strong>, a <strong>bottom chord</strong>, and a web of <strong>verticals</strong> and <strong>diagonals</strong>. A load on the deck is passed from joint to joint and out to the supports. Engineers call that route the <strong>load path</strong>.</p>\n<p>This guide uses a <strong>Pratt truss</strong>. In a simply supported Pratt — one that rests on a support at each end, with a load near midspan — the usual pattern is:</p>\n<ul>\n<li>The <strong>top chord</strong> is in compression. If it is slender, it may buckle.</li>\n<li>The <strong>bottom chord</strong> is in tension. It will fail if a joint peels or a bundle splits.</li>\n<li>The <strong>verticals</strong> are, in most panels, in compression. In a Pratt they are the shorter web members, which helps, because a short compression member is much less likely to buckle than a long one.</li>\n<li>The <strong>diagonals</strong> slope down toward midspan and are, in most panels, in tension. Buckling is not their main risk. Their joints are.</li>\n<li>The <strong>joints</strong> should have member centerlines that meet at a point. If they miss, the joint also has to carry a little bending.</li>\n<li>The <strong>deck</strong> spreads the load into the two sides. <strong>Lateral bracing</strong> keeps the box from racking. The <strong>supports</strong>, or bearings, push back up, and the ends of the bottom chord must sit fully on them.</li>\n</ul>\n<p>Why triangles? A square can lean and flatten into a diamond if the joints are even a little flexible. A triangle cannot change shape without stretching or crushing a side.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "parts-labelled",
+   "caption": "Illustration: the parts of a Pratt side: chords, verticals, diagonals sloping down toward midspan, and the end posts.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "forces",
+   "caption": "Illustration: in a Pratt truss the long diagonals are in tension and the short verticals in compression, a good match for brittle pasta.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><p>The Pratt truss was patented on April 4, 1844, by the American engineer Thomas Willis Pratt and his father, Caleb Pratt. In the original design, the long diagonals were iron rods in tension, and the shorter verticals were in compression — a deliberate swap from the slightly earlier Howe truss, which put the long diagonals in compression. Putting the longer web members in tension reduced the risk of buckling. The form became a standard American truss for moderate road and railroad spans in the late nineteenth and early twentieth centuries. Many crossings still show the pattern: vertical posts, and diagonals that slant down toward midspan.</p>\n<p>A clear, still-standing example is the <strong>Calhoun Street Bridge</strong> over the Delaware River, connecting Calhoun Street in Trenton, New Jersey, with Trenton Avenue in Morrisville, Pennsylvania. It is a wrought-iron Pratt through-truss, built with Phoenix columns — a hollow iron column used in many nineteenth-century bridges — and it opened on October 20, 1884. The crossing has seven truss spans and a total length of 1,274 feet. It is listed on the National Register of Historic Places, and after later repair work it still carries traffic. Your model is a single, short, simply supported span, not a seven-span river crossing, but the web is the same idea: short compression posts, long tension diagonals, and chords to complete the triangles.</p>\n<p>Spaghetti-bridge building also has a classroom history of its own. One of the best-known contests has been held at Okanagan College in Kelowna, British Columbia, since the early 1980s. The college has said an event was first held in 1980 and that the contest became an annual event in 1984. Similar events are now common in schools and colleges in many countries. If you are building for a contest, read that rule sheet first. Allowed pasta, glue, span, mass, and loading method vary, and this guide assumes no special rule set.</p>\n<p>Keep two failure modes in mind. <strong>Buckling in compression:</strong> a long, thin bundle will bow and snap at a much lower load than a short, stocky one of the same pasta. <strong>Joints in tension:</strong> a butt joint, where two ends just kiss and get a dab of glue, is almost useless under a pull. You need a long lap, a gusset, a thin glue film, and a full cure.</p>\n<p>Do not treat a number from another bridge, a video, or a contest rumor as a promise of what yours will hold. Results vary widely. Weigh your finished bridge, load it in small steps, and write down what happens.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "calhoun",
+   "caption": "The Calhoun Street Bridge (1884) between Trenton, New Jersey, and Morrisville, Pennsylvania: a Pratt through truss. Photo: Aerolin55, CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"at-a-glance\">At a glance</h2>\n<ul>\n<li><strong>Difficulty:</strong> Moderate to challenging. The cuts are simple, but the material is brittle, the bundles must dry before you assemble them, and the joints need a light touch. A patient beginner can do this with adult help. It is fussier than the popsicle-stick truss in this series.</li>\n<li><strong>Time:</strong> About 4 to 6 hours of hands-on work, spread over two or three days. Laminate the member bundles in the first session and let them dry overnight. Assemble the sides, box, bracing, and deck on the next day, then wait again before you test. The test itself takes about 30 to 45 minutes.</li>\n<li><strong>Budget:</strong> Low. The materials are ordinary dry pasta and craft glue.</li>\n<li><strong>Suggested size:</strong> A finished bridge about 22 inches long, 4 inches tall, and 3 to 4 inches wide, tested on an 18-inch clear span. Those dimensions fit the same test stand as the popsicle-stick guide and keep the Pratt verticals short. A longer span is a harder variation.</li>\n</ul>\n<p>The 18-inch clear span is a teaching size, not a rule of nature. If you are building to a contest rule sheet, adjust the span, width, mass, and allowed materials before you cut anything.</p>\n<h2 id=\"what-you-will-make\">What you will make</h2>\n<p>You will build two identical Pratt-truss sides and then connect them. Each side has a top chord, a bottom chord, verticals at the panel points, and diagonals that slope down toward midspan, forming five bays with sloped end posts. After the sides are dry, you will add end frames (the portals), lateral bracing, and a light deck along the top chords. The result is a little deck-truss bridge: the roadway sits on top, and the load is applied to the deck.</p>\n<p>The members are not single noodles. You will glue several strands into straight bundles first, let those bundles dry, and then use the bundles as if they were small bars. That extra step is what makes a spaghetti truss workable.</p>\n<div class=\"obg-parts\"><h3 id=\"materials-store-products\">Materials (store products)</h3><div class=\"obg-table-wrap\"><table class=\"obg-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.walmart.com/ip/Barilla-Classic-Non-GMO-Kosher-Certified-Spaghetti-Pasta-16-oz/1411451521\" target=\"_blank\" rel=\"nofollow noopener\">(6 pack) Barilla Classic Non-GMO, Kosher Certified Spaghetti Pasta, 16 oz</a></td><td data-l=\"Store\">Walmart</td><td data-l=\"Price\">$11.28</td><td data-l=\"Qty\">1 pack (6 × 1 lb)</td><td data-l=\"Used for\">all members and practice bundles</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0002YWZPW\" target=\"_blank\" rel=\"nofollow noopener\">Titebond Original Wood Glue 5063, Industry Standard for Woodworking, Furniture Repair/Assembly, Construction,</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$3.97</td><td data-l=\"Qty\">1 bottle</td><td data-l=\"Used for\">structural glue</td></tr><tr class=\"obg-alt\"><td data-l=\"Item\"><a href=\"https://www.walmart.com/ip/Elmer-s-Washable-Liquid-School-Glue-White-Dries-Clear-4-fl-oz/17011265\" target=\"_blank\" rel=\"nofollow noopener\">Elmer&#x27;s Liquid School Glue, Washable, 4 oz., 1 Count</a></td><td data-l=\"Store\">Walmart</td><td data-l=\"Price\">$1.17</td><td data-l=\"Qty\">or 1 bottle</td><td data-l=\"Used for\">white PVA alternative</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B07PFYT8MC\" target=\"_blank\" rel=\"nofollow noopener\">Reynolds Kitchens Unbleached Parchment Paper Roll, 45sq ft</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$3.59</td><td data-l=\"Qty\">1 roll</td><td data-l=\"Used for\">release sheet</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.hobbylobby.com/art-supplies/project-supplies/poster-projects/white---foam-board---20-x-30/p/101651\" target=\"_blank\" rel=\"nofollow noopener\">Foam Board - 20&quot; x 30&quot;</a></td><td data-l=\"Store\">Hobby Lobby</td><td data-l=\"Price\">$1.99</td><td data-l=\"Qty\">1 sheet</td><td data-l=\"Used for\">jig board</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0GKXKT2WY\" target=\"_blank\" rel=\"nofollow noopener\">Duccinp Blue Painters Tape 1 Inch Wide, 2 Rolls Masking Tape 0.98 in x 55 Yd, Blue Masking Tape No Residue, Ea</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$9.99</td><td data-l=\"Qty\">1 roll</td><td data-l=\"Used for\">taping the plan</td></tr><tr class=\"obg-alt\"><td data-l=\"Item\"><a href=\"https://www.hobbylobby.com/art-supplies/project-supplies/office-supplies/black-binder-clips/p/8505\" target=\"_blank\" rel=\"nofollow noopener\">Black Binder Clips</a></td><td data-l=\"Store\">Hobby Lobby</td><td data-l=\"Price\">$1.29</td><td data-l=\"Qty\">optional</td><td data-l=\"Used for\">light clamping, padded</td></tr><tr class=\"obg-alt\"><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BC878ZRG\" target=\"_blank\" rel=\"nofollow noopener\">Krightlink Mini Hot Glue Gun Kit with 30 Glue Sticks 20w Fast Preheating</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.53</td><td data-l=\"Qty\">optional</td><td data-l=\"Used for\">jig only</td></tr><tr><td data-l=\"Item\">Printer paper, letter size</td><td data-l=\"Store\">any store</td><td data-l=\"Price\"><span class=\"obg-muted\">check in store</span></td><td data-l=\"Qty\">a few sheets</td><td data-l=\"Used for\">full-size plan</td></tr></tbody></table></div></div><div class=\"obg-parts\"><h3 id=\"tools\">Tools</h3><div class=\"obg-table-wrap\"><table class=\"obg-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B005KRSWM6\" target=\"_blank\" rel=\"nofollow noopener\">X-ACTO #1 Z-Series Precision Utility Knife, Aluminum Handle, Safety Cap</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.09</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">cutting pasta (adult)</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B07NRQY829\" target=\"_blank\" rel=\"nofollow noopener\">WORKLION 12&quot; x 18&quot; Art Self Healing PVC Cutting Mat, Double Sided, Gridded Rotary Cutting Board for</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.98</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">cutting surface</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BGSFQJF6\" target=\"_blank\" rel=\"nofollow noopener\">TICONN 12PK Clear Safety Glasses for Men &amp; Women, ANSI Z87.1 Safety Goggles</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$14.95</td><td data-l=\"Qty\">1 pair</td><td data-l=\"Used for\">cutting and testing</td></tr><tr><td data-l=\"Item\">Steel ruler, 12 in or 18 in</td><td data-l=\"Store\">any office or craft store</td><td data-l=\"Price\"><span class=\"obg-muted\">check in store</span></td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">measuring</td></tr><tr><td data-l=\"Item\">Pencil and fine marker</td><td data-l=\"Store\">any store</td><td data-l=\"Price\"><span class=\"obg-muted\">check in store</span></td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">marking</td></tr></tbody></table></div></div><div class=\"obg-parts\"><h3 id=\"for-the-load-test\">For the load test</h3><div class=\"obg-table-wrap\"><table class=\"obg-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B08CZDYNF7\" target=\"_blank\" rel=\"nofollow noopener\">Ultrean Food Scale, Digital Kitchen Scale with LCD Display, Weight Grams and Ounces for Baking Cooking and Mea</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$6.98</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">weighing</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/United-Solutions-5-Gallon-General-Bucket/1000462835\" target=\"_blank\" rel=\"nofollow noopener\">Lowe&#x27;s 5-gallon Plastic Blue General bucket</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$4.58</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">hanging load</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/National-Hardware-3-in-Zinc-Plated-Zinc-S-hook-2-Pack/5015750013\" target=\"_blank\" rel=\"nofollow noopener\">RELIABILT 3.0-in Zinc Plated S-hook, 2-Pack (120 lb safe working load)</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$3.98</td><td data-l=\"Qty\">1 pack</td><td data-l=\"Used for\">hanging the bucket</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BP14N9M5\" target=\"_blank\" rel=\"nofollow noopener\">984 Ft Twine String, Natural Jute Twine, 2mm White Cotton Rope, 10ply Black Cotton for Crafts, Art, Gardening</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$5.99</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">strong cord</td></tr><tr><td data-l=\"Item\">Water jugs, sand or bags of rice as test weights</td><td data-l=\"Store\">at home</td><td data-l=\"Price\"><span class=\"obg-muted\">check in store</span></td><td data-l=\"Qty\">as needed</td><td data-l=\"Used for\">test weight</td></tr></tbody></table></div></div><p class=\"obg-small\">Prices are as shown on each store's product page or listing, checked December 3, 2026; they change often, and links open the store's own page. Items without a link are common things to pick up anywhere (we could not verify a single product page for them). Rows in italics are alternatives or optional.</p>\n<p>Generic materials the steps below depend on (no brands or prices):</p>\n<ul>\n<li>Dry, uncooked spaghetti (standard long, straight pasta), about two 1-pound (454 g) packages, including extras for breakage and practice bundles</li>\n<li>Optional: a few sheets of dry lasagna or other broad, flat pasta, for gusset plates. If you skip this, you can make gussets from a small mat of short spaghetti pieces. Some contests allow only spaghetti and glue, so check any rule sheet before you add flat pasta.</li>\n<li>Wood glue or white PVA glue, one small bottle, as the structural glue</li>\n<li>Optional: a low-temperature hot-glue stick or two, only for building a jig — not as the main structural glue</li>\n<li>Wax paper or parchment paper, several sheets</li>\n<li>Graph paper, or plain paper you can tape into a sheet at least 22 inches long</li>\n<li>A sheet of foam board or sturdy corrugated cardboard, large enough for a full-size side template (about 24 by 8 inches or larger)</li>\n<li>Masking or painter’s tape</li>\n<li>Toothpicks or a small scrap stick, for spreading glue</li>\n<li>Optional: a few rubber bands, used gently</li>\n<li>Optional: folded paper or thin card scraps, to pad clips so they do not crush the pasta</li>\n<li>Optional: one sheet of fine sandpaper, for dressing a crushed end</li>\n<li>For the load test: a small bucket or similar hanging container, strong string, a metal hook or a short loop, a kitchen scale or postal scale, a ruler marked in millimeters or sixteenths of an inch, and incremental weight such as water, bags of rice, or metal washers</li>\n<li>A notebook or a printed results sheet, and a pen</li>\n</ul>\n<p>Use pasta from a fresh, dry box. Do not use cooked, rinsed, or damp noodles. Measure a typical strand from your pack before you draw the plan; thickness varies, and “spaghetti” is not a single size.</p>\n<h2 id=\"tools\">Tools</h2>\n<ul>\n<li>Pencil and eraser</li>\n<li>A straight ruler, 24 inches or 60 centimeters if you have one</li>\n<li>A small square, or anything with a reliable right angle</li>\n<li>Scissors, for paper and tape</li>\n<li>A cutting mat</li>\n<li>A way to cut pasta cleanly: sharp scissors, a craft knife used by an adult, or nail clippers used carefully. Pasta snaps; it does not saw like wood.</li>\n<li>Tweezers or a small pair of tongs, for placing short pieces</li>\n<li>A shallow dish or lid, for a small pool of glue</li>\n<li>Optional: light spring clips or clothespins, used only with padding</li>\n<li>Safety glasses, for cutting and especially for the load test</li>\n<li>Optional: a fine-tip marker, for labeling bundles and sides</li>\n</ul>\n<h2 id=\"safety-notes\">Safety notes</h2>\n<p>A spaghetti bridge is a tabletop project, but dry pasta can throw sharp shards when it is cut or when a bridge fails. The failure is often sudden.</p>\n<ul>\n<li><strong>Adult supervision.</strong> An adult should handle the craft knife, and should run or closely watch the load test. This project is a good fit for about age 12 and up with help; younger builders can sort strands, spread glue, and hold pieces, with closer supervision.</li>\n<li><strong>Eye protection.</strong> Wear safety glasses when you cut pasta and whenever you load-test. A failing joint can fling pieces farther than you expect.</li>\n<li><strong>Cutting.</strong> Cut on a mat. Hold the strand firmly and cut away from your body and away from the holding hand. Pasta can split or jump when it snaps. Discard crushed or split ends.</li>\n<li><strong>Shards.</strong> Sweep the table as you work. Do not brush pasta dust or slivers toward your face. Light gloves can help during cutting.</li>\n<li><strong>Wood glue.</strong> Use it only as directed on the label. Do not get it in eyes or mouths. Wash skin with water. Keep the bottle away from small children and pets. Do not cook or eat pasta that has had glue on it.</li>\n<li><strong>Hot glue, if you use it.</strong> The nozzle and the fresh glue can burn. Use a low-temperature gun if a young builder is helping. Set the gun on a stand, never on loose paper, and unplug it when you step away.</li>\n<li><strong>Load testing.</strong> Do not stand on the model, sit on it, or ask a person or a pet to be the load. Do not lean your face over the bridge as you add weight. Place a tray or box lid under the test to catch shards and weights. Add weight slowly. Keep feet and toes out from under hanging buckets.</li>\n<li><strong>Cleanup.</strong> Unplug the glue gun. Recap the glue. Put blades away. Throw out glue-covered scraps; they are not leftover supper.</li>\n</ul></div>"
+  },
+  {
+   "type": "image",
+   "key": "workspace",
+   "caption": "Illustration: the work area: pasta snaps and scatters, so keep a tray handy and glasses on.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"plan-the-bridge\">Plan the bridge</h2>\n<p>You will glue two sides on top of a full-size drawing, and you will cut the member bundles from that drawing, so the plan has to be right.</p>\n<h3 id=\"1-inspect-the-pasta-and-measure-a-typical-strand\">1. Inspect the pasta and measure a typical strand</h3>\n<p>Open the packages and set aside strands that are badly bent, cracked, or unusually thin or thick. Measure the length and diameter of a few typical strands and write the numbers down. Standard spaghetti is often about 10 inches (25 cm) long, but packs vary. If a strand is shorter than a member on your drawing, splice with a long, staggered lap inside the bundle, not with a butt joint.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "pasta",
+   "caption": "Dry spaghetti straight from the box. Reject any strands that are bent, cracked or chipped. Photo: Syced, CC0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"2-draw-the-side-elevation-at-full-size\">2. Draw the side elevation at full size</h3>\n<p>On graph paper, or on plain paper taped into a long strip, draw one side of the bridge at full size.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "elevation",
+   "caption": "Illustration: the full-size plan: joint centres dotted, with chords, verticals, diagonals and sloped end posts.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"3-sketch-the-end-view-and-the-bracing\">3. Sketch the end view and the bracing</h3>\n<p>On a second sheet, draw an end view: two vertical side trusses, 3 to 4 inches apart, a deck on top, and a rectangular portal at the end. Mark the lateral braces. A good layout is a rectangular frame at each end; an X-brace, or at least several transverse bundles, between the top chords and between the bottom chords; and a light deck across the top chords.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "endview",
+   "caption": "Illustration: the end view fixes the spacing between the sides and where the bracing goes.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"4-decide-how-many-strands-go-into-each-kind-of-m\">4. Decide how many strands go into each kind of member</h3>\n<p>This is a starting point, not a promise of strength.</p>\n<h2 id=\"build-a-jig-and-make-the-member-bundles\">Build a jig and make the member bundles</h2>\n<p>The jig holds the drawing and keeps glue off the table. The bundles are the “lumber” of this project. Do not assemble a whole truss out of loose, wet strands in one sitting. Wet bundles slump and dry in curves.</p>\n<h3 id=\"5-attach-the-drawing-and-cover-it-with-wax-paper\">5. Attach the drawing and cover it with wax paper</h3>\n<p>Tape the side-elevation drawing to the foam board or cardboard. If you join two sheets of paper, tape them on the back as well as the front. Then tape wax paper or parchment over the drawing. This is the release layer. Without it, the truss will be glued to the plan. You should still see every joint center. If you cannot, darken the lines before you glue.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "jig",
+   "caption": "Illustration: tape the plan to foam board and cover it with wax paper so glue cannot stick the truss to the drawing.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"6-cut-pasta-to-length-a-little-long\">6. Cut pasta to length, a little long</h3>\n<p>From the drawing, list every member and its length, then add a little extra for the laps at each end. Cut on a mat, with glasses on. Mark the strand, support it close to the mark, and snip or score-and-snap in one firm motion. Dress any crushed end by snipping back to a square face. Keep labeled piles for chords, verticals, diagonals, gussets, and bracing.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "cut",
+   "caption": "Illustration: a square end makes a tight joint; snip off any crushed or splintered end.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"7-laminate-the-bundles-on-wax-paper\">7. Laminate the bundles on wax paper</h3>\n<p>Work on a separate sheet of wax paper, not yet on the truss drawing. For each member, lay the strands side by side, or in a small square or triangular bundle, so they are straight and even. Spread a thin film of PVA glue along the contact lines, press the bundle so every strand is wetted where it touches its neighbors, and wipe away puddles. A toothpick is better than a smear from the bottle.</p>\n<p>Keep the bundle straight while the glue starts to grab.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "bundle",
+   "caption": "Illustration: gluing several strands into a bundle makes a much stiffer member than the same strands used loose.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"8-make-the-gussets-let-everything-dry-and-inspec\">8. Make the gussets, let everything dry, and inspect</h3>\n<p>If you are using lasagna or another flat pasta, cut small plates about ¾ inch to 1 inch across. If you are using only spaghetti, make gussets by gluing a little mat of short pieces, two or three strands wide and about an inch long, on wax paper. Leave every bundle and every gusset on wax paper until the glue is firm. Overnight is the right idea. A tacky bundle will sag and dry into a banana.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "bundles-dry",
+   "caption": "Illustration: a guide to the bundles to make. Lengths come from your own full-size plan.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"glue-the-two-side-trusses\">Glue the two side trusses</h2>\n<p>Dry-fit, glue one side on the template, copy it, then compare. Move slowly, support every member, and use padded clips or small pieces of tape instead of a tight clothespin.</p>\n<h3 id=\"9-dry-fit-the-first-side\">9. Dry-fit the first side</h3>\n<p>Lay every bundle of one side on the jig. Check that centerlines meet at the marked joints, that laps are about ¾ inch to 1 inch, and that any splices in the chords are staggered. If a diagonal misses the joint, recut or replace it. A joint where three members almost meet, but not quite, will always be a weak spot.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "dryfit",
+   "caption": "Illustration: dry-fit the whole side first: diagonals slope down toward midspan.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"10-glue-the-bottom-and-top-chords\">10. Glue the bottom and top chords</h3>\n<p>Start with the bottom chord, aligned on its centerline. If the chord is made of more than one bundle end to end, overlap the ends in a long lap and add a gusset. Then place the top chord, using the template to hold the height. Check the height at both ends and at midspan before the glue starts to grab. Use a thin film of glue on every contact face.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "chords",
+   "caption": "Illustration: glue both chords and check they are parallel at the planned height.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"11-glue-the-verticals-end-posts-and-diagonals\">11. Glue the verticals, end posts, and diagonals</h3>\n<p>Work from one end to the other. Set each vertical on its centerline, then the sloped end posts, then the diagonals. Each diagonal should slope down toward midspan and land on the joint centers, not a little high or low. After two or three members, look down the length of the truss. If it is starting to snake, loosen the recent tape and nudge it back onto the lines.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "webs",
+   "caption": "Illustration: add the verticals and end posts, then the diagonals, a small dab of glue at each end.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"12-add-gussets-at-the-joints\">12. Add gussets at the joints</h3>\n<p>While the side is still on the jig, glue a gusset over each busy joint, especially midspan on both chords, the support bearings, and both ends of every tension diagonal. Press each gusset so it shares glue with every member at that joint, on the face that will not keep the side from sitting flat. Wipe extra glue so two gussets do not get glued to the jig.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "gusset",
+   "caption": "Illustration: a small flat plate, or a mat of short strands, over each joint spreads the load over more glue.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"13-dry-the-first-side-then-build-and-compare-the\">13. Dry the first side, then build and compare the second</h3>\n<p>Leave the first side in the jig overnight, or at least as long as the glue label recommends for handling strength, whichever is longer. When the glue is firm, ease off the tape and lift the truss by supporting it in more than one place. Check that it lies reasonably flat, that both chords are straight, that every intended joint is closed, and that the length and height match the drawing.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "compare",
+   "caption": "Illustration: the second side, built on the same plan, should match the first exactly.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"assemble-the-bridge\">Assemble the bridge</h2>\n<p>Dry-fit everything with tape before you commit the glue. Pasta portals are easy to crush and easy to rack. Work on a flat table, and let each end grab before you move on.</p>\n<h3 id=\"14-set-the-width-and-glue-the-portals\">14. Set the width and glue the portals</h3>\n<p>Cut two or three temporary spacers equal to the planned inside width, about 3 to 4 inches. Rolled card or foam-board scraps work well, because a hard pasta spacer can bruise the sides. Stand the two sides on their bottom chords, set the spacers between them, and hold the box lightly with tape.</p>\n<p>Glue a rectangular frame at the first end: a vertical or near-vertical piece at the end of each side, plus a top and bottom transverse bundle.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "portal",
+   "caption": "Illustration: portals square up the ends and set the width.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"15-add-lateral-bracing\">15. Add lateral bracing</h3>\n<p>This step keeps the top chords from kicking outward under load. Glue transverse bundles between the two top chords at regular intervals — at least at midspan and at each end, and better at every panel point. Do the same between the bottom chords. If you have material to spare, add an X-brace in at least one bay on the top plane and one on the bottom plane. An X-brace resists racking much better than a single straight piece.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "bracing",
+   "caption": "Illustration: lateral bracing ties the two sides together so the top chords cannot lean out.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"16-lay-a-light-deck-and-reinforce-the-loading-po\">16. Lay a light deck and reinforce the loading point</h3>\n<p>Glue a light deck across the top chords, with an even overhang on each side, and leave the last inch or so at each end clear so the deck does not hit the test supports first. Do not count on the deck to fix a twisted box.</p>\n<p>At midspan, glue a small pad over both trusses: two or three short bundles stacked, with a gap or a hole for a string loop or a hook.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "load-pad",
+   "caption": "Illustration: a light deck, with a reinforced pad at midspan for the load.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"17-inspect-weigh-and-cure\">17. Inspect, weigh, and cure</h3>\n<p>Check that every intended joint is closed, the two sides are parallel and upright, the deck is centered, the ends will sit cleanly on the supports, and no leftover tape or wax paper is stuck in a joint. Weigh the bridge and write down its mass. If you plan to decorate it, wait until after the load test. Paint adds weight, can hide a crack, and can soften pasta if it is wet.</p>\n<p>Leave the finished bridge alone overnight, and longer if the glue label says a full cure takes 24 hours.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "weigh",
+   "caption": "Illustration: weigh the bridge and let the glue cure fully before testing.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"load-test-the-bridge\">Load-test the bridge</h2>\n<p>The aim of the test is to load the bridge in small, recorded steps, watch how it behaves, and learn where it is strong and where it is not. Results vary. Test yours; do not borrow a number from another bridge. Because pasta is brittle, assume that failure, if you go that far, may be sudden. Glasses and a tray are not optional.</p>\n<h3 id=\"18-set-up-a-safe-test-stand\">18. Set up a safe test stand</h3>\n<p>Place two level supports so the clear opening between them is 18 inches. The supports should be wide enough that the ends of the bottom chords sit fully on them, and stable enough that they will not scoot inward. Set a tray or box lid under the span. Put on safety glasses. Keep faces, fingers, and toes out of the line of a falling bucket or a spray of shards.</p>\n<p>Mark midspan on the deck and stand a ruler vertically behind it so you can read deflection.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "teststand",
+   "caption": "Illustration: an 18-inch clear span between two level supports, the load hung from midspan.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"19-record-the-zero-reading\">19. Record the zero reading</h3>\n<p>Copy a results table like the one below into your notebook, or print it. Write the date, the glue type, how long the bridge cured, the clear span, and the mass of the bridge at the top. Photograph the setup. Weigh the empty bucket separately and include that weight in the first increment if it is meaningful.</p>\n<p><strong>Test record</strong></p>\n<ul>\n<li>Date:</li>\n<li>Glue type and cure time:</li>\n<li>Clear span:</li>\n<li>Mass of the bridge:</li>\n<li>Mass of the empty bucket, if used:</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th>Increment</th>\n<th>Total load</th>\n<th>Midspan reading</th>\n<th>Deflection from zero</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0 (no load)</td>\n<td>0</td>\n<td></td>\n<td>0</td>\n<td>Starting reading</td>\n</tr>\n<tr>\n<td>1 (empty bucket, if used)</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>3</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>4</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>5</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>6</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>7</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>8</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Highest load held</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Load at collapse, if tested to failure</td>\n<td></td>\n<td></td>\n<td></td>\n<td>Mode and location:</td>\n</tr>\n</tbody>\n</table></div>"
+  },
+  {
+   "type": "image",
+   "key": "results",
+   "caption": "Illustration: record the load, the midspan sag and what you see after every step.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"20-add-weight-in-small-steps\">20. Add weight in small steps</h3>\n<p>Add weight slowly: a little water at a time, or one small bag of rice, or a counted handful of washers. After each increment, record the total load, wait a few seconds, watch the joints, the verticals, and the top chords, read the midspan deflection, and write a short note (no change, a faint tick, a visible bow, a peeling joint). Photograph any change.</p>\n<p>Do not bounce the load, swing the bucket, or add a large splash of water all at once. If the bridge begins to lean sideways, stop and look at the bracing.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "adding-weight",
+   "caption": "A spaghetti bridge under load. Add weight in small steps and keep your face away from the model. Photo: Michelle Lowry, Public domain, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 id=\"21-watch-for-warning-signs-then-record-the-endin\">21. Watch for warning signs, then record the ending</h3>\n<p>Pause if you see a joint opening, especially on the bottom chord or at a diagonal; a vertical or top-chord bundle starting to bow; the whole bridge drifting out of vertical; a deck strand punching in around the hook; or a sudden jump in the deflection reading. A gradual increase in sag is useful information. A jump means something has slipped or cracked.</p>\n<p>If the bridge fails, do not grab at falling pieces. Let the tray do the work, then photograph the wreckage before you tidy it.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "failure",
+   "caption": "Illustration: note which of these happened, and where; it tells you what to strengthen.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"how-to-read-your-results\">How to read your results</h2>\n<p>A load test gives you two different kinds of information. <strong>Stiffness</strong> is how much the bridge sags at a given load. If you plot load against deflection, a stiffer bridge makes a steeper line. Early in the test, that line is often fairly straight. If it starts to curve, something is yielding or slipping. On a pasta model, the “curve” may be very short, because the next event is often a snap.</p>\n<p><strong>Strength</strong> is the highest load the bridge actually carried. You only know this if you tested to failure, or at least to a point where the sag was growing quickly. A stiff bridge is not automatically a strong one, though good joints and stocky compression members help both.</p>\n<p>The failure mode tells you what to change next. Improving a detail that did not fail, while leaving the failed detail alone, rarely moves the result much. If you build a second bridge, change only one main variable — a thicker top chord, better gussets, a different span, or a different truss pattern — and use the same test stand, increment size, and recording method.</p>\n<h2 id=\"tips\">Tips</h2>\n<ul>\n<li><strong>Make the bundles first, and let them dry.</strong> A truss built from wet strands will dry crooked.</li>\n<li><strong>Overlap, do not butt.</strong> A tension joint needs a long lap and a gusset, not two ends touching in a blob of glue.</li>\n<li><strong>Keep compression members short and stocky.</strong> Extra pasta in a vertical or in the top chord helps more than a long, skinny extra diagonal.</li>\n<li><strong>Glue area matters more than glue volume.</strong> A thin film over a large lap is stronger than a puddle on a small overlap.</li>\n<li><strong>Do not crush the pasta.</strong> Padded tape or a light, padded clip is safer than a tight clothespin.</li>\n<li><strong>Cure is part of the structure.</strong> Overnight is the minimum before a serious test; a full 24 hours is better if you can wait.</li>\n<li><strong>Wood glue, not hot glue, for the load path.</strong> Hot glue is fine on the jig. On the truss, it tends to make thick, peel-prone joints.</li>\n<li><strong>Build the two sides as a pair.</strong> The second side should be a copy, not a remix.</li>\n<li><strong>Bracing is structural.</strong> If you run short of pasta, short the decorative extras, not the X-braces.</li>\n<li><strong>Keep the model dry.</strong> Steam, wet paint, and damp storage all weaken pasta.</li>\n<li><strong>Write everything down.</strong> Keep the span, the mass, the glue, the cure time, the strand counts, and the failure mode.</li>\n</ul>\n<h2 id=\"common-mistakes\">Common mistakes</h2>\n<p>These problems show up often on a first spaghetti bridge. Each one is also covered in the troubleshooting section below.</p>\n<ul>\n<li>Using a single long strand as a top chord or a long vertical, then watching it buckle</li>\n<li>Butt-gluing member ends, especially on the bottom chord and the diagonals</li>\n<li>Assembling the truss before the bundles have dried</li>\n<li>Clamping so hard that the bundle is crushed into a weak oval</li>\n<li>Flooding the joints with glue, so they stay soft and add mass</li>\n<li>Skipping lateral bracing, then getting a sideways collapse</li>\n<li>Testing the same day the portals were glued</li>\n<li>Applying the load off-center, or only to the deck flooring</li>\n<li>Working with pasta that has sat in a humid room or near a kettle</li>\n</ul></div>"
+  },
+  {
+   "type": "image",
+   "key": "mistakes",
+   "caption": "Illustration: bundle and brace compression members, and lap and gusset tension joints instead of butting them.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"variations\">Variations</h2>\n<p>Once you have a working Pratt truss, change one idea at a time and compare notes.</p>\n<ul>\n<li><strong>A longer span.</strong> A 24-inch clear span is a common classroom target. Longer, slender chords buckle more easily, so add a panel or two, keep the verticals short, and add more lateral bracing. Do not assume it will hold the same load as the 18-inch version.</li>\n<li><strong>A Warren or Howe web.</strong> A Warren uses a zigzag of diagonals and no verticals, like the popsicle-stick guide. A Howe inverts the Pratt: the long diagonals go into compression and the verticals into tension. On pasta, those long compression diagonals need stockier bundles. Draw a new template; do not convert a finished Pratt by adding leftover strands.</li>\n<li><strong>Thicker pasta, or thinner.</strong> Linguine or another flat noodle can make easier laps and gussets. Angel hair is lighter and much fussier. If the diameter changes much, start a new drawing.</li>\n<li><strong>More strands in the compression members only.</strong> This is a clean experiment after a buckling failure: keep the joints the same, thicken the member that failed, and test again.</li>\n<li><strong>Gussets on both faces of every joint.</strong> The bridge will be heavier. If you are competing on strength-to-weight, weigh the trade-off.</li>\n<li><strong>A pony or through truss.</strong> Put the deck at the bottom-chord level so the sides rise as railings. You will need a different loading pad, and the top chords still need bracing so they cannot spread.</li>\n<li><strong>A display finish.</strong> After testing, you can paint the bridge, using a light coat, not a soaking wet one.</li>\n</ul></div>"
+  },
+  {
+   "type": "image",
+   "key": "compare3",
+   "caption": "Illustration: Pratt diagonals pull, Howe diagonals push, Warren diagonals alternate.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h3 class=\"obg-gallery-h\">Photo gallery: real bridges and models</h3></div>"
+  },
+  {
+   "type": "image",
+   "key": "calhoun-2025",
+   "caption": "The Calhoun Street Bridge in 2025. Photo: Zeete, CC BY-SA 4.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "neshanic",
+   "caption": "A through Pratt truss at Neshanic Station, New Jersey. Photo: Zeete, CC BY-SA 4.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "arc-2",
+   "caption": "A spaghetti arch: the same material in a different structure. Photo: Dgilliland, CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "arc-4",
+   "caption": "Testing a spaghetti arch model. Photo: Dgilliland, CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "spag-bridge",
+   "caption": "Another spaghetti bridge model. Photo: Michelle Lowry, Public domain, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "drying",
+   "caption": "Spaghetti drying in Gragnano, Italy. Dry pasta is hard, light and brittle. Photo: Italy's Best Foods : Pasta Faella, CC BY-SA 2.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "chesterville",
+   "caption": "An iron truss bridge at Chesterville. Photo: Daniel Schwen, CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "toothpick",
+   "caption": "Testing a model bridge, the same way you will test yours. Photo: Oregon Department of Transportation, CC BY 2.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body\"><h2 id=\"troubleshooting\">Troubleshooting</h2>\n<p><strong>The bundles dried curved or lumpy.</strong> They were moved while wet, stacked, or clamped too hard. Remake the worst ones on a flat sheet of wax paper, and keep them straight until the glue grabs. A slightly curved short vertical may still be usable; a curved chord usually is not.</p>\n<p><strong>The pasta split or crushed when you cut or clipped it.</strong> Support the strand close to the cut, use a sharper tool, and pad any clip with folded paper. Snip back to a square, solid end. Do not hide a split strand inside a bundle.</p>\n<p><strong>A joint looks like two ends touching in a blob of glue.</strong> That is a butt joint, and it will usually fail in tension. If the glue is not set, rebuild with a long lap and a gusset. If it is already in the finished bridge, add a covering gusset and treat the next test as a repair, not as the original design.</p>\n<p><strong>A joint has a gap, or a gusset sits only on one member.</strong> The faces were not flush, or a bundle rolled as you placed it. Work a thin film of glue into the gap, press the gusset onto all the members at that joint, and support it until it holds. Do not fill a wide gap with a glue puddle.</p>\n<p><strong>The two sides are not the same size.</strong> Compare them on the original template. A small difference may be absorbed in the portals, but the bridge may still twist. If the difference is obvious, build a third side and keep the best pair.</p>\n<p><strong>The side dried with a twist, or stuck to the plan.</strong> A warped jig, tape that lifted one corner, or missing wax paper are common causes. Do not soak the model. Ease any paper off and reglue torn joints. A slight bow can sometimes be pulled true when you glue the portals; a propeller twist is usually faster to rebuild.</p>\n<p><strong>The sides lean, or the box racks when you press the deck lightly.</strong> The spacers were uneven, the portals are out of square, or there is not enough lateral bracing. If the glue is still soft, reset the width. If it has hardened, add transverse bundles and at least one X-brace glued to the side trusses, then wait for a full cure.</p>\n<p><strong>A vertical or the top chord bows under a light load.</strong> That member is buckling. Stop the test if you want to save the bridge. On the next model, use a stockier bundle, a shorter panel length, or more bracing so the chord cannot kick sideways.</p>\n<p><strong>The deck punches in around the hook.</strong> The load is sitting on the flooring, not on the two trusses. Add a midspan pad that bears on both top chords, and check that the hook is centered.</p>\n<p><strong>The glue is still tacky, or the pasta looks limp and darker.</strong> The room may be cold or humid, the joints flooded, or the glue old. Give a tacky joint more time in a warmer, dry room, and do not test it yet. Do not try to “dry a damp model fast” in an oven. If a joint never firms up, remake it with a fresh bottle.</p>\n<p><strong>It fails at a very low load.</strong> Look first at cure time, then at the failed joint or the buckled member. An undercured joint, a butt joint, a single-strand compression member, or a missing brace will all produce a weak result. Rebuild the weak detail and test again with the same recording method.</p>\n<p><strong>You want to repair a bridge after a test and try again.</strong> You can, for practice, but treat the second test as a new experiment. Cut out failed members, glue in fresh dry bundles, add gussets, and cure fully. Keep separate notes.</p>\n<h2 id=\"faq\">FAQ</h2>\n<p><strong>Can I use cooked or leftover noodles?</strong>\nNo. This project uses dry, uncooked pasta. Cooked pasta is soft, heavy, and not a structural material. Pasta that has already had glue on it should not be cooked or eaten either.</p>\n<p><strong>Does the thickness of the spaghetti matter?</strong>\nYes. Thicker strands make stockier members and a heavier bridge. Thinner strands, including angel hair, are lighter and buckle more easily. Use one kind for the whole model unless you are deliberately testing a mix, and measure a strand before you draw the plan.</p>\n<p><strong>Can I use linguine, fettuccine, or lasagna?</strong>\nYes, as a variation, unless a contest rule sheet says otherwise. Flat pasta can make laps and gussets easier. It still has to be dry, and it still needs a full cure. If you change the pasta, change the template to match the new thickness.</p>\n<p><strong>Is hot glue all right?</strong>\nIt is all right for a jig. It is a poor main glue for the load path. Hot-glue joints on pasta tend to be thick and peel-prone, and many contests specify a white glue or wood glue only. If you are entering a contest, use only what the rules allow.</p>\n<p><strong>How long should the glue dry?</strong>\nLet member bundles dry before you assemble the sides, usually overnight. Let each side dry before you take it off the jig. Let the finished bridge dry overnight again, and longer if the label says a full cure takes 24 hours. Cold or humid rooms need more time. If a joint is still tacky, wait.</p>\n<p><strong>Why a Pratt truss, not a Warren?</strong>\nA Pratt puts the shorter web members in compression and the longer diagonals in tension, which suits a material that buckles easily when it is long and skinny. The popsicle-stick guide in this series uses a Warren zigzag, which is also a good design. Either can work. The Pratt is a useful second lesson because the jobs of the verticals and the diagonals are easier to tell apart.</p>\n<p><strong>Why did the bridge fail so suddenly?</strong>\nDry pasta is brittle. It does not usually give you a long, slow sag the way a green stick might. A joint can peel, or a compression member can bow, and then the next break happens quickly. That is why you add load in small steps, wear glasses, and use a tray.</p>\n<p><strong>Will this hold more or less than the popsicle-stick bridge?</strong>\nThere is no official answer, and this guide will not invent one. The materials, joints, and failure modes are different. The only fair comparison is two written test records, made on the same stand, with the same increment method. Results vary.</p>\n<p><strong>Can I paint or decorate the bridge?</strong>\nYes, after the load test, if you are not bound by a contest rule that forbids it. Wet paint can soften pasta and hide a crack, and it adds mass, so it should not go on before you test.</p>\n<p><strong>Does humidity matter?</strong>\nYes. Pasta and some PVA glues take on moisture from the air. Build, cure, and store the model in a dry indoor room, away from steam.</p>\n<p><strong>Can I use the same test stand as the popsicle-stick bridge?</strong>\nYes, if you used the 18-inch clear span in that guide. Keep the supports level, use a tray, and remember that a pasta failure can throw shards. The results table in this guide can be copied for either project.</p>\n<p><strong>What if I run short of pasta?</strong>\nCount before you start, and keep a small reserve for gussets and one ruined bundle. If you are short, finish the bracing and the tension joints before you thicken the deck.</p>\n<h2 id=\"what-to-do-next\">What to do next</h2>\n<p>If this was your first pasta truss, you have practiced a harder version of the habits from the popsicle-stick guide: a full-size plan, matching sides, glue discipline, bracing, and a written load test, plus the extra step of making laminated members. The balsa-wood Warren truss guide in this series uses the same truss idea at a lighter scale. If you want to stay with pasta, change only one variable next time — strand count in the compression members, gusset area, span, or truss type — and compare your result sheets.</p>\n<p>Keep the drawing, the mass, the strand counts, and the test notes with the model. They are part of the project, and they are more honest than any remembered claim about how much a spaghetti bridge “should” hold.</p></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obg-body obg-credits\"><h2 id=\"photo-credits\">Photo credits</h2><p>Photographs from Wikimedia Commons, used under their licences. Drawings marked “Illustration” were made for Only Bridges.</p><ul><li><a href=\"https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_(8870385849).jpg\" target=\"_blank\" rel=\"noopener\">Spaghetti bridge (8870385849).jpg</a> by Dijkma from Groningen, <a href=\"https://creativecommons.org/licenses/by/2.0\" rel=\"license noopener\" target=\"_blank\">CC BY 2.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Calhoun_Street_Bridge_2.jpg\" target=\"_blank\" rel=\"noopener\">Calhoun Street Bridge 2.jpg</a> by Aerolin55, <a href=\"https://creativecommons.org/licenses/by-sa/3.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Various_types_of_noodles-_Spaghetti,_somen,_udon,_fedelini,_soba.jpg\" target=\"_blank\" rel=\"noopener\">Various types of noodles- Spaghetti, somen, udon, fedelini, soba.jpg</a> by Syced, <a href=\"http://creativecommons.org/publicdomain/zero/1.0/deed.en\" rel=\"license noopener\" target=\"_blank\">CC0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_2.jpg\" target=\"_blank\" rel=\"noopener\">Spaghetti bridge 2.jpg</a> by Michelle Lowry, Public domain</li><li><a href=\"https://commons.wikimedia.org/wiki/File:Calhoun_Street_Bridge,_Trenton,_NJ_-_looking_southwest,_2025.jpg\" target=\"_blank\" rel=\"noopener\">Calhoun Street Bridge, Trenton, NJ - looking southwest, 2025.jpg</a> by Zeete, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 4.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Through_Pratt_Truss_Bridge,_Neshanic_Station,_NJ.jpg\" target=\"_blank\" rel=\"noopener\">Through Pratt Truss Bridge, Neshanic Station, NJ.jpg</a> by Zeete, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 4.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_arc_2.JPG\" target=\"_blank\" rel=\"noopener\">Spaghetti bridge arc 2.JPG</a> by Dgilliland, <a href=\"https://creativecommons.org/licenses/by-sa/3.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_arc_4.JPG\" target=\"_blank\" rel=\"noopener\">Spaghetti bridge arc 4.JPG</a> by Dgilliland, <a href=\"https://creativecommons.org/licenses/by-sa/3.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Spaghetti_bridge.jpg\" target=\"_blank\" rel=\"noopener\">Spaghetti bridge.jpg</a> by Michelle Lowry, Public domain</li><li><a href=\"https://commons.wikimedia.org/wiki/File:Drying_Spaghetti_in_Gragnano.jpg\" target=\"_blank\" rel=\"noopener\">Drying Spaghetti in Gragnano.jpg</a> by Italy&#x27;s Best Foods : Pasta Faella, <a href=\"https://creativecommons.org/licenses/by-sa/2.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 2.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Chesterville_iron_truss_bridge.jpg\" target=\"_blank\" rel=\"noopener\">Chesterville iron truss bridge.jpg</a> by Daniel Schwen, <a href=\"http://creativecommons.org/licenses/by-sa/3.0/\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Testing_a_toothpick_bridge_(6935645741).jpg\" target=\"_blank\" rel=\"noopener\">Testing a toothpick bridge (6935645741).jpg</a> by Oregon Department of Transportation, <a href=\"https://creativecommons.org/licenses/by/2.0\" rel=\"license noopener\" target=\"_blank\">CC BY 2.0</a></li></ul></div><div class=\"obg-more\"><h2>More how-to guides</h2><ul><li><a href=\"how-to-build-a-bridge.html\">How to build a bridge</a> <span>John's guide</span></li><li><a href=\"how-to-popsicle-stick-truss-bridge.html\">Popsicle-stick truss bridge</a> <span>Moderate</span></li></ul><p><a class=\"obg-btn\" href=\"how-to.html\">All How To guides</a></p></div>"
+  }
+ ],
+ "images": [
+  {
+   "key": "hero",
+   "path": "img/guides/spaghetti-bridge/hero.webp",
+   "alt": "A finished spaghetti truss bridge on a table",
+   "caption": "A spaghetti truss bridge built for a classroom contest. Yours will follow the Pratt pattern in this guide. Photo: Dijkma from Groningen, CC BY 2.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-hero",
+   "credit": {
+    "file": "Spaghetti bridge (8870385849).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_(8870385849).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Dijkma from Groningen",
+    "w": 1200,
+    "h": 900
+   }
+  },
+  {
+   "key": "parts-labelled",
+   "path": "img/guides/spaghetti-bridge/parts-labelled.svg",
+   "alt": "Labelled side view of a Pratt truss: top chord, bottom chord, verticals, diagonals and supports",
+   "caption": "Illustration: the parts of a Pratt side: chords, verticals, diagonals sloping down toward midspan, and the end posts.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-parts-labelled",
+   "credit": null
+  },
+  {
+   "key": "forces",
+   "path": "img/guides/spaghetti-bridge/forces.svg",
+   "alt": "Pratt truss with members coloured by force",
+   "caption": "Illustration: in a Pratt truss the long diagonals are in tension and the short verticals in compression, a good match for brittle pasta.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-forces",
+   "credit": null
+  },
+  {
+   "key": "calhoun",
+   "path": "img/guides/spaghetti-bridge/calhoun.webp",
+   "alt": "The Calhoun Street Bridge, a wrought-iron Pratt through truss over the Delaware River",
+   "caption": "The Calhoun Street Bridge (1884) between Trenton, New Jersey, and Morrisville, Pennsylvania: a Pratt through truss. Photo: Aerolin55, CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-calhoun",
+   "credit": {
+    "file": "Calhoun Street Bridge 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Calhoun_Street_Bridge_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Aerolin55",
+    "w": 1400,
+    "h": 1048
+   }
+  },
+  {
+   "key": "workspace",
+   "path": "img/guides/spaghetti-bridge/workspace.svg",
+   "alt": "Top view of a work table with a cutting mat, glasses, glue, glue gun, spaghetti, plan, ruler and a tray",
+   "caption": "Illustration: the work area: pasta snaps and scatters, so keep a tray handy and glasses on.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-workspace",
+   "credit": null
+  },
+  {
+   "key": "pasta",
+   "path": "img/guides/spaghetti-bridge/pasta.webp",
+   "alt": "Bundles of dry, uncooked spaghetti and other long noodles",
+   "caption": "Dry spaghetti straight from the box. Reject any strands that are bent, cracked or chipped. Photo: Syced, CC0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-pasta",
+   "credit": {
+    "file": "Various types of noodles- Spaghetti, somen, udon, fedelini, soba.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Various_types_of_noodles-_Spaghetti,_somen,_udon,_fedelini,_soba.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Syced",
+    "w": 1400,
+    "h": 1867
+   }
+  },
+  {
+   "key": "elevation",
+   "path": "img/guides/spaghetti-bridge/elevation.svg",
+   "alt": "Full-size Pratt truss elevation on graph paper",
+   "caption": "Illustration: the full-size plan: joint centres dotted, with chords, verticals, diagonals and sloped end posts.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-elevation",
+   "credit": null
+  },
+  {
+   "key": "endview",
+   "path": "img/guides/spaghetti-bridge/endview.svg",
+   "alt": "End view showing the two Pratt sides, deck and cross bracing",
+   "caption": "Illustration: the end view fixes the spacing between the sides and where the bracing goes.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-endview",
+   "credit": null
+  },
+  {
+   "key": "jig",
+   "path": "img/guides/spaghetti-bridge/jig.svg",
+   "alt": "Pratt plan taped to foam board with wax paper over it",
+   "caption": "Illustration: tape the plan to foam board and cover it with wax paper so glue cannot stick the truss to the drawing.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-jig",
+   "credit": null
+  },
+  {
+   "key": "cut",
+   "path": "img/guides/spaghetti-bridge/cut.svg",
+   "alt": "Comparison of a clean pasta cut and a crushed end",
+   "caption": "Illustration: a square end makes a tight joint; snip off any crushed or splintered end.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-cut",
+   "credit": null
+  },
+  {
+   "key": "bundle",
+   "path": "img/guides/spaghetti-bridge/bundle.svg",
+   "alt": "Cross-sections of bundles of one, three, five and seven spaghetti strands",
+   "caption": "Illustration: gluing several strands into a bundle makes a much stiffer member than the same strands used loose.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-bundle",
+   "credit": null
+  },
+  {
+   "key": "bundles-dry",
+   "path": "img/guides/spaghetti-bridge/bundles-dry.svg",
+   "alt": "Chart of the member bundles to make: chords, end posts, verticals, diagonals and gussets",
+   "caption": "Illustration: a guide to the bundles to make. Lengths come from your own full-size plan.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-bundles-dry",
+   "credit": null
+  },
+  {
+   "key": "dryfit",
+   "path": "img/guides/spaghetti-bridge/dryfit.svg",
+   "alt": "A complete Pratt side laid out on the jig without glue",
+   "caption": "Illustration: dry-fit the whole side first: diagonals slope down toward midspan.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-dryfit",
+   "credit": null
+  },
+  {
+   "key": "chords",
+   "path": "img/guides/spaghetti-bridge/chords.svg",
+   "alt": "Top and bottom chord bundles on the jig",
+   "caption": "Illustration: glue both chords and check they are parallel at the planned height.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-chords",
+   "credit": null
+  },
+  {
+   "key": "webs",
+   "path": "img/guides/spaghetti-bridge/webs.svg",
+   "alt": "Verticals and diagonals highlighted between the chords",
+   "caption": "Illustration: add the verticals and end posts, then the diagonals, a small dab of glue at each end.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-webs",
+   "credit": null
+  },
+  {
+   "key": "gusset",
+   "path": "img/guides/spaghetti-bridge/gusset.svg",
+   "alt": "A gusset plate over a joint where bundles overlap",
+   "caption": "Illustration: a small flat plate, or a mat of short strands, over each joint spreads the load over more glue.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-gusset",
+   "credit": null
+  },
+  {
+   "key": "compare",
+   "path": "img/guides/spaghetti-bridge/compare.svg",
+   "alt": "Two matching Pratt sides shown together",
+   "caption": "Illustration: the second side, built on the same plan, should match the first exactly.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-compare",
+   "credit": null
+  },
+  {
+   "key": "portal",
+   "path": "img/guides/spaghetti-bridge/portal.svg",
+   "alt": "Two Pratt sides joined by an end portal",
+   "caption": "Illustration: portals square up the ends and set the width.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-portal",
+   "credit": null
+  },
+  {
+   "key": "bracing",
+   "path": "img/guides/spaghetti-bridge/bracing.svg",
+   "alt": "X-bracing between the two sides highlighted",
+   "caption": "Illustration: lateral bracing ties the two sides together so the top chords cannot lean out.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-bracing",
+   "credit": null
+  },
+  {
+   "key": "load-pad",
+   "path": "img/guides/spaghetti-bridge/load-pad.svg",
+   "alt": "Finished bridge with a load arrow at a reinforced midspan pad",
+   "caption": "Illustration: a light deck, with a reinforced pad at midspan for the load.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-load-pad",
+   "credit": null
+  },
+  {
+   "key": "weigh",
+   "path": "img/guides/spaghetti-bridge/weigh.svg",
+   "alt": "Note card for the bridge mass with a scale icon",
+   "caption": "Illustration: weigh the bridge and let the glue cure fully before testing.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-weigh",
+   "credit": null
+  },
+  {
+   "key": "teststand",
+   "path": "img/guides/spaghetti-bridge/teststand.svg",
+   "alt": "Bridge spanning two tables with a bucket hanging from its middle",
+   "caption": "Illustration: an 18-inch clear span between two level supports, the load hung from midspan.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-teststand",
+   "credit": null
+  },
+  {
+   "key": "results",
+   "path": "img/guides/spaghetti-bridge/results.svg",
+   "alt": "Results sheet with columns for load, sag and observations",
+   "caption": "Illustration: record the load, the midspan sag and what you see after every step.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-results",
+   "credit": null
+  },
+  {
+   "key": "adding-weight",
+   "path": "img/guides/spaghetti-bridge/adding-weight.webp",
+   "alt": "A spaghetti bridge carrying a load during a test",
+   "caption": "A spaghetti bridge under load. Add weight in small steps and keep your face away from the model. Photo: Michelle Lowry, Public domain, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-adding-weight",
+   "credit": {
+    "file": "Spaghetti bridge 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_2.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "author": "Michelle Lowry",
+    "w": 1400,
+    "h": 1698
+   }
+  },
+  {
+   "key": "failure",
+   "path": "img/guides/spaghetti-bridge/failure.svg",
+   "alt": "Six small drawings of how spaghetti bridges fail",
+   "caption": "Illustration: note which of these happened, and where; it tells you what to strengthen.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-failure",
+   "credit": null
+  },
+  {
+   "key": "mistakes",
+   "path": "img/guides/spaghetti-bridge/mistakes.svg",
+   "alt": "Comparison of good and bad spaghetti members and joints",
+   "caption": "Illustration: bundle and brace compression members, and lap and gusset tension joints instead of butting them.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-mistakes",
+   "credit": null
+  },
+  {
+   "key": "compare3",
+   "path": "img/guides/spaghetti-bridge/compare3.svg",
+   "alt": "Three truss patterns, Pratt, Howe and Warren, coloured for tension and compression",
+   "caption": "Illustration: Pratt diagonals pull, Howe diagonals push, Warren diagonals alternate.",
+   "kind": "svg",
+   "title": "guide-spaghetti-bridge-compare3",
+   "credit": null
+  },
+  {
+   "key": "calhoun-2025",
+   "path": "img/guides/spaghetti-bridge/calhoun-2025.webp",
+   "alt": "The Calhoun Street Bridge seen from the riverbank",
+   "caption": "The Calhoun Street Bridge in 2025. Photo: Zeete, CC BY-SA 4.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-calhoun-2025",
+   "credit": {
+    "file": "Calhoun Street Bridge, Trenton, NJ - looking southwest, 2025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Calhoun_Street_Bridge,_Trenton,_NJ_-_looking_southwest,_2025.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Zeete",
+    "w": 1400,
+    "h": 933
+   }
+  },
+  {
+   "key": "neshanic",
+   "path": "img/guides/spaghetti-bridge/neshanic.webp",
+   "alt": "A through Pratt truss bridge in New Jersey",
+   "caption": "A through Pratt truss at Neshanic Station, New Jersey. Photo: Zeete, CC BY-SA 4.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-neshanic",
+   "credit": {
+    "file": "Through Pratt Truss Bridge, Neshanic Station, NJ.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Through_Pratt_Truss_Bridge,_Neshanic_Station,_NJ.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Zeete",
+    "w": 1400,
+    "h": 934
+   }
+  },
+  {
+   "key": "arc-2",
+   "path": "img/guides/spaghetti-bridge/arc-2.webp",
+   "alt": "A spaghetti arch bridge model",
+   "caption": "A spaghetti arch: the same material in a different structure. Photo: Dgilliland, CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-arc-2",
+   "credit": {
+    "file": "Spaghetti bridge arc 2.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_arc_2.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Dgilliland",
+    "w": 1400,
+    "h": 1050
+   }
+  },
+  {
+   "key": "arc-4",
+   "path": "img/guides/spaghetti-bridge/arc-4.webp",
+   "alt": "A spaghetti arch bridge model under test",
+   "caption": "Testing a spaghetti arch model. Photo: Dgilliland, CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-arc-4",
+   "credit": {
+    "file": "Spaghetti bridge arc 4.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge_arc_4.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Dgilliland",
+    "w": 1400,
+    "h": 1050
+   }
+  },
+  {
+   "key": "spag-bridge",
+   "path": "img/guides/spaghetti-bridge/spag-bridge.webp",
+   "alt": "A spaghetti bridge model",
+   "caption": "Another spaghetti bridge model. Photo: Michelle Lowry, Public domain, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-spag-bridge",
+   "credit": {
+    "file": "Spaghetti bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_bridge.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "author": "Michelle Lowry",
+    "w": 1400,
+    "h": 723
+   }
+  },
+  {
+   "key": "drying",
+   "path": "img/guides/spaghetti-bridge/drying.webp",
+   "alt": "Long strands of spaghetti drying on racks in Gragnano, Italy",
+   "caption": "Spaghetti drying in Gragnano, Italy. Dry pasta is hard, light and brittle. Photo: Italy's Best Foods : Pasta Faella, CC BY-SA 2.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-drying",
+   "credit": {
+    "file": "Drying Spaghetti in Gragnano.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Drying_Spaghetti_in_Gragnano.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Italy's Best Foods : Pasta Faella",
+    "w": 990,
+    "h": 743
+   }
+  },
+  {
+   "key": "chesterville",
+   "path": "img/guides/spaghetti-bridge/chesterville.webp",
+   "alt": "An iron truss bridge",
+   "caption": "An iron truss bridge at Chesterville. Photo: Daniel Schwen, CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-chesterville",
+   "credit": {
+    "file": "Chesterville iron truss bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chesterville_iron_truss_bridge.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Daniel Schwen",
+    "w": 1400,
+    "h": 902
+   }
+  },
+  {
+   "key": "toothpick",
+   "path": "img/guides/spaghetti-bridge/toothpick.webp",
+   "alt": "Students testing a model bridge",
+   "caption": "Testing a model bridge, the same way you will test yours. Photo: Oregon Department of Transportation, CC BY 2.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-spaghetti-bridge-toothpick",
+   "credit": {
+    "file": "Testing a toothpick bridge (6935645741).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Testing_a_toothpick_bridge_(6935645741).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Oregon Department of Transportation",
+    "w": 1400,
+    "h": 930
+   }
+  }
+ ],
+ "words": 6209,
+ "image_count": 35,
+ "hero": "hero"
+}
