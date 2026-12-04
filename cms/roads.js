@@ -383,8 +383,8 @@
   function boats(r) {
     var a = r.ais; if (!a) return "";
     var now = localNow(r.tz), share = a.hours[now.hour] || 0, peak = a.hours.indexOf(Math.max.apply(null, a.hours));
-    // tour boats and small craft usually fit under a closed draw; tugs, cargo ships, tankers and sailboats (masts) usually need it opened
-    var big = Math.min(1, (a.big || 0) + ((a.kinds || {}).Sailboat || 0)), open = a.per_day * big;
+    // tour boats, ferries and small craft usually fit under a closed draw; tugs, cargo ships, tankers and sailboats (masts) usually need it opened
+    var k = a.kinds || {}, big = Math.min(1, (k["Tug and tow"] || 0) + (k.Cargo || 0) + (k.Tanker || 0) + (k.Sailboat || 0)), open = a.per_day * big;
     var level = share * open >= .5 ? "busy" : share * open >= .1 ? "some" : "quiet";
     var n = function (x) { return x >= 10 ? Math.round(x) : x >= 1 ? Math.round(x * 10) / 10 : x > 0 ? "under 1" : "0"; };
     var bars = a.hours.map(function (x, i) { return '<span title="' + hm(i * 60) + ": " + Math.round(x * 100) + '% of boats" style="height:' + Math.max(4, Math.round(x / Math.max.apply(null, a.hours) * 100)) + "%" + (i === now.hour ? ";background:#E07B39" : "") + '"></span>'; }).join("");

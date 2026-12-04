@@ -140,8 +140,10 @@ def main():
         nums = lambda x: set(re.findall(r"\d+", x["carries"] or ""))
         twin = next((m for m in merged if words(m["crosses"])[:2] == words(r["crosses"])[:2] and
                      ((m["st"] == r["st"] and km(m) < .6) or (km(m) < 3 and (words(m["carries"]) == words(r["carries"]) or (nums(m) and nums(m) == nums(r)))))), None)
-        if twin: twin["ids"].append(r["id"]); twin["adt"] += r["adt"]
-        else: r["ids"] = [r["id"]]; merged.append(r)
+        # traffic: the spans in one state add up (northbound + southbound); the same bridge listed by two states doesn't
+        if twin:
+            twin["ids"].append(r["id"]); twin["_by"][r["st"]] = twin["_by"].get(r["st"], 0) + r["adt"]; twin["adt"] = max(twin["_by"].values())
+        else: r["ids"] = [r["id"]]; r["_by"] = {r["st"]: r["adt"]}; merged.append(r)
     top = merged[:150]
     secs = cfr()
     cams = json.load(open(os.path.join(ROOT, "data", "site", "live", "webcams.json"), encoding="utf-8"))["cams"]
@@ -162,7 +164,7 @@ def main():
         n_cam += bool(r["cams"])
         r["links"] = [o[1] for o in OWNERS if o[0](r["st"], r["place"])] + [LNM]
         r["ais"] = next((ais[i] for i in r["ids"] if i in ais), None)
-        for k in ("st", "carries", "crosses"): r.pop(k)
+        for k in ("st", "carries", "crosses", "_by"): r.pop(k)
     json.dump(top, open(os.path.join(ROOT, "data", "site", "live", "lifts.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(rows), "movable bridges,", len(merged), "after merging spans;", len(top), "listed:", n_rule, "with a Coast Guard rule (", n_named, "naming the bridge ),", n_cam, "with a webcam,",
           sum(1 for r in top if r["ais"]), "with boat counts")
