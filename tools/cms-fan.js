@@ -105,9 +105,10 @@
 
   // 5. the footer: Rankings and Bridges near me
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
-  const col = (ch.footer.columns || [])[0], has = (l) => (ch.footer.columns || []).some((c) => (c.links || []).some((x) => x.link === l));
-  if (col && !has("near")) col.links.unshift({ label: "Bridges near me", link: "near" });
-  if (col && !has("rankings")) col.links.splice(1, 0, { label: "Bridge rankings", link: "rankings" });
+  // a footer column holds at most 10 links: use the first one with room
+  const has = (l) => (ch.footer.columns || []).some((c) => (c.links || []).some((x) => x.link === l));
+  const room = () => (ch.footer.columns || []).find((c) => (c.links || []).length < 10);
+  for (const [label, link] of [["Bridges near me", "near"], ["Bridge rankings", "rankings"]]) { const c = room(); if (c && !has(link)) c.links.push({ label, link }); }
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("footer set");
 
