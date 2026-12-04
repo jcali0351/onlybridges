@@ -35,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP"].includes(m[1])).map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
@@ -92,7 +92,7 @@
 
   // 3. the place search on Bridges near me, and the webcam list from GitHub
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st0 = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st0.extra_hosts || []).concat(["nominatim.openstreetmap.org", "raw.githubusercontent.com", "onlybridges-wall.jcali0351.workers.dev", "server.arcgisonline.com", "wayback.maptiles.arcgis.com", "s3.amazonaws.com"]))], report_only: !!st0.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st0.extra_hosts || []).concat(["nominatim.openstreetmap.org", "raw.githubusercontent.com", "onlybridges-wall.jcali0351.workers.dev", "server.arcgisonline.com", "wayback.maptiles.arcgis.com", "s3.amazonaws.com", "router.project-osrm.org"]))], report_only: !!st0.report_only });
   say("security hosts set");
 
   // 4. the pages
@@ -152,6 +152,8 @@
     "Bridge news: closures, collapses, openings and demolitions | Only Bridges", "The latest bridge news from around the world: closures, crashes and collapses, openings, demolitions and repairs, updated every few hours.");
   await page("challenge", "Spotter challenge", "<h1>The spotter challenge</h1><p>A new theme every month. Cross bridges that fit it, add them to your bridge passport and climb the leaderboard.</p><div class=\"ob-challenge\"></div>",
     "The monthly bridge spotter challenge | Only Bridges", "A new bridge-spotting theme every month: cross bridges that fit, add them to your passport and climb the leaderboard.");
+  await page("low-clearance", "Truck & RV bridge checker", "<h1>Truck &amp; RV bridge checker</h1><p class=\"ob-lead\">Too tall for that bridge? Enter your trip and your vehicle's height, and we'll check every low bridge, weight-limited and closed bridge on up to three routes, and point you to the one without any.</p><div class=\"ob-lowbridge\"></div>",
+    "Truck & RV low bridge checker: find low clearances on your route | Only Bridges", "Check your route for low bridges, weight limits and closed bridges before you go. Free, for trucks, RVs, buses and box trucks, from federal bridge data and OpenStreetMap.");
   const STP = await (await raw("data/cms/statistics.json")).json();
   await page(STP.slug, STP.title, STP.html, STP.seo_title, STP.seo_description);
   const CH = await (await raw("data/cms/changes.json")).json();

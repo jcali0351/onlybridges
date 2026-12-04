@@ -1,0 +1,27 @@
+/* ===================== ONLY BRIDGES · on the road: the truck and RV bridge checker ===================== */
+.ob-lb-form { background: #fff; border: 1px solid #E1E6EB; border-radius: 16px; padding: 18px 20px; display: grid; gap: 14px; }
+.ob-lb-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.ob-lb-row label { display: grid; gap: 4px; font-weight: 700; flex: 1; min-width: 220px; }
+.ob-lb-row input:not([type=checkbox]) { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #D4DAE0; }
+.ob-lb-h { border: 0; padding: 0; margin: 0; }
+.ob-lb-h legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+.ob-lb-h input { width: 72px; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid #D4DAE0; }
+.ob-lb-unit, .ob-lb-presets button { background: none; border: 1px solid #D4DAE0; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .85rem; cursor: pointer; margin: 2px; }
+.ob-lb-unit:hover, .ob-lb-presets button:hover { border-color: #E8B04A; }
+label.ob-lb-heavy { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.ob-lb-presets { margin: 0; font-size: .9rem; color: #52514e; }
+.ob-lb-out { margin-top: 20px; }
+.ob-lb-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.ob-lb-choice { text-align: left; display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; border: 2px solid #E1E6EB; background: #fff; font: inherit; cursor: pointer; }
+.ob-lb-choice.on { border-color: #2a78d6; box-shadow: 0 0 0 3px rgba(42, 120, 214, .15); }
+.ob-lb-bad { color: #B3261E; font-weight: 700; }
+.ob-lb-ok { color: #1E6B35; font-weight: 700; }
+.ob-lb-map { height: min(60vh, 520px); border-radius: 14px; overflow: hidden; border: 1px solid #E1E6EB; }
+.ob-lb-hits { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ob-lb-hits li { padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #E1E6EB; border-left: 5px solid #898781; }
+.ob-lb-hits li span { display: block; font-size: .88rem; color: #52514e; margin-top: 2px; }
+.ob-lb-hits .ob-lb-bad { border-left-color: #d03b3b; color: inherit; font-weight: 400; }
+.ob-lb-hits .ob-lb-bad > b { color: #B3261E; }
+.ob-lb-hits .ob-lb-tight { border-left-color: #fab219; }
+.ob-lb-hits .ob-lb-weight { border-left-color: #6250d6; }
+.ob-lb-warn { margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #FFF6E0; border: 1px solid #F0D49A; font-size: .92rem; }
