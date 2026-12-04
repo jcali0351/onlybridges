@@ -29,7 +29,7 @@
   });
   // the How To dropdown (built by the guides block, OBGS) also lists the guide to buying a bridge, before "All How To guides"
   function addBuyGuide(tries) {
-    var menus = document.querySelectorAll(".obgs-dd-menu, .obnb-dd[data-obnb='howto'] .obnb-menu");
+    var menus = document.querySelectorAll(".obgs-dd-menu, .obnb-dd[data-obnb='howto'] .obnb-menu, .obnb-dd[data-obnb='How To'] .obnb-menu");
     if (!menus.length) { if (tries < 20) setTimeout(function () { addBuyGuide(tries + 1); }, 150); return; }
     [].forEach.call(menus, function (m) {
       if (m.querySelector('a[href="buying-a-bridge.html"]')) return;
