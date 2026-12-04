@@ -478,5 +478,21 @@
   "price": null,
   "price_source": null,
   "checked": null
+ },
+ "coins_generic": {
+  "name": "Coins, washers or marbles and a small cup, as test weights",
+  "store": "at home",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "handsaw_fine_generic": {
+  "name": "Fine-toothed hand saw (for cutting dowels)",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
  }
 }

@@ -1,0 +1,128 @@
+{
+ "hero": {
+  "file": "Leonardo da Vinci bridge frame from fur sticks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_bridge_frame_from_fur_sticks.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Sillerkiil",
+  "w": 1400,
+  "h": 1050
+ },
+ "codex": {
+  "file": "Pont autoportant de Vinci.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pont_autoportant_de_Vinci.png",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Leonardo da Vinci (Codex Atlanticus, written between 1478 and  1518)",
+  "w": 1022,
+  "h": 790
+ },
+ "as-bridge": {
+  "file": "Da Vinci Bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Da_Vinci_Bridge.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Åsmund Ødegård",
+  "w": 1400,
+  "h": 932
+ },
+ "golden-horn-model": {
+  "file": "Leonardo da Vinci Golden Horn Bridge model side.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_Golden_Horn_Bridge_model_side.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Lourakis (talk)",
+  "w": 1200,
+  "h": 800
+ },
+ "rainbow": {
+  "file": "Qingming shanghe tu bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Qingming_shanghe_tu_bridge.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Zhang Zeduan",
+  "w": 1400,
+  "h": 897
+ },
+ "sticks": {
+  "file": "Popsicle-sticks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Popsicle-sticks.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Debbie Miller",
+  "w": 1400,
+  "h": 1050
+ },
+ "golden-horn-right": {
+  "file": "Leonardo da Vinci Golden Horn Bridge model right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_Golden_Horn_Bridge_model_right.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Lourakis (talk)",
+  "w": 1200,
+  "h": 726
+ },
+ "ski": {
+  "file": "Da Vinci Bridge Ski.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Da_Vinci_Bridge_Ski.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Egil Kvaleberg",
+  "w": 1400,
+  "h": 362
+ },
+ "golden-horn-sketch": {
+  "file": "Leonardo Bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_Bridge.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Leonardo da Vinci",
+  "w": 786,
+  "h": 534
+ },
+ "karby": {
+  "file": "Leonardo da Vinci bridge Karby.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_bridge_Karby.jpg",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "author": "Cntrading build by Martin Benthin",
+  "w": 1400,
+  "h": 1046
+ },
+ "ufrgs": {
+  "file": "Ponte de Leonardo Da Vinci no Campus Litoral Norte da UFRGS.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ponte_de_Leonardo_Da_Vinci_no_Campus_Litoral_Norte_da_UFRGS.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Ricardosdag",
+  "w": 1400,
+  "h": 1050
+ },
+ "canal-bridge": {
+  "file": "Leonardo da vinci, Canal bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_vinci,_Canal_bridge.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Leonardo da Vinci",
+  "w": 702,
+  "h": 923
+ },
+ "reciprocal-roof": {
+  "file": "Reciprocal frame roof.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Reciprocal_frame_roof.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "PeterEastern (talk)",
+  "w": 1400,
+  "h": 1050
+ },
+ "milan-model": {
+  "file": "Musée Léonard de Vinci Milan 011.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_L%C3%A9onard_de_Vinci_Milan_011.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Arnaud 25",
+  "w": 640,
+  "h": 480
+ }
+}

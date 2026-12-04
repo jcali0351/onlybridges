@@ -227,3 +227,55 @@ def cardboard():
         difficulty="Easy to moderate", time="3 to 5 hours over 2 days", cost="", type="Beam", card="confederation", images=imgs, extras=extras, parts=parts, tools=tools, test=test, extras_after="Variations")
 
 cardboard()
+
+def davinci():
+    import svg_davinci as G
+    pl = lambda key, upto, hi, title, step, alt, cap, note=None: D(key, G.plan(title, step, upto, hi, 6, note), alt, cap)
+    imgs = [
+      P("hero", "Leonardo da Vinci bridge frame from fur sticks.jpg", "A self-supporting Leonardo da Vinci bridge built from fir sticks", "A self-supporting bridge woven from fir sticks, no fasteners at all. Yours will be the same pattern in craft sticks."),
+      D("side-labelled", G.side("How the self-supporting bridge works", "side view"), "Side view of the stick bridge labelled: long members in pairs, cross pieces seen end-on, the arch, and outward thrust at the feet", "long members and cross pieces woven into an arch; the feet push outward, so they need stops."),
+      P("codex", "Pont autoportant de Vinci.png", "Leonardo da Vinci's sketch of a self-supporting timber bridge", "Leonardo da Vinci's sketch of a self-supporting bridge of woven timbers, from his notebooks."),
+      P("as-bridge", "Da Vinci Bridge.jpg", "The Vebjørn Sand Da Vinci Project footbridge in Norway", "The Vebjørn Sand Da Vinci Project footbridge at Ås, Norway (2001), based on Leonardo's 1502 Golden Horn design."),
+      P("golden-horn-model", "Leonardo da Vinci Golden Horn Bridge model side.jpg", "A model of Leonardo's Golden Horn bridge design", "A model of Leonardo's Golden Horn bridge design: one long, flattened arch."),
+      P("rainbow", "Qingming shanghe tu bridge.jpg", "Detail of a Chinese scroll painting showing a crowded timber arch bridge", "The Rainbow Bridge in the 12th-century scroll Along the River During the Qingming Festival: a woven timber arch."),
+      D("joint", G.joint("One joint, up close", "the rule"), "Close-up side view of a joint: two stick ends lying on top of a cross piece, and another stick's middle passing underneath it", "ends over, middle under. A load on top squeezes every joint tighter."),
+      D("workspace", V.workspace("Set up the work area", [("jumbo", "jumbo craft sticks"), ("mat", "non-slip mat"), ("books", "two books (stops)"), ("scale", "kitchen scale"), ("ruler", "ruler"), ("pencil", "pencil"), ("glasses", "safety glasses"), ("tape", "painter's tape")], "no glue needed", "A non-slip surface makes the weave much easier."), "Top view of a work area with jumbo sticks, a mat, two books, a scale, ruler, pencil, glasses and tape", "the whole kit: sticks, a non-slip mat, two books as stops and a scale for testing."),
+      P("sticks", "Popsicle-sticks.jpg", "A pile of plain wooden craft sticks", "Plain, unfinished wooden craft sticks. Rough, unwaxed sticks grip best."),
+      D("sort", G.sort_sticks("Set warped sticks aside", "step 1"), "A straight craft stick next to a warped one", "a straight stick sits flat on a cross piece; a warped one rocks and loosens the weave."),
+      D("pattern-joint", G.joint("The rule at every cross piece", "before you start"), "Diagram of a joint with stick ends on top of a cross piece and another pair passing underneath", "ends of long members go over a cross piece; the pair passing through its middle goes under."),
+      pl("step-1-4", 4, (1, 2, 3, 4), "Lay the first four sticks", "step 3", "Top view: cross piece 1 under the ends of long members 2 and 3, and cross piece 4 on top of their middles", "stick 1 under the ends of the first outer pair (2 and 3); stick 4 on top of their middles."),
+      D("side-1-4", G.first_four("The first four, from the side", "step 3"), "Side view of the first long members and cross pieces", "seen from the side, the first outer pair rests on stick 1 and is held down in the middle by stick 4."),
+      pl("step-5-6", 6, (5, 6), "Weave the first inner pair", "step 4", "Top view: inner sticks 5 and 6 resting on cross piece 4 and passing under cross piece 1", "the inner pair (5 and 6) rests on stick 4 and passes under stick 1. The bridge starts to lift."),
+      D("press", G.press("Hold it flat while you weave", "step 5"), "A hand pressing the partly built bridge flat while a new stick slides in at an angle", "press the bridge flat with one hand and slide each new stick in at an angle with the other."),
+      pl("step-7", 7, (7,), "Add the third cross piece", "step 6", "Top view: cross piece 7 under the ends of inner sticks 5 and 6", "stick 7 goes under the free ends of the inner pair."),
+      pl("step-8-9", 9, (8, 9), "Add the second outer pair", "step 7", "Top view: outer sticks 8 and 9 resting on cross piece 1 and passing under cross piece 7", "sticks 8 and 9 rest on stick 1, beside 2 and 3, and pass under stick 7."),
+      pl("step-10-11", 11, (10, 11), "Add the second inner pair", "step 8", "Top view: inner sticks 10 and 11 resting on cross piece 7", "sticks 10 and 11 rest on top of stick 7, in line with 5 and 6."),
+      pl("step-12", 12, (12,), "Weave the fourth cross piece", "step 9", "Top view: cross piece 12 woven under outer sticks 8 and 9 and over inner sticks 10 and 11", "stick 12 goes under 8, over 10 and 11, and under 9. Let go: the bridge stands on its own."),
+      D("pattern-card", V.note_card("The repeating pattern", ["Repeat these four moves:", "1. Outer pair: on the last cross piece, under the next", "2. Cross piece: under the ends of the inner pair", "3. Inner pair: resting on that cross piece", "4. Cross piece: under the outer ends, over the inner middles", "Always: ENDS OVER, MIDDLES UNDER"], "step 10", "jumbo"), "Card listing the four repeating moves of the weave", "after stick 12 the bridge grows by the same four moves, again and again."),
+      D("side-finished", V.structure("davinci", "The finished arch", "side view", note="A smooth, symmetrical arch with evenly spaced joints."), "Side view of a finished stick bridge forming a smooth arch", "let go slowly and check the arch from the side: smooth, symmetrical and snug at every joint."),
+      D("abutments", G.side("Stops at the feet", "step 12", labels=False, stops=True, note="The books are the abutments: they resist the arch's outward thrust."), "Side view of the bridge with books at each end resisting outward thrust", "a heavy book against each foot resists the outward push of the arch."),
+      D("load-test", G.side("Load it from the crown", "step 14", labels=False, stops=True, load=True, note="Add weights in small steps; keep your face back."), "Side view of the bridge with a cup of weights on its crown and books at each end", "a cup on the crown, filled in small steps, with the feet held by books."),
+      D("results", V.results_sheet("Record every step", [("0 (empty cup)", "", "crown height: ___"), ("+5 coins", "", ""), ("+10 coins", "", ""), ("+15 coins", "", ""), ("+20 coins", "", ""), ("…", "", "")], "step 14", "Weigh the cup and contents at the end: that's the load."), "Results sheet with columns for load, crown height and notes", "write down the load, the crown height and what you notice after each step."),
+      D("failures", V.failure_modes("How stick bridges fail", [("slip", "Feet slide apart"), ("buckle", "A long member bends and pops out"), ("twist", "The bridge tips sideways"), ("split", "A stick cracks"), ("sag", "The arch slowly flattens"), ("crush", "A joint slips loose")], "step 15"), "Six small drawings of failures: sliding feet, a bent stick, tipping, a cracked stick, a flattening arch and a loose joint", "the way your bridge fails tells you what to change next time."),
+      D("mistake", G.joint("Check the over-under", "common mistakes", single=False), "Comparison of a correct joint with ends over and middle under, and an incorrect one with an end tucked under", "one stick in the wrong layer stops the weave locking. Ends over, middles under."),
+      D("variations", G.variations("Variations to try", "variations"), "Four variations: round dowels, notched joints, closer cross pieces making a taller arch, and a garden-scale version", "dowels, notches, closer spacing or a big garden version: change one thing at a time."),
+    ]
+    extras = [
+      P("golden-horn-right", "Leonardo da Vinci Golden Horn Bridge model right.jpg", "Another view of the Golden Horn bridge model", "The Golden Horn bridge model from another angle."),
+      P("ski", "Da Vinci Bridge Ski.jpg", "A long view of the Leonardo footbridge at Ås, Norway", "The Ås footbridge seen along its length."),
+      P("golden-horn-sketch", "Leonardo Bridge.jpg", "Leonardo's sketch of his Golden Horn bridge", "Leonardo's 1502 sketch for the Golden Horn bridge (Paris Manuscript L)."),
+      P("karby", "Leonardo da Vinci bridge Karby.jpg", "A full-size self-supporting log bridge built to Leonardo's design", "A full-size self-supporting bridge of logs, built to Leonardo's design."),
+      P("ufrgs", "Ponte de Leonardo Da Vinci no Campus Litoral Norte da UFRGS.jpg", "A self-supporting Leonardo bridge on a university campus in Brazil", "A Leonardo self-supporting bridge at a university campus in Brazil."),
+      P("canal-bridge", "Leonardo da vinci, Canal bridge.jpg", "A page of Leonardo's drawings of a canal bridge", "Another of Leonardo's bridge studies: a canal bridge."),
+      P("reciprocal-roof", "Reciprocal frame roof.JPG", "A timber reciprocal frame roof, beams resting on each other in a ring", "A reciprocal frame roof: each beam rests on the next, the same idea as the stick bridge."),
+      P("milan-model", "Musée Léonard de Vinci Milan 011.jpg", "A model at the Leonardo da Vinci science museum in Milan", "A model at the Museo della Scienza e della Tecnologia Leonardo da Vinci, Milan."),
+    ]
+    parts = [("sticks8_amz", "1 pack (60)", "about 30 per bridge"), ("sticks_jumbo_hl", "or 1 pack", "smaller 6-in jumbo sticks"), ("tape_amz", "optional", "tape stops / marking cross pieces"),
+             ("dowel38_generic", "optional, 6-8", "bigger dowel version"), ("sand_generic", "1 sheet", "smoothing rough sticks")]
+    tools = [("books_generic", "2", "stops (abutments)"), ("ruler_generic", "1", "span and height"), ("pencil_generic", "1", "marking cross pieces"), ("glasses_amz", "1 pack", "load test"),
+             ("handsaw_fine_generic", "optional", "cutting dowels (adult)")]
+    test = [("scale_amz", "1", "weighing bridge and load"), ("coins_generic", "a handful", "test weights")]
+    GUIDES["leonardo-da-vinci-bridge"] = dict(num=7, title="Leonardo da Vinci stick bridge", source="own draft (no Content Bot file yet)", blurb="Leonardo's self-supporting bridge: sticks woven over and under into an arch, with no glue, nails or string.",
+        difficulty="Easy", time="20 to 45 minutes", cost="", type="Arch (reciprocal frame)", card="hero", images=imgs, extras=extras, parts=parts, tools=tools, test=test, extras_after="Variations", gallery_title="More pictures: Leonardo's bridges, big and small")
+
+davinci()
