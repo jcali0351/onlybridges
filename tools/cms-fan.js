@@ -35,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE"].includes(m[1])).map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
@@ -92,7 +92,7 @@
 
   // 3. the place search on Bridges near me, and the webcam list from GitHub
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st0 = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st0.extra_hosts || []).concat(["nominatim.openstreetmap.org", "raw.githubusercontent.com", "onlybridges-wall.jcali0351.workers.dev", "server.arcgisonline.com", "wayback.maptiles.arcgis.com"]))], report_only: !!st0.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st0.extra_hosts || []).concat(["nominatim.openstreetmap.org", "raw.githubusercontent.com", "onlybridges-wall.jcali0351.workers.dev", "server.arcgisonline.com", "wayback.maptiles.arcgis.com", "s3.amazonaws.com"]))], report_only: !!st0.report_only });
   say("security hosts set");
 
   // 4. the pages
@@ -139,7 +139,9 @@
     ["truss-builder", "🚚", "Truss builder", "Build a bridge from wood and steel and drive a truck over it."], ["passport", "🛂", "Bridge passport", "Collect the bridges you cross and earn badges."],
     ["repair-bill", "💸", "The repair bill", "What fixing every poor U.S. bridge would cost, state by state."], ["bridges-in-film", "🎬", "Bridges in film", "Famous movie scenes on real bridges, on a map."],
     ["downloads", "📊", "Free data", "The rankings and tables as free CSV files, and the embed badge."], ["news", "🚧", "Bridge news", "Closures, collapses, openings and demolitions, updated every few hours."],
-    ["challenge", "🏁", "Spotter challenge", "A new theme every month and a leaderboard. Get crossing."], ["inspection-changes", "📉", "Inspection changes", "Which bridges got worse, and which got better, in the newest inventory."]];
+    ["challenge", "🏁", "Spotter challenge", "A new theme every month and a leaderboard. Get crossing."], ["inspection-changes", "📉", "Inspection changes", "Which bridges got worse, and which got better, in the newest inventory."],
+    ["guide", "🤖", "Ask the bridge guide", "An AI that looks up the answer in 620,000 bridges."], ["bridges-in-3d", "🧭", "Bridges in 3D", "Fly between the world's great bridges over real terrain."],
+    ["timeline", "⏳", "The bridge timeline", "Watch America's bridges appear, decade by decade."], ["engineering", "📐", "The engineer's view", "How each bridge type carries its load, animated."]];
   await page("extras", "Games & Extras", "<h1>Games &amp; Extras</h1><p>Play, vote, build and dig into the numbers.</p><div class=\"ob-extras\">" +
     EXTRAS.map((e) => '<a href="' + e[0] + '.html"><span aria-hidden="true">' + e[1] + "</span><b>" + e[2] + "</b><small>" + e[3] + "</small></a>").join("") + "</div>",
     "Games & Extras: bridge games, votes and free data | Only Bridges", "Bridgle, Bridge Madness, the truss builder, the bridge passport, the repair bill, bridges in film and free data downloads.");
@@ -153,6 +155,19 @@
   const CH = await (await raw("data/cms/changes.json")).json();
   await page(CH.slug, CH.title, CH.html, CH.seo_title, CH.seo_description);
   say("news, challenge and inspection changes pages");
+  // explore (cms/explore.*): the timeline, the force diagrams, 3D and the AI guide
+  for (const f of ["maplibre-gl-csp.js", "maplibre-gl-csp-worker.js", "maplibre-gl.css", "maplibre-gl-LICENSE.txt"]) await put("vendor/" + f, await (await raw("vendor/" + f)).text());
+  await put("live/timeline.json", await (await raw("data/site/live/timeline.json")).text());
+  await put("nbi/pages.json", await (await raw("data/cms/seo/pages.json")).text());
+  await page("timeline", "The bridge timeline", "<h1>How America built its bridges</h1><p>Watch the U.S. highway bridge network grow, decade by decade, from the stone arches of the 1800s through the interstate boom. Press play, or drag through the decades.</p><div class=\"ob-timeline\"></div>",
+    "How America built its bridges: a decade-by-decade map | Only Bridges", "Watch more than 620,000 U.S. highway bridges appear on the map, decade by decade, from the 1800s to today.");
+  await page("engineering", "How bridge types carry loads", "<h1>The engineer's view</h1><p>Every bridge does one job: carry a load across a gap and down into the ground. Each type does it differently. Pick one and watch a truck cross: blue parts are being squeezed, red parts stretched, and the dashes show the load flowing to the supports.</p><div class=\"ob-forces\"></div><p>More on <a href=\"how-bridges-work.html\">how bridges work</a>, or try building one in the <a href=\"truss-builder.html\">truss builder</a>.</p>",
+    "How bridges carry loads: beam, truss, arch, suspension and cable-stayed | Only Bridges", "Animated diagrams of how each bridge type carries its load: which parts are squeezed, which are stretched, and where the weight goes.");
+  await page("bridges-in-3d", "Bridges in 3D", "<h1>Bridges in 3D</h1><p>Fly between the world's great bridges over real terrain and satellite imagery. Pick a bridge; drag to turn, tilt with the right mouse button or two fingers. Every bridge page with coordinates also has a <b>View in 3D</b> button.</p><div class=\"ob-tour3d\"></div>",
+    "Bridges in 3D: fly between the world's great bridges | Only Bridges", "A 3D flying tour of famous bridges over real terrain and satellite imagery: Golden Gate, Millau, Akashi Kaikyō, Royal Gorge and more.");
+  await page("guide", "Ask the bridge guide", "<h1>Ask the bridge guide</h1><p>Ask anything about bridges: the oldest bridge near you, which bridges in a county are in poor condition, how a suspension bridge works. The guide looks up the answer in Only Bridges' own data and links you to each bridge's page.</p><div class=\"ob-guide\"></div>",
+    "Ask the bridge guide: an AI that knows 620,000 bridges | Only Bridges", "Ask questions about bridges and get answers from Only Bridges' data: bridges near any U.S. place, famous bridges, condition ratings and how bridges work.");
+  say("explore pages");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
   say("forum, profile, passport and " + G.length + " guides");

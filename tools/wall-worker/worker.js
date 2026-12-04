@@ -51,6 +51,7 @@ import { alerts, digests, logEvent } from "./alerts.js";
 import { fun } from "./fun.js";
 import { share } from "./share.js";
 import { live, collectNews } from "./live.js";
+import { guide } from "./guide.js";
 
 const ORIGINS = ["https://onlybridges.tenshisystems.com"];
 const COLORS = ["red", "blue", "yellow", "green", "pink", "white", "orange", "purple"];
@@ -117,6 +118,7 @@ export default {
         const tagged = await env.DB.prepare("SELECT bridge, MAX(label) AS label, MAX(url) AS url, COUNT(*) AS n FROM graffiti WHERE hidden = 0 GROUP BY bridge ORDER BY n DESC LIMIT 20").all();
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
+      if (req.method === "POST" && path === "/guide") return await guide(req, env, json, visitor);
       if (path === "/news" || path === "/challenge" || path === "/news/collect") { const r = await live(req, env, url, path, json, me, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
       if (path.startsWith("/s/") || path.startsWith("/card/") || path === "/shell") { const r = await share(req, env, url, path); if (r) return r; }
       if (path === "/bracket" || path === "/bracket/vote" || path === "/badge" || path === "/embed.js") { const r = await fun(req, env, url, path, json, visitor); if (r) return r; }
