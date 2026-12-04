@@ -67,8 +67,13 @@ how-to-build-a-bridge.html, is listed first; it is installed separately).
 - Pictures: Wikimedia Commons photos (`python tools/guides/fetch_photos.py <slug>` → `img/guides/<slug>/*.webp`, credits in
   `data/guides/photos/<slug>.json`) and SVG illustrations from `tools/guides/svg.py`.
 - Build: `python tools/build_guides.py` → `data/cms/guides/*.json`. Preview: `python tools/guides/preview.py <dir>`.
-- Install: `window.OBGS = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true }; eval(await (await fetch(OBGS.raw + "tools/cms_guides.js")).text())`
+- Install (do not publish unless you set `deploy: true`):
+  `window.OBGS = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", pages: ["how-to","how-to-lego-arch-bridge","how-to-leonardo-da-vinci-bridge","how-to-backyard-garden-footbridge"] }; eval(await (await fetch(OBGS.raw + "tools/cms_guides.js")).text())`
+  Flags: `deploy` (default false, does not publish), `pages` (optional list of slugs; omit it to rewrite every How To page).
   Pages: how-to.html and how-to-<guide>.html (flat addresses). John's guide (how-to-build-a-bridge.html, from tools/cms-guide.js)
-  is first in the How To dropdown and on the index and is never edited here. The CSS (classes `.obgs-*`) and dropdown live between
-  `/* OBGS-START */` markers in the template's current style.css and site.js, so John's `.obg` CSS and footer link are kept;
-  run cms_guides.js after tools/cms-guide.js (which rebuilds those files from Atlas + bridges.*). Progress: `GUIDES_LOG`, `GUIDES_DONE`.
+  is first in the How To dropdown and on the index and is never edited here. A rerun does not change header links or the logo
+  when the five-item nav (Home, About, Bridges, How To, Contact; tools/cms-nav-five.js) is in place. The CSS (classes `.obgs-*`)
+  and dropdown live between `/* OBGS-START */` markers in the template's current style.css and site.js, so John's `.obg` CSS
+  and footer link are kept; a `/* GM-START */` … `/* GM-END */` block (guide column / logo aspect) is kept and moved to the
+  end of style.css. Run cms_guides.js after tools/cms-guide.js (which rebuilds those files from Atlas + bridges.*).
+  Progress: `GUIDES_LOG`, `GUIDES_DONE`.

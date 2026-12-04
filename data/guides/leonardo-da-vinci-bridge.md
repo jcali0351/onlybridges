@@ -1,346 +1,342 @@
 # How to Build a Leonardo da Vinci Self-Supporting Stick Bridge
 
-This bridge has no glue, no nails, no string and no notches. It is nothing but sticks laid over and under each other in a repeating pattern, and yet when you let go it rises into an arch and holds a load. It is usually called the **Leonardo da Vinci bridge**, or the self-supporting bridge, because a sketch of the idea appears in Leonardo's notebooks more than 500 years ago.
+A handful of loose sticks can become a bridge with no nails, no string, and no glue. Each stick both holds and is held. The weave locks the pieces together, friction keeps them from sliding, and added weight presses the contacts tighter. Engineers call this kind of arrangement a reciprocal frame. Leonardo da Vinci drew versions of it among the studies later gathered in the Codex Atlanticus.
 
-You will build a tabletop version from about 30 jumbo craft sticks in under an hour, test how much it carries, and then try it with dowels or longer sticks. Along the way you will see how friction, gravity and a clever weave turn loose pieces into a structure. Once you understand the pattern you can build it from pencils, chopsticks, garden canes or, with an adult and care, 2x2 lumber.
+That interlocking stick idea is the subject of this guide. It is not the same as Leonardo's separate proposal for a single-span crossing of the Golden Horn in Istanbul, usually dated to 1502 or 1503, and it is not the same as the timber pedestrian bridge built in Ås, Norway, in 2001, which was based on that Golden Horn sketch. Those designs are often mixed together under one "Leonardo bridge" label. This guide keeps them distinct, and it does not claim that Leonardo himself erected either a full-size stick crossing or the Istanbul span. What survives are drawings, a note in his own hand, and a later copy of a letter.
 
-> 📷 Photo: A finished Leonardo da Vinci self-supporting bridge made of sticks, arching between two points.
+You will first make a tabletop bridge from pencils or dowels, often with a clear span around 18 inches (about 46 centimeters) if your sticks allow it. Then, if you have the space and the help, you can repeat the same weave with garden stakes, kept low over dry ground. Results vary; test yours.
 
-## How the bridge works
+> 📷 Photo: The finished tabletop stick bridge on two supports, three-quarter view, with the woven crossings and a slight camber clearly visible, and no nails, string, or glue in sight.
 
-Look at the bridge from the side and you will see an arch made of short straight segments. Look at it from above and you will see two kinds of sticks: **long members** that run along the bridge in pairs, and **cross pieces** that run across it. Each long member touches three cross pieces: one at each end and one in its middle. At its two ends it lies **on top** of a cross piece. In its middle it passes **underneath** a cross piece.
+## How a reciprocal-frame stick bridge works
 
-That over-and-under pattern is the whole trick. When you press down on the bridge, the end of each long member pushes down on a cross piece. That cross piece pushes down on the middle of the long member underneath it. That member is held at its own ends by the next cross pieces, and so on along the bridge. Every joint is squeezed tighter by the load, so the friction at every contact grows. The heavier the load, the harder the sticks grip each other, up to the point where something slips or snaps.
+Most of the bridges in this series have joints you can point to: glue, string, studs, or fasteners. This one does not. The "joint" is a place where one stick crosses another and cannot slip out, because the neighboring sticks are in the way and because friction resists sliding.
 
-As a whole, the bridge behaves like an arch. The load travels along the arch toward the two ends, and the ends push down and outward on the table. That outward push, called **thrust**, is the reason the feet of the bridge need something to push against. On a slippery table, the feet slide apart and the arch flattens and collapses. With a book or a strip of tape at each end, the same bridge can carry many times its own weight.
+A reciprocal frame is a structure in which each member both supports and is supported. In a simple roof version, the inner end of one beam rests on the next, that beam rests on the next, and the circuit closes. The stick bridge is a repeating, linear form of the same idea. Short members are woven into a cambered span, and each new bay locks the one behind it.
 
-> 📷 Photo: Side view diagram of the self-supporting bridge, labeling the long members, the cross pieces, the arch shape, and the outward thrust at the feet.
+Two things keep the weave together. Geometry comes first: the sticks pass over and under one another in a repeating module, so a piece that tries to drop or lift is caught by its neighbors. Friction comes second: at every crossing the sticks press on each other, and that pressure resists sliding. Smooth or easily rolled sticks unzip more readily than hexagonal pencils or slightly rough dowels.
 
-The long members are also being bent. Each one is held at its ends and pushed down in its middle, like a tiny beam. Thin sticks bend more, and if they bend too far the weave loosens. That is why stiffer sticks, such as jumbo craft sticks or dowels, build a better bridge than thin ones, and why short spans between cross pieces help.
+Weight can help, up to a point. An empty weave may feel slightly loose; a careful midspan load presses the crossings together and can make the bridge feel tighter. Too much load will still bend the sticks, open a crossing, or kick the ends apart. As with an arch, the span can try to flatten and shove outward, so the supports must not creep. Take out the weave, and you have only a pile of sticks.
 
-Engineers call this kind of structure a **reciprocal frame**: a group of members in which each one supports the next and is supported by the one before, with no single member doing the job alone. Reciprocal frames are used in some timber roofs today, where a ring of beams rests on each other with no central post.
+> 📷 Photo: A simple diagram of one repeating module, with arrows showing how each stick both supports and is supported, and how contact friction acts at the crossings.
 
-## The physics in a little more detail
+> 📷 Photo: A close-up of a single woven crossing on the tabletop model, with no fasteners, string, or glue, and the over-and-under path of the sticks easy to read.
 
-You do not need any of this to build the bridge, but it explains what you will see during the test.
+## Two different Leonardo designs
 
-**Friction does the holding.** Where two sticks touch, the force pressing them together is called the normal force. The largest sideways force the joint can resist before it slides is roughly the normal force multiplied by a number called the **coefficient of friction**, which depends on the two surfaces. For dry, unfinished wood on wood it is often somewhere around 0.3 to 0.5. Varnished, waxed or very smooth sticks have a lower number, which is why they slip. When you load the bridge, the normal force at each joint grows with the load. The friction that holds the joint grows with it. That is why the bridge gets more rigid, not less, when you press on it.
+"Leonardo's bridge" is not one object. In the notebooks there is a family of woven or interlocking timber crossings, often discussed as portable military bridges. Separately, there is a proposal for a huge single-span civil crossing of the Golden Horn. A modern pedestrian bridge in Norway was based on that second idea, not on the stick weave.
 
-**The arch shape matters.** The forces in an arch follow a curve, and they flow most easily along a smooth, rounded shape. A tall arch pushes mostly downward at its feet; a flat arch pushes mostly outward. If your bridge comes out low and flat, its feet push harder sideways against the stops, and any slippery joint is more likely to slide. If it comes out tall and narrow, it pushes down more, but it is easier to knock over sideways. The weave sets the shape: closer cross pieces make a higher, tighter arch, and wider spacing makes a lower, longer one.
+### The woven stick studies in the Codex Atlanticus
 
-**Bending in the sticks.** Each long member is loaded like a short beam: held near its ends, pushed in the middle by a cross piece. A stick that bends a lot lets the joints at its ends rotate, which loosens the weave. Stiffness rises quickly with thickness: a stick twice as thick is about eight times as stiff in bending. That is one reason 8-inch jumbo sticks, which are wider and thicker than ordinary craft sticks, build such a satisfying bridge.
+The Codex Atlanticus is the largest collection of Leonardo da Vinci's drawings and notes. The sheets were gathered, long after his death, in the late sixteenth century, and they now belong to the Veneranda Biblioteca Ambrosiana in Milan. The collection includes work from roughly the late 1470s to about 1518 or 1519. Individual pages are often hard to date precisely, and folio numbers have been rearranged more than once.
 
-**Sideways stability.** The bridge is strongest against loads straight down and weakest against pushes from the side. Its width compared with its height is what keeps it from tipping. If you widen the spacing between the outer pairs, it becomes more stable; if you build it very tall and narrow, it becomes wobbly. Real arch bridges solve this with wide decks and heavy abutments.
+The Ambrosiana describes folio 71 recto as a self-supporting military bridge. Related woven-bridge and portable-bridge studies appear on other sheets in the same codex; some catalogs also point to folio 69 and to further sketches. This guide does not invent a complete inventory, or pin the woven design to a single year or patron. The drawing commonly used as the source for classroom stick models shows a timber crossing assembled from similar members. Later builders have treated the finished weave as a structure that can stand without nails, dowels, or ropes. That is the idea you will test.
 
-**Where the load ends up.** Every bit of load placed on the crown eventually reaches the two feet. Each foot carries half of the weight straight down, plus an outward thrust. For a fairly flat arch, the thrust can be as large as the downward load itself, or larger. A heavy book is usually enough for a tabletop model, but a strip of tape alone may not be once you load the bridge heavily.
+Two cautions belong beside that idea. First, some related sketches have been read as showing ropes or ties during assembly, and Leonardo's pages also include other temporary bridges. The teaching model here is the fastener-free weave, which does stand by interlocking and friction when it is built carefully. Second, there is no reliable evidence that Leonardo himself built a full-size version in the field. Your model is a later teaching reconstruction of the interlocking principle, not a documented replica of a crossing he erected.
 
-## Where the idea comes from
+> 📷 Photo: A clear view of the Codex Atlanticus self-supporting military bridge drawing, or a careful diagram taken from it, labeled as a notebook study rather than as a built work.
 
-### Leonardo's sketches
+### The Golden Horn proposal of 1502 or 1503
 
-Leonardo da Vinci (1452-1519) filled thousands of notebook pages with designs for machines, buildings and military equipment. Among the drawings in the **Codex Atlanticus**, the largest surviving collection of his notebook pages, now kept at the Biblioteca Ambrosiana in Milan, are sketches of bridges made from timber that could be put together quickly without fasteners. The self-supporting bridge is the best known of them. Historians usually connect these designs with his years working in Milan, when he offered his services to the city's ruler as a military engineer and promised designs for light, portable bridges.
+The second design is a different structure, for a different place, at a different scale.
 
-The appeal for an army is easy to see. Soldiers could cut straight poles from a nearby wood, carry no tools or rope beyond what they had, lay the poles across a stream in the right pattern, and walk across. When they left, they could pull the bridge apart in minutes.
+In Paris Manuscript L, now at the Institut de France, Leonardo drew a plan and elevation of a single-span bridge and noted, in his own hand, a "bridge from Pera to Constantinople." Pera, also associated with Galata, stands on the north side of the Golden Horn, the estuary that separates that shore from the historic peninsula of Constantinople, now Istanbul. The crossing he had in mind was the Golden Horn, not the Bosporus strait itself.
 
-> 📷 Photo: Leonardo da Vinci's drawing of the self-supporting bridge from his notebooks.
+The note gives the size in braccia, not in meters: 40 braccia wide, 70 braccia high above the water, and 600 braccia long, of which 400 are over the sea and 200 rest on land, the structure "forming its own abutments." A braccio was not a single universal unit, so modern conversions differ. Using a common Florentine value of about 58 centimeters, those figures come to roughly 23 meters wide, 41 meters high above the water, and about 350 meters overall, with about 230 meters over the water. Popular retellings often round to about 24 meters, 40 meters, 240 meters, and 360 meters, depending on the braccio they assume. A 2019 MIT study discussed a length on the order of 280 meters. This guide keeps Leonardo's braccia as the primary measurements.
 
-Nobody knows how often, if ever, the design was actually used in Leonardo's time. Today it is one of the most popular building challenges in classrooms and science museums, because it is quick to build, cheap, and shows a surprising idea.
+The sketch shows a flattened, single arch, high enough that a ship can pass beneath with its mast up, and with flared abutments that help the span stand and resist sideways movement. It is a masonry-scale civil idea, not a bundle of loose sticks. Leonardo did not, in that note, specify the material. A team at MIT later argued that, at that span, stone is the material that makes structural sense, and they built a small 3-D-printed compression model to explore the geometry. Their work is a modern feasibility study, not evidence that the Istanbul crossing was built.
 
-### Leonardo's other famous bridge
+A Turkish copy of a letter attributed to Leonardo, preserved in the Topkapi archives and reported more widely after 1952, offers his services to Sultan Bayezid II and mentions a bridge from the Istanbul side to Galata. The surviving document is a copy, not Leonardo's autograph Italian original. It is dated 3 July, but the copy as usually described does not state the year. Historians often place the offer in 1502 or 1503, in the same period as Manuscript L. It is clearer to say that Leonardo offered a design than to treat a formal request for proposals as settled fact. The Golden Horn crossing was not built in Leonardo's lifetime, and it was not built to his drawing later in Istanbul.
 
-Leonardo also sketched a completely different bridge. In 1502 he proposed a single, very long, flattened stone arch to cross the Golden Horn in Istanbul for the Ottoman sultan Bayezid II. It was never built. Five centuries later, the Norwegian artist Vebjørn Sand led a project to build a much smaller footbridge based on that design at Ås, Norway, opened in 2001. It is made of laminated timber, not stone, and it crosses a highway. It is not a stick bridge like the one in this guide, but it shows how long Leonardo's bridge ideas have kept engineers and artists interested.
+> 📷 Photo: A side-by-side comparison of the woven stick idea and the Golden Horn single-span sketch, clearly labeled as two different designs.
 
-> 📷 Photo: The Vebjørn Sand Da Vinci Project footbridge at Ås, Norway, based on Leonardo's Golden Horn design.
+> 📷 Photo: A reproduction of the Manuscript L plan and elevation, or a careful diagram of it, showing the flattened single arch, the flared abutments, and a ship passing underneath.
 
-> 📷 Photo: A model of Leonardo's Golden Horn bridge design, seen from the side.
+### The 2001 Leonardo Bridge in Ås, Norway
 
-### Woven timber arches in China
+In Ås, south of Oslo, a pedestrian and bicycle bridge crosses the E18 at Nygårdskrysset. It is widely known as the Leonardo Bridge, or Da Vinci-broen. The Norwegian artist Vebjørn Sand initiated the project after seeing the Golden Horn design in the 1990s. The Norwegian Public Roads Administration took part, and the architectural work is often credited to Selberg Arkitekter. The bridge is a modern, smaller interpretation of the Golden Horn sketch, not a reconstruction of the Codex Atlanticus stick weave, and not a stone-masonry test of Leonardo's original proposal.
 
-The same idea, short timbers woven into an arch, was used at full scale in China. A famous 12th-century painting, *Along the River During the Qingming Festival*, shows a large timber arch footbridge in the Song dynasty capital, crowded with people and carts. It is often called the Rainbow Bridge, and it was built from rows of logs woven together and lashed. Woven timber arch bridges are still built in the mountains of Fujian and Zhejiang provinces, and in 2009 the traditional skills for building them were added to UNESCO's list of intangible cultural heritage in need of urgent safeguarding.
+A Norwegian Broadcasting Corporation report on the official opening, 31 October 2001, describes three laminated-timber arches, a spruce deck with a natural-stone surface, and steel columns. That report gave a main span of 45 meters and a total length of 110 meters. Later listings often give about 108 meters overall and a main span of about 40 meters. This guide records both, rather than forcing a single official number. Queen Sonja formally opened the bridge on 31 October 2001.
 
-> 📷 Photo: The Rainbow Bridge in the Qingming scroll, a woven timber arch bridge crowded with people.
+The Ås crossing is a real, public work, and the best-known built cousin of the Golden Horn drawing. It is a twenty-first-century structure in glued laminated timber and steel, scaled to a highway overpass. When Vebjørn Sand and others have called it the first of Leonardo's civil-engineering designs to be built at full size, that is their claim about the project's place in the history of the idea, not a reason to say that Leonardo built it or that the Norway bridge is the stick model scaled up.
+
+> 📷 Photo: The Leonardo Bridge in Ås, Norway, crossing the E18, with the three timber arches and the pedestrian deck clearly visible.
+
+> 📷 Photo: A labeled comparison of three things: the woven stick model, the Golden Horn single-span sketch, and the 2001 Ås pedestrian bridge.
 
 ## At a glance
 
-- **Difficulty:** Easy to learn, a little fiddly to build. The first six sticks are the hardest; after that, the pattern repeats.
-- **Time:** 20 to 45 minutes for the first bridge, 10 minutes once you know the pattern. Allow another 20 minutes for testing.
-- **Cost:** Just the sticks if you have the rest at home: a pack of jumbo craft sticks is a few dollars.
-- **Age:** About 8 and up with a little help. Younger children can build it with an adult holding the bridge flat.
-- **Size:** With 8-inch jumbo sticks, about 30 sticks make a bridge roughly 20 inches long that arches several inches high.
-- **Glue:** None. That is the point.
+- **Difficulty:** Moderate for the tabletop weave, once the repeating module clicks; the garden-stake version is harder and needs helpers.
+- **Time:** A focused hour or two for the tabletop bridge, including a careful load test; a longer session for the larger version.
+- **Budget:** Low, if you already have pencils, dowels, or garden stakes.
+- **Teaching size:** A tabletop span often around 18 inches (about 46 centimeters) clear, built from several woven bays of pencils or short dowels; a larger demonstration from garden stakes, kept low over dry ground, not used as a path over water.
+- **Good for:** A hands-on lesson in reciprocal frames, friction, and the difference between a notebook study, an unbuilt proposal, and a modern tribute.
+
+Results vary. Test yours.
 
 ## What you will make
 
-You will build a tabletop self-supporting bridge from 8-inch jumbo craft sticks, with alternating pairs of long members and single cross pieces. You will set its feet against two stops, load it from above in steps, and record how much it carries before it slips. Then you can try variations: shorter or longer sticks, round dowels, different spacing, or a version large enough to walk a toy car across.
+Two related models, the same weave at two scales:
+
+- A tabletop self-supporting stick bridge from unsharpened pencils or straight dowels of equal length, woven into a slightly cambered span with no fasteners.
+- A clear opening, when the sticks allow it, of about 18 inches (about 46 centimeters) between supports, made from several bays rather than from one stick that runs the whole distance.
+- Two firm end supports or a shared stiff base, so the feet cannot creep apart on the table.
+- A small midspan loading pad, such as a light scrap of card, so test weights do not roll off a single stick.
+- Optionally, a larger garden-stake version of the same pattern, set low over dry, level ground, built with at least one helper, and treated as a demonstration, not as a finished garden footbridge.
 
 <!-- PARTS LIST: Dev Bot to insert real products -->
 
-## Tools and materials
+Until that product list is filled in, gather generic materials of these types. No brands or prices are required.
 
-- About 30 jumbo craft sticks, the flat wooden kind. Plain 4 1/2-inch craft sticks also work but make a smaller, shakier bridge.
-- A flat, non-slip work surface. A cutting mat, a piece of corrugated cardboard or a placemat is ideal.
-- Two stops for the feet of the bridge: heavy books, wooden blocks, or a strip of painter's tape.
-- A small cup or a sandwich bag for test weights, and weights such as coins, washers, marbles or rice.
-- A kitchen scale, to weigh the bridge and the load.
-- A ruler and a pencil, to measure the span and the height.
-- Optional: a set of round dowels or pencils, for a second bridge.
-- Optional: sandpaper, for smoothing rough sticks.
+For the tabletop model:
+
+- A set of similar sticks. Unsharpened hexagonal pencils work well, because the flat faces resist rolling. Straight 12-inch dowels are a good alternative. A modest span can use two or three dozen sticks.
+- Two firm, equal-height supports, or a stiff baseboard with two stops, set to the teaching span.
+- A small loading pad, compact weights such as bags of coins or washers, a notebook, and a camera or phone.
+
+For the optional larger version:
+
+- Straight garden stakes or similar poles of equal length, with no rotten wood and with points handled carefully or set where they cannot injure anyone.
+- Level, dry ground, well away from water, traffic, and drop-offs, and a pair of simple, firm banks or stops that cannot kick out.
+- Helpers. A stake weave is not a one-person job once the span grows.
+
+## Tools
+
+- A stiff ruler or tape, at least as long as the teaching span
+- A notebook or printed results sheet
+- A small square or a careful eye, for keeping the two ends at the same height
+- A kitchen scale, if you have one, for each load increment. If you do not, count identical items and say so in the notes
+- Optional: a cutting tool, used by an adult, only if you must trim dowels or stakes to equal length
+- Eye protection for the load test, because a stick that slips or snaps can fly
+- Work gloves for the garden-stake version, to protect hands from splinters and from pinch points in the weave
+
+> 📷 Photo: Parts and tools laid out on a clear table, including a bundle of similar pencils or dowels, two supports, a ruler, and a small loading pad, with no product packaging or prices in the frame.
 
 ## Safety notes
 
-This is one of the safest builds in this series, but a few notes help.
+The tabletop model is a demonstration, not a toy to stand on, sit on, or walk across. The larger stake version is a bigger demonstration of the same idea, not a substitute for a designed garden footbridge, and it should not be used as a path over a ditch, a stream, or any drop. This one stays on the table, or low over dry ground.
 
-- **Splinters.** Cheap craft sticks can have rough edges. Check them, sand any rough ones, and do not run a finger along an unsanded edge.
-- **Flying sticks.** When the bridge fails, sticks can spring out. Keep your face back during the load test and wear safety glasses if you are pushing it hard.
-- **Small parts.** Coins, marbles and washers are choking hazards for small children. Keep them away from toddlers.
-- **Larger versions.** If you build a version from dowels, canes or lumber big enough to stand on, it can collapse suddenly and pinch fingers or drop a person. Do not stand on a home-built stick bridge unless it is low to the ground, built from sound timber, and supervised by an adult. A garden version is for looking at and for small loads, not a footbridge.
+Sticks can pinch fingers as the weave tightens. They can splinter, and they can slip suddenly when a crossing lets go. Garden stakes may have sharp points. Keep those points where they cannot stab a foot or a hand, or trim and cap them before you start, with adult help if cutting is required.
 
-> 📷 Photo: The work area for the bridge: a non-slip mat, a bundle of jumbo craft sticks sorted into straight and warped piles, two books as stops, a cup of coins and a kitchen scale.
+During the load test, keep hands, laps, and faces out from under the span and out of the line of falling weights. Add load in small steps. Set the work back from the table edge. Wear eye protection if you can. An adult should run or closely supervise the test, and should be present for the entire stake-building session.
 
-## Choose and sort the sticks
+Do not glue, nail, or lash the teaching model if your goal is to study the fastener-free weave. Do not use hidden tape or rubber bands and then claim the sticks held by themselves.
 
-### 1. Pick straight, matching sticks
+## Plan the tabletop weave
 
-Lay out your sticks and look along each one. Put warped, twisted or cracked sticks aside. A bent stick rocks on the cross pieces and loosens the weave. Try to use sticks of the same length and thickness; small differences add up along the bridge.
+The pattern is easier to feel than to memorize from a paragraph. Plan the sticks and the span first, then build a three-bay sample before you commit to the full teaching length.
 
-> 📷 Photo: A pile of plain wooden craft sticks ready for building.
+### 1. Choose the sticks and set the span
 
-### 2. Sort them into long members and cross pieces
+Sort the sticks. Reject the bent, tapered, or splintered ones for the main weave. The remaining sticks should be as nearly equal in length and thickness as you can manage. Mixed lengths make a lumpy camber and a weak crossing.
 
-With craft sticks, the long members and cross pieces can be the same kind of stick. It helps to use two colors, or to mark the cross pieces with a pencil dot on each end, so you can tell them apart while you weave. You will need roughly two long members for every cross piece. For a 30-stick bridge, set aside about 10 cross pieces and 20 long members.
+If you are using unsharpened pencils, count on a span made from several short bays. With 12-inch dowels you can often reach an 18-inch clear opening with fewer repetitions. Mark two supports at the intended clear span, about 18 inches if that suits your sticks. The supports must be the same height, must not slide, and should leave a little extra stick length landing on each end.
 
-> 📷 Photo: Side-by-side comparison of a straight craft stick and a warped one, showing why warped sticks are set aside.
+> 📷 Photo: A sorted pile of similar pencils or dowels beside two marked supports, with the intended clear span labeled on the table or base.
 
-## Understand the pattern before you start
+### 2. Learn the repeating module on the table
 
-The pattern has three rules:
+Before you build the full span, weave a short sample of three bays so you can see the over-and-under rule.
 
-1. **Long members come in pairs.** The pairs alternate between an **outer pair**, set near the edges of the bridge, and an **inner pair**, set closer together between them.
-2. **Each pair spans two gaps.** It starts at one cross piece, passes a second cross piece at its middle, and ends at a third.
-3. **Ends over, middles under.** At every cross piece, the ends of the long members lie on top of it, and the pair that is passing through its middle lies underneath it.
+Think of the bridge as having two edges and a series of crosspieces that lock those edges together. You never have one continuous rail running the whole span. Each stick is both a side member and a lock for its neighbors.
 
-If you keep those rules in mind, the step list below makes sense, and you can always check a doubtful joint by asking: is this the end of a stick, or the middle? Ends go over; middles go under.
+Start by laying two sticks as the first left and right edge pieces, roughly parallel, with a gap narrower than the length of a stick. Place a crosspiece over them, far enough in from the tips that the next pair of edge sticks will have something to catch. Then slide the next left and right sticks under the first crosspiece, and add a new crosspiece that locks them according to the same alternating rule. If you lift one stick, its neighbors should object.
 
-> 📷 Photo: Close-up diagram of one joint: the ends of two long members resting on top of a cross piece, and the middle of another pair passing underneath it.
+Hold the sample down lightly as you add pieces. A slight, even camber is useful. If the sample falls apart when you let go, the over-and-under order is not yet locked. Try again before you start the teaching span.
 
-## Build the bridge
+> 📷 Photo: A three-bay practice weave on the table, seen from above, with the repeating over-and-under pattern and a small even camber.
 
-The step numbers below follow the order of the sticks. In the drawings, the newest sticks are highlighted, and the bridge grows from right to left. You can build in either direction.
+## Build the tabletop bridge
 
-### 3. Lay the first four sticks
+### 3. Start the first bay at one support
 
-Lay **stick 1** across your work surface, pointing away from you. This is the first cross piece.
+Begin at one end support, not in mid-air. The first two edge sticks should land firmly on that support, with enough leftover length that they will not slip off when the span is loaded. Add the first crosspiece and the next pair of edge sticks, using the pattern you just practiced. Keep the two edges the same width, or later crosspieces will be too long or too short and the weave will rack.
 
-Lay **sticks 2 and 3** on top of stick 1, parallel to each other and about 4 to 5 inches apart, running across it from left to right, so that stick 1 is under one end of each. These are the first outer pair.
+Work on a flat table. The camber will appear as you add bays. Right now, a stable, even start matters more than a dramatic curve.
 
-Lay **stick 4** across sticks 2 and 3, on top of them, at their middles. This is the second cross piece. You now have a shape like a tic-tac-toe grid with one side open.
+> 📷 Photo: The first bay landing on one support, with the first crosspiece in place and the next pair of edge sticks being slid into the weave.
 
-> 📷 Photo: Top view of the first four sticks: one cross piece underneath the ends of two parallel long members, and a second cross piece lying on top of their middles.
+### 4. Add bays until the span is complete
 
-> 📷 Photo: Side view of the first four sticks, showing the cross piece under the ends and the cross piece on top of the middles.
+Continue the same module, bay after bay, toward the second support. Each new pair of edge sticks should lock the previous crosspiece, and each new crosspiece should lock the previous pair of edges. If you lose the alternation even once, you will usually feel it: a stick will sit on top of a crossing that should have captured it, or a gap will open underneath.
 
-### 4. Weave the first inner pair
+As the span grows, keep a light hand on the completed work so it does not unzip behind you. Every two or three bays, check that the edges are still roughly parallel, that the camber is even, and that no stick is only perched on a tip.
 
-Take **sticks 5 and 6**. They are the first inner pair, so they go between sticks 2 and 3, about 2 inches apart. Slide them in so that one end of each rests **on top of stick 4**, and their middles pass **under stick 1**. You may need to lift stick 1 slightly, or hold stick 4 down, to slide them in.
+When you approach the second support, adjust the last bays so the end sticks land as firmly as the first ones did. Do not stretch a short last bay by sliding everything apart. If you are one bay short, add a bay. A forced fit puts a peel or a roll into the weave.
 
-This is the step where the bridge first starts to lift off the table. That is a good sign.
+> 📷 Photo: Mid-build, with several bays already locked and a new pair of sticks being woven in, one hand steadying the completed work.
 
-> 📷 Photo: Top view showing sticks 5 and 6 woven over the second cross piece and under the first.
+> 📷 Photo: A square side elevation of the nearly finished tabletop span, showing an even camber and both ends landing on their supports.
 
-### 5. Hold it flat while you work
+### 5. Set the ends, inspect the weave, and record the unloaded model
 
-From here on, press gently down on the bridge with the flat of one hand while you slide in each new stick with the other. Pressing flattens the arch, loosens the joints just enough to let a new stick slide in, and stops the sticks you have already placed from springing out. Slide new sticks in at a slight angle, then straighten them. Let go slowly after each step.
+Walk around the model and look at every crossing. Push each loose-looking stick gently home, along the direction it already wants to sit, not sideways in a way that rolls it out. The ends should bear on the supports, and the supports should still be at the planned spacing.
 
-> 📷 Photo: A hand pressing down flat on the partly built bridge while the other hand slides a new stick in at an angle.
+Photograph the elevation and a typical crossing. Write down the clear span, the stick length, the number of bays, and whether the ends are locked to a shared base. Let the model sit for a minute and check that nothing has already crept.
 
-### 6. Add the third cross piece
+> 📷 Photo: A close-up of one end, showing how the last sticks land on the support and how the final crossings are locked.
 
-Slide **stick 7** across the bridge, **under the free ends of sticks 5 and 6**. It is the third cross piece. The ends of the inner pair now rest on top of it.
+> 📷 Photo: An overhead view of the finished tabletop weave, with the repeating module and the two edges clearly visible.
 
-> 📷 Photo: Top view showing stick 7 slid under the ends of the inner pair as the third cross piece.
+## Load-test the tabletop bridge
 
-### 7. Add the second outer pair
+The test is as much about how the weave moves as about how much it holds. Watch the midspan, and watch the distance between the ends. Results vary; test yours.
 
-Take **sticks 8 and 9**, the second outer pair, and line them up with sticks 2 and 3. Slide them so that one end of each rests **on top of stick 1**, beside the ends of sticks 2 and 3, and their middles pass **under stick 7**.
+### 6. Set up a safe test stand
 
-> 📷 Photo: Top view showing sticks 8 and 9 resting on the first cross piece and passing under the third.
+Place the model on a firm, level table, back from the edge. The two supports should sit on a shared stiff base, or should be otherwise prevented from sliding apart. Do not hide a midspan prop under the weave unless you are only photographing the model; a hidden prop is not a test.
 
-### 8. Add the second inner pair
+Keep a clear catch zone under the span. Have a box or a folded towel ready to catch falling weights, but do not pack it so tightly that it supports the sticks by accident. Eye protection on.
 
-Lay **sticks 10 and 11**, the next inner pair, so that one end of each rests **on top of stick 7**, lined up with sticks 5 and 6. Their other ends point onward, ready for the next cross piece.
+> 📷 Photo: The test stand ready, with the woven span on two firm supports, space under the midspan, and the first small weights waiting to one side.
 
-> 📷 Photo: Top view showing the second inner pair resting on top of the third cross piece.
+### 7. Record the zero reading
 
-### 9. Weave the fourth cross piece
+Before any test load, measure two things and write them down:
 
-Weave **stick 12** across the bridge at the far ends of sticks 8 and 9 and the middles of sticks 10 and 11. It goes **under stick 8, over sticks 10 and 11, and under stick 9**. Check the rule: the ends of the outer pair rest on it, and the middles of the inner pair pass under it.
+- The height of the underside, or of the deck line, at midspan, from the table or from a fixed reference.
+- The distance between the inner faces of the supports, or between two marks on the end sticks.
 
-When you let go now, the bridge should stand up on its own in a low arch.
+If the feet spread, the weave is losing the geometry that keeps the crossings in compression. Note whether any crossing already looks open, and photograph from a marked camera position so later pictures can be compared.
 
-> 📷 Photo: Top view showing the fourth cross piece woven under one outer stick, over the inner pair, and under the other outer stick.
+> 📷 Photo: A ruler taking the unloaded midspan height, and a second measurement of the distance between the supports or end marks.
 
-### 10. Repeat the pattern
+### 8. Add weight in small steps
 
-From here, repeat the last four moves:
+Place a small, centered increment on the midspan pad, gently. Step back, look, and record the load so far; the new midspan height and the change from zero; the new end spacing and the change from zero; and anything you hear or see, such as a click, a stick beginning to roll, a crossing opening, or an end slipping on its support.
 
-- An **outer pair** that rests on the previous cross piece and passes under the next.
-- A **cross piece** under the ends of the inner pair.
-- An **inner pair** resting on that cross piece.
-- A **cross piece** woven under the ends of the outer pair and over the middles of the inner pair.
+Add the next small increment and repeat. Keep the increments modest and consistent. Do not dump a large book onto the pad.
 
-Keep pressing the bridge flat as you work. Every new section raises the arch a little more. Stop when the bridge is as long as you want it, or when you run out of sticks. Try to finish with a cross piece, so that the last pair of long members is held at both ends.
+Stop if an end begins to slide, if a stick starts to roll out of the weave, if a clear gap opens at a crossing, or if a weight is about to fall. Ending early with a clear observation is a better result than a messy collapse.
 
-> 📷 Photo: A pattern card listing the repeating sequence of outer pair, cross piece, inner pair and cross piece.
+> 📷 Photo: A small, centered load increment being placed on the midspan pad, with hands clear of the space under the span.
 
-### 11. Shape and check the arch
+### 9. Record the ending and the failure mode
 
-Let go slowly and look at the bridge from the side. It should form a smooth, symmetrical arch, with each joint snug. If one section sits higher than its neighbors, press it gently and wiggle the sticks until it settles. Look from above: the long members should be parallel and evenly spaced, with the outer pairs lined up and the inner pairs lined up.
+When you stop, or when the model lets go, write down the last load it held, the load at which it clearly failed if those are different, and the failure mode. Typical endings include a stick sliding or rolling out of a crossing, the ends kicking apart, a slender stick bending until the weave loosens, or one edge dropping because the two sides were not woven evenly.
 
-> 📷 Photo: Side view of the finished stick bridge showing a smooth arch with evenly spaced joints.
+Photograph the failure location before you rebuild. Do not try to hold a failing weave together with your hands under the weights.
 
-### 12. Set the feet against stops
+> 📷 Photo: A close-up of the crossing or end that failed or that was about to fail, taken after the weights were made safe.
 
-Place a heavy book, a wooden block or a strip of painter's tape firmly against the outside of each end of the bridge. These are the bridge's **abutments**. They resist the outward thrust of the arch. Without them, the feet will slide apart under load. Measure the span between the stops and the height of the arch at its crown, and write them down.
+## Build a larger garden-stake version
 
-> 📷 Photo: Diagram of the bridge with its feet pressed against two books acting as abutments, with arrows showing the outward thrust they resist.
+If the tabletop weave is clear, you can repeat the same pattern with garden stakes. This is still a teaching model. It is not the backyard footbridge in the next guide, and it should not be treated as one.
 
-## Load-test the bridge
+### 10. Choose a modest, low site and equal stakes
 
-### 13. Weigh and set up
+Pick a dry, level patch of ground, well away from water, roads, and any drop. The finished demonstration should sit low. The aim is to see the weave at a scale you can walk around, not to cross a gap.
 
-Weigh the empty bridge on a kitchen scale, then put it back between its stops. Set a small cup or a folded card on the crown of the arch to carry the load.
+Use straight stakes of equal length. Reject split, rotten, or badly tapered pieces, and keep sharp points from injuring anyone. Mark two firm banks or stops at a modest span; a first larger model can be only a few feet long. You need at least one helper. The pieces are heavier, and a half-built weave can fall.
 
-### 14. Add weight in steps
+> 📷 Photo: Garden stakes of equal length laid out on dry, level ground, with two low banks or stops marked, and no water or drop in the span.
 
-Add weights to the cup in small, equal steps: for example, five coins at a time. After each step, wait a few seconds, look at the bridge from the side, and write down the total load and anything you notice. Keep your face back from the bridge. Typical warning signs are a joint creaking, a long member bending visibly, the arch flattening, or one side leaning.
+### 11. Weave the same module, with people holding the work
 
-> 📷 Photo: Diagram of the load test: a cup of weights resting on the crown of the arch, with books at each end resisting thrust.
+Build the first bay on one bank, using the same over-and-under rule you learned on the table. One person weaves; one person holds the completed bays so they cannot unzip. Keep the two edges even and the camber gentle. If the larger sticks are round and want to roll, work more slowly.
 
-> 📷 Photo: A results sheet with columns for the load added, the height of the crown, and notes on what happened.
+Do not stand on the work as you build. If a stake must be braced at the bank to stop the ends spreading, that brace is part of the demonstration; note it in your records.
 
-### 15. Find the failure
+> 📷 Photo: Two people assembling the stake weave, one holding the completed bays, the other sliding in the next pair of stakes.
 
-Keep going until the bridge fails. Weigh the cup and its contents: that is the largest load the bridge carried. Divide it by the weight of the bridge to get its **efficiency**. A tabletop stick bridge often carries many times its own weight.
+### 12. Inspect, photograph, and test only with great care
 
-Note how it failed. It is the most useful result of the whole test.
+When the larger weave reaches the second bank, inspect every crossing, confirm that both ends are seated, and photograph the elevation. A light, low test load can be useful, but this is not a path, a running course, or a place for a crowd. If you apply a test load, keep people out from under the span, add weight in small steps, and stop at the first sign of slip or of the banks moving. When you take the model apart, reverse the weave carefully. A large stake that jumps out of a tight crossing can hit someone.
 
-> 📷 Photo: Diagram of the common failures: feet sliding apart, a long member bending until it pops out, the bridge tipping sideways, and a joint slipping.
+> 📷 Photo: The completed garden-stake demonstration, low over dry ground, photographed in elevation, with people standing beside the span, not on it.
 
-## Improve your bridge, one change at a time
-
-Once you have a result, the fun part is making the bridge better. Engineers improve designs by changing one thing at a time and testing again, so that they know which change made the difference. Here is a simple plan for a series of tests with the same sticks.
-
-**Test 1: the baseline.** Build the bridge exactly as described, with books as stops, and load it to failure. Record the span, the crown height, the number of sticks, the bridge weight, the failure load and how it failed. This is the result you will compare everything else against.
-
-**Test 2: the surface.** Build the same bridge on a smooth table with no mat, then on a towel or a rubber mat. Keep the stops the same. The difference tells you how much the bridge depends on friction at its feet, not just at its joints.
-
-**Test 3: the spacing.** Rebuild with the cross pieces placed closer to the ends of the long members, then further in toward their middles. Measure the crown height each time. Closer spacing usually makes a higher, shorter arch; you will find out what it does to the strength.
-
-**Test 4: the width.** Spread the outer pairs further apart, and the inner pairs with them. Then try them closer together. Push the bridge gently from the side each time, with one finger at the crown, and see how easily it tips.
-
-**Test 5: the length.** Add four more sections, then take four away. Does a longer bridge carry less? By how much? Plot the failure load against the number of sticks on a simple graph.
-
-**Test 6: the material.** Build the same pattern with regular craft sticks, pencils or dowels. Compare efficiency (failure load divided by bridge weight), not just the total load.
-
-Keep each result on its own line in a notebook, and write one sentence about what you think caused the difference. After six tests, you will understand this bridge better than most people who have built one, and you will have practiced the most important habit in engineering: a fair test.
-
-### Measuring the arch
-
-Two numbers describe the shape of your bridge: the **span**, the distance between the feet, and the **rise**, the height of the crown above the table. Measure the rise to the top of the highest cross piece. The ratio of span to rise tells you how flat the arch is. A ratio of about 3 or 4 is a fairly round arch; 6 or more is a flat one. Flat arches push harder on their stops, and you will usually see them slide sooner. Write the ratio down with every test; it is a simple way to compare bridges of different sizes.
-
-## Build a bigger version from dowels
-
-Once you can build the craft-stick bridge without looking at the steps, try a version from round hardwood dowels. It looks much more like the timber bridges in Leonardo's sketches, and it is a good way to see how scale changes things.
-
-**Materials.** Buy 3/8-inch hardwood dowels, usually sold in 36-inch lengths at hardware and craft stores. Cut them with a fine-toothed saw into equal lengths: for example, 12-inch long members and 8-inch cross pieces. About 20 long members and 10 cross pieces make a bridge roughly 30 inches long. Sand the cut ends so they do not splinter, and wear safety glasses while sawing.
-
-**Notches help.** Round dowels roll. The bridge will still stand, but it is touchier than the flat-stick version. If an adult can help, cut shallow notches with a small saw or a round file where each cross piece sits on a long member: about a third of the dowel diameter deep, no more. Notch the long members, not the cross pieces, and keep the notch positions identical from stick to stick by marking them all at once with the sticks clamped side by side. Leonardo's own designs show notched timbers for exactly this reason.
-
-**Weave it the same way.** The pattern is the same: outer pairs and inner pairs, each spanning two gaps, ends over and middles under. Because dowels are heavier and stiffer, you may not need to press the bridge flat as you build; instead, you may need a helper to hold the first few sticks up while the arch forms.
-
-**Test it the same way.** Put the feet against two heavy books or blocks, set a small board on the crown, and load it in steps. A dowel bridge built carefully will carry a much larger load than the craft-stick version, but compare efficiency, load divided by bridge weight, as well as total load. Bigger is not always more efficient.
-
-## A classroom or family challenge
-
-The self-supporting bridge makes a good group challenge because everyone starts with the same simple materials and the results vary a lot.
-
-- **Same sticks, best bridge.** Give each team the same number of sticks and the same two books. The team whose bridge carries the most, measured as load divided by bridge weight, wins.
-- **Longest span.** Give each team 40 sticks and see who can make the longest bridge that still carries a small toy car across the top.
-- **Fastest build.** Once everyone knows the pattern, time how quickly each team can build a 20-stick bridge that stands on its own.
-- **Different materials.** Give each team a different material: jumbo sticks, regular sticks, pencils, chopsticks, coffee stirrers. Compare the results and discuss why they differ.
-
-Ask each team to record its span, the height of the arch, the number of sticks, the bridge weight, the load it carried and how it failed. Put the results side by side on a board. Patterns appear quickly, and they are exactly the patterns engineers care about.
+> 📷 Photo: A comparison of the tabletop pencil or dowel model beside the larger stake weave, showing that the repeating module is the same.
 
 ## How to read your results
 
-- **The feet slid apart.** The bridge was stronger than its supports. Use firmer stops, and test again.
-- **A stick popped out of the weave.** The joints were loose or the sticks were slippery. Try rougher sticks, press each joint snug, or reduce the gap between cross pieces.
-- **A long member bent or snapped.** The sticks are too thin or too long between cross pieces. Use stiffer sticks or shorten the spacing.
-- **The bridge fell sideways.** The bridge is narrow for its height, or the load was off-center. Widen the outer pairs or center the cup.
-- **The arch slowly flattened.** The weave crept. Check that every end is on top and every middle is underneath.
+Copy a table like this into your notebook and fill it as you go.
 
-## Common mistakes
+| Load added | Total load | Midspan height | Change from zero | End spacing | Change from zero | Notes |
+|---|---|---|---|---|---|---|
+| 0 (start) | 0 |  | 0 |  | 0 | Photograph, crossings closed |
+|  |  |  |  |  |  |  |
+|  |  |  |  |  |  | Stop or fail: describe the mode |
 
-- **Breaking the over-under rule.** One stick in the wrong layer weakens the whole bridge. Ends go over, middles go under.
-- **Mixing up outer and inner pairs.** If an inner pair lines up with an outer pair, the sticks collide and the weave will not lock.
-- **Uneven spacing.** If the cross pieces are not evenly spaced, the arch is lopsided and one side carries more load.
-- **Letting go too fast.** Pressing down while building keeps sticks in place. Releasing quickly can spring them out.
-- **Testing on a slippery table with no stops.** The feet slide and the bridge flattens. Always test with abutments.
-- **Loading off-center.** A cup near one side tips the bridge long before it would have failed under a centered load.
+A model that feels a little loose when empty, then tightens under the first small loads, is showing you friction at work. A model that holds a stack of coins with almost no midspan drop, but with a steady increase in end spacing, is already telling you that the feet want to spread. A click and a rolling stick, with little spread, often means a crossing was never fully captured.
 
-> 📷 Photo: Side-by-side comparison of a correct joint, with the end over the cross piece and the middle under it, and an incorrect joint with a stick in the wrong layer.
-
-## Troubleshooting
-
-**The bridge will not rise.** Check the first six sticks. The cross piece under the outer pair's ends must be under them, and the inner pair must go over the second cross piece and under the first. Fix that, and the rest usually follows.
-
-**New sticks will not slide in.** Press the bridge flatter, slide the stick in at an angle, then turn it straight. If it still will not go, a joint further back may have locked. Wiggle the nearest cross piece gently.
-
-**The bridge twists.** The outer pairs may not be parallel, or the cross pieces may not be square to the bridge. Straighten them while pressing the bridge flat.
-
-**Sticks keep sliding sideways.** Smooth, waxed sticks are slippery. Use plain, unfinished sticks, or rough them up very lightly with sandpaper.
-
-**The bridge is lopsided.** Count the sections on each side of the crown. Add or remove a section so that the arch is symmetrical, and check the spacing.
+Do not turn one test into a strength claim for "Leonardo bridges" in general, and do not treat a good tabletop result as proof that the garden-stake version can be walked on. If you rebuild, change only one main variable and keep the same clear span. Results vary; test yours.
 
 ## Tips
 
-- Use two colors of sticks, one for long members and one for cross pieces. Many packs of jumbo sticks come in colors.
-- Work on a mat or a towel so that the sticks do not slide on a smooth table.
-- If two people build together, one can press the bridge flat while the other weaves.
-- Count sticks as you place them, and say the rule aloud: "end over, middle under."
-- Take the bridge apart and build it again. The second time, it takes a fraction of the time.
+- **Learn the module on a three-bay sample** before you chase a long span.
+- **Use similar sticks.** One short or crooked piece can unlock a whole bay.
+- **Hexagonal pencils are often easier than round dowels,** because they resist rolling.
+- **Keep a hand on the work** as you add bays, or ask a helper to hold it.
+- **A slight, even camber is useful.** A flat weave is more eager to spread; a sharp hump is a kink.
+- **Give the ends a real landing,** and stop them from creeping.
+- **Let the first small load tighten the crossings,** then keep the increments modest.
+- **Keep the two Leonardo designs separate in your notes.** The stick weave is not the Golden Horn arch, and the Ås bridge is not a giant pencil model.
+- **Take the end-spacing measurement seriously.** It is the simplest way to see the outward shove.
+
+## Common mistakes
+
+- Starting in mid-air, with no end support under the first bay
+- Losing the over-and-under rule, then forcing a stick on top of a crossing that should have captured it
+- Mixing stick lengths, or using one badly bent pencil as a side member
+- Letting the two edges drift, so the span racks and one side drops first
+- Building a very flat weave and then watching the ends walk apart on a smooth table
+- Using hidden tape, string, or rubber bands, and then claiming the model held with no fasteners
+- Dumping a heavy first load onto a still-loose weave
+- Treating the garden-stake version as a footbridge over a gap or over water
+- Standing on a half-built weave, or reaching under it, while someone else adds a stake
+- Talking about the Ås bridge, or the Golden Horn sketch, as if they were the same design as the stick model
 
 ## Variations
 
-- **Pencils or dowels.** Round sticks roll, so the joints are less forgiving, but the bridge looks more like Leonardo's sketch. Unsharpened pencils are a good size.
-- **Notched joints.** Cut shallow notches in the long members where the cross pieces sit. The notches stop sliding and let the bridge carry more. Leonardo's own designs show notched timbers.
-- **Different spacing.** Move the cross pieces closer together or further apart, and see how the height and strength of the arch change.
-- **Longer or shorter members.** Long members that span more than two gaps make a flatter, longer bridge. Short ones make a tight, high arch.
-- **A garden-sized bridge.** With straight garden canes or 2x2 lumber and an adult's help, you can build a large version to span a garden bed. Notch the joints, keep it low, and use it as a sculpture or for a toy car, not a footbridge.
-- **Self-supporting domes.** The same reciprocal idea, with sticks arranged in a ring, makes small domes and roof frames.
+Once the basic tabletop weave has been tested, change one idea at a time.
 
-> 📷 Photo: A diagram of variations: round dowels, notched joints, closer cross-piece spacing, and a larger garden version.
+- **A longer or shorter span** with the same sticks, made by adding or removing bays. Watch how the camber and the end shove change.
+- **Round dowels versus hexagonal pencils.** Keep the span and the number of bays as similar as you can, and compare how easily a stick rolls out.
+- **A wider crossing,** made by adding a second parallel weave and linking the two with longer crosspieces, if you have the sticks.
+- **Ends free to slide versus ends stopped.** A small, careful comparison on the table is one of the clearest ways to see why the banks matter.
+
+Leave glued or nailed versions out of the comparison if you still want to talk about a fastener-free weave. The Golden Horn geometry belongs to sketches and discussion, or to a different kind of model, not to a variation of this weave.
+
+> 📷 Photo: A variation comparison, such as a pencil weave beside a dowel weave, or a model with stopped ends beside one whose feet were left free to slide, using only a very small load.
+
+## Troubleshooting
+
+**The weave will not stand when you let go.** The over-and-under rule is not yet closed, or the first bays are too loose. Return to the three-bay sample and check every crossing. Do not add length until a short sample can sit by itself.
+
+**A stick keeps rolling out.** Round members are trying to spin at the crossing. Use hexagonal pencils if you can, or slightly rougher dowels, and make sure the stick is truly captured, not just laid on top.
+
+**The two edges will not stay parallel.** One side is being pulled tighter than the other, or the crosspieces are not centered. Take off the last bay, reset the width, and add the next pair more evenly.
+
+**The span is flat in the middle and the ends want to walk.** The camber is too small, or the supports can slide. Encourage a gentle rise as you weave, and lock the supports to a shared base.
+
+**The last bay will not land on the second support.** The span does not match the opening. Add or remove a bay, or adjust the last crossings. Do not spring the weave into place.
+
+**The model feels tight, then suddenly unzips.** A single missed crossing, or a stick that was only perched on a tip, has let go. Photograph the failure, then rebuild that bay with a fuller capture.
+
+**The garden-stake version sags or twists badly.** The stakes may be too slender for their length, or the banks may be moving. Shorten the demonstration span, improve the end stops, and go back to the tabletop pattern.
+
+**You cannot tell whether the weave is doing the work.** Look for hidden tape, a midspan prop, or a helper still holding a "finished" bay. A fair test starts with those removed, unless you have noted a deliberate end brace.
 
 ## FAQ
 
-**Did Leonardo da Vinci really invent this bridge?**
-A sketch of the idea appears in his notebooks, and the design carries his name. Similar woven timber structures were built in China centuries earlier, so the idea was discovered more than once.
+**Did Leonardo actually build this bridge?** There is no reliable evidence that he erected a full-size woven stick crossing, or the Golden Horn span, himself. What survives are drawings in the Codex Atlanticus, a labeled sketch and measurements in Paris Manuscript L, and a later copy of a letter offering a bridge to Sultan Bayezid II. Later people have built models of the weave, and the 2001 Ås crossing is a modern public work inspired by the Golden Horn design.
 
-**Why does it not fall apart without glue?**
-Because every stick is held between other sticks, and the weight of the bridge and its load presses the joints together. Friction at each joint holds the sticks in place, and the more load, the tighter the grip, until something slips or breaks.
+**Is the Norway bridge the same as the pencil weave?** No. The Ås bridge is a pedestrian and bicycle overpass with laminated-timber arches, based on the single-span Golden Horn proposal, not on the interlocking-stick studies.
 
-**How much weight will it hold?**
-That depends on the sticks, the spacing, the surface and the stops. A well-built craft-stick bridge often holds a load many times its own weight. Your load test will tell you exactly.
+**Why do some books say 1502 and some say 1503?** The Turkish copy of the letter is dated 3 July, without a year in the form usually reported. Historians often place the offer in 1502 or 1503, around the time of Manuscript L. This guide uses that usual range and does not treat a single year as a fact written on the document.
 
-**Why does it need books at the ends?**
-The arch pushes outward at its feet. The books hold the feet in place. Real arch bridges do the same thing with heavy abutments.
+**Do I have to use pencils?** No. Hexagonal pencils resist rolling, but straight dowels of equal length work as well, and garden stakes are the larger demonstration.
 
-**Can I glue it to make it permanent?**
-Yes, once you have tested it, a dab of glue at each joint makes a display model. But build and test it without glue first; that is the whole point.
+**Can I walk on the garden-stake version?** This guide does not treat that model as a footbridge. Keep it low over dry ground. A modest backyard crossing that people will actually use belongs in the next guide.
 
-**What is the best number of sticks?**
-About 30 jumbo sticks makes a good tabletop bridge. Fewer than about 15 is too short to arch well; more than about 50 starts to get tall and wobbly unless you widen it.
+**Why does a little weight sometimes seem to help?** A small load can press the crossings together and increase friction. Eventually the sticks will still bend, slide, or roll, or the ends will spread.
+
+**Is this the same idea as a stone arch?** Both can carry load in compression, and both shove outward at the ends. The stick weave is a reciprocal lattice held by geometry and friction, not a ring of shaped voussoirs. The Golden Horn proposal is much closer to a monumental arch than the pencil model is.
+
+**What is a reciprocal frame, in one sentence?** It is a structure in which each member both supports and is supported, often without a conventional fastener at each joint.
 
 ## What to do next
 
-Build it again with a different material, and compare. Then try the other guides in this series: the truss bridges show how triangles keep a frame from bending, the beam bridge shows why depth matters, and the arch and suspension guides show the two other great ways of carrying a load across a gap. Leonardo would have tried all of them.
+Photograph the elevation, a typical crossing, and your results table. If you rebuild, change one variable at a time. If you make the garden-stake version, keep it low, dry, and honestly labeled as a demonstration of the same weave.
+
+The next guide in this series is a backyard wooden garden footbridge, a modest lumber crossing for real use on dry or shallow ground. That project has different safety rules, and it is the right place to talk about treated wood, fasteners, and when to call in a professional.

@@ -1,346 +1,321 @@
-# How to Build a LEGO Arch Bridge
+# How to Build a LEGO® Arch Bridge
 
-LEGO bricks are one of the best materials there is for learning how bridges work. They are precise, they are reusable, and you can rebuild a design in minutes to test an idea. In this guide you will build a stepped arch bridge between two piers on a baseplate, load it, and compare it with a flat beam of the same length. You will see with your own hands why arches have carried roads and railways for more than 2,000 years: an arch turns a load into squeezing, and squeezing is what bricks and stones are good at.
+An arch looks simple: a curve standing on two feet. That curve turns downward load into compression along the ring and into an outward shove at each end. You can explore the same idea on a tabletop with LEGO® bricks if you pay attention to shape, to the abutments, and to a weak point masonry does not share in the same way: the grip between studs.
 
-No special pieces are needed. Everything in this guide can be built from a general-purpose box of bricks and a flat baseplate, and it all comes apart again when you are done.
+This guide walks you through a teaching-size deck-arch with a clear span of 18 inches (about 46 centimeters) between the inner faces of the abutments. You will draw a full-size curve, step plates and bricks to follow it, seat the arch on solid banks, add a light deck, and load-test the model while watching both the crown and the feet. Results vary; test yours.
 
-> 📷 Photo: A LEGO arch bridge built from ordinary bricks, spanning between two brick piers on a gray baseplate.
+LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this guide. The steps use generic brick and plate sizes only. They do not name official sets or part numbers.
 
-## How an arch works
+> 📷 Photo: The finished LEGO deck-arch model on a test stand, three-quarter view, with the curve, abutments, and a small midspan loading pad clearly visible.
 
-A beam carries a load by bending. Its top is squeezed and its bottom is stretched. Many materials, including stone, brick and concrete, are very strong when squeezed but weak when stretched. A stone beam cracks along its bottom edge long before its top is in trouble. That is why stone beam bridges never span far.
+## How an arch bridge works
 
-An arch avoids the stretching. Its curved shape guides the load sideways and down along the curve, so that every part of the arch is squeezed, from the top, called the **crown**, down to the feet, called the **springings**. At the feet, the arch pushes down on its supports, and it also pushes **outward**. That outward push is called **thrust**. The supports that resist it are called **abutments**, and they are as important as the arch itself. If an abutment moves outward even a little, the arch drops at its crown and can collapse.
+A simple beam carries load by bending: the top shortens (compression), the bottom stretches (tension), and the middle does less of either. An arch does something different. If its shape is close to the path the load wants to follow, the ring is squeezed rather than bent. The stones, or here the bricks, push on their neighbors. That push is compression.
 
-> 📷 Photo: Diagram of an arch under a load, showing every block squeezed, the keystone at the crown, the voussoirs, and the abutments pushing back against the outward thrust.
+Because the ring is curved, part of the downward load becomes a horizontal force at each springing, the place where the arch meets its support. That outward shove is called thrust. The arch can stay up only if something resists it: a heavy abutment, a rock bank, or the next arch in a row. If the feet spread, the curve flattens, bending appears, and the ring can hinge, open, or collapse.
 
-The parts of a classic stone arch have names you will meet again:
+A useful picture is a hanging chain. In the 1670s the scientist Robert Hooke pointed out that a rigid arch can stand in the same shape a chain takes when it hangs, only turned upside down. The hanging chain is in tension; the inverted chain is in compression. The special curve a chain takes under its own weight is a catenary. A parabola is the all-compression shape for a load that is uniform along the span when the arch's own weight is small. The word funicular, from a root that means "rope," names shapes that match a particular pattern of load. Invert that rope and you get an anti-funicular arch, which can carry that same load almost entirely in compression.
 
-- **Voussoirs** are the wedge-shaped stones that make up the curve.
-- The **keystone** is the voussoir at the very top. It is put in last, and it locks the arch.
-- The **springing** is where the curve starts at each side.
-- The **span** is the distance between the springings, and the **rise** is the height of the crown above them.
-- The **centering** is the temporary wooden frame that holds the voussoirs up while the arch is being built. Until the keystone is in place, an arch cannot stand on its own.
-- **Spandrels** are the areas between the curve of the arch and the road deck above it. They are often filled with masonry or rubble.
+The ideal curve depends on the load. A hanging chain is a good picture for an arch that mostly carries itself; a heavy uniform deck can pull the ideal shape toward a parabola, and a single midspan weight wants a more angular path. Designers pick a shape close to the main load path, then give the ring enough thickness that the line of thrust stays inside the arch. Masonry is strong in compression and weak in tension. If the thrust line stays inside the ring, the joints stay closed; if it drifts outside, a joint can open and the structure may kick or fold. Roman builders often used circular arches, which are easy to lay out, even though a circle is not a perfect catenary. Rise matters too: for a given span and load, a shallow arch produces more horizontal thrust than a deeper one.
 
-### True arches and corbel arches
+> 📷 Photo: A simple diagram of a loaded arch, with arrows for compression along the ring, outward thrust at each springing, and the abutments pushing back.
 
-There are two different ways to make an arch-shaped opening out of blocks.
+> 📷 Photo: A hanging chain or string photographed beside the same curve flipped upside down to form an arch, labeled as a simple catenary or funicular idea, not as a precise survey.
 
-A **true arch** is made of wedge-shaped voussoirs whose joints point roughly toward a center below the arch. Each block presses on its neighbors along the curve, and the whole arch is squeezed. The Romans built true arches on a huge scale.
+### Deck-arch and through-arch
 
-A **corbel arch** is made of flat blocks laid in horizontal courses. Each course sticks out a little further over the opening than the one below it, until the two sides meet at the top. Each side is really a stack of small cantilevers, held in place by the weight of the blocks behind it. Corbel arches are much older than true arches. They appear in Bronze Age tombs in Greece, and in Maya temples and passageways in Central America.
+Arch bridges are often grouped by where the deck sits relative to the curve. In a deck-arch, the road, rail, path, or water channel rides on top of the arch. Short columns or a filled spandrel carry that load down into the ring. Many stone river arches and aqueduct arcades work this way, as does the teaching model in this guide.
 
-The arch you will build in this guide is a **corbel arch**, because rectangular LEGO bricks stack in horizontal courses. LEGO has one big advantage over loose stones, though: the studs grip each other, so a LEGO brick can also resist some pulling apart. That grip, called **clutch**, lets a LEGO corbel arch stand on its own. During the load test, you will see where the bricks are being squeezed together and where they are being pulled apart, which is exactly the lesson of a real arch.
+In a through-arch, the arch rises above the deck. The deck passes through the opening, and hangers drop from the arch to the deck. The ring is still in compression, but the deck is hung rather than carried on posts. A close cousin is the tied arch, or bowstring, in which the deck itself acts as a tension tie between the two feet.
 
-> 📷 Photo: Diagram comparing a true arch of wedge-shaped voussoirs with a corbel arch of flat blocks stepping inward course by course.
+For LEGO models the difference is practical. Posts in a deck-arch can work in compression, which stacked bricks do well. Hangers in a through-arch work in tension, and a joint that peels from one edge lets go much more easily than a joint that is only squeezed. A through-arch is a worthwhile later variation, but a harder first build.
 
-## The science in a little more detail
+> 📷 Photo: A side-by-side sketch of a deck-arch, with the deck on posts above the ring, and a through-arch, with the deck hung below a taller ring.
 
-You can build the bridge without any of this, but it explains what you will see when you test it.
+### Two real arches: the Pont du Gard and the Sydney Harbour Bridge
 
-### The line of thrust
+A clear masonry example is the Pont du Gard, a Roman aqueduct bridge over the Gardon River (also called the Gard) in Occitanie, southern France. It carried water toward Nemausus, now Nîmes, from a source at Eure, near Uzès, on an aqueduct about 50 kilometers long, and is generally dated to the mid-first century CE. Official figures describe a three-storey arcade almost 49 meters high (48.77 meters, about 160 feet): six arches below, eleven in the middle, and originally forty-seven small arches on top, some later lost. The standing top arcade is often given as about 275 meters long, against 360 meters for the original upper floor. The main lower arch opens about 24.5 meters, versus about 21.9 meters at the sides. The water channel ran along the top, a deck-type arrangement, and the first two levels were built of large stone blocks, many still bearing positioning marks. UNESCO inscribed the crossing as a World Heritage Site in 1985. In a long arcade, neighboring spans push toward each other, so interior piers can be lighter than end abutments; a single-span model needs serious banks at both feet.
 
-Imagine following the load from the deck down to the ground. In an arch, the forces travel along a path called the **line of thrust**. If that path stays inside the thickness of the arch everywhere, every joint is squeezed and the arch is stable, even if its blocks are only resting on each other. If the line of thrust wanders outside the arch at some point, the joint there starts to open on one side, like a hinge. One hinge is not a disaster. Four hinges turn the arch into a mechanism, and it folds.
+A clear steel through-arch example is the Sydney Harbour Bridge, joining Dawes Point on the south side of Sydney Harbour to Milsons Point on the north. It has a main span of about 503 meters (1,650 feet). The top of the arch stands 134 meters (about 440 feet) above mean sea level, and the crossing is 1,149 meters long including the approach spans. The deck is hung from the arch and carries road, rail, and pedestrian traffic. The two halves of the arch met in August 1930, and the bridge opened on 19 March 1932. J. J. C. Bradfield was Chief Engineer for the project. Dorman Long built the bridge, with Ralph Freeman as consulting engineer. Design credit has long been discussed, so this guide does not name a single designer. The granite-faced pylons at each end are largely architectural; the arch's thrust is taken at the bearings and the rock beneath.
 
-That is why a heavy load at one point is harder on an arch than the same load spread evenly. An even load fits the curve; a point load pulls the line of thrust toward it and can push it out of the arch. Engineers have known this for centuries. In the 1670s the English scientist Robert Hooke summed it up in a famous phrase: as hangs the flexible line, so but inverted will stand the rigid arch. Hang a chain between two points, and the curve it makes, turned upside down, is the ideal shape of an arch carrying the same loads.
+> 📷 Photo: The Pont du Gard, showing the three tiers of arches and the water channel along the top.
 
-### Rise, span and thrust
+> 📷 Photo: The Sydney Harbour Bridge, a steel through-arch with the deck passing through the opening and hangers visible between the arch and the deck.
 
-The flatter an arch is, the harder it pushes outward. For a simple arch with a load at the crown, the outward thrust at each foot is roughly the load multiplied by the span, divided by four times the rise. A half-circle arch has a rise of half its span, so its thrust is about half the load. A flat arch with a rise of one tenth of its span pushes outward with more than twice the load. That is why flat arches, such as many medieval and modern segmental arches, need very solid abutments, and why your stepped arch will put more strain on the piers if you make it lower.
+### Why clutch power is the weak point
 
-### Why the corbel arch stands
+In builder language, clutch power is the tightness of the stud-and-tube grip: how firmly one element holds another, and how readily the two can still be pulled apart. It is not a published strength rating, and it is not the same from brick to brick. Wear, dirt, age, and even color can change the feel of a joint. Treat it as a real, variable friction connection, and test the model you actually built.
 
-A corbel arch is not a true arch, because its joints are horizontal. Each course sticks out over the course below, and it stays there because the weight of the blocks behind and above it holds the back end down, like a diving board bolted at one end. In stone corbel arches, builders made sure there was plenty of heavy masonry behind each step. Your LEGO arch has two extra helpers: the studs grip, so a brick sticking out can hang on even with less weight behind it, and the crown course locks the two halves together, so that each half leans on the other.
-
-### Squeezing and pulling in your bricks
-
-LEGO bricks resist squeezing very well: you would have to press extremely hard to crush one. They resist being pulled apart much less: the clutch of the studs is enough to hold a model together, but a few pounds of pull will separate two bricks. So when you test your bridges, look at where the joints open. A joint that opens is being pulled. A joint that stays tight is being squeezed. In the beam, the joints along the bottom open first. In the arch, the joints mostly stay tight until the load gets large, and then they open in a pattern that shows you where the hinges are forming.
-
-### Weight helps an arch
-
-It seems strange, but adding weight on top of an arch often makes it stronger. Fill above the arch presses the line of thrust down into the curve and holds the stepped courses in place. Many old stone bridges carry heavy fill above their arches for exactly this reason. Try it: test your arch with and without the tie course and compare.
-
-## Real arch bridges
-
-The Romans built arch bridges and aqueducts across their empire. The **Pont du Gard** in southern France is a three-tier stone aqueduct bridge built in the first century AD. It carried water across the Gardon River to the city of Nîmes and is still standing. The **Alcántara Bridge** in Spain, built under the emperor Trajan in the early second century, carries a road over the Tagus River on six granite arches.
-
-Later builders flattened the arch. The **Ponte Vecchio** in Florence, rebuilt in the 14th century, uses **segmental arches**: arches that are only part of a circle, lower and longer than a Roman half-circle, which made room for river traffic and needed fewer piers. The **Stari Most** in Mostar, Bosnia and Herzegovina, a single stone arch completed in 1566 for the Ottoman Empire, was destroyed during the war in 1993 and rebuilt with original methods and stone; it reopened in 2004.
-
-Arches did not stop with stone. Steel and concrete arches carry some of the world's longest spans today, and the principle is the same: shape the structure so that it carries the load mostly in compression, and give it strong abutments.
-
-> 📷 Photo: The Pont du Gard Roman aqueduct bridge in southern France, with its three tiers of stone arches.
-
-> 📷 Photo: The Alcántara Roman bridge in Spain, with its tall granite arches over the Tagus River.
-
-> 📷 Photo: The Stari Most single-arch stone bridge in Mostar.
-
-> 📷 Photo: An ancient corbel arch, made of flat stones stepping inward until they meet at the top.
-
-And one bridge simply looks like LEGO. In Wuppertal, Germany, a plain concrete railway bridge over a street was painted in 2011 by the artist Martin Heuwold to look like giant LEGO bricks, and it is now known locally as the LEGO bridge.
-
-> 📷 Photo: The bridge in Wuppertal, Germany, painted to look like giant LEGO bricks.
-
-## Why LEGO is a good engineering material
-
-It is easy to think of LEGO as a toy, but for this kind of experiment it has real advantages over sticks, card or pasta.
-
-**Precision.** Every brick is made to very tight tolerances, so two bridges built from the same plan are almost identical. That makes a fair comparison between the arch and the beam possible. With hand-cut sticks, small differences in each piece can hide the effect you are trying to see.
-
-**Reusability.** Nothing is glued and nothing breaks. A failed bridge is just a pile of bricks, ready to rebuild. That means you can run the same test five times and take the average, which is what engineers do when results scatter.
-
-**Visible joints.** LEGO joints open when they are pulled and stay shut when they are pushed. You can see the forces at work by watching where gaps appear. In a glued model, the joints hide that information until the moment of failure.
-
-**A known grid.** The 8-millimeter stud spacing and 9.6-millimeter brick height mean you can measure a bridge by counting, with no ruler. A span of 16 studs is 128 millimeters every time.
-
-**Its limits.** LEGO is not like stone or steel in one important way: its joints are weak in tension compared with the bricks themselves, and the clutch varies a little from brick to brick and with wear. Old, loose bricks hold less. So treat your numbers as comparisons between your own bridges, not as values for real materials. That is exactly how model testing is used in engineering: to compare ideas, not to replace calculation.
-
-## A short history of the arch
-
-- **Bronze Age.** Corbel arches and corbelled vaults appear in tombs and gateways, such as the beehive tombs at Mycenae in Greece, where flat stones step inward to form a huge pointed dome.
-- **Mesopotamia and Egypt.** Builders made true arches and vaults of mud brick, mostly for drains, storerooms and tombs, rather than bridges.
-- **Ancient Rome.** The Romans made the true arch into a system: stone voussoirs on timber centering, piers, and later concrete. Bridges, aqueducts and city gates spread across the empire, and many still stand.
-- **Maya civilization.** Independently, Maya builders used corbel arches for passageways and temple rooms across Central America.
-- **Medieval Europe and Asia.** Builders flattened the arch into segments for longer spans and better river traffic. In China, the Zhaozhou Bridge, a segmental stone arch built around 600 AD, added small open arches in its spandrels to lighten it and let floodwater through.
-- **Iron, steel and concrete.** From the late 1700s, cast iron, then steel and reinforced concrete arches reached spans that stone never could. The basic idea stayed the same: carry the load in compression and resist the thrust.
+Clutch is reasonably happy when a joint is squeezed, which is what an arch wants, as long as the thrust line stays inside the stepped ring and the abutments do not let the feet slide or rotate. It is much less happy in tension, and especially unhappy when a joint is pried or peeled, so that one row of studs lets go first and the rest follow. Masonry voussoirs stay in place because gravity, geometry, and neighboring stones keep them in compression. In a LEGO arch the same geometry still matters, but a poorly lapped joint, a single-stud hinge at the springing, or a tall, skinny abutment can pop open long before the plastic itself would crush. The usual first failure is not a broken brick, but a joint that lets go.
 
 ## At a glance
 
-- **Difficulty:** Easy. The building is simple; the care goes into keeping the two halves even and the abutments solid.
-- **Time:** About an hour to build both bridges, plus 20 to 30 minutes to test.
-- **Cost:** Nothing extra if you already have bricks and a baseplate. Otherwise a general-purpose brick box and a large baseplate.
-- **Age:** About 6 and up. Younger builders can do the bricks while an adult handles the measuring.
-- **Size:** A clear span of 16 studs between the piers (about 5 inches), a deck 4 studs wide, and a bridge about 10 bricks high.
+- **Difficulty:** Moderate. The brickwork is familiar, but the curve, the overlaps, and the abutments need care.
+- **Time:** A focused afternoon, or two shorter sessions, including the template, the build, and a careful load test.
+- **Budget:** Low if you already have a mixed collection of bricks and plates; moderate if you need to gather enough long plates and extra bricks for solid abutments.
+- **Teaching size:** 18 inches (about 46 centimeters) clear span between the inner faces of the abutments; a rise of about 5 to 6 inches (about 13 to 15 centimeters) at the crown; two parallel ribs connected with transverse plates.
+- **Good for:** A classroom or kitchen-table demonstration of compression, thrust, and shape.
 
-### LEGO dimensions you will use
-
-LEGO bricks follow a precise grid, which makes them good for measuring:
-
-- One **stud** spacing is 8 millimeters.
-- One standard **brick** is 9.6 millimeters tall.
-- One **plate** is 3.2 millimeters tall, one third of a brick.
-- So a 16-stud span is 128 millimeters, just over 5 inches, and a 10-brick-high bridge is 96 millimeters, just under 4 inches.
+Results vary. Test yours.
 
 ## What you will make
 
-You will build two piers on a baseplate that step inward course by course to form a stepped arch meeting at the crown. A flat deck goes on top. Then, for comparison, you will build a flat beam bridge over the same 16-stud gap, using the same piers. You will load both bridges with weights at midspan and record what happens.
+You will make a small **deck-arch bridge** in LEGO bricks and plates: two matching stepped ribs on a full-size template, a pair of wide, heavy abutments locked to one stiff base, short spandrel posts, and a light plate deck with a midspan loading pad.
+
+- **Clear span:** 18 inches (about 46 centimeters) between the inner faces of the abutments
+- **Rise:** about 5 to 6 inches (about 13 to 15 centimeters) from the springing line to the underside of the crown
+- **Width:** two parallel ribs joined with transverse plates
+- **Overall length:** often around 24 to 28 inches (about 61 to 71 centimeters), including the abutments
+
+A standard stud pitch is 8 millimeters, so an 18-inch clear opening is a little more than 50 studs. Count the space between the inner faces of the abutments, not the overall length of the base. A standard brick is 9.6 millimeters tall, and a standard plate is 3.2 millimeters, one-third of a brick, which lets you step a curve more smoothly than full bricks would allow.
 
 <!-- PARTS LIST: Dev Bot to insert real products -->
 
-## Bricks and tools
+Generic materials the steps below depend on (no brands, prices, or official sets):
 
-- A general-purpose box of bricks with plenty of 2x4, 2x2, 1x4 and 1x2 bricks, and some plates. The more 2x4 bricks the better.
-- A large flat baseplate, so that the piers are locked in place.
-- A ruler marked in millimeters, to measure deflection.
-- A small cup or a tray, and weights such as coins, AA batteries or small bags of rice.
-- A kitchen scale.
-- A brick separator, if your set has one, to save fingernails when you take things apart.
-- A notebook and a pencil.
+- A stiff baseboard, or large baseplates joined so they cannot hinge, long enough for the abutments and the 18-inch opening
+- Plenty of standard bricks for two wide, heavy abutments, including many 2×4 bricks
+- Plates in several lengths for the arch and the deck, including 2×8, 2×10, 2×6, and 2×4 plates. Longer plates make smoother overlaps
+- Optional 1×n elements, slope pieces, ready-made arch elements, and hinge plates for a neater inner curve. They are helpful, not required
+- A few tiles or a small smooth plate for a loading pad
+- Paper or thin card for a full-size elevation, plus pencil, tape, and a light chain or string for a hanging-curve template
+- Small bags of coins, metal washers, or similar compact weights, plus a container that can sit on the loading pad
+- Optional rubber bands or low-tack tape as a temporary jig, not as finished structure
+
+## Tools
+
+- A brick separator, or another wide, blunt tool meant for taking elements apart. Do not use a knife or your teeth
+- A stiff ruler at least 18 inches long, and a small ruler or a square
+- Pencil, paper or card, scissors or a craft knife, and tape for the template
+- A notebook or results table, a camera, and a kitchen scale if you have one
+- Eye protection for the load test, because a joint that pops can send a loose brick or a weight off the table
+
+> 📷 Photo: Parts and tools laid out on a clear table, including plates, bricks, a paper template, a ruler, and a brick separator, with no product packaging or prices in the frame.
 
 ## Safety notes
 
-- **Small parts.** LEGO bricks, coins and batteries are choking hazards for children under three. Build away from toddlers and pets.
-- **Do not stand or kneel on the bridge.** That sounds obvious, but bricks underfoot are famously painful, and a falling bridge scatters them. Build on a table, and tidy up as you go.
-- **Pinched fingers.** Pressing bricks together hard can pinch. Press with the flat of your thumb, not your fingertip.
-- **Batteries as weights.** If you use batteries as test weights, use fresh ones still in their packaging, or tape their ends, and never use button cells.
+This is a tabletop model, not something to stand on, sit on, or walk across. Even a successful arch can let go suddenly when a joint peels or an abutment slides. Small elements are a choking hazard for young children and for pets. Keep loose plates off the floor, and never put bricks in a mouth. Stepping on a stud can injure a foot; work on a clear table and pick up what you drop. Pressing plates together can pinch fingers. Use a brick separator to take the model apart. Do not pry with a sharp blade, and do not use your teeth.
 
-> 📷 Photo: The work area for the LEGO bridge: a baseplate, bricks sorted by size into trays, a ruler, a kitchen scale and a cup of coins.
+During the load test, keep hands, laps, and faces out from under the deck and out of the line of falling weights. Add load in small steps. Set the stand back from the table edge. Wear eye protection if you can. An adult should run or closely supervise the test. Do not heat, melt, or chemically weld the bricks. This guide assumes an unglued model, which is the honest way to study clutch.
 
-## Plan the bridge
+## Plan the curve and the abutments
 
-### 1. Sort the bricks
+A good LEGO arch is planned on paper before it is snapped together. The template is how you keep the two ribs alike, and how you keep the stepped polygon close to a fair curve instead of a random staircase.
 
-Sort your bricks by size into trays or piles: 2x4s, 2x2s, 1x4s, 1x2s, long bricks, and plates. Sorting takes a few minutes but saves a lot of searching later, and it shows you how many of each size you have to work with.
+### 1. Set the span and draw the elevation at full size
 
-> 📷 Photo: A pile of LEGO bricks in many colors.
+On a sheet of paper or thin card at least 20 inches wide, draw a horizontal springing line. Mark two points 18 inches apart. Those marks are the inner faces of the abutments, at the height where the arch will seat. Above the midpoint, mark a crown on the underside of the arch at a rise of 5 to 6 inches, deep enough to limit thrust, still low enough to look like a bridge rather than a doorway.
 
-### 2. Lay out the plan on the baseplate
+One teaching method is to hang a light chain or string between the two springing marks and let it sag until the lowest point is 5 to 6 inches below the pins. Trace that sag, then flip the tracing upside down. The inverted chain is a simple catenary template for an arch that mostly carries itself. Another method is to draw a smooth circular or elliptical arc through the two springings and the crown with a compass or a flexed ruler. A circle is easier to lay out than a catenary and is close enough for this size. Label the span, the rise, the springings, and the crown.
 
-Mark the plan on the baseplate with loose plates or with a sketch. The bridge runs left to right, 4 studs wide. The two piers each occupy a footprint 6 studs long and 4 studs wide. The gap between their inside faces is 16 studs. Count carefully, and check the count twice. A gap of 15 or 17 studs makes the two halves of the arch uneven.
+> 📷 Photo: A full-size paper template with the 18-inch span, the springing line, and a rise of about 5 to 6 inches marked, and a fair curve drawn through those points.
 
-> 📷 Photo: Top view plan of the baseplate showing the two pier footprints, each 6 by 4 studs, with a 16-stud gap between them.
+### 2. Mark the base and plan the abutments
 
-### 3. Work out the steps of the arch
+Set out a stiff base long enough for both abutments and the opening. Mark the 18-inch clear span, and sketch the footprint of each abutment. Make the banks wide in the direction of the span, not just tall. A skinny tower has little weight and a narrow clutch face against the outward shove. A wide bank, locked into the base with many studs, can take thrust without sliding or peeling.
 
-The piers and the arch are built together, one course at a time, because each step of the arch is just the inside end of a pier course reaching further into the gap. The first course is the base of the piers and does not step out. Each of the next seven courses reaches **one stud further** into the gap on each side. After those seven, each side has reached seven studs into the gap, leaving a gap of two studs. The ninth course runs right across the bridge and closes that last gap, like a keystone. A shallower step, half a stud or less, makes a smoother, taller arch but needs more courses; a larger step makes a flatter, weaker arch.
+Join the two abutments to one common base so they cannot creep apart on a smooth table. You can still learn from thrust by measuring any change in the distance between inner faces. Leave a clean seat at each springing, the same height on both sides.
 
-> 📷 Photo: Side view drawing of the stepped arch, showing seven courses each stepping one stud inward on each side and a ninth course closing the gap at the crown.
+> 📷 Photo: The baseboard or joined baseplates with the 18-inch opening and the abutment outlines marked, seen from above.
 
-## Build the piers and the arch
+## Build the abutments and step the arch
 
-### 4. Lay the base course
+### 3. Build wide, interlocking abutments
 
-On each pier footprint, lay a course of 2x4 bricks covering the full 6 by 4 studs. Press every brick firmly onto the baseplate. These two blocks are the feet of the bridge.
+Build the two abutments as heavy, interlocked masses, not as hollow towers of a single brick's width. Stagger the vertical joints the way you would stagger blocks in a wall, so no continuous seam runs through a face that has to take thrust. Keep the inner faces plumb and parallel, and check that the seats are at the same height.
 
-### 5. Lay each course in a running bond
+If you have extra bricks, use them here. Surplus mass in the banks is one of the cheapest ways to improve this model. Press every stud fully home; a partly seated brick in an abutment is a ready-made slip plane.
 
-Every course from here on uses a **running bond**: the joints in each course sit over the middle of the bricks below, never directly above another joint. Overlapping the joints ties each pier together, the same way a bricklayer staggers bricks in a wall. Plan each course before you press it down: where the joints will fall, and which brick will form the step at the inside end.
+> 📷 Photo: The two abutments built on the base, wide and interlocked, with level seats and a clear 18-inch opening between the inner faces.
 
-> 📷 Photo: A LEGO pier built from 2x4 bricks in a running bond, with the joints in each course staggered over the bricks below.
+### 4. Practice stepping plates against the template
 
-### 6. Step the next courses into the gap
+Before you commit both ribs, practice a short run of the curve. A standard plate is one-third the height of a brick, so a staircase of plates can follow the template much more closely than a staircase of full bricks.
 
-Lay the second course on both piers so that its inside end reaches one stud beyond the face of the course below. The third course reaches one stud beyond the second, and so on. Build both piers together, course by course, so they stay even.
+Overlap the plates. Do not stack them so that every joint falls on the same radius. A joint that lines up from the inner curve to the outer curve is a hinge waiting to open. Long plates that cross those potential hinges keep a crack from running straight through the ring. Keep the inner curve, the intrados, as fair as you can. A single plate is too skinny; a stepped ring two or more plates deep gives the thrust line a place to stay.
 
-Each brick at the inside end must be held down by bricks above and behind it. Use bricks that reach back over the course below as well as forward into the gap: a 2x4 brick with three studs over the course below and one stud sticking out is held firmly; a 2x2 brick with half its length hanging out is not.
+> 📷 Photo: A close-up of plates stepped against the paper template, showing the inner curve, the overlaps, and the difference between a plate stair and a coarser brick stair.
 
-> 📷 Photo: The first courses of the arch built out from both piers, each course reaching one stud further into the gap.
+### 5. Build the first rib on the template
 
-### 7. Keep both sides even
+Lay the template flat, or stand it vertically if you can hold the work against it without letting gravity dump the bricks. Build the first rib from both springings toward the crown, or from one springing all the way over if that is more comfortable. Meet the two sides at the crown with a tight, overlapped joint, not with two bricks that only touch end to end.
 
-After each course, count the studs in the remaining gap or measure it with a ruler. It should shrink by exactly two studs per course: one from each side. If one side gets ahead, the arch closes off-center and one half carries more load than the other.
+Check the rib against the template often. A small drift early in the curve becomes a kink later. Temporary tape or a rubber band can hold a section to the template while you add the next plates; remove the jig as each section can stand on its own. Do not leave a one-stud connection at the springing or at the crown.
 
-> 📷 Photo: Both halves of the stepped arch built up to the eighth course, with a ruler measuring the remaining two-stud gap at the top.
+> 📷 Photo: The first completed rib lying on or against the template, with the inner and outer curves visible and the crown joint closed.
 
-### 8. Close the crown
+### 6. Build a matching second rib
 
-When the gap at the top is two studs wide, lay the **crown course**: a full course across the whole bridge, in running bond, with bricks long enough to span the gap and lock onto both sides, such as 2x4 or 2x6 bricks laid across the joint. Press them down firmly on both sides. This is your keystone course. The two halves of the arch are now one structure.
+Build the second rib the same way, on the same template. Compare the two ribs side by side before you join them. The rises, the springing-to-springing lengths, and the stepped outlines should match closely enough that the transverse plates will sit level. If one rib is clearly flatter or more pointed than the other, rebuild the weaker one. Two unmatched ribs will twist the deck and unload one side.
 
-> 📷 Photo: The crown course of bricks spanning the last gap and locking the two halves of the arch together.
+> 📷 Photo: The two ribs side by side on the table or template, compared at the crown and at both springings.
 
-### 9. Add a tie course on top
+### 7. Join the ribs with transverse plates
 
-Lay one more full course across the whole bridge, again in running bond, so that no joint in it lines up with a joint in the crown course. This **tie course** adds weight above the arch, which helps hold each stepped course down, and it ties the crown and both piers together, a job that the heavy fill above the arch does in a stone bridge.
+Place the ribs parallel, a few studs apart. A width of about four to six studs between the outer faces makes a stable pair. Connect them with transverse plates or short bricks at regular intervals, especially near the springings, near midspan, and at a few points in between. These connectors are diaphragms. They keep the ribs from spreading, racking, or buckling sideways.
 
-> 📷 Photo: An extra course of bricks laid across the whole bridge above the crown, tying both piers and the crown together.
+Press the connections fully home, and stagger them so you are not relying on a single row of studs at midspan. Sight down the pair from one end. The two curves should read as one arch with thickness, not as two wandering lines.
 
-### 10. Add the deck
+> 📷 Photo: The two ribs joined with transverse plates, seen from above or from a low end view so the diaphragms and the even spacing are clear.
 
-Cover the top with plates, overlapping every joint, to make a smooth deck. If you have long plates, lay them in two layers with their joints offset. Add a low parapet along each side if you like: a single row of 1x2 or 1x4 bricks.
+### 8. Seat the arch on the abutments
 
-> 📷 Photo: The finished LEGO arch bridge with a smooth deck of plates and a low parapet along each side.
+Lift the joined arch onto the abutment seats. This is easier with two people. The springings should land fully on the prepared bearings. If the arch is slightly long or short, do not pry it into place. Adjust a seat, add a thin packer of plates, or restep a short section.
 
-## Build the comparison beam bridge
+Once the arch is seated, lock each springing into the abutment with overlapping plates or bricks that wrap from the bank onto the start of the rib. A rib that only butts end-on into a wall can kick; a rib that is lapped into a heavy bank is much harder to peel. Sight the elevation and look for any open hinge on the inner face, especially at the quarter points and at the crown.
 
-### 11. Build a flat beam over the same gap
+> 📷 Photo: The arch seated on the abutments, photographed in elevation, with the crown closed and both springings fully landed.
 
-Build two plain piers, 6 by 4 studs and 9 courses high, with no steps, 16 studs apart. Over the same 16-stud gap, build a flat beam from plates and bricks: for example, two or three layers of long plates with their joints offset, or a single course of long bricks. Make the beam roughly the same weight as the arch and its fill, if you can, or at least weigh both so you can compare. Rest it on top of the two piers, with an equal overlap on each.
+> 📷 Photo: A close-up of one springing, showing the arch lapped into the abutment rather than only butted against it.
 
-> 📷 Photo: A flat beam of overlapping plates spanning the same 16-stud gap between the same two piers.
+## Add the deck and inspect the joints
 
-## Load-test the bridges
+### 9. Add spandrel posts and a light deck
 
-### 12. Set up
+From the back of the arch, build short posts up to a common deck level. These are the model's spandrels. Keep the posts reasonably plump and stacked in compression. A 2×2 or 2×4 stack is more trustworthy than a lone 1×1 line. Place posts near midspan and at intervals toward each end, so the deck is not a long, floppy beam between distant supports.
 
-Place a small cup on the deck at midspan. Put a ruler upright on the baseplate beside the bridge at midspan, and note where the underside of the crown or the beam meets the ruler. Weigh the cup.
+Lay a light plate deck along the tops of the posts. Its job in this teaching model is to spread a test load into the posts and then into the arch, not to act as a stiff girder that hides the arch action. Overlap the deck plates, include a small, centered loading pad, and lap a plate through each post-to-arch joint if you can, so the deck does not pry the posts off.
 
-> 📷 Photo: Diagram of the load test: a cup of weights at midspan on the arch bridge, with a ruler standing on the baseplate beside it to measure the drop at the crown.
+> 📷 Photo: Spandrel posts going up from the arch, with the first deck plates laid across them and a small midspan loading pad in place.
 
-### 13. Add weight in steps
+### 10. Inspect, press every joint home, and record the unloaded model
 
-Add weights in equal steps: five coins, one battery, or one small bag of rice at a time. After each step, read the ruler, look closely at the joints, and write down the load and what you see. Look especially at the **bottom of the beam** and the **crown and springings of the arch**. Wherever a joint opens up, the bricks there are being pulled apart.
+Walk around the model and look for the joints that usually fail first: the springings, the crown, any aligned step that could open as a hinge, the post-to-arch seats, and the abutment-to-base lock. Press every doubtful connection fully home. Replace any visibly loose or worn element in a critical joint with a tighter one.
 
-> 📷 Photo: A results sheet with columns for load, the drop at midspan, and notes on which joints opened, for the arch bridge and the beam.
+Photograph the elevation and the end view. If you have a scale, weigh the finished bridge. Write down the clear span, the rise, a stud-count sketch of the rib thickness, and a note on whether the abutments are locked to one base.
 
-### 14. Load each bridge to failure
+> 📷 Photo: A square side elevation of the finished deck-arch, with the stepped curve, posts, deck, and abutments all in view.
 
-Continue until each bridge fails or the cup is full. A LEGO bridge usually fails by bricks popping off each other, not by breaking, so nothing is lost. Weigh the cup and contents at the end, and record the failure load and how it failed.
+> 📷 Photo: An end view of the two ribs, the transverse bracing, and the width of the abutments.
 
-> 📷 Photo: Diagram of the typical failures: the beam's joints opening along its bottom, the arch's crown dropping, and a pier sliding outward.
+## Load-test the bridge
 
-## Bonus: build a true arch with no studs at all
+The test is as much about how the model moves as about how much it holds. Watch the crown, and watch the distance between the abutments. Results vary; test yours.
 
-To feel the difference between a corbel arch and a true arch, build a small true arch from cardboard wedges, which have no studs to hold them.
+### 11. Set up a safe test stand
 
-1. On a sheet of paper, draw a half-circle with a radius of about 4 inches, and a second half-circle 1 1/2 inches outside it. The space between them is the arch ring.
-2. Divide the ring into an odd number of equal wedges, for example nine, by drawing lines from the center. Each wedge is a voussoir; the middle one is the keystone.
-3. Glue several layers of corrugated cardboard together to make a block about 1 1/2 inches thick. When it is dry, trace the wedges onto it and cut them out carefully with a craft knife. An adult should do the cutting.
-4. Make a centering: cut a half-circle of cardboard the size of the inner curve and stand it on edge between two heavy books.
-5. Stack the voussoirs on the centering from both sides at once, ending with the keystone. Push the books firmly against the feet of the arch.
-6. Slide the centering out gently. If the wedges are accurate and the books do not move, the arch stands, with no glue and no studs.
+Place the model on a firm, level table, back from the edge. The shared base should sit flat. If you built the abutments on a board, support the board so it cannot bow. Do not hold the arch up with a hidden midspan prop; a hidden prop is not a test.
 
-Now press on the crown and watch the feet push outward against the books. Move one book an inch, and the arch collapses. That single demonstration explains why Roman builders spent as much effort on piers and abutments as on the arches themselves.
+Keep a clear catch zone under the span. Have a box or a folded towel ready to catch falling weights, but do not pack it so tightly that it supports the deck by accident. Eye protection on. Hands off the span when a new load goes on.
 
-## Measure like an engineer
+> 📷 Photo: The test stand ready, with the model level, space under the span, and the first small weights waiting to one side, not on the deck.
 
-A few simple measurements turn your test into an experiment you can repeat and compare.
+### 12. Record the zero reading
 
-- **Span:** count the studs between the inside faces of the piers and multiply by 8 millimeters.
-- **Rise:** measure from the top of the baseplate to the underside of the crown course.
-- **Bridge weight:** weigh the whole bridge as you take it apart, then weigh two plain piers of the same height; the difference is roughly the weight of the arch steps, crown and deck.
-- **Deflection:** the drop at midspan under each load, read on the upright ruler. Read it at eye level.
-- **Failure load:** the weight of the cup and its contents when the bridge failed.
-- **Efficiency:** the failure load divided by the bridge weight.
+Before any test load, measure two things and write them down:
 
-Draw a simple graph for each bridge, with the load along the bottom and the deflection up the side. A stiff bridge has a steep, straight line; a bridge that is starting to fail curves over as the deflection grows faster than the load. Put the arch and the beam on the same graph and the difference is easy to see.
+- The height of the underside of the crown, or of the deck at midspan, from the table or from a fixed reference.
+- The distance between the inner faces of the abutments, at the springing height.
 
-## A family or classroom challenge
+The second measurement is easy to skip and is one of the most useful. If the feet spread, the arch is losing the geometry that keeps it in compression. Note whether any joint already looks open, and photograph from a marked camera position so later pictures can be compared.
 
-LEGO makes a great building challenge because everyone can start from the same bricks and the results are easy to compare.
+> 📷 Photo: A ruler or square taking the unloaded crown height, and a second measurement of the distance between abutment faces.
 
-- **Same bricks, best bridge.** Give each team the same number of 2x4 bricks and plates, and the same 16-stud gap. The bridge with the best efficiency wins.
-- **Longest span.** Give each team a fixed number of bricks and see who can span the widest gap with a bridge that carries a cup of 20 coins.
-- **Lightest bridge.** Everyone must carry the same load; the lightest bridge that holds it wins.
-- **Fastest rebuild.** Take the bridge apart and time how quickly each team can rebuild it from a photo.
+### 13. Add weight in small steps
 
-Ask each team to explain where their bridge was squeezed and where it was pulled, and how it failed. Those explanations are the real prize.
+Place the first small increment on the midspan pad, gently and on center. Step back, look, and record the load so far; the new crown or deck height and the change from zero; the new abutment spacing and the change from zero; and anything you hear or see, such as a click, a joint opening, a twist, or a bank beginning to slide.
+
+Add the next small increment and repeat. Keep the increments modest and consistent. Do not dump a large book onto the pad. A sudden load can peel a joint that would have survived a slower increase, and it can hide the order of events. Stop if an abutment begins to slide, if a springing starts to peel, if a clear hinge opens, or if a weight is about to fall.
+
+> 📷 Photo: A small, centered load increment being placed on the midspan pad, with hands clear of the space under the deck.
+
+### 14. Record the ending and the failure mode
+
+When you stop, or when the model lets go, write down the last load it held, the load at which it clearly failed if those are different, and the failure mode. Typical endings include a clutch failure, with a plate or brick peeling at a springing, the crown, or a post seat; abutment kick-out or spread, with the arch flattening as the feet move apart; a hinge forming at a stepped joint; sideways buckle or twist of a poorly braced pair of ribs; or the deck or a post coming off while the arch ring is still standing.
+
+Photograph the failure location before you rebuild. Do not try to hold a failing arch together with your hands under the weights.
+
+> 📷 Photo: A close-up of the joint or abutment that failed or that was about to fail, taken after the weights were made safe.
 
 ## How to read your results
 
-- **The beam bent and its bottom joints opened.** That is tension: the bottom of a beam is stretched, and LEGO studs can only resist so much pulling. A real stone beam cracks the same way.
-- **The arch held more.** Much of its load went down the arch into the piers as squeezing, which bricks resist well.
-- **The arch's crown dropped and joints near the springings opened.** That is the hinge pattern of an arch failing: when a real arch fails, it usually forms four hinges and folds up. A taller arch, or an extra course over the crown, would help.
-- **A pier slid or rotated outward.** Thrust beat the abutment. If you built your piers on a baseplate, they are clutched down; try the same bridge on a smooth table without a baseplate, and you will see how important abutments are.
+Copy a table like this into your notebook and fill it as you go.
 
-## Common mistakes
+| Load added | Total load | Crown or deck height | Change from zero | Abutment spacing | Change from zero | Notes |
+|---|---|---|---|---|---|---|
+| 0 (start) | 0 |  | 0 |  | 0 | Photograph, joints closed |
+|  |  |  |  |  |  | Stop or fail: describe the mode |
 
-- **Joints stacked over joints.** Without a running bond, the piers split along straight vertical cracks.
-- **Uneven halves.** If one side of the arch reaches further than the other, the crown closes off-center.
-- **Too big a step.** Stepping out two studs per course makes a flat, shallow arch that behaves more like two cantilevers.
-- **Loose bricks.** Bricks not pressed fully home have almost no clutch. Press every brick.
-- **No tie course.** Without weight and overlap above them, the stepped courses can tip forward under load.
-- **Testing on a smooth table.** Without a baseplate or stops, the piers slide outward. Test both ways, but know which you are testing.
+**Stiffness** shows up as crown drop and as any increase in abutment spacing. A model that barely sags at the crown, but whose feet slowly spread, is already telling you that thrust is doing work at the banks. A click and an opening on the inner face often means the thrust line has drifted toward the edge of a thin or poorly lapped step.
 
-> 📷 Photo: Side-by-side comparison of a running bond with staggered joints and a stack bond with joints lined up, showing where a crack would run.
-
-## Troubleshooting
-
-**The arch will not close.** Count the gap at each course. If it is an odd number of studs at the top, one side has an extra step. Rebuild the top two courses so both sides match.
-
-**The stepped courses droop.** Each overhanging brick needs at least as much brick behind and above it as in front. Use longer bricks that reach back over the course below, and add the tie course.
-
-**The deck is not flat.** Check that both piers have the same number of courses and that every brick is pressed fully home.
-
-**The beam fails at the first weight.** Overlap the plates more, add another layer, or use longer plates. A beam made of short plates is really a chain of weak joints.
-
-**Bricks are hard to pull apart.** Use a brick separator or the edge of another plate. Do not use your teeth.
+**Strength** is the highest load the bridge actually carried. The failure mode tells you what to change next. If you rebuild, change only one main variable — rise, rib thickness, overlap, or abutment mass — and keep the same span. Results vary; test yours. This guide does not publish a target load.
 
 ## Tips
 
-- Use one color for the stepped arch bricks and another for the rest of the piers. The structure is much easier to see.
-- Build both halves of the arch together, course by course, not one side first.
-- Photograph each stage from the side. The photos make a great record and help you rebuild the design.
-- If you are short of 2x4 bricks, use them for the arch and the outside of the piers, and fill the inside with smaller bricks.
-- After the test, rebuild with one change and test again.
+- **Draw the curve full size.** A small sketch almost always produces a flatter, less even arch than you meant.
+- **Prefer plates for the ring.** They let you step in smaller increments and lap across possible hinges.
+- **Overlap the steps.** A fair curve with aligned radial joints is weaker, in this material, than a slightly rougher curve with long plates tying the steps together.
+- **Put spare bricks in the abutments, not in a heavy deck.** Mass at the banks resists thrust. Mass at midspan is load.
+- **Give the arch enough rise.** A deeper curve usually reduces the outward shove.
+- **Press every critical joint fully home,** then inspect again after you move the model.
+- **Keep the two ribs alike.** Most twisting failures start as a mismatch.
+- **Measure abutment spacing.** It is the simplest way to see thrust.
+
+## Common mistakes
+
+- Building a very shallow arch because it looks sleek, then watching the feet try to leave the table
+- Skinny abutments that are tall but narrow, with only a few studs tying them to the base
+- Butting the arch into the bank end-on, with no lap at the springing
+- Meeting at the crown with two bricks that touch but do not overlap
+- Aligning every stepped joint along a single radius, which creates a clean hinge
+- A one-stud connection in a place that wants to rotate
+- A heavy, stiff deck that carries the load as a beam and makes the "arch" almost decorative
+- Using rubber bands or tape as hidden structure, then claiming the bricks held the load
+- Adding a large first weight, so you never see the early signs of spread or of a joint opening
+- Measuring only the crown and missing the fact that the abutments moved
 
 ## Variations
 
-- **A taller arch.** Step in by half a stud per course (offset plates help) for a taller, more rounded arch. Compare its strength with the original.
-- **A wider bridge.** Build the bridge 6 or 8 studs wide. Does the load per stud of width change?
-- **No baseplate.** Build the same bridge on a smooth table and test it. The difference shows what the abutments were doing.
-- **A double arch.** Add a center pier and build two smaller arches, like a viaduct.
-- **Arch pieces.** If you have curved arch elements, build a true arch shape and compare it with the stepped one.
-- **A model of a real bridge.** Try a simplified Pont du Gard: tiers of arches stacked on arches.
+Once the basic deck-arch has been tested, change one idea at a time.
 
-> 📷 Photo: A diagram of variations: a taller arch stepped by half a stud, a two-span viaduct with a center pier, and a three-tier aqueduct.
+- **A shallower arch** on the same span, perhaps with a rise closer to 3 or 4 inches. Keep the abutments and the rib thickness the same if you can, and compare abutment spread at similar loads. Expect a harder shove at the feet, not a specific number.
+- **A through-arch,** closer in idea to the Sydney Harbour Bridge, with the deck hung from a taller ring. Design the hangers so they cannot unzip easily, with overlapping plates or locked connections rather than a straight stack of studs in tension. A peeled hanger is a clutch lesson, not a failure of the arch idea itself.
+- **A tied arch, or bowstring,** with a tension member between the two feet, often at deck level. Measure abutment spacing with and without that tie.
+- **A small arcade,** in the spirit of the Pont du Gard, with two or three modest arches in a row. The interior pier can be lighter than the end abutments if the spans are alike, because the thrusts partly cancel.
+
+> 📷 Photo: A variation comparison, such as a shallower arch beside the teaching arch, or a tied-arch underside showing a plate or beam locking the two feet.
+
+> 📷 Photo: A through-arch variation with the deck hung below the ring and the hangers clearly visible.
+
+## Troubleshooting
+
+**The arch will not meet at the crown.** One side has usually climbed faster than the other, or the ribs were built to slightly different lengths. Return to the template and restep the steeper side. Do not pinch the ends together to force a close.
+
+**The feet will not land on both seats at once.** The span of the rib does not match the opening, or the seats are not at the same height. Check both with a ruler. Do not spring the arch into place.
+
+**A joint keeps opening on the inner face.** That step is acting as a hinge. The ring may be too thin there, or the joints may line up. Lap a longer plate across the opening, add thickness, or restep a smoother curve.
+
+**The abutments slide or rotate under a small load.** The banks are too light, too narrow, or poorly locked to the base. Widen them, add mass, and increase the stud area tying each bank to the shared base.
+
+**The model twists or one rib takes all the load.** The ribs are unmatched, the diaphragms are too few, or the load is off center. Equalize the ribs, add transverse plates, and recenter the pad.
+
+**Posts or the deck come off before the arch is in trouble.** The deck connections are peeling, or the deck is heavier than it needs to be. Lap the post seats, lighten the deck, and make sure the pad is not cantilevered off a single stud.
+
+**Hangers on a through-arch unzip.** That is clutch failing in tension. Redesign the hangers so a peel cannot start at one end, or switch those connections to a locking style.
+
+**Nothing obvious fails, but the crown keeps sinking.** Look again at abutment spacing and at very small joint openings. Slow flattening is still a structural result. Stop while you can still measure it.
+
+**Bricks in a critical joint feel loose.** Swap them. Clutch varies, and a worn or dirty pair is a weak link that has nothing to do with the shape of the arch.
 
 ## FAQ
 
-**Is a LEGO arch a real arch?**
-It is a corbel arch: flat blocks stepping inward. Real stone corbel arches have stood for thousands of years. Because LEGO studs grip, your arch can also resist some pulling, which loose stones cannot.
+**Why not just use ready-made arch pieces for the whole span?** You can use them as part of the ring or as a facing. A teaching build still benefits from stepped plates you have to lap yourself, because that is how you see the joints and the thrust line. A single row of unconnected arch elements, butted end to end, can open.
 
-**Why does the arch carry more than the beam?**
-Because it carries much of the load by squeezing its bricks together, while the beam relies on the studs along its bottom resisting being pulled apart.
+**Is a circular curve "wrong" if the ideal is a catenary?** No. A circle is often easier to draw, and at this size the difference is small compared with errors in rise, thickness, or abutments.
 
-**Do I need special bricks?**
-No. Ordinary 2x4, 2x2 and 1x2 bricks and some plates are enough.
+**Why does a flatter arch shove harder?** For the same span and downward load, a shallow curve has to develop a larger horizontal force to keep the line of thrust inside the ring. Hold a flexible strip in an arch shape and press on the top: the flatter you make it, the harder it tries to push your hands apart.
 
-**How big can I make it?**
-As big as your bricks allow. A longer span needs a taller arch and stronger piers. Keep the step at one stud or less per course.
+**Can I skip the shared base and just stand two abutments on the table?** You can, and they will probably slide. That demonstrates thrust, but it can dump the load. Use a shared stiff base for the main test, and measure spacing.
 
-**Can I glue it?**
-You can, but then you cannot rebuild it, and LEGO is at its best when you can.
+**Will gluing the model make it much stronger?** Glue changes the problem. You would be testing a bonded plastic sculpture, not the clutch joints this guide is about. Leave the teaching model unglued.
+
+**How much weight should it hold?** There is no honest single answer. Brick mix, wear, rise, overlaps, and abutments all change the result. Add load in small steps and treat the number as a result for that model. Results vary; test yours.
+
+**Is this the same idea as a suspension bridge?** They are cousins, not twins. A hanging cable is in tension and pulls inward on its supports. An arch is in compression and shoves outward on its abutments. A cable-stayed bridge, with straight stays from a tower to the deck, is a different arrangement again.
 
 ## What to do next
 
-Try the other guides in this series. The truss guides show a different answer to the same problem, using triangles instead of curves. The suspension guide flips the arch upside down: a hanging cable is an arch in tension. And the Leonardo da Vinci bridge shows another way to make an arch from short straight pieces, without studs, glue or anything else.
+Photograph the elevation, the springings, and your results table, and keep the template. If you rebuild, change one variable at a time: rise, rib thickness, abutment mass, a tied foot, or a through-arch deck.
+
+The next guide in this series is a Leonardo da Vinci self-supporting stick bridge, a design that stands by interlocking and geometry rather than by glue or by studs. It is a good companion to this one. Both depend on compression, contact, and careful shape.
+

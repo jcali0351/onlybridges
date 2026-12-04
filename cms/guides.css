@@ -15,8 +15,10 @@ main:has(.obgs-head) .band:last-child { padding-bottom: 64px; }
 .obgs-facts dd { margin: 2px 0 0; font-weight: 700; color: #1F2A36; font-size: .98rem; line-height: 1.35; }
 .obgs-toc { background: #1F2A36; color: #E9EDF2; border-radius: 8px; padding: 16px 20px; margin: 0 0 1.5rem; }
 .obgs-toc b { color: var(--ob-amber, #E8B04A); text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
-.obgs-toc ol { columns: 2 240px; margin: 8px 0 0; padding-left: 1.2em; }
-.obgs-toc a { color: #fff; text-decoration: none; } .obgs-toc a:hover { text-decoration: underline; }
+.obgs-toc ol { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-auto-flow: column; grid-template-rows: repeat(9, auto); column-gap: 1.6rem; row-gap: .25rem; margin: 8px 0 0; padding-left: 1.2em; list-style-position: outside; }
+@media (max-width: 640px) { .obgs-toc ol { grid-template-columns: 1fr; } }
+.obgs-toc li { overflow-wrap: anywhere; word-break: break-word; white-space: normal !important; padding-right: .2em; max-width: 100%; }
+.obgs-toc a { color: #fff; text-decoration: none; overflow-wrap: anywhere; white-space: normal !important; } .obgs-toc a:hover { text-decoration: underline; }
 .obgs-body h2 { font-size: 1.75rem; margin: 2.2rem 0 .6rem; color: #1F2A36; padding-top: .3rem; border-top: 3px solid var(--ob-rust, #C2552B); display: inline-block; }
 .obgs-body h3 { font-size: 1.25rem; margin: 1.6rem 0 .4rem; color: #1F2A36; }
 .obgs-body p, .obgs-body li { max-width: none; }

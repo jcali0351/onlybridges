@@ -115,5 +115,14 @@
   "author": "Ziongarage",
   "w": 1400,
   "h": 1175
+ },
+ "sydney": {
+  "file": "Sydney Harbour Bridge from Circular Quay.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge_from_Circular_Quay.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "w": 1400,
+  "h": 638
  }
 }

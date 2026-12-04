@@ -534,5 +534,61 @@
   "price": null,
   "price_source": null,
   "checked": null
+ },
+ "lego_bricks_generic": {
+  "name": "A mixed collection of standard LEGO bricks and plates (2×4, 2×6, 2×8, 2×10 and similar), enough for two ribs and solid abutments",
+  "store": "a collection you already have, or any toy store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "baseplate_generic": {
+  "name": "Large baseplates joined so they cannot hinge, or a stiff baseboard 24–28 in long",
+  "store": "a collection you already have, or any toy or hardware store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "brick_sep_generic": {
+  "name": "A brick separator, or another wide blunt tool meant for taking bricks apart",
+  "store": "any LEGO collection or toy store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "pencils_generic": {
+  "name": "Unsharpened hexagonal pencils, two or three dozen of the same length",
+  "store": "any office or school store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "stakes_generic": {
+  "name": "Straight garden stakes of equal length (optional larger demonstration)",
+  "store": "The Home Depot, Lowe's or a garden center",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "pier_block_generic": {
+  "name": "Solid concrete or precast pier / deck blocks, 2 or more",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "hearing_generic": {
+  "name": "Hearing protection (earmuffs or earplugs)",
+  "store": "any hardware store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
  }
 }

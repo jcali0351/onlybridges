@@ -1,344 +1,315 @@
 # How to Build a Backyard Wooden Garden Footbridge
 
-This is the one guide in the series that you can actually walk on. It is a simple timber beam bridge: three pressure-treated 2x10 stringers resting on gravel footings at each bank, with 2x6 deck boards screwed across the top and an optional handrail. It is meant for a dry creek bed, a drainage swale, a garden ditch or a low spot that turns to mud every spring, with a clear gap of up to 8 feet. Built carefully, it will carry people and a loaded wheelbarrow for many years.
+This is the only guide in the series for a full-size crossing that people will walk on. Keep the span modest, about 6 to 8 feet (about 1.8 to 2.4 meters), and keep the walking surface low over dry ground or a shallow, mostly dry swale. Do not use this guide to cross a stream, a pond, a ditch with a real drop, or a place where the public will wander in.
 
-It is also the guide where mistakes matter most. A model that fails drops sticks into a tray; a footbridge that fails drops a person. Read the whole guide before you buy anything, keep the bridge low, stay inside the span limits below, and check your local rules before you build near water.
+The structure is a short beam or girder bridge. Two or more longitudinal beams carry the deck, and the load travels down into footings at each end. You can leave the beams straight, or add a very gentle camber if the members are sized for that shape. That is not a copy of a famous garden moon bridge, and it is not a substitute for a designed crossing over water.
 
-> 📷 Photo: A finished wooden garden footbridge crossing a shallow stream or ditch, with deck boards across the top and a simple rail.
+A well-known real garden example is the Japanese-style footbridge in Claude Monet's water garden at Giverny, in Normandy: a gently arched wooden crossing over a pond, later rebuilt, in a public historic garden, not a backyard template. Check local codes and permits, call 811 before you dig if you are in the United States, and bring in a licensed professional for anything longer, over water, for public use, or that needs a railing by code.
 
-## How a beam footbridge works
+## How a short beam or girder footbridge works
 
-A beam bridge is the oldest and simplest kind of bridge: something long and stiff laid from one bank to the other. When you step onto the middle, the beam bends. Its top edge is squeezed (compression) and its bottom edge is stretched (tension). Somewhere in between, along a line called the **neutral axis**, the wood is neither squeezed nor stretched. Each end of the beam pushes down on its support, and the support pushes back up with an equal force. Engineers call those upward pushes the **reactions**.
+A beam bridge is the everyday form of a short crossing. The main members run the length of the span, the deck is fastened across them, and people walk on the deck. At each end, the beams bear on a footing, a sill, or a block. When someone steps onto the middle, the beams bend: the top goes into compression, the bottom into tension, and the ends push down on the supports. If the supports sink, rock, or spread, the deck can rack or tilt. A girder, in ordinary backyard language, is often a deeper beam, or two boards fastened together to act as one. The beams should be continuous, the same height, and sharing the load. Cross-blocking resists twisting. Deck boards run across the beams, not along them.
 
-What makes a beam strong is mostly its **depth**, the height of the board when it stands on edge. The strength of a rectangular beam in bending grows with the square of its depth, and its stiffness grows with the cube. That is why you stand stringers on edge instead of laying them flat, and why this guide uses 2x10s rather than 2x6s. A 2x10 is about 9 1/4 inches deep and a 2x6 is about 5 1/2 inches deep. The 2x10 is roughly 1.7 times deeper, so it is about 2.8 times stronger and about 4.8 times stiffer when it is standing on edge.
+The footings have to take that downward load without punching into soft soil. The modest setup in this guide is a compacted gravel pad and a solid concrete block or precast pier block, set level, with the wood kept up out of the dirt. A shallow pad is not a house foundation, and in a frost climate it can heave, so you inspect and re-level. The blocks are not guaranteed to stay put.
 
-The parts of this bridge have names you will see in the steps:
+An optional gentle arch, or a slight camber, is a change in the beam's shape, not a different kind of bridge. A very shallow rise can look softer in a garden and can help water run off the deck. It is not a steep moon bridge, and it is not a masonry arch that carries load purely in compression. If you curve the beams, the remaining wood still has to do the bending work, and the ends still shove downward, and a little outward, into the supports. Do not cut deep kerfs to force a curve. If you want a shaped member, keep the section you confirmed, or have a shallow laminated camber made, and check the size with span tables or a professional.
 
-- **Stringers** are the main beams that run from bank to bank. This design uses three.
-- **Decking** is the walking surface: boards laid across the stringers.
-- **Sills** are short ground-contact timbers laid flat on the footings. The stringers sit on them.
-- **Footings** are compacted gravel pads under the sills. They spread the load into the soil and drain water away from the wood.
-- **Blocking** is short pieces of 2x10 between the stringers. It keeps them upright and spaced, and stops them from rolling onto their sides.
-- **Bearing** is the length of stringer resting on the sill at each end. Too little bearing can crush the wood or let the bridge slide off.
+> 📷 Photo: A finished, modest backyard footbridge, about 6 to 8 feet long, sitting low over dry ground or a shallow swale, with the two main beams and the deck easy to read, and no stream or pond in the span.
 
-> 📷 Photo: Labeled diagram of the footbridge: stringers, deck boards, blocking, sills, gravel footings, banks and the optional handrail.
+> 📷 Photo: A simple diagram of a short beam or girder footbridge, showing people-load on the deck, bending in the beams, blocking between them, and the load arriving on gravel pads and concrete blocks at each end.
 
-> 📷 Photo: Diagram of a beam under a person standing at midspan, showing compression along the top edge, tension along the bottom edge, the neutral axis, and upward reactions at the two supports.
+> 📷 Photo: A labeled comparison of a nearly straight beam with a slight camber next to a steep garden moon bridge, marked as a different, more demanding shape and not the project in this guide.
 
-Why not just one big beam? Three stringers share the load, and they let the deck boards span a short distance between supports. A 2x6 deck board laid flat is comfortable spanning about 16 inches. With three stringers under a 36-inch-wide deck, no board spans more than about 15 inches, so the deck feels solid and does not bounce.
+## A real garden footbridge: Monet's Japanese bridge at Giverny
 
-## Real bridges like this one
+Claude Monet rented the house at Giverny on 29 April 1883 and bought it on 17 November 1890. On 5 February 1893, he signed, in Vernon, the deed for a strip of land at the bottom of the Clos Normand, on the other side of the railway. He diverted the Ru, a small branch of the River Epte, and made the pond that became the water garden.
 
-People have built beam footbridges for as long as there have been streams to cross. The earliest surviving examples are **clapper bridges**: flat slabs of stone laid across low stone piers. The best known is **Tarr Steps** on the River Barle in Exmoor, England, with 17 spans of large stone slabs. Its age is debated; some writers have called it prehistoric, but most historians think it is medieval. Either way, it shows the beam idea at its plainest: a slab, two supports and gravity.
+Along the same axis as the Clos Normand's central path, he had a Japanese-style footbridge built over that pond. The official site of the house and gardens notes that the idea was undoubtedly inspired by the Japanese prints Monet collected, but that he had the bridge painted green, unlike the red often used for such bridges in Japan. This guide does not pin a single month to the original construction. The land was bought in February 1893, and an official article dates his first painting of the Japanese bridge to the winter of 1895.
 
-Timber beam footbridges are everywhere today, in parks, on hiking trails, in botanic gardens and on farms. Japanese stroll gardens often use flat or gently arched timber bridges over ponds and streams, partly for the view they frame. Many rail-trail and park footbridges are scaled-up versions of this guide: two or more timber or steel stringers, a deck and handrails. Longer spans use deeper beams, trusses or glued-laminated timber, but the logic is the same.
+The crossing visitors see today is not Monet's 1890s timber in unchanged form. After the artist's death on 5 December 1926, the gardens eventually declined. His son Michel bequeathed the property to the Académie des Beaux-Arts in 1966. Restoration under Gérald Van der Kemp began in 1977, and the house and gardens opened to the public on 1 June 1980. The official site states that the Japanese bridge had rotted and collapsed, and that it was replaced during the restoration with a copy in beech wood from eastern Normandy.
 
-The difference between a garden bridge and a public footbridge is the design load. Public pedestrian bridges in the United States are commonly designed for a crowd load of about 90 pounds per square foot, set by highway-bridge standards, plus checks for a maintenance vehicle where one could drive on. A private garden bridge is not covered by those standards, but it is wise to aim for the same kind of margin. The span limit in this guide was chosen so that three 2x10 stringers can carry roughly that same crowd load using ordinary published design values for treated pine, as the numbers section below shows.
+Wood in a wet place does not last forever, and Giverny is a public water-garden crossing, rebuilt for a historic site. It is a fair example of a gently arched wooden garden bridge, and a poor template for a first backyard build. Do not treat this guide as a plan to copy Monet's span, height, color, or setting over water.
 
-> 📷 Photo: Tarr Steps clapper bridge across the River Barle in Exmoor, used as an example of the oldest kind of beam bridge.
+> 📷 Photo: The Japanese-style footbridge in the water garden at Giverny, clearly labeled as a historic garden example over a pond, not as a plan for the backyard project.
 
-> 📷 Photo: A wooden footbridge in a Japanese garden, as an example of a garden beam bridge.
+> 📷 Photo: A side-by-side comparison of the Giverny public water-garden crossing and a modest, low backyard beam bridge over dry ground, labeled as two different jobs.
+
+## When this project is appropriate — and when to call a professional
+
+Use this guide only if all of the following are true:
+
+- The clear span is about 6 to 8 feet, or less.
+- The walking surface will stay low, over dry ground or a shallow swale that is not a stream.
+- The bridge is for ordinary private garden use, not for a public path, a business, or a playground.
+- You will check local codes and permits, call 811 or the local one-call service before any digging, and inspect the finished work regularly.
+- You will confirm lumber sizes with current span tables for the species, grade, spacing, and wet-service conditions you actually have, or you will ask a professional to do that. The sizes discussed later are a general starting point only. They are not a load rating and not a guarantee.
+
+Hire a licensed professional if you want a longer span, a crossing over water, a bridge the public will use, a structure high enough that the code requires a railing or guard, a foundation below frost depth, or anything you cannot honestly describe as a short, low garden path. Get help also if the ground is soft, the site floods, or you are not comfortable with the tools. This guide is not your code book.
+
+> 📷 Photo: A person measuring a short, low garden opening on dry ground, with a tape showing a span in the 6-to-8-foot range and no watercourse under the future deck.
 
 ## At a glance
 
-- **Difficulty:** Moderate. You need to measure and cut lumber squarely, dig and level two footings, and drive a lot of screws. No special joinery is involved.
-- **Time:** One long weekend for two people. Plan about 4 to 6 hours for the footings, 3 to 4 hours for the stringers and blocking, and 3 to 4 hours for the deck and optional rail. Stain later, once the wood has dried.
-- **Cost:** About $250 to $300 for the lumber and screws at the prices checked for this guide, plus gravel, stain and any tools you need to buy or borrow.
-- **Size:** A deck 36 inches wide and 10 feet long, for a clear gap of up to 8 feet. The stringers rest on each bank for at least 12 inches.
-- **Height:** Keep the deck low: ideally less than 24 inches above the ground or water beneath it at the deepest point. Higher bridges need guardrails and, in many places, a permit.
+- **Difficulty:** Moderate. This is real outdoor carpentry with heavy lumber and power tools, not a tabletop model.
+- **Time:** A careful weekend is possible for a prepared site, plus time beforehand for permits, an 811 locate, and lumber that has been allowed to settle.
+- **Budget:** Moderate, because the lumber, corrosion-resistant fasteners, footings, and optional rail add up even on a short span.
+- **Size:** A private backyard crossing about 6 to 8 feet long, kept low over dry ground or a shallow swale.
+- **Good for:** A modest garden path over a low, dry gap, as a short beam or girder bridge, with an optional gentle camber.
+
+This guide gives no specific load rating. Confirm member sizes with span tables or a professional, and inspect yours.
 
 ## What you will make
 
-You will build a three-stringer timber bridge. Two gravel footings, one on each bank, carry a ground-contact sill timber. Three 2x10 stringers, each 10 feet long, rest on the sills and are tied together with blocking at the ends and in the middle. Deck boards cut from 2x6 lumber are screwed across the stringers with small gaps for drainage. An optional handrail on one or both sides adds a hand-hold and a finished look.
+A short wooden footbridge for a private garden, not a park, a driveway, or a stream crossing:
 
-If your gap is shorter, the same design works with shorter stringers. If your gap is longer than 8 feet, do not stretch this design. Read the variations section, and consider a bridge designed by an engineer or a kit sold for that span.
+- Two or more longitudinal beams, or a pair of built-up girders, spanning about 6 to 8 feet, with the walking surface kept low.
+- A deck of boards running across the beams, with modest, even gaps for drainage, and blocking between the beams.
+- Footings of compacted gravel and solid concrete or precast pier blocks, with the wood kept out of the soil, plus even approaches with no sharp trip.
+- Optionally, a simple handrail if the local code does not already require a designed guard. If a railing is required by code, that work belongs to a professional.
+- Optionally, a very gentle camber in the beams, not a steep arch.
 
 <!-- PARTS LIST: Dev Bot to insert real products -->
 
+Until that product list is filled in, gather generic materials of these types. No brands or prices are required.
+
+- Pressure-treated structural lumber rated for ground contact (often labeled UC4A in the AWPA system) for beams, posts, and other members close to grade. Keep the end tags.
+- Or, for some above-grade parts, the heartwood of a naturally durable species such as western red cedar, redwood, or black locust, with the limits noted in the steps below. For members in or against the ground, ground-contact treated wood is the more reliable everyday choice.
+- Deck boards suitable for outdoor wet service.
+- Hot-dip galvanized or stainless fasteners, and connectors with a heavy galvanized coating or stainless steel, rated for treated lumber. Through-bolts with washers for girders or posts. No indoor drywall screws or thin electrogalvanized hardware.
+- End-cut preservative, drainage gravel, optional landscape fabric, and solid concrete or precast pier blocks.
+- Optional rail parts, only as a simple private-garden rail unless a professional is designing a code-required guard.
+- A water-resistant outdoor finish if the lumber or species calls for one. Follow the label and the local rules.
+
 ## Tools
 
-- Tape measure and a pencil or carpenter's crayon
-- Speed square, for marking square cuts
-- A circular saw, or a good hand saw and patience
-- Cordless drill/driver with the star-drive bit that comes with the deck screws
-- A drill bit for pilot holes near board ends, and a 3/8-inch bit if you add bolted rail posts
-- Level: a 24-inch level is ideal, plus a long straight board to check across the gap
-- Shovel, a flat spade and a garden rake
-- A hand tamper, or a sturdy post or the end of a 4x4, for compacting gravel
-- String line and stakes, for marking the footings
-- Clamps, for holding blocking while you screw it
-- Safety glasses, work gloves and hearing protection for the saw
-- A wheelbarrow, for gravel and lumber
+- A tape, a long straightedge or level, a square, and a pencil
+- A shovel, a rake, and a hand tamper for the gravel pads
+- A circular saw or a handsaw, and a drill/driver, used with outdoor electrical safety
+- A socket set or wrenches for bolts, plus clamps and at least one helper for lifting
+- A dust mask or respirator rated for wood dust, safety glasses, hearing protection, and work gloves
+- A tool for driving structural screws or nails, as the fasteners require
+- Optional: a post level, a block plane, and a brush for end-cut preservative
 
-## Safety and rules before you start
+> 📷 Photo: Parts and tools laid out on a clean surface, including ground-contact treated beams, deck boards, gravel and blocks, and a selection of hot-dip galvanized or stainless fasteners, with no product packaging or prices in the frame.
 
-This bridge carries people, so its safety notes are longer than the model guides.
+## Safety notes
 
-- **Call before you dig.** In the United States, call 811 or use your state's online request a few working days before digging. Utility lines are often shallower than people expect, even in a garden.
-- **Water and permits.** Building over a natural stream, a wetland or a floodplain may need permission from your town, county or state, even for a small bridge. Rules exist because structures in streams can block flow and cause flooding downstream. A dry garden swale or a ditch you dug yourself is usually simpler, but check.
-- **Homeowners association.** If you have one, read its rules before you build.
-- **Keep it low.** The lower the deck, the smaller the fall. Many building codes require guards on decks and walking surfaces more than 30 inches above the ground. Keep this bridge well under that, and add the rail anyway if children will use it.
-- **Know the span limit.** This design is for a clear gap of up to 8 feet with three 2x10 stringers. Do not use it for a longer span, for vehicles, or for horses or livestock.
-- **Saws and drills.** Wear safety glasses and hearing protection, keep both hands on the saw, support both sides of a cut so the blade does not pinch, and unplug or remove the battery before changing blades.
-- **Treated lumber.** Wear gloves when handling pressure-treated wood, wash your hands before eating, cut it outdoors, wear a dust mask while sawing, and never burn the offcuts. Dispose of scraps with household trash, as local rules allow.
-- **Lifting.** A wet 12-foot 2x10 can weigh 50 pounds or more. Carry long boards with a partner.
-- **Ice and moss.** Wooden decks get slippery when wet, mossy or icy. A non-slip finish and regular cleaning matter.
+This is a people-carrying structure. Build it only at the modest size and height this guide describes, or hire a professional. Do not walk on a half-finished span, and do not let children treat the work as a playground while it is under construction.
 
-> 📷 Photo: The work area for the bridge: lumber stacked off the ground on scrap blocks, saw on sawhorses, drill, level, tape measure, speed square and safety glasses.
+**Codes, permits, and digging.** Ask the local building department whether a permit is required, and whether a short garden bridge has to meet a residential code, a guard rule, or a setback rule. In the United States, call 811, the national "call before you dig" number, before you drive a stake, dig a pad, or turn any soil for footings. Utility operators will mark buried lines. Call at least two or three business days ahead, or whatever your state requires; wait times and mark-validity periods vary. Wait for the marks, protect them, and use hand tools near marked lines, following the local tolerance-zone rules. Outside the United States, use the local one-call or utility-locate service.
 
-## The numbers behind the design
+**PPE and power tools.** Wear safety glasses whenever you cut, drill, or drive fasteners. Use hearing protection with saws and drills. Wear work gloves when you handle rough lumber, and take them off if they would catch in a spinning bit. Use a dust mask or respirator when you cut treated or any dry lumber. Work on a stable sawhorse, with a sharp blade. Unplug or remove the battery before you change a blade or bit. Outdoors, use a ground-fault protected outlet or GFCI setup, and keep cords out of wet ground. Do not wear loose sleeves or dangling jewelry around a saw. Have a helper when you lift beams.
 
-You do not need to do any math to build this bridge, but it helps to know why the sizes are what they are. Here is the rough check behind the 8-foot limit, using the kind of values found in the published design tables for lumber.
+**Treated wood.** Do not burn pressure-treated offcuts or use them as cooking fuel. Dispose of scraps according to local rules, wash your hands after handling the wood, and apply an end-cut treatment to fresh cuts and holes. Keep children and pets away from sawdust until you clean up.
 
-**The load.** Public footbridges are designed for a crowd of about 90 pounds per square foot, which is people standing shoulder to shoulder. A 36-inch deck is 3 feet wide, so each foot of bridge length could carry about 270 pounds of crowd, plus the weight of the wood itself, roughly 10 pounds per square foot. The middle stringer takes the biggest share, about half the width of the deck, or about 145 pounds per foot of length.
+**The finished crossing.** The first walk-across is not a stunt and not a crowd event. If a footing rocks, a beam feels soft, or the deck moves in a way that surprises you, get off and fix the problem, or call a professional. This guide does not give a load rating in pounds, and a careful walk is not a formal proof test.
 
-**The span.** The stringers bend over the distance between the centers of their bearings: about 9 feet for an 8-foot clear gap with 12 inches of bearing at each end.
+> 📷 Photo: Safety gear ready for a cutting session: glasses, hearing protection, gloves, and a dust mask, with a beam on stable sawhorses and a power saw not in use.
 
-**Bending.** For a beam carrying an even load, the largest bending moment is the load per foot times the span squared, divided by 8. For the middle stringer, that is about 145 x 9 x 9 / 8, or about 1,470 foot-pounds, which is about 17,600 inch-pounds. Divide by the section modulus of a 2x10, about 21.4 cubic inches, and the bending stress in the wood comes out at about 820 pounds per square inch. Published allowable bending stresses for No. 2 southern yellow pine 2x10s, with the small increase allowed when three or more members share the load, are in the same range: roughly 850 to 900 pounds per square inch. In other words, at a full crowd load the middle stringer is working close to its allowable stress, which itself includes a safety factor well above the wood's real breaking strength. That is the reason for the 8-foot limit: a longer span raises the bending moment with the square of the span, and the margin is gone quickly.
+## Plan the site, the lumber, and the span
 
-**Stiffness.** The deflection of the same stringer under the full crowd load works out to about 1/7 inch, about 1/750 of the span. Building codes usually accept 1/360 of the span for floors, so this bridge is stiffer than a typical floor. That is why it feels solid underfoot.
+### 1. Check codes, permits, and underground lines
 
-**Bearing.** Each end of the middle stringer pushes down with about 650 pounds under a full crowd. Resting on 12 inches of sill, that load is spread over 18 square inches of wood, a pressure of about 36 pounds per square inch, far below what pine can take across its grain. The sill then spreads it over the gravel, and the gravel pad spreads it over the soil.
+Describe the span, the height, the location, and the intended private use to the local building department, and ask whether you need a permit. If they tell you a guard or a different foundation is required, stop treating this as a simple weekend project and get professional help.
 
-These numbers are a sanity check, not an engineering certificate. Real lumber varies: a large knot on the bottom edge of a stringer, a crack or a split at a bearing can cut its strength sharply. That is why the guide asks you to pick straight boards, put knots on the top edge, keep the span short and proof-test the finished bridge.
+Then make the locate request. In the United States, call 811 or submit the request the way your state one-call center allows, even for shallow gravel pads. Buried lines are often shallower than people expect. Wait for the marks.
 
-> 📷 Photo: Bar chart comparing the stiffness of 2x6, 2x8, 2x10 and 2x12 boards standing on edge.
+> 📷 Photo: A notebook with a simple site sketch, a tape on the future span, and, if they are present, utility locate marks or flags on the ground, taken after the waiting period, not while someone is digging through unmarked soil.
 
-## Choosing and buying the lumber
+### 2. Choose a modest, low, dry site
 
-**Pressure-treated pine.** Most pressure-treated lumber sold in the United States is southern yellow pine, treated with copper-based preservatives. Look at the end tag on each board. It tells you the treatment and the **use category**. Boards rated for **ground contact** are treated more heavily and are the right choice for the stringers and sills, which sit close to damp gravel and soil. Boards rated for **above-ground** use are fine for the deck boards, which dry out quickly between rains.
+Pick a place where a short, low bridge is actually useful: a garden path over a slight dip, a mulched bed, or a shallow swale that is dry most of the time. Walk the site after rain. If water runs hard through the opening, or if the far side is a bank you would not want to slip down, this is not the site.
 
-**Nominal and actual sizes.** A 2x10 is not 2 inches by 10 inches. It is about 1 1/2 by 9 1/4 inches. A 2x6 is about 1 1/2 by 5 1/2 inches. Always measure the boards you buy, especially for the blocking, because treated lumber is often swollen with water and a little oversize.
+Keep the clear span in the 6-to-8-foot range, or shorter, and keep the walking surface low. In many places that follow the International Residential Code, a guard is required when an open-sided walking surface is more than 30 inches (762 millimeters) above the grade below, measured at any point within 36 inches (914 millimeters) horizontally of the edge. That is a common model-code trigger, not a promise that your town uses the same number, and not permission to skip a rail if a lower drop would still be a bad fall. If the deck would be high enough that a guard is required, or if you are unsure, hire a professional.
 
-**Grade.** Most stores sell No. 2 grade or better. Within a stack, look for boards with straight edges, little twist, no splits at the ends and no large knots near the edges. A knot near the bottom edge of a stringer, the edge in tension, is the worst place for a defect. If a board you like has a knot near one edge, put that edge on top.
+Plan even approaches, with a firm, level place to step on and off. Grade the site so water does not pond against the beams or the blocks.
 
-**Moisture.** New treated lumber is often wet enough to feel cool and heavy. It will shrink a little in width and thickness as it dries, and it may twist if it is left in the sun. Build within a few days of buying, or stack the boards flat with spacers in the shade.
+> 📷 Photo: The chosen site, photographed in elevation, showing a short, shallow opening over dry ground or a mild swale, with the intended 6-to-8-foot span marked and the future walking surface clearly low.
 
-**Fasteners.** Copper-based treatments corrode ordinary steel. Use screws and bolts labeled for use with treated lumber: hot-dip galvanized or coated deck screws for the deck and blocking, and hot-dip galvanized carriage bolts, nuts and washers for the rail posts. Do not mix galvanized fasteners with stainless steel hardware in the same joint.
+### 3. Choose lumber, fasteners, and a starting size
 
-**Getting it home.** Twelve-foot boards stick out of most cars. Many lumber stores will cut boards to length for you, deliver for a fee, or rent a truck by the hour. If you have the store cut the stringers, measure twice and bring your cut list.
+Buy the lumber and fasteners described above, and read every end tag before the wood leaves the yard. Use ground-contact treated material for beams, posts, and other members close to the ground — often labeled UC4A in the AWPA system, not above-ground UC3B, which is the wrong tag for a beam a few inches off wet soil or for a part that is hard to replace if it rots. Keep the tags with your records.
 
-## Frost, floods and drainage
+Naturally durable heartwood, such as western red cedar, redwood, or black locust, and some white oak or cypress when the heartwood is what you actually have, can be a good choice for parts that stay up out of the soil. Sapwood does not carry the same resistance, and even durable heartwood lasts longer if it is kept off wet ground. It is not a substitute for a ground-contact rating in a post that will sit in the dirt.
 
-Small bridges fail far more often from what happens under them than from what people do on top of them.
+Match the metal to the wood. Copper-based modern treatments can corrode the wrong fasteners. Use hot-dip galvanized or stainless fasteners rated for the treated lumber you bought, and connectors with a heavy galvanized coating — often specified as G185 — or stainless, according to the hardware manufacturer. Use the same family of metals together. For a built-up girder, through-bolts with washers beat a handful of screws. No indoor screws or thin electrogalvanized nails.
 
-**Frost.** In cold climates, wet soil swells as it freezes and lifts anything sitting on it. A gravel pad drains well, which reduces frost heave, and a light bridge simply rises and settles with the ground. Check the level each spring and add or remove a little gravel under a sill as needed. If you want a bridge that never moves, footings need to go below the local frost depth, which is a much bigger job.
+A common starting conversation for a short, low private garden span of about 6 to 8 feet, with two or more beams and a modest path width often around 3 feet (about 90 centimeters), is to look at current span tables for members in the 2-by-8 to 2-by-10 range, or at two members fastened together as a girder, in the species and grade you can actually buy, under wet-service conditions, at the spacing you plan to use. That is a starting point for reading a table or talking to a professional, not a rating and not a claim that a particular 2-by-8 will carry a particular person or a crowd. Confirm the size before you buy. If the table, the grade stamp, or the site does not line up, stop and get help.
 
-**Floods.** Even a dry swale can carry fast water in a storm. Keep the bottom of the stringers above the highest water line you can find, leave the channel under the bridge clear, and never pile stones or soil in the channel to raise the banks; that only pushes the water somewhere else. A tie-down cable to a tree or a buried post is cheap insurance.
+> 📷 Photo: Lumber end tags that show a ground-contact rating, laid beside a sample of hot-dip galvanized or stainless fasteners and a connector, with the grade stamps readable and no brand packaging in the frame.
 
-**Drainage.** Water that sits against wood rots it. Shape the soil around each footing so that it slopes away from the sill, keep grass and leaves from piling up against the stringer ends, and leave the gaps between deck boards open.
+### 4. Plan the beams, the deck, the footings, and an optional rail
 
-## Plan the bridge
+Sketch the span, the width, the number of beams, the footing locations, and the deck direction. Two beams can be enough only if they are sized and spaced for the deck boards you will use; three can make a slightly wider path easier on the decking. That is a layout choice, not a strength claim. Keep the beam ends fully on their bearings.
 
-### 1. Choose the crossing and measure the gap
+Plan the footings as a pair of firm, level pads, one at each end, wide enough that the blocks will not teeter, and long enough to carry all the beam ends. A typical modest setup is compacted angular gravel on firm subgrade, then solid concrete blocks or precast pier blocks, with the beams bearing fully on the blocks or on a treated sill that itself bears on the blocks. In a frost climate, shallow pads can move. Decide now whether you will accept regular inspection and re-leveling, or whether you want a professional to design a deeper footing.
 
-Pick the narrowest, firmest place to cross, with banks at roughly the same height. Avoid the outside of a bend in a stream, where the bank is being cut away, and soft fill or recently dug soil.
+If you want a gentle camber, draw it now, and make sure the member size you confirmed still applies to the shaped beam. Installing ordinary lumber with the crown up is the simplest mild camber and should be the default.
 
-Stretch a tape across the gap at the height where the bridge will sit. Measure from solid ground to solid ground, not from the soft lip of the bank. That number is your **clear span**. Add at least 12 inches of bearing at each end to get the stringer length. For an 8-foot gap, that gives 10-foot stringers. If the gap is 6 feet, 8-foot stringers will do.
+If you want a rail, decide whether it is a simple private aid on a low bridge, or a guard the code requires. The second case is professional work. A required guard in many IRC-based jurisdictions is at least 36 inches (914 millimeters) high, with openings that will not pass a 4-inch (102-millimeter) sphere, and it has to resist a real shove. Those figures are a reminder of how serious a required guard is, not a do-it-yourself specification. Local codes differ.
 
-> 📷 Photo: Measuring the gap between two banks with a tape stretched level across a dry creek bed, stakes marking the planned footing positions.
+> 📷 Photo: A dimensioned sketch of the plan, showing span, width, beam layout, footing pads, and, if planned, a simple optional rail, with a note that member sizes will be confirmed from span tables.
 
-### 2. Check the banks and the high-water line
+## Build the footings and the frame
 
-Look for the highest water mark: a line of debris, stained rocks, or flattened grass. Your stringers should sit above it. Water pushing against the side of a bridge can shove it off its footings, and floating debris can pile up against it like a dam. If the water ever rises over the banks, plan to tie the bridge to a nearby tree or post with a cable so it cannot float away, or choose another spot.
+### 5. Prepare the gravel pads and set the blocks
 
-Push a steel rod or a long screwdriver into each bank where the footing will go. If it sinks easily for more than a few inches, dig deeper for the footing or move to firmer ground.
+After the locate marks are in and you know where you may dig, strip turf and soft topsoil only from the pad areas. Do not trench a utility line. If you hit an unmarked cable or pipe, stop.
 
-### 3. Draw a simple plan
+Excavate to firm ground, then compact a bed of drainage gravel, thick enough to be stable and to keep the blocks from sitting in mud. Set the blocks level with each other, at the planned span, and solid on the gravel. Check the distance, the square, and the height several times.
 
-Sketch a side view and a top view with your real measurements: clear span, stringer length, footing size, deck width and the spacing of the stringers. For a 36-inch deck, set the outer faces of the outside stringers about 33 inches apart, which leaves a 1 1/2-inch overhang of deck board on each side. The middle stringer goes centered between them. Write down the cut list from your plan.
+The blocks must bear evenly. If a block rocks, take it up and reset the gravel. Keep the future wood out of the soil.
 
-> 📷 Photo: A hand-drawn plan and side view of the footbridge with the clear span, stringer length, bearing length and stringer spacing written in.
+> 📷 Photo: Two compacted gravel pads with concrete blocks set level and square, at the planned span, with a long level or a tight string showing that the bearing surfaces are at the same height.
 
-## Build the footings
+### 6. Cut the beams and mark the crown
 
-### 4. Mark and dig the footing pads
+Select the straightest structural pieces you have of the size you confirmed. Sight each beam for crown and for twist. Mark the crown, and plan to set it up, so the beam has a slight rise in the middle rather than a sag. Cut the beams so they land fully on both footings, with real bearing at each end, not on a knife-edge of block.
 
-Mark each footing with stakes and string. Each pad should be about 48 inches wide (across the bridge) and 18 inches long (along the bridge), so that the sill sits fully on gravel with a little to spare. Dig out the soil to about 6 to 8 inches deep, removing roots, sod and soft topsoil until you reach firm, undisturbed ground. Keep the back edge of each pad at least 6 inches away from the edge of the bank, so that the footing is not perched on a crumbling lip.
+Treat every fresh cut and every large hole with the end-cut preservative, and let it dry as the label directs. If you shape a very gentle camber beyond the natural crown, leave the section you confirmed. Do not saw a row of deep kerfs in a structural beam to bend it.
 
-> 📷 Photo: Two shallow rectangular footing pads dug into firm soil on opposite banks, with string lines and stakes marking their edges.
+> 📷 Photo: Beams on sawhorses, with the crown marked, the ends cut, and end-cut preservative being applied to a fresh cut.
 
-### 5. Fill and compact the gravel
+### 7. Set the beams or girders
 
-Add crushed stone in layers of about 2 inches, compacting each layer hard with a hand tamper before adding the next. Crushed stone with angular pieces locks together; round pea gravel rolls and does not. Bring the top of the gravel to the same height on both banks. Check by laying a straight board across the gap with a level on it, or by using a string line and a line level.
+With a helper, set the beams onto the blocks or onto a treated sill on the blocks. Align the edges, check the span, and confirm that each end has a full bearing. The tops of the beams should make a fair surface for the deck, with the same height and the same camber.
 
-> 📷 Photo: Compacting crushed stone in a footing pad with a hand tamper, with a level on a straightedge checking that the pad is flat.
+If you are building a girder from two members, fasten them together with the through-bolts or approved structural fasteners you planned, with washers, at the spacing the fastener maker or a professional has told you is appropriate. Do not stitch two boards with drywall screws and call them a girder.
 
-### 6. Set and level the sills
+Check square by measuring diagonals. Recheck that the footings have not rocked. If a beam sits on a corner of a block, reset it now, not after the deck is on.
 
-Cut two sills from a ground-contact 2x10, each about 40 inches long. Lay each one flat on its gravel pad, centered under where the stringers will go. Tap it down until it is level side to side and the two sills are level with each other across the gap. The sills keep the stringers off the stone, spread their load, and are cheap to replace if they ever rot.
+> 📷 Photo: Two or more beams in place on the blocks, crown up, with a helper, temporary braces, and a square or diagonal-tape check visible.
 
-> 📷 Photo: A pressure-treated sill timber lying flat and level on a compacted gravel pad, with a level on top.
+### 8. Add blocking and the deck
 
-## Build the frame
+Install blocking between the beams, especially near midspan and near the ends, so the beams cannot twist. Use the same corrosion-resistant fasteners, and keep the blocking snug without forcing a bow into a beam that was previously straight.
 
-### 7. Cut the stringers to length
+Lay the deck boards across the beams, not along them. Start with a square board at one end, and keep the overhangs even. Leave a small, consistent gap so rain can drain; tight wet boards can swell. Fasten each board to each beam with fasteners rated for outdoor treated decking, and predrill if the ends want to split. Do not let a board rest only on a sliver of beam. Sight the walking surface before you call it finished. A twist in the deck is usually a twist in the beams or a block that has already settled.
 
-Measure and mark each 2x10 stringer with a speed square, then cut it to length. Cut all three to the same length. Before you cut, sight down each board for **crown**: the slight upward curve that most boards have along their edge. Mark the crowned edge with an arrow. The crown goes up, so that a person's weight flattens it rather than adding to a sag.
+> 📷 Photo: Blocking fitted between the beams at midspan, snug and square, before the deck goes on.
 
-> 📷 Photo: Sighting along the edge of a 2x10 to find its crown, with an arrow drawn on the crowned edge in carpenter's crayon.
+> 📷 Photo: A close-up of even deck gaps and corrosion-resistant fasteners, with each board bearing fully on the beams.
 
-### 8. Cut the blocking
+> 📷 Photo: A square side elevation of the completed deck, low to the ground, with both ends fully on their blocks and a fair, slightly crowned walking surface.
 
-From the leftover 2x10, cut blocking to fit between the stringers. With the outer faces 33 inches apart and three stringers each 1 1/2 inches thick, the two gaps are each 13 1/2 inches. You need six blocks: two at each end and two at midspan. Measure your actual stringer thickness first; treated lumber can swell.
+### 9. Build even approaches and, if you choose, a simple rail
 
-> 📷 Photo: Six identical blocking pieces cut from 2x10, stacked beside the three stringers, with a tape showing the 13 1/2-inch length.
+Bring the path up to the deck so the first step is not a trip. Firm soil, gravel, or a short treated threshold can work on a private garden path, as long as it does not trap water against the beam ends.
 
-### 9. Assemble the frame on flat ground
+If the bridge is low, and if the local code does not require a guard, a simple rail can still be a courtesy on a damp morning. Keep posts solidly fastened with compatible hardware, and do not pretend a decorative stick-on rail is a fall-protection system. If the code requires a guard, stop and hire a professional.
 
-Lay the three stringers on edge on flat ground near the bridge site, crowns up. Fit the end blocks flush with the stringer ends and the middle blocks at midspan. Drive three deck screws through the outside stringers into the end of each block. For the middle stringer, stagger the blocks by an inch or two so that you can drive screws straight into each one. Check that the frame is square by measuring both diagonals; they should match within about a quarter of an inch.
+> 📷 Photo: An even approach on one end, showing a firm, level place to step onto the deck with no sharp lip, and the beam end still clear of soil.
 
-> 📷 Photo: The three stringers standing on edge with blocking screwed in at the ends and middle, and a tape measuring a diagonal to check for square.
+> 📷 Photo: A simple optional rail on a low private garden bridge, photographed as a courtesy handhold, not as a labeled code-certified guard, with the post-to-frame connection visible.
 
-### 10. Set the frame on the sills
+## Inspect the finished bridge carefully
 
-With a partner, carry the frame to the footings and lower it onto the sills. Center it across the gap so that each end bears on its sill for at least 12 inches. Check the level along the bridge and across it. If one end is low, lift it and add a little gravel under the sill rather than shimming between sill and stringer.
+This is not a load-test-to-failure, and it is not a rating you can write on a sign. It is a careful inspection, then a cautious first use.
 
-> 📷 Photo: Two people lowering the assembled stringer frame onto the sills, with each end resting fully on its sill.
+### 10. Inspect before anyone walks
 
-### 11. Fix the frame to the sills
+Look at every footing: does each block sit solid and level, with no rock, and with the beam fully bearing? Look at every fastener you can see, at the beam ends for splits, and at the underside for a board that missed a beam. Push on the rail, if you built one, and be honest about whether it is only a handhold. Photograph the elevation, the footings, and the underside for later comparison.
 
-Drive two deck screws at an angle (toe-screws) through each stringer into the sill below, one from each side. The screws stop the bridge from creeping sideways; gravity and the bearing length do the real work of holding it up. On a site that floods, add a cable or chain from the frame to a tree or a buried post, so that a flood cannot carry the bridge downstream.
+> 📷 Photo: A flashlight or a low-angle view of a beam end on its block, showing full bearing, a gap between wood and soil, and the footing still level.
 
-## Lay the deck
+### 11. A cautious first crossing
 
-### 12. Cut the deck boards
+With a helper watching the footings and the midspan, one person should walk slowly across, then stop, and both of you should look again. No jumping, no running, no loaded wheelbarrow, and no group standing in the middle to "see what it holds." If a block rocks, you hear a sharp crack, a step feels soft, or a beam twists, get off and do not use the bridge until it is corrected or a professional has looked at it.
 
-Cut 36-inch deck boards from the 2x6 lumber. A 10-foot bridge needs about 21 boards at 5 1/2 inches wide with 1/4-inch gaps. Make the first cut on each board square with a speed square; factory ends are not always square. Seal fresh cut ends with an end-cut preservative if you have one, which is often recommended for treated lumber.
+Write down the date, the lumber tags, the confirmed member size, the span, and what you saw on that first crossing.
 
-> 📷 Photo: A stack of 36-inch deck boards cut from 2x6 lumber, with a speed square guiding a cut.
+> 📷 Photo: One person walking slowly across the finished low bridge, with a helper standing to the side watching the midspan and the footings, and no crowd on the deck.
 
-### 13. Screw down the first and last boards
+### 12. Plan regular inspection
 
-Place the first board flush with one end of the frame, with an even overhang on each side. Drive two deck screws into each stringer, about 3/4 inch from the board edges. Drill a small pilot hole near the end of the board if the wood starts to split. Fix the last board at the other end the same way. Stretch a string line between them along each side so that the rest of the boards line up.
+Look at the bridge after heavy rain, after a freeze-and-thaw stretch, and at least once a season. Check for heaved or sunken blocks, loose fasteners, rot at beam ends and post bases, splintered or cupping deck boards, and soil or mulch that has climbed up onto the wood. Clean leaves out of the gaps. If the structure has moved, re-level only if you can do it safely; otherwise get help.
 
-> 📷 Photo: The first deck board screwed down flush with the end of the frame, with two screws over each stringer.
+> 📷 Photo: A seasonal inspection, with someone looking at a beam end and a footing, and a notebook of the original span, height, and lumber tags in the frame.
 
-### 14. Fill in the deck with even gaps
+## How to read what you see
 
-Work from one end to the other. Use a spacer, such as a 16d nail, a carpenter's pencil or a scrap of 1/4-inch plywood, between boards. If the wood is very wet from treatment, it will shrink as it dries, so set the boards tight or with only a small gap; the gaps will open on their own. Put the bark side of each board down, so that any cupping sheds water. Check the gaps every few boards so you do not finish with a sliver of a board at the end.
+Copy a simple inspection table into your notebook.
 
-> 📷 Photo: Deck boards being screwed down across the stringers, with a spacer between boards and a string line keeping the ends straight.
+| Date | Weather | Footings level and solid? | Midspan appearance | Fasteners tight? | Wood condition | Notes |
+|---|---|---|---|---|---|---|
+| First crossing |  |  |  |  |  | Photograph the elevation |
+|  |  |  |  |  |  |  |
+| After rain or frost |  |  |  |  |  |  |
 
-### 15. Trim and ease the edges
-
-If the board ends are ragged, snap a chalk line along each side and trim them with a circular saw set just deeper than the board thickness. Round the sharp edges with sandpaper or a block plane so that nobody catches a hand or a foot on them.
-
-## Add an optional handrail
-
-### 16. Bolt on the rail posts
-
-A handrail makes the bridge friendlier for children and older visitors. Bolt a post to the outside of an outer stringer at each end and in the middle, using two 3/8-inch galvanized carriage bolts per post, through holes drilled straight through post and stringer. Posts can be cut from 4x4 treated lumber, about 42 inches long, so that the top rail sits about 36 inches above the deck. Screw a top rail along the posts and round its edges.
-
-A rail on a garden bridge is a hand-hold, not a code-rated guard. If your bridge is high enough to need a guard, it is too high for this guide.
-
-> 📷 Photo: A rail post bolted to the outside of a stringer with two carriage bolts, and a top rail screwed along the post tops.
-
-### 17. Finish and protect the wood
-
-Let new pressure-treated wood dry before you stain it. A simple test: sprinkle water on the deck. If it beads, wait. If it soaks in within a few minutes, the wood is ready. That can take a few weeks to a few months. Then brush on an exterior penetrating stain and sealer, following the label. Keep finishes off the gravel and out of the water.
-
-> 📷 Photo: Water drops beading on new treated decking next to drops soaking into dry decking, as a test of when to stain.
-
-## Load-test the bridge
-
-A garden bridge should be tested before anyone uses it, gently and with things rather than people first.
-
-### 18. Do a visual check
-
-Walk around the bridge. Look for stringers resting fully on the sills, no gaps between the sills and gravel, all screws driven flush, and no split boards. Sight along the deck: it should be straight, with the crown slightly up.
-
-### 19. Proof-load it with bags
-
-Lay bags of gravel, sand or soil across the middle third of the deck, one at a time, while a helper watches from the bank with a ruler or a string line stretched between the two ends. A load equal to two adults, about 350 to 400 pounds, spread across the middle should cause only a tiny deflection: on an 8-foot span with three 2x10s, expect something around 1/16 inch, hard to see without the string. If the sag approaches 1/4 inch, stop: a stringer is probably not bearing on its sill, or one board has a serious defect. Leave the load in place for an hour and check again. Then remove it. The deck should return to where it started.
-
-> 📷 Photo: Bags of gravel laid across the middle of the deck as a proof load, with a string line stretched between the two ends to measure sag.
-
-### 20. Walk it, then check it again
-
-Walk across slowly, then bounce gently at midspan. You should feel some give, but no creaking from the ends, no rocking, and no movement of the sills. After the first week of use, check the footings again; the gravel often settles slightly, and a quick re-level now saves trouble later.
-
-> 📷 Photo: A person walking slowly across the finished bridge while a helper watches the footing at one end.
-
-## Look after it
-
-- **Each spring**, check that the sills sit firmly on the gravel and that the gravel has not washed away. Top it up if needed.
-- **Clear debris** from under and against the bridge after storms.
-- **Replace any split deck board.** It takes ten minutes and a few screws.
-- **Restain** every two or three years, or when water stops beading.
-- **Scrub off moss and algae** with a stiff brush. A wet green deck can be very slippery.
-- **Check the stringer ends** with a screwdriver. If the wood is soft, it is time to replace that stringer or the sill.
-
-## Common mistakes
-
-- **Stringers laid flat instead of on edge.** A flat 2x10 is far weaker and bouncier than the same board on edge.
-- **Footings on the soft lip of the bank.** The bank crumbles, the bridge tips. Set footings back on firm ground.
-- **Too little bearing.** Short bearing crushes the stringer end and lets the bridge slide. Keep at least 12 inches.
-- **Stringers on bare soil.** Wood stays wet and rots. Gravel and a ground-contact sill keep it drier and replaceable.
-- **Crown down.** A crowned stringer installed upside-down starts with a sag.
-- **Too long a span.** Adding length increases bending fast. Stay at or below an 8-foot clear span with this design.
-- **Deck boards with no gaps.** Water and leaves sit on the deck. Gaps let them drain.
-- **Fine-thread or interior screws.** Ordinary screws corrode in treated lumber. Use coated exterior deck screws rated for treated wood.
-
-> 📷 Photo: Side-by-side comparison of good and bad practice: stringer on edge versus flat, and a footing set back from the bank versus one on its crumbling edge.
-
-## Troubleshooting
-
-**The deck bounces.** Check that all three stringers are bearing on both sills. A stringer that is a little short or low carries nothing until the others have sagged. Shim the sill under it with gravel. If the bridge still bounces, add blocking at the quarter points, or shorten the span.
-
-**One end rocks.** One sill is not level, or the gravel underneath has settled. Lift the end with a pry bar, add and compact gravel, and re-level.
-
-**Deck boards are cupping.** Boards cup as they dry. Bark-side-down installation helps. Two screws per stringer usually hold them flat; replace a badly cupped board.
-
-**Screws are squeaking or popping up.** The wood is shrinking around them as it dries. Drive them back down or replace them with slightly longer screws.
-
-**Boards split at the ends.** Drill pilot holes near the ends, and keep screws at least 3/4 inch from the edges.
-
-**The bridge moved after a storm.** Water reached it. Re-set the footings, and add a tie-down cable to a post or tree. Consider raising the footings.
-
-**There is green growth on the deck.** Clean it with a stiff brush and a deck cleaner, and let more sun reach the bridge if you can by trimming nearby plants.
+A little bounce on a short wooden span can be normal; a twist, a rocking block, or a new sag is not something to wait out while people keep using the bridge. A faint seasonal change in deck gaps is common. A split at a bolt, a post that moves when you lean on the rail, or soil that buries a beam end is a repair job, or a professional one. Do not turn a quiet first walk into a load rating. This guide publishes no target load in pounds.
 
 ## Tips
 
-- Buy one extra deck board and one extra 2x10. Lumber yards often have a few bad boards in a stack.
-- Pick lumber yourself if you can. Look for straight boards with few large knots, especially along the bottom edge of the stringers, where the wood is in tension.
-- Let wet treated lumber sit stacked with spacers in the shade for a week or two before building if you can. It will twist less after it is installed.
-- Pre-drill a few pilot holes near board ends in cold weather, when wood splits more easily.
-- Use a scrap block as a depth guide for even overhangs.
+- **Keep the span short and the deck low.** Most problems in this project start when the job quietly grows.
+- **Use fasteners made for treated lumber.** The wrong coating can fail before the wood does.
+- **Set the crown up**, and give each beam a full bearing on its block.
+- **Keep wood out of the soil**, and keep mulch from piling up against the ends.
+- **Have a helper** for lifts, for the first crossing, and for any later re-leveling.
+- **Photograph the finished elevation.** A later sag is easier to see against an early picture.
+
+## Common mistakes
+
+- Building over a creek, a pond, or a real drop, because a famous garden bridge happens to sit over water
+- Stretching the span past about 8 feet "since the boards looked stiff in the yard"
+- Using above-ground treated lumber, or untreated ordinary pine, for beams close to wet soil
+- Fastening the frame with indoor screws or thin electrogalvanized nails
+- Skipping 811 and digging pads by eye
+- Setting blocks on uncompacted topsoil, then watching them rock after the first rain
+- Letting beam ends sit in dirt or in a puddle
+- Cutting deep kerfs in a beam to force an arch
+- Adding a decorative rail and calling it a code guard
 
 ## Variations
 
-- **Shorter span.** For a gap of 4 to 6 feet, the same design with two stringers and blocking works well for a narrow path; keep the deck boards spanning no more than about 16 inches between stringers.
-- **Gently arched look.** A true arched timber bridge is a different structure. You can give this bridge an arched look by cutting a shallow curve into the top edge of the outer stringers, but never cut into the bottom edge, which is in tension, and never remove more than about an inch of depth at midspan.
-- **Wider deck.** For a 48-inch deck, add a fourth stringer so that deck boards still span about 15 inches.
-- **Composite decking.** Composite boards need closer stringer spacing, usually 12 or 16 inches; follow the manufacturer's span chart.
-- **Longer spans.** Beyond 8 feet, the stringers grow quickly: 2x12s, doubled stringers, glued-laminated beams, or a truss. That is the point to buy an engineered kit or ask an engineer.
+Change one idea at a time, and only inside the same modest limits.
 
-> 📷 Photo: A diagram of other layouts: a two-stringer short bridge, a four-stringer wide bridge, and a bridge with an arched top edge cut on the outer stringers.
+- **A straight deck versus a slight camber.** The default is crown-up straight beams. A very gentle designed camber is a visual variation, not a reason to go longer or higher.
+- **Two beams versus three.** An extra beam can give deck boards a shorter span, if the overall width and the confirmed sizes still make sense.
+- **A simple rail versus none**, on a low private bridge that does not require a guard. Do not treat a rail variation as a way to raise the deck.
+- **Naturally durable heartwood** for some visible parts, with ground-contact treated members still doing the wet, hard-to-replace work near the ground.
+
+Leave public use, water crossings, long spans, and steep moon-bridge curves to a licensed professional.
+
+> 📷 Photo: A variation comparison, such as a straight crown-up span beside a very gently cambered one, or a two-beam layout beside a three-beam layout, both still short and low over dry ground.
+
+## Troubleshooting
+
+**A block rocks when you step near an end.** The gravel was not compacted, the subgrade is soft, or the block is bearing on an edge. Get off the bridge, lift the beam with a helper and a safe temporary support, and reset the pad. If the soil is simply a sponge, you need a different footing, and probably a professional.
+
+**The deck has a twist.** One footing is high, one beam has the crown down, or the beams are not the same depth. Check the block heights and the beam crowns before you plane the deck into a thin spot.
+
+**A beam end is sitting in soil or in standing water.** Raise the detail, improve the drainage, and do not bury the end in mulch.
+
+**Fasteners are already rusting.** Replace them with hardware rated for the wood you used, and check nearby connectors.
+
+**The middle feels too bouncy or looks sagged.** Stop using the bridge as a path. The members may be smaller than the tables require, the span may be longer than you measured, a beam may be split or installed crown-down, or a footing may have moved. This is a moment for span tables and, often, a professional, not for a hidden prop.
+
+**You want to add a rail because the drop feels worse than you expected.** If a guard is required, or if you are now unsure, hire a professional. Do not toe-nail a flimsy cap rail onto a deck already in use.
+
+**The site is wetter than you thought.** A shallow swale that turns into a seasonal stream is no longer this project. Take the bridge out of service as a crossing over water and get advice, or move the work to dry ground.
+
+> 📷 Photo: A troubleshooting detail, such as a rocking or heaved block, or a beam end that has ended up in soil, clearly labeled as a problem to fix, not as a finished detail.
 
 ## FAQ
 
-**Can I build this over a real stream?**
-Possibly, but check first. Many places regulate any structure in or over a stream, a wetland or a floodplain. Keep the footings out of the water and above the high-water line.
+**Can I build this over my garden pond, like Monet's bridge?** No. The Giverny crossing is a historic water-garden bridge, later rebuilt, in a public garden. This guide is for a short, low private span over dry ground or a shallow swale. Over water, hire a licensed professional.
 
-**How much weight will it hold?**
-With three 2x10 stringers on an 8-foot clear span, the bridge has a large margin for people walking across, including a small group. The proof test in this guide is a check of your build, not a rating. Do not drive vehicles over it.
+**Do I need a permit?** Maybe. Ask the local building department, describe the span and the height honestly, and follow what they tell you.
 
-**Why not concrete footings?**
-Concrete works, and it lasts, but it is more work to remove later. Compacted gravel drains well and is enough for a light bridge on firm soil. In frost-prone areas, gravel also lets the ground heave and settle without cracking anything. Re-level each spring if needed.
+**Why do I have to call 811 for a couple of gravel pads?** Because buried lines are often shallow, and a pad still means digging. In the United States, 811 is the national call-before-you-dig number. Wait for the marks. Outside the United States, use the local locate service.
 
-**Do I need a handrail?**
-For a low bridge used by adults, it is optional. For children, older visitors, or anything more than about 18 inches above the ground, add one.
+**Is a 2-by-8 enough?** This guide will not say yes. A 2-by-8 to 2-by-10 range, or a built-up girder, is only a starting point for reading current span tables or talking with a professional. Confirm the size for your species, grade, spacing, and wet-service conditions.
 
-**Can I use untreated wood?**
-Cedar or redwood will last outdoors for some years, but untreated pine rots quickly in contact with damp gravel. Use ground-contact treated lumber for the stringers and sills.
+**Do I have to use pressure-treated wood?** For members in or near the ground, or that are hard to replace, a ground-contact treated rating is the more reliable everyday choice. Naturally durable heartwood can be suitable for some above-grade parts, with the limits already noted.
 
-**How long will it last?**
-With treated lumber, good drainage, and a little maintenance, many garden bridges last 15 to 25 years. Sills and deck boards are the parts most likely to need replacing.
+**Will a simple rail satisfy the code?** Not just because it exists. Codes often distinguish a handhold from a required guard. If a railing is required, have a professional design and build it.
 
-**What about a bridge for a ride-on mower?**
-That needs a different design: stronger stringers, wheel tracks and a heavier load rating. Do not use this guide for vehicles.
+**Can I stretch the span to 10 or 12 feet if I use bigger lumber?** Not with this guide. A longer span changes the footings, the rail question, and the risk. That is professional work.
+
+**How long will it last?** That depends on the wood, the rating, the fasteners, the site drainage, and the care you give it. The original Japanese bridge at Giverny eventually rotted and had to be replaced. Inspect yours.
 
 ## What to do next
 
-Once your bridge is in, look at the other guides in this series. The truss, arch and suspension models show the other ways engineers carry a load across a gap, and you will see each of them in real bridges around you. And if your garden ever needs a longer crossing, now you know why the answer is a deeper beam, a truss or an arch, not just a longer board.
+Photograph the finished elevation, the footings, the underside, and your lumber tags. If something moves or softens, take the crossing out of casual use until it is fixed.
+
+This is the last guide in the series. The earlier projects were teaching models, or, in the Leonardo weave, a low demonstration on dry ground. They are a good way to see a load path in a small build, not a shortcut to a bigger garden crossing. A longer span, a bridge over water, a public path, or a code-required railing belongs to a licensed professional.

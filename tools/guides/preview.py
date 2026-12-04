@@ -12,6 +12,9 @@ shell = re.sub(r'(href|src)="(?!https?:|#|data:|/)([^"]+)"', lambda m: f'{m.grou
 idx = json.loads((ROOT / "data/cms/guides/index.json").read_text())
 js = (ROOT / "cms/guides.js").read_text().replace("/*OBG_MENU*/[]", json.dumps(idx["menu"]))
 css = (ROOT / "cms/guides.css").read_text()
+# Local preview also applies the live guide-column / logo block so screenshots match the site.
+gm = (ROOT / "cms/guide-margins.css")
+if gm.exists(): css += "\n" + gm.read_text()
 def page(slug):
     d = json.loads((ROOT / f"data/cms/guides/{slug}.json").read_text())
     imgs = {i["key"]: i for i in d.get("images", [])}

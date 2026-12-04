@@ -8,11 +8,20 @@
      window.OBGS = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true };
      eval(await (await fetch(OBGS.raw + "tools/cms_guides.js")).text());
 
+   Flags: OBGS.deploy (publish; default false), OBGS.pages (array of slugs to rewrite; default all pages in
+   data/cms/guides/index.json). Example, three guides plus the index only:
+     window.OBGS = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", pages: ["how-to","how-to-lego-arch-bridge","how-to-leonardo-da-vinci-bridge","how-to-backyard-garden-footbridge"] };
+     eval(await (await fetch(OBGS.raw + "tools/cms_guides.js")).text());
+
    What it does (safe to run again; it never creates a site):
    1. finds the Only Bridges site by its subdomain (onlybridges) and its template;
-   2. uploads each guide's pictures once (Media Center titles "guide-<slug>-<key>", reused on later runs);
-   3. creates or rewrites the pages listed in data/cms/guides/index.json (how-to + how-to-<guide>), leaving every other page alone;
-   4. adds "How To" to the top menu (before About) and "How To guides" to the footer, if they are missing;
+   2. uploads each chosen guide's pictures once (Media Center titles "guide-<slug>-<key>", reused on later runs);
+   3. creates or rewrites only the pages in OBGS.pages, or all pages listed in data/cms/guides/index.json if pages is omitted,
+      leaving every other page alone (John's /how-to-build-a-bridge.html is never in that list);
+   4. does not change header links or the logo. If the five-item nav (Home, About, Bridges, How To, Contact; tools/cms-nav-five.js)
+      is in place, or How To already sits under a Bridges parent, those header links are left as they are. Otherwise it adds a
+      "How To" item only if it is missing. "How To guides" is added to the footer only if it is missing. Chrome is written only
+      when a footer (or, in the old menu, a missing How To) change is actually made;
    5. keeps its CSS (cms/guides.css, all classes prefixed .obgs-) and the How To dropdown (cms/guides.js) between
       /* OBGS-START *​/ … /* OBGS-END *​/ markers in the template's style.css and site.js: it reads the template's current files and
       swaps only that section, so John's guide CSS (.obg …), the logo, essay and world code stay. A /* GM-START *​/ … /* GM-END *​/ block (guide column / logo aspect, tools/cms-guide-margins.js) is kept and moved to the end of style.css. It stops instead of writing if it
@@ -69,8 +78,10 @@
     const it = await api("PATCH", "/api/media/" + res.items[0].id, { title: im.title, alt: im.alt.slice(0, 480), caption: im.caption.slice(0, 480), category: "How To guides", tags: "guides, how to" });
     media[im.title] = Object.assign(res.items[0], it || {}); return media[im.title];
   }
+  const pages = (Array.isArray(O.pages) && O.pages.length) ? O.pages : idx.pages;
+  say("pages this run: " + pages.join(", "));
   const pageData = {}, files = {};
-  for (const slug of idx.pages) {
+  for (const slug of pages) {
     const d = await (await raw("data/cms/guides/" + slug + ".json")).json(); pageData[slug] = d;
     let n = 0;
     for (const im of d.images || []) { const it = await upload(im); files[slug + "/" + im.key] = { id: it.id, file: fileOf(it) }; n++; }
@@ -80,7 +91,7 @@
   // 3. pages (create if missing, then rewrite their blocks)
   const P = {};
   (await (await fetch("/sites/" + sid + "/pages", { cache: "no-store" })).text()).replace(/data-id="(\d+)"[\s\S]*?<small>\/([a-z0-9-]*?)(?:\.html)? ·/g, (_, id, s) => { P[s || "index"] = +id; return ""; });
-  for (const slug of idx.pages) {
+  for (const slug of pages) {
     const d = pageData[slug];
     const blocks = d.blocks.map((b) => {
       if (b.type === "image") { const f = files[slug + "/" + b.key]; return nb("image", { image: f.id, caption: b.caption, width: b.width || "wide" }); }
@@ -101,16 +112,33 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   ch.header = ch.header || {}; const links = ch.header.links || [];
   if (ch.header.menu && ch.header.menu !== "custom") say("note: header menu mode is '" + ch.header.menu + "', not 'custom'; the How To link may not show until it is custom (tools/cms-world-first.js sets it)");
-  if (!links.some((l) => l.link === "how-to")) {
+  const labs = links.map((l) => (l.label || "").trim().toLowerCase());
+  const isFiveNav = labs.indexOf("home") >= 0 && labs.indexOf("bridges") >= 0 && labs.indexOf("contact") >= 0;
+  const hasHowTo = links.some((l) => l.link === "how-to" || (l.label || "").trim().toLowerCase() === "how to");
+  let headerChanged = false;
+  if (isFiveNav) {
+    say("five-item nav is in place (Home, About, Bridges, How To, Contact); header links and logo left unchanged (tools/cms-nav-five.js)");
+  } else if (labs.indexOf("bridges") >= 0 && links.length <= 2) {
+    say("How To left under the Bridges parent; header links and logo left unchanged");
+  } else if (!hasHowTo) {
     const at = links.findIndex((l) => l.link === "about");
     links.splice(at < 0 ? links.length : at, 0, { label: "How To", link: "how-to" }); ch.header.links = links;
+    headerChanged = true;
+  } else {
+    say("How To already in the header; header links and logo left unchanged");
   }
   const cols = (ch.footer && ch.footer.columns) || [];
+  let footerChanged = false;
   if (cols.length && !cols.some((c) => (c.links || []).some((l) => l.link === "how-to"))) {
     const col = cols.find((c) => c.heading === "The world") || cols[0]; col.links = col.links || []; col.links.push({ label: "How To guides", link: "how-to" });
+    footerChanged = true;
   }
-  await api("PUT", "/api/sites/" + sid + "/chrome", ch);
-  say("menu and footer set" + (cols.some((c) => (c.links || []).some((l) => l.link === "how-to-build-a-bridge")) ? " (John's footer link kept)" : ""));
+  if (headerChanged || footerChanged) {
+    await api("PUT", "/api/sites/" + sid + "/chrome", ch);
+    say("menu and footer set" + (cols.some((c) => (c.links || []).some((l) => l.link === "how-to-build-a-bridge")) ? " (John's footer link kept)" : "") + (headerChanged ? "" : " (header links unchanged)"));
+  } else {
+    say("chrome unchanged (header links, logo and footer left as they were)" + (cols.some((c) => (c.links || []).some((l) => l.link === "how-to-build-a-bridge")) ? "; John's footer link is present" : ""));
+  }
 
   // 5. template: swap only the How To section of style.css and site.js.
   //    Same endpoints as tools/cms-guide.js (GET /t/<template>/<file>, PUT /api/templates/<template>/file), but instead of
@@ -137,7 +165,7 @@
   if (!/\.obg[\s{.,:]/.test(css)) say("note: the template's style.css has no .obg rules (John's guide installer may not have run yet); they are not touched either way");
   await put("style.css", stripGm(stripObgs(css)) + "\n/* OBGS-START */\n" + cssNew + "\n/* OBGS-END */\n" + (gm ? "\n" + gm + "\n" : ""));
   await put("site.js", stripObgs(js) + "\n/* OBGS-START */\n" + jsNew + "\n/* OBGS-END */\n");
-  say("template updated (How To section only; " + css.length + " → style.css kept, " + js.length + " → site.js kept)");
+  say("template updated (How To section only; " + css.length + " → style.css kept, " + js.length + " → site.js kept; " + (gm ? "GM block kept at the end of style.css" : "no GM block found") + "; logo not edited)");
 
   // 6. publish only on request
   if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Bridges: How To guides" }); say("deployed: " + JSON.stringify(d.build && d.build.status) + " " + (d.url || "")); }

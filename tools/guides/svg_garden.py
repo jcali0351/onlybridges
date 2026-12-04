@@ -3,7 +3,7 @@ from svg import S, heading, INK, STEEL, RIVER, RUST, EMBER, AMBER, LINE, MUTED, 
 
 WOOD, WOOD2, DECK, GRAV, SOIL, GRASS, WATER = "#D9C6A3", "#C9B08A", "#C9A97A", "#A9A39A", "#B8A58A", "#CFE0D0", "#BCD6E4"
 
-def ground(s, x0=150, x1=1050, y=520, water=True):
+def ground(s, x0=150, x1=1050, y=520, water=False):
     s.path(f"M0,{y} L{x0+60},{y} Q{x0+120},{y+10} {x0+150},{y+90} L{x1-150},{y+90} Q{x1-120},{y+10} {x1-60},{y} L1200,{y} L1200,700 L0,700 Z", "none", 0, GRASS)
     if water: s.path(f"M{x0+170},{y+70} Q600,{y+110} {x1-170},{y+70} L{x1-160},{y+90} L{x0+160},{y+90} Z", RIVER, 2, WATER)
 
@@ -12,8 +12,8 @@ def dim(s, x0, x1, y, txt, c=RUST):
     s.rect((x0 + x1) / 2 - len(txt) * 6.2, y - 17, len(txt) * 12.4, 30, "#FBFAF7", "none", 0)
     s.text((x0 + x1) / 2, y + 7, txt, 20, c, "middle", 700)
 
-def side(title, sub=None, show=("footings", "sills", "stringers", "deck", "rail"), highlight=None, labels=False, note=None, load=False, people=False):
-    s = S(1200, 700, title); heading(s, title, sub); ground(s)
+def side(title, sub=None, show=("footings", "sills", "stringers", "deck", "rail"), highlight=None, labels=False, note=None, load=False, people=False, water=False):
+    s = S(1200, 700, title); heading(s, title, sub); ground(s, water=water)
     col = lambda g: EMBER if g == highlight else INK
     if "footings" in show:
         for x in (130, 910): s.rect(x, 520, 160, 34, GRAV, col("footings"), 3)
@@ -29,18 +29,18 @@ def side(title, sub=None, show=("footings", "sills", "stringers", "deck", "rail"
         s.rect(180, 244, 840, 16, DECK, col("rail"), 3)
     if labels:
         s.label(600, 260, 760, 170, "optional handrail", INK); s.label(420, 408, 330, 330, "2x6 deck boards", INK)
-        s.label(780, 470, 900, 360, "three 2x10 stringers, on edge", INK); s.label(600, 470, 700, 560, "blocking (dashed)", MUTED, anchor="start")
+        s.label(780, 470, 900, 360, "two or more beams, on edge", INK); s.label(600, 470, 700, 560, "blocking (dashed)", MUTED, anchor="start")
         s.label(210, 511, 120, 630, "ground-contact sill", INK, anchor="start"); s.label(1000, 545, 1170, 640, "compacted gravel pad", INK, anchor="end")
-        s.label(600, 600, 420, 665, "gap: up to 8 ft clear", RIVER, anchor="end")
+        s.label(600, 600, 420, 665, "gap: 6 to 8 ft, low over dry ground", RIVER, anchor="end")
     if load: s.arrow(600, 120, 600, 380, RUST, 6, 20); s.text(620, 160, "people / test load", 22, RUST, "start", 700)
     if note: s.text(600, 690 - 22, note, 19, STEEL, "middle", 600)
     return s.svg()
 
-def gap(title, sub=None):
-    s = S(1200, 700, title); heading(s, title, sub); ground(s)
+def gap(title, sub=None, span_label="clear span 6 to 8 ft (dry ground or a shallow swale)"):
+    s = S(1200, 700, title); heading(s, title, sub); ground(s, water=False)
     for x in (230, 970): s.line(x, 470, x, 540, RUST, 6)
     s.line(150, 470, 1050, 470, AMBER, 6); s.text(600, 455, "tape stretched level, bank to bank", 20, INK, "middle", 700)
-    dim(s, 230, 970, 380, "clear span (solid ground to solid ground)")
+    dim(s, 230, 970, 380, span_label)
     dim(s, 110, 230, 310, "12 in+"); dim(s, 970, 1090, 310, "12 in+")
     dim(s, 110, 1090, 220, "stringer length = clear span + 24 in or more")
     s.text(600, 650, "Measure from firm soil, not the soft lip of the bank.", 20, STEEL, "middle", 600)
@@ -51,13 +51,13 @@ def plan(title, sub=None):
     s.rect(40, 100, 1120, 560, "#FFFFFF", LINE, 2, 6)
     s.text(70, 140, "SIDE VIEW", 18, MUTED, "start", 800)
     s.rect(160, 200, 880, 50, WOOD, INK, 3); s.rect(170, 250, 120, 14, GRAV, INK, 2); s.rect(910, 250, 120, 14, GRAV, INK, 2)
-    dim(s, 290, 910, 300, "clear span 8 ft"); dim(s, 160, 1040, 170, "stringers 10 ft")
+    dim(s, 290, 910, 300, "clear span 6 to 8 ft"); dim(s, 160, 1040, 170, "beams = span plus bearing at each end")
     s.text(70, 380, "TOP VIEW", 18, MUTED, "start", 800)
     y0 = 420
     for i in range(14): s.rect(160 + i * 63, y0, 58, 180, DECK, MUTED, 1, op=.6)
     for yy in (y0 + 10, y0 + 82, y0 + 155): s.rect(160, yy, 880, 15, WOOD, INK, 2)
     s.line(1070, y0, 1070, y0 + 180, RUST, 2); s.text(1080, y0 + 95, "36 in", 20, RUST, "start", 700)
-    s.text(600, 640, "outer faces of outer stringers 33 in apart · middle stringer centred · deck overhangs 1 1/2 in each side", 17, STEEL, "middle", 600)
+    s.text(600, 640, "two or more beams on edge · blocking between them · deck boards across, modest drainage gaps", 17, STEEL, "middle", 600)
     return s.svg()
 
 def footing(title, sub=None, stage="dug", note=None):
@@ -205,4 +205,185 @@ def variations(title, sub=None):
         s.text(cx, top + 150, lab, 19, INK, "middle", 700); s.text(cx, top + 180, "end view", 16, MUTED, "middle", 600)
     s.path("M150,600 Q600,540 1050,600 L1050,640 L150,640 Z", INK, 3, WOOD)
     s.text(600, 525, "Arched look: shallow curve cut in the TOP edge only (never more than ~1 in at midspan)", 19, RUST, "middle", 700)
+    return s.svg()
+
+def moon_vs_beam(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    # left: nearly straight beam with slight camber
+    s.rect(80, 200, 500, 360, "#FFFFFF", LINE, 2, 8)
+    s.path("M140,420 Q330,400 520,420", WOOD, 14)
+    for i in range(12):
+        s.rect(150 + i * 30, 400, 26, 14, DECK, INK, 1)
+    s.rect(120, 420, 50, 24, GRAV, INK, 2); s.rect(500, 420, 50, 24, GRAV, INK, 2)
+    s.text(330, 230, "nearly straight beam, slight camber", 18, INK, "middle", 700)
+    # right: steep moon bridge
+    s.rect(620, 200, 500, 360, "#FFFFFF", LINE, 2, 8)
+    s.path("M690,480 Q870,200 1050,480", WOOD, 14)
+    s.text(870, 230, "steep garden moon bridge", 18, INK, "middle", 700)
+    s.text(870, 540, "a different, more demanding shape", 16, RUST, "middle", 700)
+    s.text(600, 640, "This guide is for the low beam on the left, not the steep moon bridge.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def giverny_compare(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    s.rect(60, 150, 520, 400, "#FFFFFF", LINE, 2, 8)
+    s.path("M120,430 Q320,300 520,430", WOOD, 12)
+    s.path("M140,500 Q320,520 500,500", RIVER, 2, "#BCD6E4")
+    s.text(320, 180, "Giverny: historic garden crossing over a pond", 16, INK, "middle", 700)
+    s.rect(620, 150, 520, 400, "#FFFFFF", LINE, 2, 8)
+    s.path("M680,400 Q880,385 1080,400", WOOD, 12)
+    for i in range(12):
+        s.rect(700 + i * 32, 382, 28, 14, DECK, INK, 1)
+    s.rect(660, 400, 50, 22, GRAV, INK, 2); s.rect(1070, 400, 50, 22, GRAV, INK, 2)
+    s.path("M700,470 Q880,500 1060,470", GRASS, 0, GRASS)
+    s.text(880, 180, "this project: a low backyard beam over dry ground", 16, INK, "middle", 700)
+    s.text(600, 620, "Two different jobs. The Giverny bridge is a historic public example, not a plan for yours.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def safety_gear(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    s.rect(80, 200, 1040, 400, "#EFE8D8", INK, 2, 8)
+    # sawhorses and a beam
+    s.rect(200, 360, 800, 28, WOOD, INK, 2)
+    s.line(260, 388, 230, 520, INK, 6); s.line(300, 388, 330, 520, INK, 6)
+    s.line(900, 388, 870, 520, INK, 6); s.line(940, 388, 970, 520, INK, 6)
+    s.text(600, 350, "beam on stable sawhorses; saw not in use", 18, INK, "middle", 700)
+    # gear icons as labeled boxes
+    for i, lab in enumerate(("safety glasses", "hearing protection", "work gloves", "dust mask")):
+        x = 160 + i * 240
+        s.rect(x, 220, 180, 80, "#FFFFFF", INK, 2, 8)
+        s.text(x + 90, 268, lab, 16, INK, "middle", 700)
+    s.text(600, 640, "Put the gear on before you cut. Unplug or remove the battery before you change a blade.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def site_sketch(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    s.rect(80, 160, 520, 420, "#FBFAF7", INK, 2)
+    s.text(340, 200, "site notebook", 18, INK, "middle", 800)
+    s.path("M140,360 Q340,400 540,360", MUTED, 2)
+    s.line(180, 340, 180, 400, RUST, 3); s.line(500, 340, 500, 400, RUST, 3)
+    dim(s, 180, 500, 320, "6-8 ft")
+    s.text(340, 430, "span, width, approaches", 16, MUTED, "middle", 700)
+    # tape and flags
+    s.rect(660, 200, 460, 50, AMBER, INK, 2)
+    s.text(890, 232, "tape on the future span", 16, INK, "middle", 700)
+    for i, c in enumerate(("#C2552B", "#E8C45A", "#5A8FC4")):
+        s.rect(700 + i * 120, 320, 16, 80, c, INK, 2)
+        s.polygon = None
+        s.path(f"M{716+i*120},320 L{716+i*120+50},340 L{716+i*120},360 Z", INK, 2, c)
+    s.text(890, 440, "utility locate marks or flags, after the wait", 16, INK, "middle", 700)
+    s.text(600, 640, "Photographed after the 811 (or local locate) waiting period, not while digging unmarked soil.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def site_elev(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    ground(s, water=False)
+    s.line(230, 500, 970, 500, AMBER, 4, dash="10 8")
+    dim(s, 230, 970, 380, "intended 6-to-8-foot span, kept low")
+    s.text(600, 200, "short, shallow opening over dry ground or a mild swale", 20, INK, "middle", 700)
+    s.text(600, 640, "No watercourse under the future deck. If the site floods or the ground is soft, stop and get help.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def tags_fasteners(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    # lumber end with a tag
+    s.rect(80, 220, 520, 160, WOOD, INK, 3)
+    s.rect(120, 250, 180, 100, "#F3E7C2", INK, 2)
+    s.text(210, 290, "GROUND CONTACT", 16, RUST, "middle", 800)
+    s.text(210, 320, "UC4A  ·  keep the tag", 14, INK, "middle", 700)
+    s.text(340, 400, "end tag on a beam", 16, MUTED, "start", 700)
+    # fasteners
+    s.circle(760, 280, 18, STEEL, INK, 2)
+    s.rect(820, 268, 200, 24, STEEL, INK, 2)
+    s.rect(760, 360, 80, 24, "#A9A39A", INK, 2)
+    s.circle(900, 372, 16, "#A9A39A", INK, 2)
+    s.rect(760, 440, 220, 40, "#C9B08A", INK, 2)
+    s.text(980, 250, "hot-dip galvanized or stainless", 18, INK, "start", 700)
+    s.text(980, 376, "washer + nut", 16, MUTED, "start", 700)
+    s.text(1000, 464, "connector, heavy coat", 16, MUTED, "start", 700)
+    s.text(600, 640, "Use hardware rated for treated lumber. No indoor drywall screws.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def sawhorses(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    s.rect(160, 300, 880, 50, WOOD, INK, 3)
+    s.line(240, 350, 200, 540, INK, 8); s.line(300, 350, 340, 540, INK, 8)
+    s.line(900, 350, 860, 540, INK, 8); s.line(960, 350, 1000, 540, INK, 8)
+    s.line(400, 300, 800, 280, RUST, 3)  # slight crown
+    s.circle(600, 275, 6, RUST)
+    s.text(620, 270, "crown marked, crown up later", 18, RUST, "start", 700)
+    s.rect(160, 300, 40, 50, EMBER, INK, 2)
+    s.text(180, 200, "fresh end cut: apply end-cut preservative", 18, INK, "middle", 700)
+    s.text(600, 640, "Cut on stable sawhorses. Seal every fresh cut and hole before the beam goes in place.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def approach(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    ground(s, water=False)
+    s.rect(200, 398, 700, 22, DECK, INK, 2)
+    s.rect(170, 420, 860, 70, WOOD, INK, 3)
+    s.rect(130, 490, 160, 30, GRAV, INK, 2)
+    # even approach fill
+    s.path("M40,520 L130,490 L290,490 L290,520 Z", INK, 2, GRAV)
+    s.text(160, 200, "firm, level place to step on, no sharp lip", 20, INK, "middle", 700)
+    s.label(250, 500, 500, 300, "beam end clear of soil", RUST)
+    s.text(600, 640, "Keep wood off the soil. Build the approach up to the deck, not the deck down into the dirt.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def flashlight(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    s.rect(0, 400, 1200, 300, SOIL, "none", 0); s.rect(0, 380, 1200, 20, GRASS, "none", 0)
+    s.rect(300, 340, 400, 40, GRAV, INK, 2)
+    s.rect(340, 300, 80, 40, "#9A8B6A", INK, 2)  # block
+    s.rect(360, 160, 70, 140, WOOD, INK, 3)       # beam end
+    s.path("M200,220 L340,320 L340,380 L200,260 Z", "none", 0, "#F7E7A0")
+    s.rect(80, 200, 120, 36, INK, INK, 2)
+    s.text(140, 180, "low-angle light", 16, MUTED, "middle", 700)
+    s.label(430, 300, 700, 200, "full bearing on the block", RUST)
+    s.label(500, 360, 800, 480, "gap between wood and soil", INK)
+    s.text(600, 640, "The footing should still be level. If a block rocks or the end is in soil, fix it before anyone walks.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def inspect_season(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    ground(s, water=False)
+    s.rect(200, 398, 700, 22, DECK, INK, 2)
+    s.rect(170, 420, 860, 70, WOOD, INK, 3)
+    s.rect(140, 490, 160, 30, GRAV, INK, 2); s.rect(900, 490, 160, 30, GRAV, INK, 2)
+    s.rect(80, 180, 200, 140, "#FBFAF7", INK, 2)
+    s.text(180, 230, "notebook", 16, INK, "middle", 800)
+    s.text(180, 260, "span, height,", 14, MUTED, "middle", 600)
+    s.text(180, 284, "lumber tags", 14, MUTED, "middle", 600)
+    s.label(220, 520, 400, 200, "look at the beam end and the footing", RUST)
+    s.text(600, 640, "A seasonal look: the same measurements you wrote down on the first day.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def pads_blocks(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    ground(s, water=False)
+    for x in (160, 900):
+        s.rect(x, 500, 180, 28, GRAV, INK, 2)
+        s.rect(x + 30, 460, 120, 40, "#9A8B6A", INK, 3)
+    s.line(200, 450, 1020, 450, AMBER, 3)
+    s.text(600, 430, "long level or a tight string: both bearings at the same height", 17, INK, "middle", 700)
+    dim(s, 280, 960, 360, "planned span, 6 to 8 ft")
+    s.text(600, 640, "Compacted gravel pads, concrete or precast blocks set level and square, wood kept out of the soil.", 18, STEEL, "middle", 600)
+    return s.svg()
+
+def first_walk(title, sub=None):
+    s = S(1200, 700, title); heading(s, title, sub)
+    ground(s, water=False)
+    s.rect(200, 398, 700, 22, DECK, INK, 2)
+    s.rect(170, 420, 860, 70, WOOD, INK, 3)
+    s.rect(140, 490, 160, 30, GRAV, INK, 2); s.rect(900, 490, 160, 30, GRAV, INK, 2)
+    # walker on deck
+    s.circle(500, 330, 14, "#F3E0C8", INK, 2)
+    s.line(500, 344, 500, 398, INK, 3)
+    s.line(500, 360, 520, 380, INK, 3); s.line(500, 360, 480, 380, INK, 3)
+    s.text(500, 250, "one person, walking slowly", 16, INK, "middle", 700)
+    # helper to the side
+    s.circle(1040, 400, 14, "#F3E0C8", INK, 2)
+    s.line(1040, 414, 1040, 520, INK, 3)
+    s.text(1040, 250, "helper watches midspan and footings", 16, INK, "middle", 700)
+    s.text(600, 640, "Not a stunt and not a crowd event. If a footing rocks or a beam feels soft, get off and fix it.", 18, STEEL, "middle", 600)
     return s.svg()

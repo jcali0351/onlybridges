@@ -88,5 +88,14 @@
   "author": "Jeremy Bolwell",
   "w": 640,
   "h": 480
+ },
+ "giverny": {
+  "file": "Le \"Pont Japonais\", vu du bassin des Nymphéas.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_%22Pont_Japonais%22,_vu_du_bassin_des_Nymph%C3%A9as.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Fondation Monet",
+  "w": 1400,
+  "h": 932
  }
 }
