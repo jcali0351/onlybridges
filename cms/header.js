@@ -1,0 +1,35 @@
+/* ===== Only Bridges · the header (installers put this last, between the OBHDR markers) =====
+   Adds the search field (goes to the world search) and the Near me button (near.html) to the header, a search icon that opens
+   the field on phones, and the slim state once the page scrolls. */
+(function () {
+  "use strict";
+  var inner = document.querySelector(".top .top-in");
+  if (!inner || inner.querySelector(".obh-tools")) return;
+  var ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>';
+  var ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  var tools = document.createElement("div");
+  tools.className = "obh-tools";
+  tools.innerHTML = '<form class="obh-search" role="search" action="world-directory.html" method="get">' + ICON_SEARCH +
+    '<label class="ob-sr" for="obh-q">Search every bridge</label><input id="obh-q" name="q" type="search" placeholder="Search 273,000 bridges" autocomplete="off" required></form>' +
+    '<button type="button" class="obh-search-btn" aria-label="Search every bridge" aria-expanded="false">' + ICON_SEARCH + "</button>" +
+    '<a class="obh-near" href="near.html">' + ICON_PIN + "<span>Near me</span></a>";
+  var menuBtn = inner.querySelector(".menu-btn");
+  var menu = inner.querySelector(".menu");
+  // on wide screens the tools sit after the menu; on phones, before the Menu button
+  inner.insertBefore(tools, window.matchMedia("(max-width: 800px)").matches && menuBtn ? menuBtn : (menu ? menu.nextSibling : null));
+  var sb = tools.querySelector(".obh-search-btn"), input = tools.querySelector("input");
+  sb.addEventListener("click", function () {
+    var on = !document.body.classList.contains("obh-searching");
+    document.body.classList.toggle("obh-searching", on); sb.setAttribute("aria-expanded", on);
+    if (on) input.focus();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.body.classList.contains("obh-searching")) { document.body.classList.remove("obh-searching"); sb.setAttribute("aria-expanded", "false"); sb.focus(); }
+    if (e.key === "/" && !/input|textarea|select/i.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); if (getComputedStyle(input).display !== "none" && input.offsetParent) input.focus(); else sb.click(); }
+  });
+  // the slim header once the page has scrolled
+  var ticking = false;
+  function onScroll() { ticking = false; document.body.classList.toggle("ob-scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+})();

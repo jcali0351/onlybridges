@@ -109,6 +109,7 @@ def main():
             oid = m.group(1)[0] + m.group(2)
             f = feats.get(oid)
             if key == "named" and not f and ROADISH.search(r["name"]): continue
+            if not f and not re.search(r"[^\W\d_]", r["name"] or ""): continue   # a bare number ("28", "151#", "10+945") is a reference, not a name
             if not f:
                 f = feats[oid] = {"id": oid, "name": r["name"], "en": "", "lat": float(p.group(2)), "lon": float(p.group(1)), "outline": key == "outlines",
                                   "wd": "", "st": "", "mat": "", "sd": "", "her": "", "hw": "", "rw": "", "ww": "", "b": "", "len": 0.0}

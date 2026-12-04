@@ -26,8 +26,18 @@
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
 
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
-  await put("style.css", atlasCss + "\n" + await (await raw("cms/bridges.css")).text());
-  await put("site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text());
+  // Other sessions keep features in the template as labelled blocks (/* NAME-START */ ... /* NAME-END */) after our code:
+  // the How To guides, the dropdown menu. Carry them over untouched, then put our own header block (OBHDR, from
+  // cms/header.css and cms/header.js) last, so a rebuild never wipes anyone's work.
+  const withBlocks = async (tplName, path, base) => {
+    const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => m[1] !== "OBHDR").map((m) => m[0]);
+    let own = "";
+    try { const r = await fetch(O.raw + "cms/header." + (path === "style.css" ? "css" : "js"), { cache: "no-store" }); if (r.ok) own = "/* OBHDR-START */\n" + (await r.text()) + "\n/* OBHDR-END */"; } catch (e) {}
+    return [base].concat(blocks, own ? [own] : []).join("\n") + "\n";
+  };
+  await put("style.css", await withBlocks(TPL, "style.css", atlasCss + "\n" + await (await raw("cms/bridges.css")).text()));
+  await put("site.js", await withBlocks(TPL, "site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text()));
   say("template updated");
 
   const P = {};

@@ -96,8 +96,18 @@
   // 4. template: bridges.css (header #1E2430), bridges.js (logo srcset → 1600), favicon.svg (icon-512)
   const atlasCss = await (await fetch("/t/atlas/style.css")).text();
   const atlasJs = await (await fetch("/t/atlas/site.js")).text();
-  await api("PUT", "/api/templates/" + tpl + "/file", { path: "style.css", text: atlasCss + "\n" + await (await raw("cms/bridges.css")).text() });
-  await api("PUT", "/api/templates/" + tpl + "/file", { path: "site.js", text: atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text() });
+  // Other sessions keep features in the template as labelled blocks (/* NAME-START */ ... /* NAME-END */) after our code:
+  // the How To guides, the dropdown menu. Carry them over untouched, then put our own header block (OBHDR, from
+  // cms/header.css and cms/header.js) last, so a rebuild never wipes anyone's work.
+  const withBlocks = async (tplName, path, base) => {
+    const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => m[1] !== "OBHDR").map((m) => m[0]);
+    let own = "";
+    try { const r = await fetch(O.raw + "cms/header." + (path === "style.css" ? "css" : "js"), { cache: "no-store" }); if (r.ok) own = "/* OBHDR-START */\n" + (await r.text()) + "\n/* OBHDR-END */"; } catch (e) {}
+    return [base].concat(blocks, own ? [own] : []).join("\n") + "\n";
+  };
+  await api("PUT", "/api/templates/" + tpl + "/file", { path: "style.css", text: await withBlocks(tpl, "style.css", atlasCss + "\n" + await (await raw("cms/bridges.css")).text()) });
+  await api("PUT", "/api/templates/" + tpl + "/file", { path: "site.js", text: await withBlocks(tpl, "site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text()) });
   await api("PUT", "/api/templates/" + tpl + "/file", { path: "favicon.svg", text: await (await raw("img/brand/favicon.svg")).text() });
   const lh = new DOMParser().parseFromString(await (await fetch("/templates/" + tpl + "?file=layout.html.j2")).text(), "text/html").querySelector("textarea");
   if (lh && lh.value) {

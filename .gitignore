@@ -11,3 +11,4 @@ node_modules/
 Thumbs.db
 data/osm/.cache/
 .wrangler/
+data/nbi_hist/

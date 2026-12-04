@@ -1,0 +1,75 @@
+/* ===== Only Bridges · the header (installers put this last, between the OBHDR markers, after the menu's OBNB block) =====
+   A sticky glass bar with an accent line, the menu as rounded pills with frosted dropdowns, a search field for every bridge
+   and a "Near me" button (both added by cms/header.js), slimming down once the page scrolls. */
+body .top.tc-header, body .style-bold .top {
+  position: sticky; top: 0; z-index: 900; border-bottom: 0 !important;
+  background: rgba(14, 19, 26, .88) !important; -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .75);
+}
+body .top.tc-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, #C2552B, #E07B39 35%, #E8B04A 60%, #2E6F95);
+}
+body .top .top-in { min-height: 78px; gap: 18px; transition: min-height .25s ease; }
+body .top .brand img { height: 46px; padding: 14px 0; transition: height .25s ease, padding .25s ease; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
+body.ob-scrolled .top .top-in { min-height: 60px; }
+body.ob-scrolled .top .brand img { height: 36px; padding: 10px 0; }
+
+/* the menu: rounded pills, the current page in amber */
+@media (min-width: 801px) {
+  body .top .menu { gap: 4px; }
+  body .top .menu > a, body .top .menu .obnb-dd > a, body .top .menu .obgs-dd > a {
+    padding: 9px 14px !important; border-radius: 999px; border-bottom: 0 !important; font-size: .95rem; font-weight: 600; letter-spacing: .01em;
+    color: #E6EBF1 !important; transition: background .18s ease, color .18s ease;
+  }
+  body .top .menu > a:hover, body .top .menu > a:focus-visible, body .top .menu .obnb-dd > a:hover, body .top .menu .obgs-dd > a:hover {
+    background: rgba(255, 255, 255, .09) !important; color: #fff !important;
+  }
+  body .top .menu a[aria-current="page"] { color: #F2C46A !important; background: rgba(232, 176, 74, .12) !important; box-shadow: none !important; }
+  body .top .menu a.tc-cta, body .top .menu a.btn { display: none !important; }   /* the search field below replaces the Search button */
+  .obnb-menu, .obgs-dd-menu {
+    top: calc(100% + 10px) !important; padding: 8px !important; border-radius: 14px !important; border: 1px solid rgba(255, 255, 255, .1) !important;
+    background: rgba(17, 23, 31, .96) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8) !important;
+  }
+  .obnb-menu a, .obgs-dd-menu a { border-radius: 9px; padding: 10px 14px !important; }
+  .obnb-menu a:hover, .obgs-dd-menu a:hover, .obnb-menu a:focus-visible, .obgs-dd-menu a:focus-visible { background: rgba(232, 176, 74, .14) !important; color: #fff !important; }
+}
+
+/* the tools on the right: search every bridge, and Near me */
+.obh-tools { display: flex; align-items: center; gap: 10px; margin-left: 14px; flex: none; }
+.obh-search { position: relative; display: flex; align-items: center; }
+.obh-search input {
+  width: 210px; height: 40px; box-sizing: border-box; padding: 0 14px 0 38px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .08); color: #fff; font: inherit; font-size: .92rem; outline: none; transition: width .25s ease, background .2s ease, border-color .2s ease;
+}
+.obh-search input::placeholder { color: rgba(230, 235, 241, .65); }
+.obh-search input:focus { width: 290px; background: rgba(255, 255, 255, .14); border-color: #E8B04A; }
+.obh-search svg { position: absolute; left: 13px; width: 16px; height: 16px; fill: none; stroke: #C9D3DD; stroke-width: 2.2; pointer-events: none; }
+.obh-near {
+  display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer;
+  background: linear-gradient(135deg, #E8B04A, #E07B39); color: #1A1F27 !important; font: inherit; font-weight: 800; font-size: .9rem; text-decoration: none !important;
+  box-shadow: 0 6px 18px -8px rgba(232, 176, 74, .7); transition: transform .15s ease, box-shadow .15s ease;
+}
+.obh-near:hover, .obh-near:focus-visible { transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(232, 176, 74, .85); }
+.obh-near svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.obh-search-btn { display: none; }
+
+/* below 1100px the field folds into an icon; below 800px the menu button takes over */
+@media (max-width: 1100px) {
+  .obh-search input { width: 150px; } .obh-search input:focus { width: 220px; }
+  .obh-near span { display: none; } .obh-near { padding: 0 12px; }
+}
+@media (max-width: 800px) {
+  .obh-tools { margin-left: auto; gap: 8px; }
+  .obh-search { display: none; }
+  .obh-search-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .06); cursor: pointer; }
+  .obh-search-btn svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2.2; }
+  body.obh-searching .obh-search { display: flex; position: absolute; left: 12px; right: 12px; top: calc(100% + 8px); }
+  body.obh-searching .obh-search input, body.obh-searching .obh-search input:focus { width: 100%; height: 46px; background: #141B24; border-color: #E8B04A; }
+  body .top .top-in { min-height: 64px; }
+  body .top .brand img { height: 38px; padding: 12px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .top .top-in, body .top .brand img, .obh-search input, .obh-near { transition: none; }
+}

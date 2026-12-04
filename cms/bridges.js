@@ -164,10 +164,30 @@
     return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(((Math.atan2(y, x) * 180 / Math.PI + 360) % 360) / 45) % 8];
   }
   function km(lat1, lon1, lat2, lon2) { var dy = lat2 - lat1, dx = (lon2 - lon1) * Math.cos(lat1 * Math.PI / 180); return Math.sqrt(dx * dx + dy * dy) * 111.2; }
+  // the inventory in small pieces (tools/cms-split.js): eight shards per state for one record, one-degree tiles for "near"
+  function shard(sn) { var h = 0; for (var i = 0; i < sn.length; i++) h = (h * 31 + sn.charCodeAt(i)) % 8; return h; }
+  function nbiRecord(st, sn) {
+    return getJSON("nbi/s/" + st + "/" + shard(sn) + ".json").catch(function () { return getJSON("nbi/" + st + ".json"); });
+  }
+  // every inventory bridge within about r km of a point: [{st, id, lat, lon, year, type, cond, low, name, county}]
+  function nbiNear(lat, lon, r) {
+    r = r || 40;
+    var dl = r / 111.2, dn = r / (111.2 * Math.max(.2, Math.cos(lat * Math.PI / 180))), keys = [];
+    for (var a = Math.floor(lat - dl); a <= Math.floor(lat + dl); a++) for (var b = Math.floor(lon - dn); b <= Math.floor(lon + dn); b++) keys.push(a + "_" + b);
+    return getJSON("nbi/t/index.json").then(function (ix) {
+      return Promise.all(keys.filter(function (k) { return ix[k]; }).map(function (k) { return getJSON("nbi/t/" + k + ".json").catch(function () { return { rows: [] }; }); }));
+    }).then(function (ts) {
+      var out = [];
+      ts.forEach(function (t) { t.rows.forEach(function (x) {
+        out.push({ st: x[0], id: x[1], lat: x[2], lon: x[3], year: x[4], type: x[5], cond: x[6], low: x[7], name: (x[8] || "Bridge") + (x[9] ? " over " + x[9] : ""), county: x[10] });
+      }); });
+      return out;
+    });
+  }
   function around(host, o) {
     if (!host || o.lat == null || o.lon == null) return;
     host.innerHTML = '<h2 id="nearest">Nearest bridges</h2><p class="ob-small">Finding the bridges around it…</p>';
-    var asks = [o.st ? getJSON("nbi/" + o.st + ".json") : Promise.resolve(null), o.iso ? getJSON("world/" + o.iso + ".json").catch(function () { return null; }) : Promise.resolve(null),
+    var asks = [o.st ? nbiNear(o.lat, o.lon, o.r || 40) : Promise.resolve(null), o.iso ? getJSON("world/" + o.iso + ".json").catch(function () { return null; }) : Promise.resolve(null),
       o.iso ? getJSON("world/pages.json").catch(function () { return {}; }) : Promise.resolve({}),
       o.iso ? getJSON("osm/" + o.iso + ".json").catch(function () { return null; }) : Promise.resolve(null)];
     Promise.all(asks).then(function (a) {
@@ -188,12 +208,12 @@
       if (N) {
         // a grid of the Wikidata bridges, to drop the NBI records they stand in for
         var cell = {}; wd.forEach(function (b) { var k = Math.round(b.lat * 100) + ":" + Math.round(b.lon * 100); (cell[k] = cell[k] || []).push(b); });
-        N.rows.forEach(function (r) {
-          if (!r[C.lat] || o.st + "-" + r[C.id] === o.nbi) return;
-          var ci = Math.round(r[C.lat] * 100), cj = Math.round(r[C.lon] * 100), dup = false;
-          for (var i = -1; i <= 1 && !dup; i++) for (var j = -1; j <= 1 && !dup; j++) (cell[(ci + i) + ":" + (cj + j)] || []).forEach(function (b) { if (km(b.lat, b.lon, r[C.lat], r[C.lon]) < 0.08) dup = true; });
+        N.forEach(function (r) {
+          if (r.st + "-" + r.id === o.nbi) return;
+          var ci = Math.round(r.lat * 100), cj = Math.round(r.lon * 100), dup = false;
+          for (var i = -1; i <= 1 && !dup; i++) for (var j = -1; j <= 1 && !dup; j++) (cell[(ci + i) + ":" + (cj + j)] || []).forEach(function (b) { if (km(b.lat, b.lon, r.lat, r.lon) < 0.08) dup = true; });
           if (dup) return;
-          all.push({ name: rname(r), lat: r[C.lat], lon: r[C.lon], year: r[C.year], type: tg(r[C.type]), href: recUrl(o.st, r[C.id]), sub: N.counties[r[C.county]] || "", cond: r[C.cond], low: low(r), nbi: true });
+          all.push({ name: r.name, lat: r.lat, lon: r.lon, year: r.year, type: tg(r.type), href: recUrl(r.st, r.id), sub: (r.county || "") + (r.st !== o.st && STATES[r.st] ? ", " + STATES[r.st] : ""), cond: r.cond, low: r.low, nbi: true });
         });
       }
       // an OpenStreetMap bridge steps aside for a catalogue or inventory bridge within 80 m (that one has the record and the rating)
@@ -208,7 +228,7 @@
       all.forEach(function (b) { b.d = km(o.lat, o.lon, b.lat, b.lon); });
       all = all.filter(function (b) { return b.d > 0.01 || b.name !== o.name; }).sort(function (x, y) { return x.d - y.d; });
       var kind = kindOf(o.type), like = all.filter(function (b) { return b.type === kind; });
-      var where = o.st && STATES[o.st] ? STATES[o.st] : (Wd && Wd.country) || "the area";
+      var where = o.where || (o.st && STATES[o.st] ? "the area" : (Wd && Wd.country) || "the area");
       function li(b) {
         // within 50 m it is the same crossing (often this bridge's own Wikidata page, or its twin span)
         return '<li><span class="ob-ar-d">' + (b.d < 0.05 ? "<b>Same spot</b>" : "<b>" + (b.d < 1 ? Math.round(b.d * 1000) + " m" : b.d.toFixed(b.d < 10 ? 1 : 0) + " km") + "</b> " + compass(o.lat, o.lon, b.lat, b.lon)) + "</span>" +
@@ -221,11 +241,12 @@
           (items.length > 12 ? '<button type="button" class="ob-more" data-list="' + cls + '">Show more (' + fmt(Math.min(items.length, 60) - 12) + ")</button>" : "");
       }
       var osmNote = OSM ? '<p class="ob-small">Bridges marked OSM: data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.</p>' : "";
-      host.innerHTML = '<div class="ob-around-cols"><div><h2 id="nearest">Nearest bridges</h2><p class="ob-small">The closest of ' + fmt(all.length) + " bridges in " + esc(where) + ", with the distance and direction from this one.</p>" +
+      host.innerHTML = '<div class="ob-around-cols"><div><h2 id="nearest">' + esc(o.title || "Nearest bridges") + '</h2><p class="ob-small">The closest of ' + fmt(all.length) + " bridges in " + esc(where) + ", with the distance and direction from " + esc(o.from || "this one") + ".</p>" +
         list("ob-ar-near", all, "No other bridges with a location in " + esc(where) + ".") + "</div>" +
-        '<div><h2 id="like">' + (kind === "Other" ? "Bridges like this one" : "More " + esc(kind.toLowerCase()) + (kind === "Culvert" ? "s" : " bridges")) + "</h2>" +
+        (o.noLike ? "" : '<div><h2 id="like">' + (kind === "Other" ? "Bridges like this one" : "More " + esc(kind.toLowerCase()) + (kind === "Culvert" ? "s" : " bridges")) + "</h2>" +
         '<p class="ob-small">The nearest ' + fmt(like.length) + " " + (kind === "Other" ? "bridges of the same kind" : esc(kind.toLowerCase()) + (kind === "Culvert" ? "s" : " bridges")) + " in " + esc(where) + ".</p>" +
-        list("ob-ar-like", like, "No other bridges of this type in " + esc(where) + ".") + "</div></div>" + osmNote;
+        list("ob-ar-like", like, "No other bridges of this type in " + esc(where) + ".") + "</div>") + "</div>" + osmNote;
+      if (o.done) o.done(all);
       host.addEventListener("click", function (e) {
         var bt = e.target.closest(".ob-more"); if (!bt) return;
         var items = bt.getAttribute("data-list") === "ob-ar-near" ? all : like, ol = bt.previousElementSibling, n = ol.children.length;
@@ -242,6 +263,12 @@
     56: "Freezing drizzle", 57: "Freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain", 71: "Light snow", 73: "Snow",
     75: "Heavy snow", 77: "Snow grains", 80: "Rain showers", 81: "Rain showers", 82: "Violent rain showers", 85: "Snow showers", 86: "Heavy snow showers",
     95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with hail" };
+  // the webcam list, refreshed every week by .github/workflows/webcams.yml: GitHub's copy first, the site's own copy if that fails
+  var camsP = null;
+  function webcams() {
+    return camsP || (camsP = fetch("https://raw.githubusercontent.com/jcali0351/onlybridges/main/data/site/live/webcams.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () { return getJSON("live/webcams.json"); }));
+  }
   function live(host, o) {
     if (!host || o.lat == null) return;
     host.innerHTML = '<h2 id="live">Live at the bridge</h2><div class="ob-live-row"><div class="ob-live-card ob-live-wx"><p class="ob-small">Checking the weather…</p></div>' +
@@ -287,7 +314,7 @@
       }).catch(modelled);
     } else modelled().catch(function () { rv.innerHTML = '<p class="ob-small">The river could not be loaded.</p>'; });
     // webcams
-    getJSON("live/webcams.json").then(function (WC) {
+    webcams().then(function (WC) {
       var idx = [];
       (o.keys || []).forEach(function (k) { (k && WC.by[k] || []).forEach(function (i) { if (idx.indexOf(i) < 0) idx.push(i); }); });
       var box = $(".ob-cams", host);
@@ -312,7 +339,7 @@
   // the Webcams page (.ob-camdir): every camera tied to a bridge, 24 at a time
   function initCamDir(box) {
     box.innerHTML = '<p class="ob-small">Loading the webcams…</p>';
-    getJSON("live/webcams.json").then(function (WC) {
+    webcams().then(function (WC) {
       var all = WC.cams.map(function (c, i) { return { c: c, i: i, b: WC.bridges[i] || ["", ""] }; }).filter(function (x) { return x.c[5] || x.c[6]; });
       var f = el("form", { class: "ob-filters", role: "search" }, '<label class="ob-q"><span>Search</span><input type="search" name="q" placeholder="Bridge, road or place"></label>' +
         '<label><span>Source</span><select name="s"><option value="">All cameras</option>' + ["Caltrans", "NYC DOT", "Wikidata", "OpenStreetMap"].map(function (s) { return "<option>" + s + "</option>"; }).join("") + "</select></label>");
@@ -371,8 +398,150 @@
       (g.id && !g.label ? '<button type="button" class="ob-spray-report" data-report="' + g.id + '" title="Report this tag" aria-label="Report this tag">⚑</button>' : "") + "</li>";
   }
   function starsHtml(avg) { var s = ""; for (var i = 1; i <= 5; i++) s += '<i class="' + (avg >= i - 0.25 ? "on" : avg >= i - 0.75 ? "half" : "") + '">★</i>'; return s; }
+  // ------------------------------------------------------------------ visitor photos: a social gallery on every bridge page
+  // Anyone can add photos (resized in their browser to 1600 px, with a 480 px thumbnail) with their name and a caption;
+  // others like them and comment. Stored by the wall Worker (tools/wall-worker, /photo, /photos, /like, /comment, /flag);
+  // three reports hide a photo or comment, and officers moderate on mod.html.
+  function resizeJpeg(file, max, q) {
+    return new Promise(function (ok, no) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+        var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+        URL.revokeObjectURL(url); ok({ data: c.toDataURL("image/jpeg", q), w: w, h: h });
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); no(new Error("That file isn't a picture this browser can open.")); };
+      im.src = url;
+    });
+  }
+  function avatar(name) {
+    var n = String(name || "Visitor").trim() || "Visitor", hue = 0; for (var i = 0; i < n.length; i++) hue = (hue * 31 + n.charCodeAt(i)) % 360;
+    return '<span class="ob-fan-av" style="background:hsl(' + hue + ',55%,42%)" aria-hidden="true">' + esc(n.charAt(0).toUpperCase()) + "</span>";
+  }
+  function gallery(host, o) {
+    if (!host || !o.key) return;
+    var P = [], myName = ""; try { myName = localStorage.getItem("ob-fan-name") || ""; } catch (e) {}
+    host.innerHTML = '<div class="ob-fan-head"><h2 id="photos">Visitor photos</h2><span class="ob-fan-count"></span>' +
+      '<label class="ob-fan-add">📷 Add photos<input type="file" accept="image/*" multiple class="ob-sr"></label></div>' +
+      '<form class="ob-fan-new" hidden autocomplete="off"><div class="ob-fan-prev"></div><div class="ob-fan-row">' + avatar(myName) +
+      '<input name="name" maxlength="30" placeholder="Your name" aria-label="Your name" value="' + esc(myName) + '"></div>' +
+      '<textarea name="caption" maxlength="300" rows="2" placeholder="Say something about this photo… (optional)" aria-label="Caption"></textarea>' +
+      '<input class="ob-hp" name="hp" tabindex="-1" aria-hidden="true"><div class="ob-fan-row"><button type="submit" class="ob-fan-post">Post</button><button type="button" class="ob-fan-cancel">Cancel</button>' +
+      '<span class="ob-fan-msg" role="status"></span></div><p class="ob-small">Photos appear at once for everyone. Share only pictures you took. Three reports hide a photo.</p></form>' +
+      '<div class="ob-fan-grid"><p class="ob-small">Loading photos…</p></div>';
+    var grid = $(".ob-fan-grid", host), form = $(".ob-fan-new", host), input = $(".ob-fan-add input", host), files = [];
+    function tile(p, i) {
+      return '<button type="button" class="ob-fan-tile" data-i="' + i + '"><img src="' + WALL + "/p/" + p.id + '/t.jpg" alt="' + esc(p.caption || "Photo by " + (p.name || "a visitor")) + '" loading="lazy">' +
+        '<span class="ob-fan-meta">' + (p.likes ? "👍 " + p.likes : "") + (p.comments ? " 💬 " + p.comments : "") + "</span></button>";
+    }
+    function draw() {
+      $(".ob-fan-count", host).textContent = P.length ? fmt(P.length) + " photo" + (P.length > 1 ? "s" : "") : "";
+      grid.className = "ob-fan-grid ob-fan-n" + Math.min(P.length, 5);
+      grid.innerHTML = P.length ? P.slice(0, grid.getAttribute("data-all") ? 200 : 9).map(tile).join("") + (P.length > 9 && !grid.getAttribute("data-all") ? '<button type="button" class="ob-fan-more">See all ' + fmt(P.length) + " photos</button>" : "")
+        : '<div class="ob-fan-empty"><b>No photos yet.</b> Been to ' + esc(o.label || "this bridge") + "? Be the first to share a picture.</div>";
+    }
+    function load() { fetch(WALL + "/photos?b=" + encodeURIComponent(o.key)).then(function (r) { return r.json(); }).then(function (j) { P = j.photos || []; draw(); }).catch(function () { grid.innerHTML = '<p class="ob-small">Photos could not be loaded right now.</p>'; }); }
+    load();
+    grid.addEventListener("click", function (e) {
+      if (e.target.closest(".ob-fan-more")) { grid.setAttribute("data-all", "1"); draw(); return; }
+      var t = e.target.closest(".ob-fan-tile"); if (t) viewer(P, +t.getAttribute("data-i"), o, draw);
+    });
+    input.addEventListener("change", function () {
+      files = [].slice.call(input.files || [], 0, 10); if (!files.length) return;
+      form.hidden = false;
+      $(".ob-fan-prev", form).innerHTML = files.map(function (f) { return '<img alt="" src="' + URL.createObjectURL(f) + '">'; }).join("");
+      $("textarea", form).focus();
+    });
+    $(".ob-fan-cancel", form).addEventListener("click", function () { form.hidden = true; files = []; input.value = ""; });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = $(".ob-fan-msg", form), btn = $(".ob-fan-post", form), name = form.name.value.trim(), cap = form.caption.value.trim(), done = 0;
+      if (!files.length) return;
+      try { localStorage.setItem("ob-fan-name", name); } catch (x) {}
+      btn.disabled = true;
+      (function next(i) {
+        if (i >= files.length) { btn.disabled = false; form.hidden = true; files = []; input.value = ""; form.caption.value = ""; msg.textContent = ""; draw(); return; }
+        msg.textContent = "Posting " + (i + 1) + " of " + files.length + "…";
+        Promise.all([resizeJpeg(files[i], 1600, .84), resizeJpeg(files[i], 480, .78)]).then(function (r) {
+          return fetch(WALL + "/photo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ b: o.key, label: o.label || "", url: o.url || "", name: name, caption: cap, img: r[0].data, thumb: r[1].data, w: r[0].w, h: r[0].h, hp: form.hp.value }) });
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (!j.ok) throw new Error(j.error || "Couldn't post that photo.");
+          if (j.photo) P.unshift(j.photo); done++; next(i + 1);
+        }).catch(function (x) { btn.disabled = false; msg.textContent = x.message; draw(); });
+      })(0);
+    });
+  }
+  // the photo viewer: picture on the left, the poster, caption, likes and comments on the right (below on phones)
+  function viewer(P, i, o, redraw) {
+    var ov = el("div", { "class": "ob-fan-view", role: "dialog", "aria-modal": "true", "aria-label": "Photo" }), last = document.activeElement;
+    document.body.appendChild(ov); document.documentElement.classList.add("ob-noscroll");
+    function close() { ov.remove(); document.documentElement.classList.remove("ob-noscroll"); document.removeEventListener("keydown", key); redraw(); if (last) last.focus(); }
+    function key(e) { if (e.key === "Escape") close(); else if (e.key === "ArrowRight" && !/textarea|input/i.test(e.target.tagName)) show(i + 1); else if (e.key === "ArrowLeft" && !/textarea|input/i.test(e.target.tagName)) show(i - 1); }
+    document.addEventListener("keydown", key);
+    function cHtml(c) { return '<li>' + avatar(c.name) + '<div><p><b>' + esc(c.name || "Visitor") + "</b> " + esc(c.msg) + '</p><small>' + ago(c.t) + ' · <button type="button" class="ob-fan-flag" data-c="' + c.id + '">Report</button></small></div></li>'; }
+    function show(n) {
+      i = (n + P.length) % P.length; var p = P[i], myName = ""; try { myName = localStorage.getItem("ob-fan-name") || ""; } catch (e) {}
+      ov.innerHTML = '<div class="ob-fan-stage"><img src="' + WALL + "/p/" + p.id + '.jpg" alt="' + esc(p.caption || "Photo by " + (p.name || "a visitor")) + '">' +
+        (P.length > 1 ? '<button type="button" class="ob-fan-prevb" aria-label="Previous photo">‹</button><button type="button" class="ob-fan-nextb" aria-label="Next photo">›</button>' : "") + "</div>" +
+        '<aside class="ob-fan-side"><button type="button" class="ob-fan-x" aria-label="Close">×</button><div class="ob-fan-who">' + avatar(p.name) + "<div><b>" + esc(p.name || "Visitor") + "</b><small>" + ago(p.t) + " · " + esc(o.label || "") + "</small></div></div>" +
+        (p.caption ? '<p class="ob-fan-cap">' + esc(p.caption) + "</p>" : "") +
+        '<div class="ob-fan-stats"><span class="ob-fan-likes">' + (p.likes ? "👍 " + fmt(p.likes) : "") + '</span><span class="ob-fan-ccount">' + (p.comments ? fmt(p.comments) + " comment" + (p.comments > 1 ? "s" : "") : "") + "</span></div>" +
+        '<div class="ob-fan-acts"><button type="button" class="ob-fan-like' + (p.liked ? " on" : "") + '" aria-pressed="' + !!p.liked + '">👍 Like</button><button type="button" class="ob-fan-cbtn">💬 Comment</button><button type="button" class="ob-fan-share">↗ Share</button></div>' +
+        '<ul class="ob-fan-comments"><li class="ob-small">Loading comments…</li></ul>' +
+        '<form class="ob-fan-cform" autocomplete="off">' + avatar(myName) + '<div><input name="name" maxlength="30" placeholder="Your name" aria-label="Your name" value="' + esc(myName) + '">' +
+        '<textarea name="msg" maxlength="500" rows="2" placeholder="Write a comment…" aria-label="Write a comment" required></textarea><input class="ob-hp" name="hp" tabindex="-1" aria-hidden="true">' +
+        '<button type="submit">Comment</button><span class="ob-fan-cmsg" role="status"></span></div></form>' +
+        '<p class="ob-fan-foot">' + (i + 1) + " of " + P.length + ' · <button type="button" class="ob-fan-flag" data-p="' + p.id + '">Report photo</button></p></aside>';
+      $(".ob-fan-x", ov).focus();
+      fetch(WALL + "/comments?p=" + p.id).then(function (r) { return r.json(); }).then(function (j) {
+        var cs = j.comments || []; $(".ob-fan-comments", ov).innerHTML = cs.length ? cs.map(cHtml).join("") : '<li class="ob-small">No comments yet.</li>';
+      }).catch(function () { $(".ob-fan-comments", ov).innerHTML = ""; });
+      $(".ob-fan-cform", ov).addEventListener("submit", function (e) {
+        e.preventDefault(); var f = e.target, m = $(".ob-fan-cmsg", f);
+        try { localStorage.setItem("ob-fan-name", f.name.value.trim()); } catch (x) {}
+        fetch(WALL + "/comment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id, name: f.name.value.trim(), msg: f.msg.value, hp: f.hp.value }) })
+          .then(function (r) { return r.json(); }).then(function (j) {
+            if (!j.ok) { m.textContent = j.error || "Couldn't post that."; return; }
+            var ul = $(".ob-fan-comments", ov); if (!ul.querySelector("li:not(.ob-small)")) ul.innerHTML = "";
+            ul.insertAdjacentHTML("beforeend", cHtml(j.comment)); f.msg.value = ""; m.textContent = "";
+            p.comments = (p.comments || 0) + 1; $(".ob-fan-ccount", ov).textContent = fmt(p.comments) + " comment" + (p.comments > 1 ? "s" : "");
+          }).catch(function () { m.textContent = "Couldn't post that. Try again."; });
+      });
+    }
+    ov.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t === ov || t.closest(".ob-fan-x")) return close();
+      if (t.closest(".ob-fan-prevb")) return show(i - 1);
+      if (t.closest(".ob-fan-nextb")) return show(i + 1);
+      if (t.closest(".ob-fan-cbtn")) return $(".ob-fan-cform textarea", ov).focus();
+      if (t.closest(".ob-fan-share")) {
+        var link = location.href.split("#")[0] + "#photos";
+        if (navigator.share) navigator.share({ title: o.label || "Only Bridges", url: link }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { t.textContent = "✓ Link copied"; });
+        return;
+      }
+      var lb = t.closest(".ob-fan-like");
+      if (lb) {
+        var p = P[i];
+        fetch(WALL + "/like", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id }) }).then(function (r) { return r.json(); }).then(function (j) {
+          if (!j.ok) return; p.liked = j.liked ? 1 : null; p.likes = j.likes;
+          lb.classList.toggle("on", !!j.liked); lb.setAttribute("aria-pressed", !!j.liked); $(".ob-fan-likes", ov).textContent = p.likes ? "👍 " + fmt(p.likes) : "";
+        });
+        return;
+      }
+      var fl = t.closest(".ob-fan-flag");
+      if (fl && confirm("Report this " + (fl.getAttribute("data-c") ? "comment" : "photo") + " to the moderators?")) {
+        fetch(WALL + "/flag", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: fl.getAttribute("data-c") ? "comment" : "photo", id: +(fl.getAttribute("data-c") || fl.getAttribute("data-p")) }) })
+          .then(function () { fl.textContent = "Reported"; fl.disabled = true; });
+      }
+    });
+    show(i);
+  }
   function wall(host, o) {
     if (!host || !o.key) return;
+    if (!host.previousElementSibling || !host.previousElementSibling.classList.contains("ob-fan")) {
+      var fan = el("section", { "class": "ob-fan", "aria-labelledby": "photos" }); host.parentNode.insertBefore(fan, host); gallery(fan, o);
+    }
     host.innerHTML = '<h2 id="graffiti">Leave your mark</h2><div class="ob-wall-cols"><div class="ob-rate"><p class="ob-small">Loading…</p></div>' +
       '<form class="ob-spray-form" autocomplete="off"><label class="ob-sr" for="ob-spray-msg">Your message</label>' +
       '<textarea id="ob-spray-msg" name="msg" maxlength="140" rows="3" placeholder="Write on the bridge… (140 characters)" required></textarea>' +
@@ -425,13 +594,19 @@
     Promise.all([fetch(WALL + "/recent").then(function (r) { return r.json(); }), fetch(WALL + "/top").then(function (r) { return r.json(); })]).then(function (a) {
       var G = a[0].graffiti || [], T = a[1];
       var top = function (rows, f) { return rows.length ? '<ol class="ob-wall-top">' + rows.map(function (r) { return '<li><a href="' + esc(r.url || "#") + '">' + esc(r.label || r.bridge) + "</a><span>" + f(r) + "</span></li>"; }).join("") + "</ol>" : '<p class="ob-small">Nothing yet.</p>'; };
-      box.innerHTML = '<ul class="ob-spray-wall ob-spray-feed">' + (G.length ? G.map(function (g) { return tagHtml(g); }).join("") : '<li class="ob-spray-empty">No graffiti yet. Open any bridge and leave the first mark.</li>') + "</ul>" +
+      box.innerHTML = '<div class="ob-fan-feed"></div><ul class="ob-spray-wall ob-spray-feed">' + (G.length ? G.map(function (g) { return tagHtml(g); }).join("") : '<li class="ob-spray-empty">No graffiti yet. Open any bridge and leave the first mark.</li>') + "</ul>" +
         '<div class="ob-wall-cols"><div><h2>Best-rated bridges</h2>' + top(T.best || [], function (r) { return '<b class="ob-stars-inline">' + r.avg.toFixed(1) + " ★</b> " + r.n + " ratings"; }) + "</div>" +
         "<div><h2>Most-tagged bridges</h2>" + top(T.tagged || [], function (r) { return r.n + " tag" + (r.n > 1 ? "s" : ""); }) + "</div></div>";
+      fetch(WALL + "/photos/recent").then(function (r) { return r.json(); }).then(function (j) {
+        var ph = (j.photos || []).slice(0, 12); if (!ph.length) return;
+        $(".ob-fan-feed", box).innerHTML = "<h2>Newest visitor photos</h2>" + '<div class="ob-fan-grid ob-fan-n5">' + ph.map(function (p) {
+          return '<a class="ob-fan-tile" href="' + esc((p.url || "#") + "#photos") + '"><img src="' + WALL + "/p/" + p.id + '/t.jpg" alt="' + esc(p.caption || p.label || "Visitor photo") + '" loading="lazy"><span class="ob-fan-meta">' + esc(p.label || "") + "</span></a>";
+        }).join("") + "</div>";
+      }).catch(function () {});
     }).catch(function () { box.innerHTML = "<p>The wall could not be loaded right now.</p>"; });
   }
   window.OBSTATES = STATES;
-  window.OBX = { wall: wall, live: live, around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
+  window.OBX = { gallery: gallery, nbiNear: nbiNear, km: km, wall: wall, live: live, around: around, kindOf: kindOf, grade: gradeHtml, fileThumb: fileThumb, links: links, blueprints: blueprints, media: media, strip: strip, sheetItems: sheetItems, lightbox: lightbox, getJSON: getJSON };
 
   // ------------------------------------------------------------------ the filter bar (shared by the map and the directory)
   function filterBar(host, opts) {
@@ -669,12 +844,34 @@
     draw();
   }
 
+  // thirty years of inspections (tools/nbi_history.py): one character per year, the lowest of the deck, superstructure,
+  // substructure and culvert ratings, "." for a year with no rating; the years are 1996, 1998 ... 2024 and 2025
+  var HYEARS = []; for (var hy = 1996; hy <= 2024; hy += 2) HYEARS.push(hy); HYEARS.push(2025);
+  function histChart(h, built) {
+    if (!h || h.replace(/\./g, "").length < 2) return "";
+    var pts = [], W = 640, H = 220, L0 = 34, R0 = 12, T0 = 14, B0 = 30;
+    for (var i = 0; i < h.length && i < HYEARS.length; i++) if (/\d/.test(h[i])) pts.push([HYEARS[i], +h[i]]);
+    if (pts.length < 2) return "";
+    var x = function (y) { return L0 + (y - 1996) / (2025 - 1996) * (W - L0 - R0); }, y = function (v) { return T0 + (9 - v) / 9 * (H - T0 - B0); };
+    var band = function (a, b, c) { return '<rect x="' + L0 + '" y="' + y(b) + '" width="' + (W - L0 - R0) + '" height="' + (y(a) - y(b)) + '" fill="' + c + '"/>'; };
+    var grid = "", lbl = "";
+    for (var v = 0; v <= 9; v += 3) grid += '<line x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#C9D3DD" stroke-width="1"/><text x="' + (L0 - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + "</text>";
+    [1996, 2000, 2005, 2010, 2015, 2020, 2025].forEach(function (yr) { lbl += '<text x="' + x(yr) + '" y="' + (H - 9) + '" text-anchor="middle">' + yr + "</text>"; });
+    var path = pts.map(function (p, i) { return (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1); }).join(" ");
+    var dots = pts.map(function (p) { var c = p[1] >= 7 ? "#2F7D4F" : p[1] >= 5 ? "#D9A21B" : "#B3261E"; return '<circle cx="' + x(p[0]).toFixed(1) + '" cy="' + y(p[1]).toFixed(1) + '" r="4.5" fill="' + c + '" stroke="#fff" stroke-width="1.5"><title>' + p[0] + ": " + p[1] + " · " + (RATING[p[1]] || "") + "</title></circle>"; }).join("");
+    var first = pts[0], last = pts[pts.length - 1], diff = last[1] - first[1];
+    var said = diff < 0 ? "Its lowest rating fell from " + first[1] + " in " + first[0] + " to " + last[1] + " in " + last[0] + "." : diff > 0 ? "Its lowest rating rose from " + first[1] + " in " + first[0] + " to " + last[1] + " in " + last[0] + ": repairs or a rebuild." : "Its lowest rating has held at " + last[1] + " since " + first[0] + ".";
+    return '<section class="ob-hist" aria-labelledby="history"><h2 id="history">Condition over thirty years</h2><p class="ob-small">' + esc(said) +
+      " Every other year's inspection from 1996, plus 2025: the lowest of the deck, superstructure, substructure and culvert ratings (7–9 good, 5–6 fair, 4 or less poor).</p>" +
+      '<svg class="ob-hist-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(said) + '">' + band(7, 9, "rgba(47,125,79,.08)") + band(5, 7, "rgba(217,162,27,.08)") + band(0, 5, "rgba(179,38,30,.07)") +
+      grid + lbl + '<path d="' + path + '" fill="none" stroke="#1F2A36" stroke-width="2.5" stroke-linejoin="round"/>' + dots + "</svg></section>";
+  }
   // ------------------------------------------------------------------ 3. one bridge's record (bridge.html?id=ST-structure)
   function initRecord(box) {
     var id = new URLSearchParams(location.search).get("id") || "", st = id.split("-")[0], sn = id.slice(st.length + 1);
     if (!STATES[st] || !sn) { box.innerHTML = '<p>Open a bridge from the <a href="map.html">map</a> or the <a href="directory.html">directory</a> to see its record here.</p>'; return; }
     box.innerHTML = "<p>Loading the record…</p>";
-    Promise.all([getJSON("nbi/" + st + ".json"), getJSON("nbi/featured.json")]).then(function (a) {
+    Promise.all([nbiRecord(st, sn), getJSON("nbi/featured.json")]).then(function (a) {
       var d = a[0], r = d.rows.find(function (x) { return x[0] === sn; });
       if (!r) { box.innerHTML = "<p>There is no bridge " + esc(sn) + " in " + esc(STATES[st]) + " in the 2025 National Bridge Inventory.</p>"; return; }
       var f = a[1].find(function (p) { return p[7] === id; });
@@ -700,6 +897,7 @@
         (h >= 1 && h <= 3 ? '<p class="ob-histnote ob-tag-' + h + '">' + esc(HIST[h]) + ' (NBI item 37). <a href="https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?q=' + encodeURIComponent((r[C.crosses] || r[C.carries]) + " bridge " + STATES[st]) + '">Search HAER surveys at the Library of Congress</a>.</p>' : "") +
         '<div class="ob-rec-grid"><div><h2>The structure</h2>' + dl(facts) + "</div><div>" + (r[C.lat] ? '<div class="ob-minimap" role="region" aria-label="Map of the bridge and the bridges near it"></div>' : "") +
         "<h2 id=\"condition\">Condition</h2>" + dl(cond) + '<p class="ob-small">Ratings run from 9 (excellent) to 0 (failed), from the state\'s latest inspection reported to the Federal Highway Administration.</p></div></div>' +
+        histChart(r[25], r[C.year]) +
         '<div class="ob-live"></div><div class="ob-wall"></div><div class="ob-around"></div><div class="ob-media"></div>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
       // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
@@ -715,13 +913,13 @@
       if (r[C.lat]) around($(".ob-around", box), { lat: r[C.lat], lon: r[C.lon], type: tg(r[C.type]), st: st, iso: "US", nbi: id, name: name });
       links().then(function (LK) { var ni = LK.ni[id]; media($(".ob-media", box), { nbi: id, q: ni && ni[0], file: (ni && ni[1]) || (f && f[11]), lat: r[C.lat], lon: r[C.lon], radius: 150, words: (r[C.carries] + " " + r[C.crosses]).split(/\s+/) }); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); } });
       if (r[C.lat]) {
-        var near = d.rows.filter(function (x) { return x !== r && x[C.lat]; }).map(function (x) { var dy = x[C.lat] - r[C.lat], dx = (x[C.lon] - r[C.lon]) * Math.cos(r[C.lat] * Math.PI / 180); return [Math.sqrt(dx * dx + dy * dy) * 111.2, x]; })
-          .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8);
-        if ($(".ob-near", box)) $(".ob-near", box).innerHTML = near.map(function (n) { return '<li><a href="' + recUrl(st, n[1][C.id]) + '">' + esc(rname(n[1])) + "</a> <small>" + n[0].toFixed(1) + " km · " + (n[1][C.year] || "year unknown") + " · " + esc(tg(n[1][C.type])) + "</small></li>"; }).join("");
         leaflet(function (L) {
           var mm = L.map($(".ob-minimap", box), { scrollWheelZoom: false }).setView([r[C.lat], r[C.lon]], 14);
           L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(mm);
-          near.forEach(function (n) { L.circleMarker([n[1][C.lat], n[1][C.lon]], { radius: 5, color: "#fff", weight: 1, fillColor: hcol(n[1][C.hist] <= 3 ? n[1][C.hist] : 0), fillOpacity: .9 }).bindTooltip(rname(n[1])).on("click", function () { location.href = recUrl(st, n[1][C.id]); }).addTo(mm); });
+          nbiNear(r[C.lat], r[C.lon], 5).then(function (ns) {
+            ns.filter(function (x) { return x.id !== sn; }).map(function (x) { return [km(r[C.lat], r[C.lon], x.lat, x.lon), x]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 8).forEach(function (n) {
+              L.circleMarker([n[1].lat, n[1].lon], { radius: 5, color: "#fff", weight: 1, fillColor: HCOL.other, fillOpacity: .9 }).bindTooltip(n[1].name).on("click", function () { location.href = recUrl(n[1].st, n[1].id); }).addTo(mm); });
+          });
           L.circleMarker([r[C.lat], r[C.lon]], { radius: 9, color: "#1F2A36", weight: 2, fillColor: "#D9A21B", fillOpacity: 1 }).bindTooltip(name, { permanent: false }).addTo(mm);
         });
       } else $(".ob-around", box).innerHTML = '<p class="ob-small">No coordinates in the inventory for this bridge, so its neighbours can\'t be found.</p>';
@@ -786,7 +984,104 @@
     }).catch(function () {});
   }
 
+  // ------------------------------------------------------------------ Bridges near me (near.html, .ob-nearme)
+  // The visitor's location (asked by the browser, never sent anywhere but used on the page) or a place they type
+  // (looked up with OpenStreetMap's Nominatim), then the nearest bridges from the inventory tiles, Wikidata and
+  // OpenStreetMap, on a map and in a list.
+  function initNearMe(box) {
+    box.innerHTML = '<form class="ob-nm-form"><button type="button" class="ob-nm-gps">📍 Use my location</button><span class="ob-nm-or">or</span>' +
+      '<label class="ob-sr" for="ob-nm-q">A town, address or landmark</label><input id="ob-nm-q" type="search" placeholder="Type a town, address or landmark" autocomplete="off">' +
+      '<button type="submit">Find bridges</button></form><p class="ob-nm-msg ob-small" role="status">Your location stays in your browser: it is only used to sort the bridges.</p>' +
+      '<div class="ob-nm-map" hidden></div><div class="ob-around ob-nm-list"></div>';
+    var msg = $(".ob-nm-msg", box), mapEl = $(".ob-nm-map", box), list = $(".ob-nm-list", box), map = null, layer = null;
+    function go(lat, lon, label) {
+      msg.textContent = "Finding the bridges near " + label + "…";
+      Promise.all([getJSON("nbi/summary.json"), getJSON("osm/index.json").catch(function () { return []; })]).then(function (a) {
+        var geo = a[0].geo || {}, st = "", iso = "", best = 1e9;
+        Object.keys(geo).forEach(function (k) { var g = geo[k]; if (lat >= g[2] && lat <= g[4] && lon >= g[3] && lon <= g[5]) { var ar = (g[4] - g[2]) * (g[5] - g[3]); if (ar < best) { best = ar; st = k; } } });
+        if (st) iso = "US";
+        else { best = 1e9; a[1].forEach(function (c) { if (lat >= c[3] && lat <= c[5] && lon >= c[4] && lon <= c[6]) { var ar = (c[5] - c[3]) * (c[6] - c[4]); if (ar < best) { best = ar; iso = c[0]; } } }); }
+        if (!iso) { msg.textContent = "No bridges in our catalogues near " + label + " yet."; return; }
+        mapEl.hidden = false;
+        leaflet(function (L) {
+          if (!map) { map = L.map(mapEl, { scrollWheelZoom: false }); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map); }
+          map.setView([lat, lon], 12);
+          if (layer) layer.remove(); layer = L.layerGroup().addTo(map);
+          L.circleMarker([lat, lon], { radius: 10, color: "#fff", weight: 3, fillColor: "#2E6F95", fillOpacity: 1 }).bindTooltip("You are here").addTo(layer);
+          around(list, { lat: lat, lon: lon, st: st, iso: iso, r: 30, title: "Bridges near " + label, from: label === "you" ? "you" : label, where: "the area", noLike: true, done: function (all) {
+            msg.textContent = all.length ? "The nearest " + fmt(Math.min(all.length, 60)) + " of " + fmt(all.length) + " bridges around " + label + "." : "No bridges found within about 30 km of " + label + ".";
+            var pts = [[lat, lon]];
+            all.slice(0, 60).forEach(function (b) {
+              pts.push([b.lat, b.lon]);
+              L.circleMarker([b.lat, b.lon], { radius: 6, color: "#fff", weight: 1.5, fillColor: b.cond === "P" ? "#B3261E" : b.cond === "F" ? "#D9A21B" : b.cond === "G" ? "#2F7D4F" : "#E07B39", fillOpacity: .95 })
+                .bindTooltip(b.name + (b.year ? " (" + b.year + ")" : "")).on("click", function () { location.href = b.href; }).addTo(layer);
+            });
+            if (pts.length > 1) map.fitBounds(pts.slice(0, 26), { padding: [30, 30], maxZoom: 15 });
+          } });
+        });
+      }).catch(function (e) { msg.textContent = "The bridges could not be loaded (" + e.message + ")."; });
+    }
+    $(".ob-nm-gps", box).addEventListener("click", function () {
+      if (!navigator.geolocation) { msg.textContent = "This browser can't share its location: type a place instead."; return; }
+      msg.textContent = "Asking your browser where you are…";
+      navigator.geolocation.getCurrentPosition(function (p) { go(p.coords.latitude, p.coords.longitude, "you"); },
+        function () { msg.textContent = "The location wasn't shared. Type a town or address instead."; }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+    });
+    $(".ob-nm-form", box).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = $("#ob-nm-q", box).value.trim(); if (!q) return;
+      msg.textContent = "Looking up " + q + "…";
+      fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=" + encodeURIComponent(q), { headers: { "Accept-Language": "en" } }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.length) { msg.textContent = "Couldn't find " + q + ". Try a town and country."; return; }
+        var nm = String(j[0].display_name || q).split(",").slice(0, 2).join(",");
+        history.replaceState(null, "", "?q=" + encodeURIComponent(q));
+        go(+j[0].lat, +j[0].lon, nm);
+      }).catch(function () { msg.textContent = "The place search isn't answering. Try again, or use your location."; });
+    });
+    var q0 = new URLSearchParams(location.search).get("q");
+    if (q0) { $("#ob-nm-q", box).value = q0; $(".ob-nm-form", box).dispatchEvent(new Event("submit", { cancelable: true })); }
+  }
+
+  // ------------------------------------------------------------------ moderation (mod.html, .ob-mod): photos, comments and graffiti
+  // The moderator key (secret MODKEY of the wall Worker) is typed here and kept in this browser tab only (sessionStorage).
+  function initMod(box) {
+    var key = ""; try { key = sessionStorage.getItem("ob-mod-key") || ""; } catch (e) {}
+    box.innerHTML = '<form class="ob-mod-bar"><label class="ob-sr" for="ob-mod-k">Moderator key</label><input id="ob-mod-k" type="password" placeholder="Moderator key" autocomplete="off" value="' + esc(key) + '">' +
+      '<select name="kind" aria-label="What to moderate"><option value="photo">Photos</option><option value="comment">Photo comments</option><option value="tag">Graffiti</option></select>' +
+      '<select name="only" aria-label="Which ones"><option value="all">Newest</option><option value="reported">Reported</option><option value="hidden">Hidden</option></select><button type="submit">Show</button></form>' +
+      '<p class="ob-small ob-mod-msg" role="status"></p><div class="ob-mod-list"></div>';
+    var f = $(".ob-mod-bar", box), list = $(".ob-mod-list", box), msg = $(".ob-mod-msg", box), urls = [];
+    function H() { return { "X-Mod-Key": key, "Content-Type": "application/json" }; }
+    function load() {
+      key = $("#ob-mod-k", box).value.trim(); try { sessionStorage.setItem("ob-mod-key", key); } catch (e) {}
+      var kind = f.kind.value; msg.textContent = "Loading…";
+      fetch(WALL + "/mod/list?kind=" + kind + "&only=" + f.only.value, { headers: H() }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) { msg.textContent = j.error; list.innerHTML = ""; return; }
+        urls.forEach(URL.revokeObjectURL); urls = [];
+        msg.textContent = j.items.length + " shown, newest first.";
+        list.innerHTML = j.items.map(function (x) {
+          return '<div class="ob-mod-item' + (x.hidden ? " hidden" : "") + '" id="m' + x.id + '">' + (kind === "photo" ? '<img alt="" data-id="' + x.id + '">' : "") +
+            "<p><b>" + esc(x.name || "Visitor") + "</b> " + esc(x.msg || x.caption || "") + "</p><p class=\"ob-small\">" + ago(x.t) + " · " + (x.url ? '<a href="' + esc(x.url) + '">' + esc(x.label || x.bridge) + "</a>" : esc(x.label || x.bridge || "photo " + x.photo)) +
+            " · " + x.reports + " report" + (x.reports === 1 ? "" : "s") + (x.hidden ? " · <b>hidden</b>" : "") + '</p><div class="ob-fan-row">' +
+            '<button type="button" data-a="' + (x.hidden ? "show" : "hide") + '" data-id="' + x.id + '">' + (x.hidden ? "Show" : "Hide") + '</button><button type="button" class="ob-mod-del" data-a="delete" data-id="' + x.id + '">Delete</button></div></div>';
+        }).join("");
+        if (kind === "photo") [].forEach.call(list.querySelectorAll("img[data-id]"), function (im) {
+          fetch(WALL + "/p/" + im.getAttribute("data-id") + "/t.jpg", { headers: { "X-Mod-Key": key } }).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b) { var u = URL.createObjectURL(b); urls.push(u); im.src = u; } });
+        });
+      }).catch(function () { msg.textContent = "The moderation service isn't answering."; });
+    }
+    f.addEventListener("submit", function (e) { e.preventDefault(); load(); });
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-a]"); if (!b) return;
+      var a = b.getAttribute("data-a");
+      if (a === "delete" && !confirm("Delete this for good? It can't be undone.")) return;
+      fetch(WALL + "/mod", { method: "POST", headers: H(), body: JSON.stringify({ kind: f.kind.value, id: +b.getAttribute("data-id"), action: a }) }).then(function (r) { return r.json(); })
+        .then(function (j) { if (j.error) msg.textContent = j.error; else load(); });
+    });
+    if (key) load();
+  }
   document.querySelectorAll(".ob-map").forEach(initMap);
+  document.querySelectorAll(".ob-mod").forEach(initMod);
   document.querySelectorAll(".ob-bpdir").forEach(initBpDir);
   document.querySelectorAll(".ob-camdir").forEach(initCamDir);
   document.querySelectorAll(".ob-wallfeed").forEach(initWallFeed);
@@ -794,6 +1089,7 @@
   document.querySelectorAll(".tw-entry").forEach(initEntry);
   document.querySelectorAll(".ob-dir").forEach(initDir);
   document.querySelectorAll(".ob-record").forEach(initRecord);
+  document.querySelectorAll(".ob-nearme").forEach(initNearMe);
 })();
 
 /* Header logo: the CMS emits the 320 px copy as src. On 2x screens (phones) use the 1600 px file only once it has

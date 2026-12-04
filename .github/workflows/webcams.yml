@@ -1,0 +1,23 @@
+# Refreshes the list of bridge webcams every Monday (cameras come and go). The site reads data/site/live/webcams.json
+# straight from this repository (raw.githubusercontent.com), so the new list reaches visitors without a CMS deploy.
+name: Bridge webcams
+on:
+  schedule: [{ cron: "17 6 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/webcams.py
+      - name: Commit if the list changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898802+github-actions[bot]@users.noreply.github.com"
+          git add data/site/live/webcams.json
+          git diff --cached --quiet || (git commit -m "Webcams refresh $(date -u +%F)" && git push)
