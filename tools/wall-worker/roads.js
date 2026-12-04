@@ -42,9 +42,13 @@ export async function roads(req, env, url, path, json, visitor) {
   if (path === "/lifts" && req.method === "GET") {
     const ids = String(url.searchParams.get("b") || "").split(",").filter((x) => /^[A-Z]{2}-[A-Za-z0-9 ._\-]{1,24}$/.test(x)).slice(0, 200);
     if (!ids.length) return json(req, { lifts: {} });
-    const r = await env.DB.prepare("SELECT bridge, up, created FROM lifts WHERE created > ? AND bridge IN (" + ids.map(() => "?").join(",") + ") ORDER BY created DESC").bind(now - 2 * 3600e3, ...ids).all();
+    // D1 takes at most 100 bound values a query: ask in chunks
     const out = {};
-    for (const x of r.results) { const o = out[x.bridge] || (out[x.bridge] = { up: x.up, t: x.created, n: 0 }); o.n++; }
+    for (let i = 0; i < ids.length; i += 90) {
+      const part = ids.slice(i, i + 90);
+      const r = await env.DB.prepare("SELECT bridge, up, created FROM lifts WHERE created > ? AND bridge IN (" + part.map(() => "?").join(",") + ") ORDER BY created DESC").bind(now - 2 * 3600e3, ...part).all();
+      for (const x of r.results) { const o = out[x.bridge] || (out[x.bridge] = { up: x.up, t: x.created, n: 0 }); o.n++; }
+    }
     return json(req, { lifts: out }, 200, { "Cache-Control": "no-store" });
   }
   if (path === "/lifts" && req.method === "POST") {
