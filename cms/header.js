@@ -40,6 +40,16 @@
     });
   }
   addBuyGuide(0);
+  // the Bridges dropdown (OBNB) also lists the statistics page
+  function addStats(tries) {
+    var m = document.querySelector(".obnb-dd[data-obnb='Bridges'] .obnb-menu");
+    if (!m) { if (tries < 20) setTimeout(function () { addStats(tries + 1); }, 150); return; }
+    if (m.querySelector('a[href="statistics.html"]')) return;
+    var a = document.createElement("a"); a.href = "statistics.html"; a.textContent = "Bridge statistics";
+    if (/statistics\.html$/.test(location.pathname)) { a.setAttribute("aria-current", "page"); var top = m.parentNode.querySelector(":scope > a"); if (top) top.setAttribute("aria-current", "page"); }
+    m.appendChild(a);
+  }
+  addStats(0);
   // the Games & Extras dropdown, styled like the Bridges and How To menus (OBNB)
   var EXTRAS = [["bridgle", "Bridgle"], ["bridge-madness", "Bridge Madness"], ["truss-builder", "Truss builder"], ["passport", "Bridge passport"],
     ["repair-bill", "The repair bill"], ["bridges-in-film", "Bridges in film"], ["downloads", "Free data downloads"], ["news", "Bridge news"], ["challenge", "Spotter challenge"],

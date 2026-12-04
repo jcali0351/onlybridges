@@ -825,3 +825,24 @@ ol.ob-more-list li::before { content: counter(obm) "."; font-weight: 800; color:
 .ob-about-pic figcaption small { display: block; color: #6B7783; font-size: .8rem; margin-top: 2px; }
 main:has(.ob-about-pic) h2 { clear: both; }
 @media (max-width: 700px) { .ob-about-pic.side { float: none; width: 100%; margin: 18px 0; } }
+/* the statistics page (tools/build_stats.py) */
+.ob-stats h3 { margin-top: 30px; }
+.ob-st-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; }
+.ob-st-nav a { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #E1E6EB; font-weight: 700; font-size: .9rem; text-decoration: none; color: #1F2A36; }
+.ob-st-nav a:hover { border-color: #E8B04A; }
+.ob-st-tiles { list-style: none; padding: 0; margin: 18px 0 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.ob-st-tiles li { background: #fcfcfb; border: 1px solid #E1E6EB; border-radius: 14px; padding: 16px 18px; display: grid; gap: 2px; }
+.ob-st-tiles b { font-size: 1.7rem; line-height: 1.15; color: #0b0b0b; font-family: var(--font-head); }
+.ob-st-tiles span { color: #0b0b0b; font-weight: 600; }
+.ob-st-tiles small { color: #52514e; }
+.ob-st-svg { width: 100%; height: auto; display: block; background: #fcfcfb; border: 1px solid #E1E6EB; border-radius: 14px; padding: 12px; box-sizing: border-box; margin: 8px 0; }
+.ob-st-svg text { font-family: var(--font-body); }
+.ob-st-l { font-size: 13px; fill: #0b0b0b; }
+.ob-st-v { font-size: 12.5px; fill: #52514e; font-weight: 600; }
+.ob-st-a { font-size: 11.5px; fill: #898781; }
+.ob-st-in { font-size: 11.5px; font-weight: 700; }
+.ob-st-svg g:hover rect, .ob-st-svg g:hover circle { opacity: .82; }
+.ob-st-key { display: flex; flex-wrap: wrap; gap: 16px; margin: 6px 0 0; font-size: .9rem; color: #0b0b0b; }
+.ob-st-key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
+.ob-st-tbl { margin: 4px 0 18px; }
+.ob-st-tbl summary { cursor: pointer; font-size: .9rem; color: #52514e; }

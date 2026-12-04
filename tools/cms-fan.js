@@ -152,6 +152,8 @@
     "Bridge news: closures, collapses, openings and demolitions | Only Bridges", "The latest bridge news from around the world: closures, crashes and collapses, openings, demolitions and repairs, updated every few hours.");
   await page("challenge", "Spotter challenge", "<h1>The spotter challenge</h1><p>A new theme every month. Cross bridges that fit it, add them to your bridge passport and climb the leaderboard.</p><div class=\"ob-challenge\"></div>",
     "The monthly bridge spotter challenge | Only Bridges", "A new bridge-spotting theme every month: cross bridges that fit, add them to your passport and climb the leaderboard.");
+  const STP = await (await raw("data/cms/statistics.json")).json();
+  await page(STP.slug, STP.title, STP.html, STP.seo_title, STP.seo_description);
   const CH = await (await raw("data/cms/changes.json")).json();
   await page(CH.slug, CH.title, CH.html, CH.seo_title, CH.seo_description);
   say("news, challenge and inspection changes pages");
