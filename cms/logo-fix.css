@@ -1,0 +1,29 @@
+/* LF-START */
+/* Only Bridges · header logo aspect (tools/cms-logo-fix.js).
+   The wordmark source is 1804×429; the header files are 202×48 and 404×96.
+   This sits after the GM block and drops its aspect-ratio: 320 / 107, which
+   was for the old squished 320×107 file. Sizing stays height-based, width auto.
+   Does not change the header menu, colours, or article CSS. */
+.top .brand img,
+.brand img {
+  height: 48px;
+  width: auto !important;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+  aspect-ratio: auto;
+  display: block;
+  padding: 15px 0;
+  box-sizing: content-box;
+  flex-shrink: 0;
+}
+@media (max-width: 420px) {
+  .top .brand img,
+  .brand img {
+    height: 40px;
+    max-width: calc(100vw - 150px);
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+/* LF-END */
