@@ -39,8 +39,36 @@
       '<a class="ob-share-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + e(t) + "&url=" + e(url) + '">X</a>' +
       '<a class="ob-share-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a>' +
       '<a class="ob-share-rd" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=' + e(url) + "&title=" + e(title) + '">Reddit</a>' +
-      '<a class="ob-share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + e(t + " " + url) + '">WhatsApp</a>';
+      '<a class="ob-share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + e(t + " " + url) + '">WhatsApp</a>' +
+      '<a class="ob-share-pin" target="_blank" rel="noopener" href="#">Pinterest</a>' +
+      '<button type="button" class="ob-share-ig">Instagram</button>';
     var main = $(".ob-share-main", row), copy = $(".ob-share-copy", row);
+    // the picture to pin or post: the page's own photo, else its link preview picture
+    function pic() {
+      var im = [].filter.call(document.querySelectorAll("main img"), function (i) { return i.naturalWidth >= 300 && !i.hidden && i.offsetParent; })[0];
+      var og = document.querySelector('meta[property="og:image"]');
+      return im ? im.currentSrc || im.src : og ? og.content : "";
+    }
+    var pin = $(".ob-share-pin", row);
+    pin.addEventListener("click", function () { var m = pic(); pin.href = "https://www.pinterest.com/pin/create/button/?url=" + e(url) + (m ? "&media=" + e(m) : "") + "&description=" + e(t); });
+    pin.addEventListener("mouseenter", function () { pin.dispatchEvent(new Event("click")); });
+    // Instagram has no share link: share the photo through the phone's share sheet, or copy the link, save the photo and open Instagram
+    var ig = $(".ob-share-ig", row);
+    ig.addEventListener("click", function () {
+      var m = pic(), say = function (s) { ig.textContent = s; setTimeout(function () { ig.textContent = "Instagram"; }, 4000); };
+      var fallback = function (blob) {
+        if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+        if (blob) { var a = el("a", { href: URL.createObjectURL(blob), download: (title.split("|")[0].trim().replace(/[^a-z0-9]+/gi, "-").toLowerCase() || "bridge") + ".jpg" }); document.body.appendChild(a); a.click(); a.remove(); }
+        say(blob ? "✓ Photo saved, link copied" : "✓ Link copied");
+        window.open("https://www.instagram.com/", "_blank", "noopener");
+      };
+      if (!m) return fallback(null);
+      fetch(m).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        var f = new File([b], "bridge.jpg", { type: b.type || "image/jpeg" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: title, text: t + " " + url }).catch(function () {});
+        else fallback(b);
+      }).catch(function () { fallback(null); });
+    });
     if (!navigator.share) main.hidden = true;
     main.addEventListener("click", function () { navigator.share({ title: title, text: text || "", url: url }).catch(function () {}); });
     copy.addEventListener("click", function () {
