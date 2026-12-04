@@ -85,7 +85,10 @@ body.ob-scrolled .top .brand img { height: 44px; padding: 8px 0; }
 }
 
 /* when the bar runs out of room (header.js measures it), it tightens one step at a time:
-   1 "Games & Extras" says "Games", 2 the search field folds into its icon, 3 Near me and the profile chip lose their words, 4 tighter menu items, 5 a smaller logo */
+   1 "Games & Extras" says "Games", 2 the search field folds into its icon, 3 Near me and the profile chip lose their words,
+   4 tighter menu items, 5 a smaller logo, 6 tighter still. On phones only steps 3, 5 and 6 change anything. */
+body.obh-c3 .obh-near span, body.obh-c3 .obh-me-n { display: none; }
+body.obh-fitting .top .brand img { transition: none !important; }
 @media (min-width: 801px) {
   body.obh-c1 .obh-ext { display: none; }
   body.obh-c2 .obh-search { display: none; }
@@ -93,10 +96,16 @@ body.ob-scrolled .top .brand img { height: 44px; padding: 8px 0; }
   body.obh-c2 .obh-search-btn svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2.2; }
   body.obh-c2.obh-searching .obh-search { display: flex; position: absolute; right: 16px; top: calc(100% + 8px); width: 340px; }
   body.obh-c2.obh-searching .obh-search input, body.obh-c2.obh-searching .obh-search input:focus { width: 100%; height: 46px; background: #141B24; border-color: #E8B04A; }
-  body.obh-c3 .obh-near span, body.obh-c3 .obh-me-n { display: none; } body.obh-c3 .obh-near { padding: 0 12px; }
+  body.obh-c3 .obh-near { padding: 0 12px; }
   body.obh-c4 .top .menu > a, body.obh-c4 .top .menu .obnb-dd > a, body.obh-c4 .top .menu .obgs-dd > a { padding: 8px 5px !important; font-size: .86rem; }
   body.obh-c4 .obh-tools { margin-left: 8px; }
   body.obh-c5 .top .brand img { height: 40px; }
   body.obh-c5 .obh-tools { gap: 6px; } body.obh-c5 .top .top-in { gap: 12px; }
-  body.obh-fitting .top .brand img { transition: none !important; }
+  body.obh-c6 .top .menu > a, body.obh-c6 .top .menu .obnb-dd > a, body.obh-c6 .top .menu .obgs-dd > a { padding: 8px 3px !important; font-size: .8rem; }
+  body.obh-c6 .top .brand img { height: 34px; }
+}
+@media (max-width: 800px) {
+  body.obh-c5 .top .brand img { height: 36px; }
+  body.obh-c6 .obh-tools { gap: 5px; } body.obh-c6 .top .top-in { gap: 10px; }
+  body.obh-c6 .obh-search-btn, body.obh-c6 .obh-near { width: 36px; height: 36px; padding: 0; justify-content: center; }
 }

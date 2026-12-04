@@ -46,7 +46,7 @@
   (function extras() {
     var link = menu && menu.querySelector(':scope > a[href="extras.html"]');
     if (!link || link.closest(".obnb-dd")) return;
-    if (/^Games & Extras$/.test(link.textContent.trim())) link.innerHTML = 'Games<span class="obh-ext"> &amp; Extras</span>';
+    if (/^Games & Extras$/.test(link.textContent.trim())) link.innerHTML = 'Games<span class="obh-ext">&nbsp;&amp; Extras</span>';
     var now = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
     var wrap = document.createElement("div"); wrap.className = "obnb-dd"; wrap.setAttribute("data-obnb", "extras");
     link.parentNode.insertBefore(wrap, link); wrap.appendChild(link);
@@ -62,12 +62,12 @@
     document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) set(false); });
     wrap.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); link.focus(); } });
   })();
-  // tighten the bar step by step (obh-c1 ... obh-c5 in header.css) until everything fits on one line
+  // tighten the bar step by step (obh-c1 ... obh-c6 in header.css) until everything fits on one line
   function fit() {
     var b = document.body;
     b.classList.add("obh-fitting");
-    for (var i = 1; i <= 5; i++) b.classList.remove("obh-c" + i);
-    if (window.innerWidth > 800) for (var n = 1; n <= 5 && inner.scrollWidth > inner.clientWidth + 1; n++) b.classList.add("obh-c" + n);
+    for (var i = 1; i <= 6; i++) b.classList.remove("obh-c" + i);
+    for (var n = 1; n <= 6 && inner.scrollWidth > inner.clientWidth + 1; n++) b.classList.add("obh-c" + n);
     b.classList.remove("obh-fitting");
   }
   fit();
