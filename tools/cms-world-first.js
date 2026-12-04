@@ -126,11 +126,11 @@
   // 4. menu and footer
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   ch.header.menu = "custom";
-  ch.header.links = [["World map", "world-map"], ["Famous bridges", "world"], ["Countries", "world-directory"], ["United States", "map"], ["Blueprints", "blueprints"], ["Webcams", "webcams"], ["History", "history"], ["About", "about"]].map(([label, link]) => ({ label, link }));
+  ch.header.links = [["World map", "world-map"], ["Famous bridges", "world"], ["Countries", "world-directory"], ["United States", "map"], ["Blueprints", "blueprints"], ["Webcams", "webcams"], ["History", "history"], ["How To", "how-to"], ["About", "about"]].map(([label, link]) => ({ label, link }));
   ch.header.cta_text = "Search"; ch.header.cta_link = "world-directory";
   ch.footer.about = "The bridges of the world: " + fmt(W.world) + " of them in " + fmt(W.countries) + " countries, with photographs, maps and blueprints, and the inspection ratings of every U.S. highway bridge. A free public project from Tenshi Systems, not connected with any government agency.";
   ch.footer.columns = [
-    { heading: "The world", text: "", links: [["World map", "world-map"], ["Search every bridge", "world-directory"], ["Famous bridges of the world", "world"], ["Bridge blueprints", "blueprints"], ["Bridge webcams", "webcams"], ["Bridge graffiti", "graffiti"], ["A history of bridges", "history"]] },
+    { heading: "The world", text: "", links: [["World map", "world-map"], ["Search every bridge", "world-directory"], ["Famous bridges of the world", "world"], ["Bridge blueprints", "blueprints"], ["Bridge webcams", "webcams"], ["Bridge graffiti", "graffiti"], ["A history of bridges", "history"], ["How To guides", "how-to"]] },
     { heading: "United States", text: "", links: [["U.S. map", "map"], ["U.S. directory", "directory"], ["Famous American bridges", "bridges"], ["Historic U.S. bridges", "historic"]] },
     { heading: "About", text: "", links: [["About", "about"], ["Sources", "sources"], ["Contact", "contact"], ["Privacy", "privacy"], ["Terms", "terms"]] }
   ].map((c) => Object.assign(c, { links: c.links.map(([label, link]) => ({ label, link })) }));

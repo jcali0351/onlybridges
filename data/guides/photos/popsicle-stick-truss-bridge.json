@@ -1,0 +1,110 @@
+{
+ "hero": {
+  "file": "It is a picture of a Popsicle stick bridge I made 2014-06-27 13-07.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:It_is_a_picture_of_a_Popsicle_stick_bridge_I_made_2014-06-27_13-07.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "User:HurricaneTracker2003",
+  "w": 1400,
+  "h": 1046
+ },
+ "sciotoville": {
+  "file": "SciotovilleBridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SciotovilleBridge.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "The original uploader was Vbofficial at English Wikipedia.",
+  "w": 1400,
+  "h": 1050
+ },
+ "sticks": {
+  "file": "Popsicle-sticks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Popsicle-sticks.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Debbie Miller",
+  "w": 1400,
+  "h": 1050
+ },
+ "adding-weight": {
+  "file": "Testing a toothpick bridge (6935645741).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Testing_a_toothpick_bridge_(6935645741).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Oregon Department of Transportation",
+  "w": 1400,
+  "h": 930
+ },
+ "sciotoville-aerial": {
+  "file": "Sciotoville Bridge aerial 2017.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sciotoville_Bridge_aerial_2017.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Antony-22",
+  "w": 1400,
+  "h": 1050
+ },
+ "warren-geograph": {
+  "file": "Warren Truss bridge - geograph.org.uk - 4306003.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Truss_bridge_-_geograph.org.uk_-_4306003.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "John Winder",
+  "w": 1400,
+  "h": 1421
+ },
+ "pratt": {
+  "file": "Pratt Truss Bridge -- Deer Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pratt_Truss_Bridge_--_Deer_Park.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Jim Evans",
+  "w": 1400,
+  "h": 933
+ },
+ "howe": {
+  "file": "Howe truss 9222.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Howe_truss_9222.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Chris Light",
+  "w": 1400,
+  "h": 933
+ },
+ "competition": {
+  "file": "47th Annual Colorado High School Bridge Building Competition (12772430554).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:47th_Annual_Colorado_High_School_Bridge_Building_Competition_(12772430554).jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Bureau of  Reclamation",
+  "w": 1400,
+  "h": 933
+ },
+ "teamwork": {
+  "file": "Bridge teamwork (48914538618).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bridge_teamwork_(48914538618).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Oregon Department of Transportation",
+  "w": 1400,
+  "h": 933
+ },
+ "coloured-sticks": {
+  "file": "Coloured and natural craft sticks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coloured_and_natural_craft_sticks.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Mvolz",
+  "w": 1400,
+  "h": 933
+ },
+ "glue": {
+  "file": "Wood glue.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wood_glue.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Cjp24",
+  "w": 776,
+  "h": 1512
+ }
+}

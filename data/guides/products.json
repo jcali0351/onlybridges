@@ -1,0 +1,410 @@
+{
+ "sticks_jumbo_hl": {
+  "name": "Jumbo Wood Craft Sticks",
+  "store": "Hobby Lobby",
+  "url": "https://www.hobbylobby.com/crafts-hobbies/wood-crafts-blank-surfaces/craft-wood/jumbo-wood-craft-sticks/p/23695",
+  "price": "$1.49",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "sticks_reg_hl": {
+  "name": "Wood Craft Sticks",
+  "store": "Hobby Lobby",
+  "url": "https://www.hobbylobby.com/crafts-hobbies/wood-crafts-blank-surfaces/craft-wood/wood-craft-sticks/p/23694",
+  "price": "$1.49",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "balsa_strips_hl": {
+  "name": "Balsa Wood Strips - 36\"",
+  "store": "Hobby Lobby",
+  "url": "https://www.hobbylobby.com/crafts-hobbies/hobbies-collecting/balsa-hobby-wood/balsa-wood-strips---36/p/p81261055",
+  "price": "$2.79",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "clips_hl": {
+  "name": "Black Binder Clips",
+  "store": "Hobby Lobby",
+  "url": "https://www.hobbylobby.com/art-supplies/project-supplies/office-supplies/black-binder-clips/p/8505",
+  "price": "$1.29",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "foamboard_hl": {
+  "name": "Foam Board - 20\" x 30\"",
+  "store": "Hobby Lobby",
+  "url": "https://www.hobbylobby.com/art-supplies/project-supplies/poster-projects/white---foam-board---20-x-30/p/101651",
+  "price": "$1.99",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "sticks_amz": {
+  "name": "KTOJOY 200 Pcs Craft Sticks Ice Cream Sticks Natural Wood Popsicle Craft Sticks 4.5 inch Length Treat Sticks I",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B07F367TCK",
+  "price": "$5.29",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "sticks8_amz": {
+  "name": "WISYOK 8\" Jumbo Craft Sticks, 60Pcs, Natural Wood",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B09WK7QPC7",
+  "price": "$8.99",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "titebond_amz": {
+  "name": "Titebond Original Wood Glue 5063, Industry Standard for Woodworking, Furniture Repair/Assembly, Construction,",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B0002YWZPW",
+  "price": "$3.97",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "xacto_amz": {
+  "name": "X-ACTO #1 Z-Series Precision Utility Knife, Aluminum Handle, Safety Cap",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B005KRSWM6",
+  "price": "$8.09",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "mat_amz": {
+  "name": "WORKLION 12\" x 18\" Art Self Healing PVC Cutting Mat, Double Sided, Gridded Rotary Cutting Board for",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B07NRQY829",
+  "price": "$8.98",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "scale_amz": {
+  "name": "Ultrean Food Scale, Digital Kitchen Scale with LCD Display, Weight Grams and Ounces for Baking Cooking and Mea",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B08CZDYNF7",
+  "price": "$6.98",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "epoxy_amz": {
+  "name": "Gorilla 2 Part Epoxy, Clear Epoxy, 0.85 Ounce Syringe (Pack of 2) - 5 Minute Set, Incredibly Strong Bonding -",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B01M7VD07W",
+  "price": "$8.89",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "hotglue_amz": {
+  "name": "Krightlink Mini Hot Glue Gun Kit with 30 Glue Sticks 20w Fast Preheating",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B0BC878ZRG",
+  "price": "$8.53",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "skewers_amz": {
+  "name": "DTmasao 200PCS 12 inch Bamboo Skewers for Wooden Sticks， BBQ，Appetiser，Fruit，Cocktail，Kabob，Chocolate Fountain",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B08QRTMM1F",
+  "price": "$7.99",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "tape_amz": {
+  "name": "Duccinp Blue Painters Tape 1 Inch Wide, 2 Rolls Masking Tape 0.98 in x 55 Yd, Blue Masking Tape No Residue, Ea",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B0GKXKT2WY",
+  "price": "$9.99",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "ca_amz": {
+  "name": "Gorilla Super Glue Gel, Value Size, Fast-Setting Bond, Clear, 28 g",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B0GPG3S5WF",
+  "price": "$9.99",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "parch_amz": {
+  "name": "Reynolds Kitchens Unbleached Parchment Paper Roll, 45sq ft",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B07PFYT8MC",
+  "price": "$3.59",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "glasses_amz": {
+  "name": "TICONN 12PK Clear Safety Glasses for Men & Women, ANSI Z87.1 Safety Goggles",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B0BGSFQJF6",
+  "price": "$14.95",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "jute_amz": {
+  "name": "984 Ft Twine String, Natural Jute Twine, 2mm White Cotton Rope, 10ply Black Cotton for Crafts, Art, Gardening",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B0BP14N9M5",
+  "price": "$5.99",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "dowel18_amz": {
+  "name": "KTOJOY 150PCS Dowel Rods Wood Sticks Wooden Dowel Rods - 1/8x 12 Inch Precut Dowels for Crafting, Hardwood Dow",
+  "store": "Amazon",
+  "url": "https://www.amazon.com/dp/B0CKR24SMX",
+  "price": "$5.99",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "spag_wm": {
+  "name": "(6 pack) Barilla Classic Non-GMO, Kosher Certified Spaghetti Pasta, 16 oz",
+  "store": "Walmart",
+  "url": "https://www.walmart.com/ip/Barilla-Classic-Non-GMO-Kosher-Certified-Spaghetti-Pasta-16-oz/1411451521",
+  "price": "$11.28",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "elmers_wm": {
+  "name": "Elmer's Liquid School Glue, Washable, 4 oz., 1 Count",
+  "store": "Walmart",
+  "url": "https://www.walmart.com/ip/Elmer-s-Washable-Liquid-School-Glue-White-Dries-Clear-4-fl-oz/17011265",
+  "price": "$1.17",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "lego_wm": {
+  "name": "LEGO Classic Large Creative Brick Box 10698 (790 pieces)",
+  "store": "Walmart",
+  "url": "https://www.walmart.com/ip/LEGO-Classic-Large-Creative-Brick-Box-10698-Play-Be-Inspired-Masters-Toy-Storage-Solution-Home-Classrooms-Interactive-Building-Kids-Boys-Girls/40996357",
+  "price": "$39.97",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "base_wm": {
+  "name": "LEGO Classic Gray Baseplate 48x48 Stud, 11024",
+  "store": "Walmart",
+  "url": "https://www.walmart.com/ip/Lego-83783457-Classic-Gray-Baseplate-11024-Building-Kit-Square-48x48-Landscape-for-Open-Ended-Imaginative-Building-Play/606192266",
+  "price": "$13.49",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "skewers_wm": {
+  "name": "Mainstays Bamboo Grilling Skewers, 11.81 in, 100 Count",
+  "store": "Walmart",
+  "url": "https://www.walmart.com/ip/695069258",
+  "price": "$0.98",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "clamp_lowes": {
+  "name": "Pony 2-in 44-lb Spring Clamp",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/Pony-2-in-Spring-Clamp/5014221353",
+  "price": "$2.48",
+  "price_source": "listing",
+  "checked": "2026-12-03"
+ },
+ "bucket_lowes": {
+  "name": "Lowe's 5-gallon Plastic Blue General bucket",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/United-Solutions-5-Gallon-General-Bucket/1000462835",
+  "price": "$4.58",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "shook_lowes": {
+  "name": "RELIABILT 3.0-in Zinc Plated S-hook, 2-Pack (120 lb safe working load)",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/National-Hardware-3-in-Zinc-Plated-Zinc-S-hook-2-Pack/5015750013",
+  "price": "$3.98",
+  "price_source": "listing",
+  "checked": "2026-12-03"
+ },
+ "pine_lowes": {
+  "name": "RELIABILT 1-in x 6-in x 4-ft Unfinished Select S4S Pine Board",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/Common-1-in-x-6-in-x-4-ft-Actual-0-75-in-x-5-5-in-x-4-ft-Select-Pine-Board/1002652448",
+  "price": "$9.04",
+  "price_source": "listing",
+  "checked": "2026-12-03"
+ },
+ "lum26_lowes": {
+  "name": "Severe Weather 2-in x 6-in x 8-ft #2 Prime Southern Yellow Pine Above Ground Pressure Treated Lumber",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/Severe-Weather-Common-2-in-x-6-in-x-8-ft-Actual-1-5-in-x-5-5-in-x-8-ft-2-Prime-Treated-Lumber/4564606",
+  "price": "$9.98",
+  "price_source": "listing",
+  "checked": "2026-12-03"
+ },
+ "lum210_lowes": {
+  "name": "Severe Weather 2-in x 10-in x 12-ft #2 Prime Southern Yellow Pine Ground Contact Pressure Treated Lumber",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/Severe-Weather-Common-2-in-x-10-in-x-12-ft-Actual-1-5-in-x-9-25-in-x-12-ft-2-Prime-Treated-Lumber/4564768",
+  "price": "$26.38",
+  "price_source": "listing",
+  "checked": "2026-12-03"
+ },
+ "carriage_lowes": {
+  "name": "Hillman 3/8-in x 4-in Galvanized Coarse Thread Exterior Carriage Bolt",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/Hillman-3-8-in-x-4-in-Coarse-Thread-Carriage-Bolt/1000381919",
+  "price": "$2.02",
+  "price_source": "listing",
+  "checked": "2026-12-03"
+ },
+ "screws_lowes": {
+  "name": "Deck Plus #10 x 2-1/2-in Wood to Wood Deck Screws, 40 per box",
+  "store": "Lowe's",
+  "url": "https://www.lowes.com/pd/Hillman-10-x-2-1-2-in-Ceramic-Deck-Screws-40-Count/999994974",
+  "price": "$7.98",
+  "price_source": "listing",
+  "checked": "2026-12-03"
+ },
+ "titebond_wm": {
+  "name": "Titebond Original Wood Glue 5063, 8 oz",
+  "store": "Walmart",
+  "url": "https://www.walmart.com/ip/21129746",
+  "price": "$3.97",
+  "price_source": "page",
+  "checked": "2026-12-03"
+ },
+ "drill_generic": {
+  "name": "Cordless drill/driver (any 12V-20V model)",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "saw_generic": {
+  "name": "Circular saw or hand saw for 2x lumber",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "stain_generic": {
+  "name": "Exterior transparent wood stain and sealer, 1 gal",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "gravel_generic": {
+  "name": "Crushed stone / paver base, 0.5 cu ft bags",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "dowel38_generic": {
+  "name": "3/8-in x 36-in hardwood dowel",
+  "store": "The Home Depot, Lowe's or Michaels",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "balsa_michaels": {
+  "name": "Guillow's 1/8 in x 36 in balsa square dowels, 10 ct",
+  "store": "Michaels",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "level_generic": {
+  "name": "Torpedo or 24-in level",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "tape_generic": {
+  "name": "25-ft tape measure",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "square_generic": {
+  "name": "Speed square",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "ruler_generic": {
+  "name": "Steel ruler, 12 in or 18 in",
+  "store": "any office or craft store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "pencil_generic": {
+  "name": "Pencil and fine marker",
+  "store": "any store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "paper_generic": {
+  "name": "Printer paper, letter size",
+  "store": "any store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "cardboard_generic": {
+  "name": "Clean corrugated cardboard boxes (free, recycled)",
+  "store": "recycling bin",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "water_generic": {
+  "name": "Water jugs, sand or bags of rice as test weights",
+  "store": "at home",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "cord_generic": {
+  "name": "Strong cord or rope for hanging the load",
+  "store": "at home",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "sand_generic": {
+  "name": "Sandpaper, 150-220 grit",
+  "store": "any hardware store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "books_generic": {
+  "name": "Two stacks of books or two tables of equal height",
+  "store": "at home",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ }
+}

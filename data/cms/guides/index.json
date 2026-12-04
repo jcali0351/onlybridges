@@ -1,0 +1,20 @@
+{
+ "pages": [
+  "how-to",
+  "how-to-popsicle-stick-truss-bridge"
+ ],
+ "menu": [
+  {
+   "label": "How to build a bridge",
+   "link": "how-to-build-a-bridge"
+  },
+  {
+   "label": "Popsicle-stick truss bridge",
+   "link": "how-to-popsicle-stick-truss-bridge"
+  }
+ ],
+ "john": "how-to-build-a-bridge",
+ "stubs": {
+  "popsicle-stick-truss-bridge": "how-to-popsicle-stick-truss-bridge"
+ }
+}

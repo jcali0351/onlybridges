@@ -56,3 +56,18 @@ inspection is published. It summarises FHWA data and says it is not an engineeri
 ## Logo
 White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the dark header (`#1E2430`, white on it is 15.55:1).
 Files in `img/brand/`; the tab icon is `img/brand/favicon.svg` (the badge).
+
+## How To guides (branch home-bridge-guides)
+Eight build-a-bridge-at-home guides plus an index, linked from a "How To" menu item with a dropdown (John's own guide,
+how-to-build-a-bridge.html, is listed first; it is installed separately).
+- Text: `data/guides/<slug>.md`, one file per guide (Content Bot's copy where it exists). To swap the copy, replace the file and rerun
+  `python tools/build_guides.py`. Each `> 📷 Photo: …` line is a picture spot, filled in order by `tools/guides/specs.py`;
+  `<!-- PARTS LIST … -->` is where the store parts list goes.
+- Parts: `data/guides/products.json` (store product pages and prices, checked 3 December 2026; unverifiable items have no link).
+- Pictures: Wikimedia Commons photos (`python tools/guides/fetch_photos.py <slug>` → `img/guides/<slug>/*.webp`, credits in
+  `data/guides/photos/<slug>.json`) and SVG illustrations from `tools/guides/svg.py`.
+- Build: `python tools/build_guides.py` → `data/cms/guides/*.json`. Preview: `python tools/guides/preview.py <dir>`.
+- Install: `window.OBGS = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true }; eval(await (await fetch(OBGS.raw + "tools/cms_guides.js")).text())`
+  Pages: how-to.html and how-to-<guide>.html (the CMS only makes flat addresses); /how-to/<guide> redirects there. The CSS and
+  dropdown live between `/* OBG-START */` markers in the template's style.css and site.js; rerun cms_guides.js after any
+  installer that rewrites those files from scratch. Progress: `GUIDES_LOG`, `GUIDES_DONE`.
