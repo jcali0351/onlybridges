@@ -41,7 +41,9 @@
   var ABBR = { st: "street", ave: "avenue", av: "avenue", rd: "road", pkwy: "parkway", pky: "parkway", hwy: "highway", blvd: "boulevard", dr: "drive", ln: "lane", expy: "expressway", fwy: "freeway", tpke: "turnpike", tpk: "turnpike", n: "north", s: "south", e: "east", w: "west", mt: "mount" };
   function ids(text) {
     var t = String(text || "").toLowerCase().replace(/interstate\s*/g, "i ").replace(/u\.?s\.?\s*(highway|hwy|route|rte)?\s*/g, "us ").replace(/(state\s*(route|road|highway)|sr|hwy|route|rte)\s*(?=\d)/g, "sr ");
-    var refs = (t.match(/\b([a-z]{1,3})[\s-]*(\d{1,4})[a-z]?\b/g) || []).map(function (x) { return x.replace(/[\s-]/g, "").replace(/[a-z]$/, function (m, o, str) { return /\d/.test(str[o - 1]) ? "" : m; }); });
+    // route numbers, with every state-route prefix (NJ, PA, SR, Rt, CA…) as "s": "NJ 139", "Rt 139", "Nj139Eb" → "s139"
+    var refs = [], re = /(?:^|[^a-z])([a-z]{1,3})[\s-]*(\d{1,4})/g, m;
+    while ((m = re.exec(t))) refs.push((m[1] === "i" || m[1] === "ih" ? "i" : m[1] === "us" ? "us" : m[1] === "cr" || m[1] === "co" ? "cr" : "s") + m[2]);
     var words = t.replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean).map(function (w) { return ABBR[w] || w; }).filter(function (w) { return !/^(over|the|of|and|ramp|ramps|to|from|at|rr|railroad|creek|river|br|bridge|nb|sb|eb|wb|northbound|southbound|eastbound|westbound)$/.test(w); });
     return { refs: refs, name: words.join(" ") };
   }
@@ -226,8 +228,9 @@
       rows.forEach(function (x) {
         if (x[5] === 19) return;
         var n = near(S, x[2], x[3], 30); if (n.d > 30) return;
-        var mine = ids(x[8]), onIt = n.roads.some(function (rd) { return same(rd, mine); });
-        if (!onIt && !(n.d < 12 && !mine.name && !mine.refs.length)) return;
+        var mine = ids(x[8]), under = ids(x[9]);
+        var onIt = n.roads.some(function (rd) { return same(rd, mine); }), beneath = n.roads.some(function (rd) { return same(rd, under); });
+        if (!onIt && (beneath || n.d > 15)) return;
         out.push({ x: x, at: n.i });
       });
       out.sort(function (a, b) { return a.at - b.at; });
