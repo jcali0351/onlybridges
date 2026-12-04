@@ -101,10 +101,14 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   ch.header = ch.header || {}; const links = ch.header.links || [];
   if (ch.header.menu && ch.header.menu !== "custom") say("note: header menu mode is '" + ch.header.menu + "', not 'custom'; the How To link may not show until it is custom (tools/cms-world-first.js sets it)");
-  const hasBridges = links.some((l) => (l.label || "").trim().toLowerCase() === "bridges");
-  if (hasBridges) {
-    say("How To left under the Bridges parent (not added as a top-level item; tools/cms-nav-bridges.js owns the dropdown)");
-  } else if (!links.some((l) => l.link === "how-to")) {
+  const labs = links.map((l) => (l.label || "").trim().toLowerCase());
+  const isFiveNav = labs.indexOf("home") >= 0 && labs.indexOf("bridges") >= 0 && labs.indexOf("contact") >= 0;
+  const hasHowTo = links.some((l) => l.link === "how-to" || (l.label || "").trim().toLowerCase() === "how to");
+  if (isFiveNav) {
+    say("five-item nav is in place (Home, About, Bridges, How To, Contact); How To left as a top-level item (tools/cms-nav-five.js)");
+  } else if (labs.indexOf("bridges") >= 0 && links.length <= 2) {
+    say("How To left under the Bridges parent (not added as a top-level item)");
+  } else if (!hasHowTo) {
     const at = links.findIndex((l) => l.link === "about");
     links.splice(at < 0 ? links.length : at, 0, { label: "How To", link: "how-to" }); ch.header.links = links;
   }

@@ -65,7 +65,7 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const links = (ch.header && ch.header.links) || [];
   if (links.some((l) => (l.label || "").trim().toLowerCase() === "bridges")) {
-    // menu is nested under Bridges (tools/cms-nav-bridges.js); do not add a top-level item
+    // top menu is owned by tools/cms-nav-five.js (or the earlier Bridges parent); do not add a top-level item
   } else if (!links.some((l) => l.link === "blueprints")) {
     const at = links.findIndex((l) => l.link === "directory");
     links.splice(at < 0 ? links.length : at + 1, 0, { label: "Blueprints", link: "blueprints" });

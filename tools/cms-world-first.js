@@ -126,9 +126,11 @@
   // 4. menu and footer
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   ch.header.menu = "custom";
-  const hasBridges = (ch.header.links || []).some((l) => (l.label || "").trim().toLowerCase() === "bridges");
-  if (hasBridges) {
-    // tools/cms-nav-bridges.js nests every item under Bridges; do not flatten the menu again
+  const labs = (ch.header.links || []).map((l) => (l.label || "").trim().toLowerCase());
+  const hasBridges = labs.indexOf("bridges") >= 0;
+  const isFiveNav = labs.indexOf("home") >= 0 && hasBridges && labs.indexOf("contact") >= 0;
+  if (isFiveNav || hasBridges) {
+    // tools/cms-nav-five.js (or the earlier Bridges-parent installer) owns the top menu; do not flatten it
   } else {
     ch.header.links = [["World map", "world-map"], ["Famous bridges", "world"], ["Countries", "world-directory"], ["United States", "map"], ["Blueprints", "blueprints"], ["Webcams", "webcams"], ["History", "history"], ["About", "about"]].map(([label, link]) => ({ label, link }));
   }

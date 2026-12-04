@@ -35,7 +35,7 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
    All three are safe to run again: they upload only missing pictures and create only missing entries.
 
 ## Top menu
-A single "Bridges" parent holds every current header link in a dropdown (hover and focus on desktop, toggle in the mobile menu). The CMS chrome only supports a flat list, so `tools/cms-nav-bridges.js` writes one header item and patches the live `style.css` / `site.js` in place. `window.NB = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(NB.raw + "tools/cms-nav-bridges.js")).text())`. Other installers leave that parent in place if they see it.
+The header is five items, in this order: Home, About, Bridges (dropdown), How To (dropdown), Contact, with Search kept as the CTA. The CMS chrome is a flat list, so `tools/cms-nav-five.js` writes those five links and patches the live `style.css` / `site.js` in place (the OBNB section): `window.N5 = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(N5.raw + "tools/cms-nav-five.js")).text())`. Other installers, including `tools/cms-nav-bridges.js` and `tools/cms_guides.js`, leave this structure in place if they see it.
 
 ## Front-end
 `cms/bridges.css` and `cms/bridges.js` + `cms/world.js` are appended to the Atlas template's style.css and site.js

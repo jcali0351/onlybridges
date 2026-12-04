@@ -1,0 +1,63 @@
+/* ===== Only Bridges · five-item nav (tools/cms-nav-five.js keeps this between the OBNB markers) =====
+   Scoped to the header menu. Does not change the logo, article or margin CSS. */
+.obnb-dd { position: relative; display: flex; align-items: center; }
+.obnb-dd > a { display: inline-flex; align-items: center; }
+.obnb-dd > .obnb-btn { background: none; border: 0; color: #E9EDF2; cursor: pointer; padding: 4px 8px 4px 4px; margin-left: -2px; font: inherit; line-height: 1; }
+.obnb-dd > .obnb-btn::after { content: ""; display: inline-block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
+.obnb-dd.open > .obnb-btn::after, .obnb-dd:hover > .obnb-btn::after, .obnb-dd:focus-within > .obnb-btn::after { transform: rotate(-135deg) translateY(-1px); }
+.obnb-menu { display: none; position: absolute; top: 100%; left: 0; z-index: 60; min-width: 260px; max-width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 90px); overflow: auto; background: var(--ob-header, #000000); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid var(--ob-ember, #E07B39); border-radius: 0 0 8px 8px; padding: 6px 0; box-shadow: 0 18px 30px -18px rgba(0,0,0,.8); }
+.obnb-menu.obnb-end { left: auto; right: 0; }
+.obnb-menu a { display: block; padding: 9px 16px !important; border: 0 !important; border-bottom: 0 !important; box-shadow: none !important; white-space: nowrap; font-weight: 500 !important; color: #E9EDF2 !important; text-align: left; }
+.obnb-menu a:hover, .obnb-menu a:focus-visible { background: rgba(255,255,255,.07) !important; }
+.obnb-menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--ob-ember, #E07B39) !important; }
+
+/* Five short top-level items fit on desktop well below the old 1360px hamburger cut. */
+@media (min-width: 801px) {
+  body .top .menu-btn, body .tc-header .menu-btn { display: none !important; }
+  body .top .menu, body .tc-header .menu {
+    display: flex !important; position: static; flex-direction: row; flex-wrap: nowrap; align-items: center;
+    gap: 2px; left: auto; right: auto; top: auto; width: auto; max-width: none; margin: 0 0 0 auto;
+    padding: 0; background: none !important; box-shadow: none !important; border: 0;
+  }
+  body .top .menu a, body .tc-header .menu a {
+    padding-left: 11px; padding-right: 11px; border-bottom: 3px solid transparent;
+    white-space: nowrap; width: auto; flex: none;
+  }
+  body .top .menu a.tc-cta, body .top .menu a.btn { margin-left: 10px; }
+  .obnb-dd:hover > .obnb-menu, .obnb-dd:focus-within > .obnb-menu, .obnb-dd.open > .obnb-menu { display: block; }
+}
+
+@media (max-width: 800px) {
+  body .top .menu-btn, body .tc-header .menu-btn {
+    display: block !important; color: #fff; border-color: rgba(255,255,255,.5); flex: none;
+  }
+  body .top .menu, body .tc-header .menu {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; width: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 0 16px; background: var(--ob-header, #000000) !important;
+    box-shadow: 0 18px 30px -18px rgba(0,0,0,.7); border: 0; border-top: 1px solid rgba(255,255,255,.12);
+  }
+  body .top .menu.open, body .top .menu-btn[aria-expanded="true"] + .menu,
+  body .tc-header .menu.open, body .tc-header .menu-btn[aria-expanded="true"] + .menu { display: flex; }
+  body .top .menu > a, body .tc-header .menu > a, .obnb-dd {
+    display: flex; width: 100%; flex-wrap: wrap; align-items: stretch; margin: 0;
+  }
+  body .top .menu > a, body .tc-header .menu > a, .obnb-dd > a {
+    flex: 1 1 auto; width: auto; box-sizing: border-box;
+    padding: 12px 16px !important; border-bottom: 1px solid rgba(255,255,255,.1) !important;
+    text-align: left; white-space: normal; line-height: 1.3;
+  }
+  body .top .menu a.tc-cta, body .top .menu a.btn,
+  body .tc-header .menu a.tc-cta, body .tc-header .menu a.btn {
+    margin: 12px 16px 4px; width: auto; flex: none; align-self: stretch; justify-content: center; text-align: center;
+    border-bottom: 2px solid var(--ob-ember, #E07B39) !important;
+  }
+  .obnb-dd > .obnb-btn { flex: none; padding: 12px 16px; margin: 0; border-left: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
+  .obnb-menu {
+    display: none; position: static; left: auto; right: auto; width: 100%; max-width: none; max-height: none;
+    box-shadow: none; border: 0; border-radius: 0; border-left: 3px solid var(--ob-ember, #E07B39);
+    margin: 0; padding: 0 0 6px; background: rgba(255,255,255,.03);
+  }
+  .obnb-dd.open > .obnb-menu { display: block; }
+  .obnb-menu a { padding: 12px 16px 12px 28px !important; border-bottom: 1px solid rgba(255,255,255,.06) !important; white-space: normal; line-height: 1.35; }
+}

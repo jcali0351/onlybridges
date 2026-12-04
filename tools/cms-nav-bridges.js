@@ -111,6 +111,18 @@
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const header = ch.header || {};
   const liveLinks = (header.links || []).filter((l) => l && (l.label || l.link));
+  {
+    const labs = liveLinks.map((l) => (l.label || "").trim().toLowerCase());
+    if (labs.indexOf("home") >= 0 && labs.indexOf("about") >= 0 && labs.indexOf("bridges") >= 0 && labs.indexOf("contact") >= 0) {
+      say("five-item nav (Home, About, Bridges, How To, Contact) is in place; tools/cms-nav-five.js owns it. Not reverting.");
+      if (O.deploy) {
+        const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Bridges: left five-item nav in place" });
+        say("deployed: " + (d.build && d.build.status) + " " + (d.url || ""));
+      } else say("not published (pass deploy: true to publish)");
+      window.NB_DONE = true;
+      return;
+    }
+  }
   const liveJs = await current("site.js");
   const liveCss = await current("style.css");
   const howTo = parseArray(liveJs, "/*OBG_MENU*/") || parseArray(liveJs, "window.OBGS_MENU") || HOWTO_FALLBACK;
