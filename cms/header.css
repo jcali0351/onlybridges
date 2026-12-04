@@ -10,10 +10,10 @@ body .top.tc-header::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none;
   background: linear-gradient(90deg, #C2552B, #E07B39 35%, #E8B04A 60%, #2E6F95);
 }
-body .top .top-in { min-height: 78px; gap: 18px; transition: min-height .25s ease; }
-body .top .brand img { height: 46px; padding: 14px 0; transition: height .25s ease, padding .25s ease; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
+body .top .top-in { min-height: 82px; gap: 18px; transition: min-height .25s ease; }
+body .top .brand img { height: 58px; padding: 12px 0; transition: height .25s ease, padding .25s ease; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
 body.ob-scrolled .top .top-in { min-height: 60px; }
-body.ob-scrolled .top .brand img { height: 36px; padding: 10px 0; }
+body.ob-scrolled .top .brand img { height: 44px; padding: 8px 0; }
 
 /* the menu: rounded pills, the current page in amber */
 @media (min-width: 801px) {
@@ -68,7 +68,7 @@ body.ob-scrolled .top .brand img { height: 36px; padding: 10px 0; }
   body.obh-searching .obh-search { display: flex; position: absolute; left: 12px; right: 12px; top: calc(100% + 8px); }
   body.obh-searching .obh-search input, body.obh-searching .obh-search input:focus { width: 100%; height: 46px; background: #141B24; border-color: #E8B04A; }
   body .top .top-in { min-height: 64px; }
-  body .top .brand img { height: 38px; padding: 12px 0; }
+  body .top .brand img { height: 46px; padding: 9px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   body .top .top-in, body .top .brand img, .obh-search input, .obh-near { transition: none; }
