@@ -55,8 +55,8 @@
     var q = new URLSearchParams(location.search), file = location.pathname.split("/").pop(), url = "", spot = null;
     function place() {
       if (document.querySelector(".ob-share-bridge")) return true;
-      if (file === "bridge.html" && q.get("id")) { spot = $(".ob-record .ob-lead"); url = WALL + "/s/b/" + encodeURIComponent(q.get("id")); }
-      else if (file === "osm-bridge.html" && q.get("id") && q.get("c")) { spot = $(".ob-orecord .ob-lead"); url = WALL + "/s/o/" + encodeURIComponent(q.get("c").toUpperCase()) + "/" + encodeURIComponent(q.get("id")); }
+      if (file === "bridge.html" && q.get("id")) { spot = $(".ob-record h1 + .ob-lead"); url = WALL + "/s/b/" + encodeURIComponent(q.get("id")); }
+      else if (file === "osm-bridge.html" && q.get("id") && q.get("c")) { spot = $(".ob-orecord h1 + .ob-lead"); url = WALL + "/s/o/" + encodeURIComponent(q.get("c").toUpperCase()) + "/" + encodeURIComponent(q.get("id")); }
       else if ($(".tw-entry h1") && /(^|-)bridges?-/.test(file)) { spot = $(".tw-entry h1"); url = location.origin + location.pathname; }
       else return true;
       if (!spot) return false;
@@ -65,8 +65,9 @@
       spot.parentNode.insertBefore(row, spot.nextSibling);
       return true;
     }
-    if (place()) return;
-    var mo = new MutationObserver(function () { if (place()) mo.disconnect(); });
+    place();
+    // records draw themselves (and may redraw) after the page loads: keep the row in place for a while
+    var mo = new MutationObserver(function () { place(); });
     mo.observe(document.body, { childList: true, subtree: true });
     setTimeout(function () { mo.disconnect(); }, 20000);
   }
