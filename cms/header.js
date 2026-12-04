@@ -51,7 +51,7 @@
   }
   addStats(0);
   // the Games & Extras dropdown, styled like the Bridges and How To menus (OBNB)
-  var EXTRAS = [["bridgle", "Bridgle"], ["bridge-madness", "Bridge Madness"], ["truss-builder", "Truss builder"], ["passport", "Bridge passport"],
+  var EXTRAS = [["adopt", "Adopt a bridge"], ["bridgle", "Bridgle"], ["bridge-madness", "Bridge Madness"], ["truss-builder", "Truss builder"], ["passport", "Bridge passport"],
     ["repair-bill", "The repair bill"], ["bridges-in-film", "Bridges in film"], ["downloads", "Free data downloads"], ["news", "Bridge news"], ["challenge", "Spotter challenge"],
     ["inspection-changes", "Inspection changes"], ["bridges-in-3d", "Bridges in 3D"], ["timeline", "The bridge timeline"], ["engineering", "The engineer's view"], ["bridge-or-not", "Bridge or not?"], ["street-view", "Bridge Street View (360°)"], ["camwall", "Live bridge wall"], ["city", "Your city's bridge story"], ["poster", "Bridge posters"], ["sounds", "Bridge sounds"], ["extras", "All games & extras"]];
   (function extras() {

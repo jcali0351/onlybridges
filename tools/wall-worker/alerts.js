@@ -141,7 +141,7 @@ export async function digests(env) {
     const since = Math.max(s.last_sent, now - week - 86400e3);
     const ev = await env.DB.prepare("SELECT e.kind, e.text, e.label, e.url, e.created FROM events e JOIN follows f ON f.sub = ? AND f.ok = 1 AND (f.target = e.target OR (e.county != '' AND f.target = e.county)) WHERE e.created > ? ORDER BY e.created DESC LIMIT 60").bind(s.id, since).all();
     if (!ev.results.length) { await env.DB.prepare("UPDATE subscribers SET last_sent = ? WHERE id = ?").bind(now, s.id).run(); continue; }
-    const ICON = { photo: "📷", thread: "💬", tag: "🎨", condition: "🔧" };
+    const ICON = { photo: "📷", thread: "💬", tag: "🎨", condition: "🔧", guardian: "🛡" };
     const rows = ev.results.map((e) => '<li style="margin:0 0 12px"><b>' + (ICON[e.kind] || "•") + " " + H(e.label) + "</b><br>" + H(e.text) + (e.url ? ' <a href="' + abs(e.url) + '">Open</a>' : "") + "</li>").join("");
     const pg = page("This week on your bridges", "<p>" + ev.results.length + " update" + (ev.results.length > 1 ? "s" : "") + " on what you follow:</p><ul style=\"padding-left:18px\">" + rows + "</ul>", s.token);
     const r = await send(env, s.email, "This week on your bridges: " + ev.results.length + " update" + (ev.results.length > 1 ? "s" : ""), pg.html,

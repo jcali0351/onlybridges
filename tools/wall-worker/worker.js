@@ -33,6 +33,7 @@
    POST /cross               { bridge, label, url, lat, lon, kind, year, place, on }  add (on) or remove a bridge from your passport
    GET  /cross?bridge=<key>  how many travellers crossed it, and whether you did
    /flag and /mod also take kind "thread" and "post".
+   Adopt a Bridge: /adopt, /adopt/* (adopt.js, adopt.sql).
 
    Pictures in forum posts and profile photos (pics.sql):
    POST /forum/pic           { img, thumb, w, h }   (profile needed) a picture for a post; returns its id, which the post's text
@@ -53,6 +54,7 @@ import { share } from "./share.js";
 import { live, collectNews } from "./live.js";
 import { roads } from "./roads.js";
 import { wow } from "./wow.js";
+import { adopt } from "./adopt.js";
 
 const ORIGINS = ["https://onlybridges.tenshisystems.com"];
 const COLORS = ["red", "blue", "yellow", "green", "pink", "white", "orange", "purple"];
@@ -120,6 +122,7 @@ export default {
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
       if (path === "/sounds" || path === "/bornot" || /^\/snd\/\d+$/.test(path)) { const r = await wow(req, env, url, path, json, visitor, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
+      if (path === "/adopt" || path.startsWith("/adopt/")) { const r = await adopt(req, env, url, path, { json, me, AV, clean, relUrl, URLISH, KEY, visitor, logEvent }); if (r) return r; }
       if (path === "/strikes" || path === "/lifts") { const r = await roads(req, env, url, path, json, visitor); if (r) return r; }
       if (path === "/news" || path === "/challenge" || path === "/news/collect") { const r = await live(req, env, url, path, json, me, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
       if (path.startsWith("/s/") || path.startsWith("/card/") || path === "/shell") { const r = await share(req, env, url, path); if (r) return r; }
@@ -167,6 +170,8 @@ export default {
           post: ["posts", "id, thread, body AS msg, uid, (SELECT name FROM users WHERE users.id = posts.uid) AS name, created AS t, reports, hidden"],
           user: ["users", "id, name, bio AS msg, created AS t, 0 AS reports, hidden"],
           news: ["news", "id, title AS msg, domain AS name, url, label, kind AS bridge, seen AS created, seen AS t, 0 AS reports, hidden"],
+          adoption: ["adoptions", "id, bridge, label, url, (SELECT name FROM users WHERE users.id = adoptions.uid) AS name, pledge AS msg, created AS t, reports, hidden"],
+          adoptlog: ["adopt_log", "id, bridge, label, url, (SELECT name FROM users WHERE users.id = adopt_log.uid) AS name, kind || ': ' || note AS msg, created AS t, reports, hidden"],
           sound: ["sounds", "id, label, caption AS msg, name, created AS t, reports, hidden"],
           strike: ["strikes", "id, label, url, kind AS bridge, note AS msg, name, created AS t, reports, hidden"],
           fpic: ["forum_pics", "id, uid, (SELECT name FROM users WHERE users.id = forum_pics.uid) AS name, '' AS msg, created AS t, reports, hidden"] };

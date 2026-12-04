@@ -458,7 +458,7 @@
     else show("");
   }
 
-  window.OBS = { followButton: followButton, me: function () { return ME; }, api: api, needProfile: needProfile, crossButton: crossButton, thenNow: thenNow, avatar: avatar, who: who };
+  window.OBS = { uploadPic: uploadPic, followButton: followButton, me: function () { return ME; }, api: api, needProfile: needProfile, crossButton: crossButton, thenNow: thenNow, avatar: avatar, who: who };
   document.querySelectorAll(".ob-forum").forEach(initForum);
   document.querySelectorAll(".ob-profile").forEach(initProfile);
   document.querySelectorAll(".ob-passport").forEach(initPassport);

@@ -35,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD", "OBWOW"].includes(m[1])).map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD", "OBWOW", "OBADP"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBWOW", "wow"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBWOW", "wow"], ["OBADP", "adopt"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
@@ -135,7 +135,7 @@
     DOWNLOADS.map((d) => '<li><a href="downloads/' + d[0] + '" download>' + d[1] + "<small>" + d[0] + "</small></a></li>").join("") + "</ul>" +
     "<h2>Embed a bridge's condition</h2><p>Every U.S. bridge record has an <b>Embed this bridge's condition</b> box with one line of code: paste it into any web page and it shows the bridge's latest inspection rating, linked back to its record. Handy for local news stories about a bridge.</p>",
     "Free bridge data downloads (CSV) | Only Bridges", "Download the longest, oldest, busiest and poor bridges, and every state and county, as free CSV files.");
-  const EXTRAS = [["bridgle", "🧩", "Bridgle", "Guess the day's famous bridge from a close-up photo, in six tries."], ["bridge-madness", "🏆", "Bridge Madness", "64 famous bridges, one champion. Vote in every round."],
+  const EXTRAS = [["adopt", "🛡", "Adopt a bridge", "Become a bridge's guardian: log visits, earn badges and a certificate."], ["bridgle", "🧩", "Bridgle", "Guess the day's famous bridge from a close-up photo, in six tries."], ["bridge-madness", "🏆", "Bridge Madness", "64 famous bridges, one champion. Vote in every round."],
     ["truss-builder", "🚚", "Truss builder", "Build a bridge from wood and steel and drive a truck over it."], ["passport", "🛂", "Bridge passport", "Collect the bridges you cross and earn badges."],
     ["repair-bill", "💸", "The repair bill", "What fixing every poor U.S. bridge would cost, state by state."], ["bridges-in-film", "🎬", "Bridges in film", "Famous movie scenes on real bridges, on a map."],
     ["downloads", "📊", "Free data", "The rankings and tables as free CSV files, and the embed badge."], ["news", "🚧", "Bridge news", "Closures, collapses, openings and demolitions, updated every few hours."],
@@ -196,6 +196,9 @@
   await page("sounds", "Bridge sounds", "<h1>Bridge sounds</h1><p class=\"ob-lead\">Bridges are never silent. The Golden Gate sings in the wind, steel grates hum under tires, trains thunder over the Øresund. Listen on the map, and record the bridges near you.</p><div class=\"ob-sounds\"></div>",
     "Bridge sounds: a map of what bridges sound like | Only Bridges", "Listen to bridges: the singing Golden Gate, humming grated decks, trains and horses crossing. Add your own recordings to the map.");
   say("wow pages");
+  await page("adopt", "Adopt a bridge", "<h1>Adopt a bridge</h1><p class=\"ob-lead\">Every bridge deserves someone who cares. Become a bridge's guardian: visit it, keep its logbook, raise the alarm when it needs help, and earn points, badges and a certificate to frame. Free, and open to everyone.</p><div class=\"ob-adopt-hub\"></div>",
+    "Adopt a bridge: become a bridge's guardian | Only Bridges", "Adopt any bridge for free: keep its logbook, report its condition, earn badges and a guardian certificate, and find the bridges near you that need someone.");
+  say("adopt page");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
   say("forum, profile, passport and " + G.length + " guides");
