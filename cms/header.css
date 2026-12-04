@@ -3,7 +3,7 @@
    and a "Near me" button (both added by cms/header.js), slimming down once the page scrolls. */
 body .top.tc-header, body .style-bold .top {
   position: sticky; top: 0; z-index: 900; border-bottom: 0 !important;
-  background: #0E131A !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; opacity: 1 !important;
+  background: #000 !important; background-color: #000 !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; opacity: 1 !important;
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .75);
 }
 body .top.tc-header::after {
@@ -29,7 +29,7 @@ body.ob-scrolled .top .brand img { height: 36px; padding: 10px 0; }
   body .top .menu a.tc-cta, body .top .menu a.btn { display: none !important; }   /* the search field below replaces the Search button */
   .obnb-menu, .obgs-dd-menu {
     top: calc(100% + 10px) !important; padding: 8px !important; border-radius: 14px !important; border: 1px solid rgba(255, 255, 255, .1) !important;
-    background: #11171F !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: #000 !important; -webkit-backdrop-filter: none; backdrop-filter: none;
     box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8) !important;
   }
   .obnb-menu a, .obgs-dd-menu a { border-radius: 9px; padding: 10px 14px !important; }
