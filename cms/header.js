@@ -40,6 +40,27 @@
     });
   }
   addBuyGuide(0);
+  // the Games & Extras dropdown, styled like the Bridges and How To menus (OBNB)
+  var EXTRAS = [["bridgle", "Bridgle"], ["bridge-madness", "Bridge Madness"], ["truss-builder", "Truss builder"], ["passport", "Bridge passport"],
+    ["repair-bill", "The repair bill"], ["bridges-in-film", "Bridges in film"], ["downloads", "Free data downloads"], ["extras", "All games & extras"]];
+  (function extras() {
+    var link = menu && menu.querySelector(':scope > a[href="extras.html"]');
+    if (!link || link.closest(".obnb-dd")) return;
+    var now = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    var wrap = document.createElement("div"); wrap.className = "obnb-dd"; wrap.setAttribute("data-obnb", "extras");
+    link.parentNode.insertBefore(wrap, link); wrap.appendChild(link);
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "obnb-btn";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-haspopup", "true"); btn.setAttribute("aria-label", "Show the Games & Extras menu"); btn.setAttribute("aria-controls", "obnb-menu-extras");
+    wrap.appendChild(btn);
+    var box = document.createElement("div"); box.className = "obnb-menu"; box.id = "obnb-menu-extras";
+    EXTRAS.forEach(function (e) { var a = document.createElement("a"); a.href = e[0] + ".html"; a.textContent = e[1]; if (e[0] === now) a.setAttribute("aria-current", "page"); box.appendChild(a); });
+    wrap.appendChild(box);
+    if (EXTRAS.some(function (e) { return e[0] === now; })) link.setAttribute("aria-current", "page");
+    function set(open) { wrap.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    btn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); set(!wrap.classList.contains("open")); });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) set(false); });
+    wrap.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); link.focus(); } });
+  })();
   // the slim header once the page has scrolled
   var ticking = false;
   function onScroll() { ticking = false; document.body.classList.toggle("ob-scrolled", window.scrollY > 40); }

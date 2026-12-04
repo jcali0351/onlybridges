@@ -132,6 +132,13 @@
     DOWNLOADS.map((d) => '<li><a href="downloads/' + d[0] + '" download>' + d[1] + "<small>" + d[0] + "</small></a></li>").join("") + "</ul>" +
     "<h2>Embed a bridge's condition</h2><p>Every U.S. bridge record has an <b>Embed this bridge's condition</b> box with one line of code: paste it into any web page and it shows the bridge's latest inspection rating, linked back to its record. Handy for local news stories about a bridge.</p>",
     "Free bridge data downloads (CSV) | Only Bridges", "Download the longest, oldest, busiest and poor bridges, and every state and county, as free CSV files.");
+  const EXTRAS = [["bridgle", "🧩", "Bridgle", "Guess the day's famous bridge from a close-up photo, in six tries."], ["bridge-madness", "🏆", "Bridge Madness", "64 famous bridges, one champion. Vote in every round."],
+    ["truss-builder", "🚚", "Truss builder", "Build a bridge from wood and steel and drive a truck over it."], ["passport", "🛂", "Bridge passport", "Collect the bridges you cross and earn badges."],
+    ["repair-bill", "💸", "The repair bill", "What fixing every poor U.S. bridge would cost, state by state."], ["bridges-in-film", "🎬", "Bridges in film", "Famous movie scenes on real bridges, on a map."],
+    ["downloads", "📊", "Free data", "The rankings and tables as free CSV files, and the embed badge."]];
+  await page("extras", "Games & Extras", "<h1>Games &amp; Extras</h1><p>Play, vote, build and dig into the numbers.</p><div class=\"ob-extras\">" +
+    EXTRAS.map((e) => '<a href="' + e[0] + '.html"><span aria-hidden="true">' + e[1] + "</span><b>" + e[2] + "</b><small>" + e[3] + "</small></a>").join("") + "</div>",
+    "Games & Extras: bridge games, votes and free data | Only Bridges", "Bridgle, Bridge Madness, the truss builder, the bridge passport, the repair bill, bridges in film and free data downloads.");
   say("games and extras pages");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
@@ -151,8 +158,11 @@
   for (const [label, link] of [["Bridges near me", "near"], ["Bridge rankings", "rankings"], ["Forum", "forum"], ["Bridge passport", "passport"], ["How bridges work", "how-bridges-work"], ["Bridge disasters", "bridge-disasters"], ["Bridge trips", "bridge-trips"], ["Buying a bridge", "buying-a-bridge"], ["Bridgle", "bridgle"], ["Bridge Madness", "bridge-madness"], ["Truss builder", "truss-builder"], ["The repair bill", "repair-bill"], ["Bridges in film", "bridges-in-film"], ["Free data", "downloads"]]) {
     const c = room(); if (has(link)) continue; if (c) c.links.push({ label, link }); else say("no footer room for " + label);
   }
+  // the main menu: Games & Extras before Forum (header.js turns it into a dropdown)
+  const hl = ch.header.links || (ch.header.links = []);
+  if (!hl.some((x) => x.link === "extras")) { const fi = hl.findIndex((x) => x.link === "forum"); hl.splice(fi < 0 ? hl.length : fi, 0, { label: "Games & Extras", link: "extras" }); }
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
-  say("footer set");
+  say("footer and menu set");
 
   if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Bridges: new header, visitor photos, near me, rankings, history, faster files" }); say("deployed: " + (d.build && d.build.status) + " " + (d.url || "")); }
   window.OFN_DONE = true;

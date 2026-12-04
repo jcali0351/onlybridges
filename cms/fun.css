@@ -88,3 +88,11 @@
 .ob-dl-list a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #fff; border: 1px solid #E1E6EB; font-weight: 700; color: #1F2A36; text-decoration: none; }
 .ob-dl-list a:hover { border-color: #E8B04A; }
 .ob-dl-list small { color: #6B7783; font-weight: 400; }
+
+/* the Games & Extras hub (extras.html) */
+.ob-extras { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 24px 0; }
+.ob-extras a { display: grid; gap: 6px; padding: 20px; border-radius: 14px; background: #fff; border: 1px solid #E1E6EB; color: #1F2A36; text-decoration: none; transition: border-color .15s, transform .15s; }
+.ob-extras a:hover, .ob-extras a:focus-visible { border-color: #E8B04A; transform: translateY(-2px); }
+.ob-extras span { font-size: 2rem; line-height: 1; }
+.ob-extras b { font-size: 1.15rem; }
+.ob-extras small { color: #6B7783; font-size: .95rem; }
