@@ -1,0 +1,92 @@
+{
+ "tacoma": {
+  "file": "Tacoma Narrows still.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Tacoma_Narrows_still.png",
+  "license": "Public Domain",
+  "license_url": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+  "author": "Barney Elliot",
+  "w": 1400,
+  "h": 1050
+ },
+ "golden-gate": {
+  "file": "Golden Gate Bridge as seen from Marshall’s Beach, March 2018.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Marshall%E2%80%99s_Beach,_March_2018.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Frank Schulenburg",
+  "w": 1400,
+  "h": 788
+ },
+ "clifton": {
+  "file": "Bristol MMB «C1 Clifton Suspension Bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bristol_MMB_%C2%ABC1_Clifton_Suspension_Bridge.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "mattbuck (category)",
+  "w": 1400,
+  "h": 934
+ },
+ "menai": {
+  "file": "Menai Suspension Bridge (7604).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Menai_Suspension_Bridge_(7604).jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Nilfanion",
+  "w": 1400,
+  "h": 930
+ },
+ "brooklyn-cables": {
+  "file": "Brooklyn Bridge Cables 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Cables_2.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Balon Greyjoy",
+  "w": 1400,
+  "h": 933
+ },
+ "qeswachaka": {
+  "file": "2015 Smithsonian folklife festival DC -Qeswachaka Bridge rope making - 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2015_Smithsonian_folklife_festival_DC_-Qeswachaka_Bridge_rope_making_-_02.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Jarek Tuszyński",
+  "w": 1400,
+  "h": 930
+ },
+ "star-mine": {
+  "file": "Star coal mine suspension bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Star_coal_mine_suspension_bridge.jpg",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "Mascdman",
+  "w": 1400,
+  "h": 1050
+ },
+ "anchorage": {
+  "file": "Red Suspension Bridge Anchorage, Gill MA.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Suspension_Bridge_Anchorage,_Gill_MA.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "John Phelan",
+  "w": 1400,
+  "h": 1050
+ },
+ "tacoma-diagram": {
+  "file": "Tacoma bridge torsional instability.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Tacoma_bridge_torsional_instability.png",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Barney Elliot",
+  "w": 629,
+  "h": 471
+ },
+ "menai-anchor": {
+  "file": "Southern Anchor House, Menai Suspension Bridge - geograph.org.uk - 4484286.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southern_Anchor_House,_Menai_Suspension_Bridge_-_geograph.org.uk_-_4484286.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "N Chadwick",
+  "w": 640,
+  "h": 426
+ }
+}

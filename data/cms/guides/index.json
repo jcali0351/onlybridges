@@ -5,6 +5,7 @@
   "how-to-spaghetti-bridge",
   "how-to-paper-cardboard-beam-bridge",
   "how-to-balsa-warren-truss-bridge",
+  "how-to-string-dowel-suspension-bridge",
   "how-to-lego-arch-bridge",
   "how-to-leonardo-da-vinci-bridge",
   "how-to-backyard-garden-footbridge"
@@ -29,6 +30,10 @@
   {
    "label": "Balsa Warren truss bridge",
    "link": "how-to-balsa-warren-truss-bridge"
+  },
+  {
+   "label": "String-and-dowel suspension bridge",
+   "link": "how-to-string-dowel-suspension-bridge"
   },
   {
    "label": "LEGO arch bridge",

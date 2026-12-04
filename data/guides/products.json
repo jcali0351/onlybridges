@@ -518,5 +518,21 @@
   "price": null,
   "price_source": null,
   "checked": null
+ },
+ "screweye_generic": {
+  "name": "Small screw eyes or cup hooks, 4",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "dowel14_generic": {
+  "name": "1/4-in or 3/8-in hardwood dowels, 36 in (for the towers)",
+  "store": "The Home Depot, Lowe's or Michaels",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
  }
 }

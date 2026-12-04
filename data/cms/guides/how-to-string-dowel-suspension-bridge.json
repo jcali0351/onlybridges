@@ -1,0 +1,712 @@
+{
+ "slug": "how-to-string-dowel-suspension-bridge",
+ "title": "String-and-dowel suspension bridge",
+ "h1": "How to Build a String-and-Dowel Suspension Bridge",
+ "seo_title": "How to Build a String-and-Dowel Suspension Bridge | Only Bridges",
+ "seo_description": "Dowel towers, string cables and a stiffened deck on a 36-inch baseboard: an 18-inch main span hung the way the great suspension bridges are. Parts list with store links, step-by-step photos and illustrations, and a load test.",
+ "blocks": [
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-head\"><p class=\"obgs-kicker\"><a href=\"how-to.html\">How To</a> · Guide 5 of 8</p><h1>How to Build a String-and-Dowel Suspension Bridge</h1><p class=\"obgs-lead\">Dowel towers, string cables and a stiffened deck on a 36-inch baseboard: an 18-inch main span hung the way the great suspension bridges are.</p><dl class=\"obgs-facts\"><div><dt>Difficulty</dt><dd>Moderate</dd></div><div><dt>Time</dt><dd>5 to 7 hours over 2 days</dd></div><div><dt>Parts cost</dt><dd>about $32 at checked prices</dd></div><div><dt>Bridge type</dt><dd>Suspension</dd></div><div><dt>Pictures</dt><dd>34</dd></div><div><dt>Reading time</dt><dd>23 min</dd></div></dl><nav class=\"obgs-toc\" aria-label=\"On this page\"><b>On this page</b><ol><li><a href=\"#how-a-suspension-bridge-works\">How a suspension bridge works</a></li><li><a href=\"#at-a-glance\">At a glance</a></li><li><a href=\"#what-you-will-make\">What you will make</a></li><li><a href=\"#tools\">Tools</a></li><li><a href=\"#safety-notes\">Safety notes</a></li><li><a href=\"#plan-the-span-and-the-cable-curve\">Plan the span and the cable curve</a></li><li><a href=\"#build-the-base-towers-and-anchorages\">Build the base, towers, and anchorages</a></li><li><a href=\"#hang-the-main-cables\">Hang the main cables</a></li><li><a href=\"#build-a-stiffened-deck-and-attach-the-hangers\">Build a stiffened deck and attach the hangers</a></li><li><a href=\"#load-test-the-bridge\">Load-test the bridge</a></li><li><a href=\"#how-to-read-your-results\">How to read your results</a></li><li><a href=\"#tips\">Tips</a></li><li><a href=\"#common-mistakes\">Common mistakes</a></li><li><a href=\"#variations\">Variations</a></li><li><a href=\"#troubleshooting\">Troubleshooting</a></li><li><a href=\"#faq\">FAQ</a></li><li><a href=\"#what-to-do-next\">What to do next</a></li></ol></nav></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>A suspension bridge hangs its deck from cables. Two (or more) main cables drape over towers and are secured in anchorages at each end. Shorter hangers, sometimes called suspenders, drop from those main cables to the deck. Load is carried up the hangers, along the main cables, down the towers, and out to the anchors. The main cables and hangers work in tension, the towers work in compression, and the anchorages have to resist a strong outward pull. If an anchorage slips, the geometry of the whole bridge changes.</p>\n<p>This guide shows you how to build a small version of that system with wooden dowels, string, and a stiffened deck, on a baseboard. You will set an 18-inch main span between the towers — the same teaching span as the earlier guides — with shorter side spans and firm anchorages beyond them, so the finished model is longer than the 22-inch truss and beam bridges. You will also see why the deck needs stiffness, and how a suspension bridge differs from a cable-stayed one.</p>\n<p>A clear standing example is the Golden Gate Bridge, which has carried traffic between San Francisco and Marin County since 1937. A clear cautionary example is the first Tacoma Narrows Bridge of 1940, which collapsed four months after it opened. Your model is much smaller and is not meant to carry a person. Test it with the method at the end of this guide.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "cover",
+   "caption": "Illustration: the model: an 18-inch main span between towers, side spans, anchorages at the board ends, and a stiffened deck on hangers.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"how-a-suspension-bridge-works\">How a suspension bridge works</h2>\n<p>Start with the <strong>deck</strong>. On a real crossing, the roadway cannot span the whole gap by itself. It is held up at short intervals by <strong>hangers</strong> (suspenders), which are in <strong>tension</strong>. Those hangers take the deck’s load up to the <strong>main cables</strong>, which are also in tension. The main cables drape over the <strong>towers</strong>, sit in <strong>saddles</strong> at the tower tops, and run down to <strong>anchorages</strong> at each end. The downward push at the saddles puts the towers in <strong>compression</strong>. The cables also try to pull the anchorages inward, so the anchors have to be heavy, deeply founded, or both.</p>\n<p>That is a different load path from a truss or a beam. In the earlier guides, the span sat on two supports. Here the towers stand on a base, the deck hangs clear of the gap, and the real “span” is the distance between the towers. The side spans, from each tower out to the anchorage, are part of the same cable. If a side-span cable goes slack, or an anchorage creeps, the main-span curve changes and the deck can sag or tilt.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "forces",
+   "caption": "Illustration: cables and hangers pull, towers push down, and the anchorages hold the ends of the cables.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>A suspension bridge is not the same as a <strong>cable-stayed</strong> bridge, even though both use towers and cables. On a cable-stayed span, cables run directly from the tower to the deck, usually in a fan or a harp pattern. There is no continuous main cable draped over the towers and into massive end anchorages, and there are no vertical hangers dropping from such a cable. If, on a model, you run strings straight from the tower tops to many points on the deck and skip the draped main cable, you have built a cable-stayed model, not a suspension model. Both are legitimate bridges. They are not the same type.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "vs-stayed",
+   "caption": "Illustration: a suspension deck hangs from draped cables tied to anchorages; a cable-stayed deck hangs from straight stays.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>The <strong>shape of the main cable</strong> is part of the design. A tighter, flatter cable pulls harder on the towers and the anchorages. A deeper sag eases that pull but needs taller towers, or a lower deck, to keep clearance. This guide does not invent an official sag ratio. A moderate drape, clearly curved, is a better starting point than a nearly straight string.</p>\n<p>The <strong>deck</strong> still has work to do. The hangers hold it up at points. Between those points, and from side to side, the deck has to be stiff enough that it does not fold, twist, or flop. A stiffening girder or a stiffening truss spreads a midspan load to several hangers, and it resists <strong>torsion</strong>, or twist, if the load is off-center. That lesson was learned, at full size, in a hard way.</p>\n<p>The first <strong>Tacoma Narrows Bridge</strong>, across the Tacoma Narrows of Puget Sound in Washington, opened on July 1, 1940, and collapsed on November 7, 1940. It had a long, narrow deck, only 39 feet wide in the wind-resisting structure, stiffened by shallow, solid 8-foot plate girders rather than a deep open truss. It was nicknamed Galloping Gertie for the way it moved in the wind even before that November day. In a wind of about 40 miles per hour, the deck went into a severe twisting motion and the main span failed. Popular accounts sometimes call the collapse a case of simple resonance, as if the wind had merely matched a natural frequency. Engineers more often describe it as <strong>aeroelastic</strong> or <strong>torsional flutter</strong>: a self-excited motion in which the twisting of the deck kept taking energy from the wind. Some details are still discussed, but the structural lesson is not in doubt. A long, narrow, shallow, solid-sided deck that can twist easily is a poor stiffening system. Your tabletop model will not faithfully reproduce flutter in a living-room breeze. The practical lesson is the same: give the deck some depth and some resistance to twisting.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "tacoma",
+   "caption": "The first Tacoma Narrows Bridge, Washington, in November 1940: wind set its slender deck twisting (aeroelastic flutter) until it failed. Photo: Barney Elliot, Public Domain, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>A clear standing example of a stiffened suspension bridge is the <strong>Golden Gate Bridge</strong>, which carries traffic across the Golden Gate strait between San Francisco and Marin County. Joseph B. Strauss was chief engineer. The suspension design was developed with a team of engineers; Charles A. Ellis led much of the detailed design work, and consultants including Leon S. Moisseiff advised on the span. Construction began on January 5, 1933. Pedestrian Day was May 27, 1937; the bridge opened to vehicles on May 28, 1937. The main span, between the two towers, is 4,200 feet (1,280 metres). Each side span is 1,125 feet (343 metres). The Golden Gate Bridge, Highway and Transportation District lists the total length, from abutment to abutment including the approaches, at 8,981 feet, or 1.7 miles (2,737 metres). The towers stand 746 feet (227 metres) above the water and 500 feet (152 metres) above the roadway. Two main cables pass over saddles at the tower tops and are secured in large anchorages at each end. The deck is stiffened by steel trusses along its length, and vertical suspender ropes hang from the main cables at regular intervals. The 4,200-foot main span was the longest in the world from 1937 until 1964. The real crossing is not a tabletop string model, but the parts have the same names and the same jobs: cables in tension, towers in compression, hangers, saddles, anchorages, and a stiffened deck.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "golden-gate",
+   "caption": "The Golden Gate Bridge (1937): towers, draped main cables, hangers and a deep stiffening truss under the deck. Photo: Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>On a string-and-dowel model, watch for a creeping anchorage, a leaning tower, a slipping saddle, uneven hangers, and a deck that folds or twists. String can stretch after you first tension it. Do not treat a load from another bridge as a promise of what yours will hold. Weigh what you can, load the deck in small steps, and write down what happens.</p>\n<h2 id=\"at-a-glance\">At a glance</h2>\n<ul>\n<li><strong>Difficulty:</strong> Moderate. The cable curve, the hanger lengths, and the anchorages have to be even, and a floppy deck will hide the lesson. A careful beginner can do this with adult help for cutting and for the load test.</li>\n<li><strong>Time:</strong> About 4 to 6 hours of hands-on work, plus drying time if you glue the towers into the base. Plan one session for the base, towers, and anchorages, and a second for the cables, deck, and hangers. Allow 30 to 45 minutes for the test.</li>\n<li><strong>Budget:</strong> Low to moderate. The materials are wooden dowels, string, a stiff deck material, and a baseboard.</li>\n<li><strong>Suggested size:</strong> An 18-inch main span between the towers, with a side span of about 6 inches on each side and room for the anchorages, on a baseboard about 32 to 36 inches long. Tower height of about 8 to 10 inches above the base leaves room for a moderate cable sag, about 2 to 2.5 inches in the main span, as a starting point. The 18-inch main span matches the earlier guides, but the finished model is longer because it needs side spans and anchors.</li>\n</ul>\n<p>If you are building to a contest rule sheet, adjust the span, height, materials, and loading method before you cut anything.</p>\n<h2 id=\"what-you-will-make\">What you will make</h2>\n<p>You will make a small <strong>suspension bridge</strong> on a baseboard: two braced dowel towers with saddles, two main cables anchored at both ends, a row of hangers, and a stiffened deck hung from those hangers. Before you finish the deck, you will compare a floppy strip with a deeper, stiffer beam.</p>\n<div class=\"obgs-parts\"><h3 id=\"materials-store-products\">Materials (store products)</h3><div class=\"obgs-table-wrap\"><table class=\"obgs-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/Common-1-in-x-6-in-x-4-ft-Actual-0-75-in-x-5-5-in-x-4-ft-Select-Pine-Board/1002652448\" target=\"_blank\" rel=\"nofollow noopener\">RELIABILT 1-in x 6-in x 4-ft Unfinished Select S4S Pine Board</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$9.04</td><td data-l=\"Qty\">1 board, cut to 36 in</td><td data-l=\"Used for\">baseboard (32-36 in needed; this board is 4 ft)</td></tr><tr><td data-l=\"Item\">1/4-in or 3/8-in hardwood dowels, 36 in (for the towers)</td><td data-l=\"Store\">The Home Depot, Lowe&#x27;s or Michaels</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">2</td><td data-l=\"Used for\">tower legs and bracing</td></tr><tr class=\"obgs-alt\"><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0CKR24SMX\" target=\"_blank\" rel=\"nofollow noopener\">KTOJOY 150PCS Dowel Rods Wood Sticks Wooden Dowel Rods - 1/8x 12 Inch Precut Dowels for Crafting, Hardwood Dow</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$5.99</td><td data-l=\"Qty\">optional</td><td data-l=\"Used for\">light deck cross pieces</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.hobbylobby.com/crafts-hobbies/hobbies-collecting/balsa-hobby-wood/balsa-wood-strips---36/p/p81261055\" target=\"_blank\" rel=\"nofollow noopener\">Balsa Wood Strips - 36&quot;</a></td><td data-l=\"Store\">Hobby Lobby</td><td data-l=\"Price\">$2.79</td><td data-l=\"Qty\">about 6-8 strips</td><td data-l=\"Used for\">deck side beams or trusses, slats</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BP14N9M5\" target=\"_blank\" rel=\"nofollow noopener\">984 Ft Twine String, Natural Jute Twine, 2mm White Cotton Rope, 10ply Black Cotton for Crafts, Art, Gardening</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$5.99</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">main cables and hangers</td></tr><tr><td data-l=\"Item\">Small screw eyes or cup hooks, 4</td><td data-l=\"Store\">The Home Depot or Lowe&#x27;s</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">4</td><td data-l=\"Used for\">anchorages</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0002YWZPW\" target=\"_blank\" rel=\"nofollow noopener\">Titebond Original Wood Glue 5063, Industry Standard for Woodworking, Furniture Repair/Assembly, Construction,</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$3.97</td><td data-l=\"Qty\">1 bottle</td><td data-l=\"Used for\">joints</td></tr><tr class=\"obgs-alt\"><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BC878ZRG\" target=\"_blank\" rel=\"nofollow noopener\">Krightlink Mini Hot Glue Gun Kit with 30 Glue Sticks 20w Fast Preheating</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.53</td><td data-l=\"Qty\">optional</td><td data-l=\"Used for\">temporary tacks only</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0GKXKT2WY\" target=\"_blank\" rel=\"nofollow noopener\">Duccinp Blue Painters Tape 1 Inch Wide, 2 Rolls Masking Tape 0.98 in x 55 Yd, Blue Masking Tape No Residue, Ea</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$9.99</td><td data-l=\"Qty\">1 roll</td><td data-l=\"Used for\">marking and holding</td></tr></tbody></table></div></div><div class=\"obgs-parts\"><h3 id=\"tools\">Tools</h3><div class=\"obgs-table-wrap\"><table class=\"obgs-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B005KRSWM6\" target=\"_blank\" rel=\"nofollow noopener\">X-ACTO #1 Z-Series Precision Utility Knife, Aluminum Handle, Safety Cap</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.09</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">cutting (adult)</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B07NRQY829\" target=\"_blank\" rel=\"nofollow noopener\">WORKLION 12&quot; x 18&quot; Art Self Healing PVC Cutting Mat, Double Sided, Gridded Rotary Cutting Board for</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.98</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">cutting surface</td></tr><tr><td data-l=\"Item\">Fine-toothed hand saw (for cutting dowels)</td><td data-l=\"Store\">The Home Depot or Lowe&#x27;s</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">cutting dowels (adult)</td></tr><tr class=\"obgs-alt\"><td data-l=\"Item\">Cordless drill/driver (any 12V-20V model)</td><td data-l=\"Store\">The Home Depot or Lowe&#x27;s</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">optional</td><td data-l=\"Used for\">pilot holes for screw eyes</td></tr><tr><td data-l=\"Item\">Steel ruler, 12 in or 18 in</td><td data-l=\"Store\">any office or craft store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">measuring sag and drop</td></tr><tr><td data-l=\"Item\">Small try square or a drafting triangle</td><td data-l=\"Store\">any craft or hardware store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">plumb towers</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/Pony-2-in-Spring-Clamp/5014221353\" target=\"_blank\" rel=\"nofollow noopener\">Pony 2-in 44-lb Spring Clamp</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$2.48</td><td data-l=\"Qty\">2</td><td data-l=\"Used for\">holding while glue sets</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BGSFQJF6\" target=\"_blank\" rel=\"nofollow noopener\">TICONN 12PK Clear Safety Glasses for Men &amp; Women, ANSI Z87.1 Safety Goggles</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$14.95</td><td data-l=\"Qty\">1 pack</td><td data-l=\"Used for\">taut cord and testing</td></tr></tbody></table></div></div><div class=\"obgs-parts\"><h3 id=\"for-the-load-test\">For the load test</h3><div class=\"obgs-table-wrap\"><table class=\"obgs-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B08CZDYNF7\" target=\"_blank\" rel=\"nofollow noopener\">Ultrean Food Scale, Digital Kitchen Scale with LCD Display, Weight Grams and Ounces for Baking Cooking and Mea</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$6.98</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">mass and load</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/United-Solutions-5-Gallon-General-Bucket/1000462835\" target=\"_blank\" rel=\"nofollow noopener\">Lowe&#x27;s 5-gallon Plastic Blue General bucket</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$4.58</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">hanging load (small loads)</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/National-Hardware-3-in-Zinc-Plated-Zinc-S-hook-2-Pack/5015750013\" target=\"_blank\" rel=\"nofollow noopener\">RELIABILT 3.0-in Zinc Plated S-hook, 2-Pack (120 lb safe working load)</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$3.98</td><td data-l=\"Qty\">1 pack</td><td data-l=\"Used for\">hook</td></tr><tr><td data-l=\"Item\">Water jugs, sand or bags of rice as test weights</td><td data-l=\"Store\">at home</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">as needed</td><td data-l=\"Used for\">test weight</td></tr></tbody></table></div></div><p class=\"obgs-small\">Prices are as shown on each store's product page or listing, checked December 3, 2026; they change often, and links open the store's own page. Items without a link are common things to pick up anywhere (we could not verify a single product page for them). Rows in italics are alternatives or optional.</p>\n<p>Generic materials the steps below depend on (no brands or prices):</p>\n<ul>\n<li>A stiff, flat baseboard, about 32 to 36 inches long and 6 to 8 inches wide, such as a scrap of plywood or firm foam-core that will not bow</li>\n<li>Wooden dowels for the towers, about 1/4 inch or 3/8 inch in diameter, four pieces 10 to 12 inches long if you build two portal frames, plus shorter pieces for bracing</li>\n<li>Strong, smooth string or cord for the main cables and hangers — enough for two main cables, each somewhat longer than the baseboard, plus a couple of yards for hangers. A low-stretch cord is easier to keep in shape than a fuzzy, stretchy household string</li>\n<li>Stiff material for the deck: balsa, basswood, or other light wood strips, or a firm card laminated into a shallow beam or a small truss, long enough for the 18-inch main span</li>\n<li>Wood glue (PVA), one small bottle</li>\n<li>Optional: a low-temperature hot-glue stick or two, only for a temporary tack, not as the only joint holding a tower or anchorage</li>\n<li>Screw eyes, small hooks, or firm anchor blocks at each end of the board, four in all if you use two cables</li>\n<li>For the load test: a small bucket or a stacking platform, strong string, a hook or loop, a scale, a ruler, and incremental weight such as bags of rice, washers, or water in a closed container</li>\n<li>A notebook or a printed results sheet, and a pen</li>\n</ul>\n<p>Use dry, straight dowels and a baseboard that does not flex. A twisted tower leg, or a board that bows when you tension the cables, will fight you later.</p>\n<h2 id=\"tools\">Tools</h2>\n<ul>\n<li>Pencil, eraser, and a straight ruler, 24 inches or 60 centimeters if you have one</li>\n<li>A small square</li>\n<li>A cutting mat</li>\n<li>A craft knife, and a fine saw for the dowels, used by an adult or with close adult help</li>\n<li>Scissors, for string and tape</li>\n<li>Safety glasses, for cutting, for tensioning cables, and for the load test</li>\n<li>Optional: a small clamp, for holding a tower while the glue sets, and a marker for hanger locations</li>\n</ul>\n<h2 id=\"safety-notes\">Safety notes</h2>\n<p>This is a tabletop project, but it uses sharp tools, and a tight string or a slipping anchorage can snap or throw a small part.</p>\n<ul>\n<li><strong>Adult supervision.</strong> An adult should handle the saw and the craft knife, or watch closely if an older student is cutting, and should run or closely watch the cable tensioning and the load test. This project is a good fit for about age 10 and up with help.</li>\n<li><strong>Cutting.</strong> Cut on a mat. Support a dowel close to the cut so it does not roll or split, and keep the holding hand behind the tool. Retract or cover blades when you set them down.</li>\n<li><strong>Wood glue and optional hot glue.</strong> Use them only as directed on the labels. Do not get glue in eyes or mouths. If you use a hot-glue gun, set it on a stand and unplug it when you step away.</li>\n<li><strong>Tensioned string.</strong> Safety glasses are a good idea when you first tighten the main cables and when you test. Do not lean your face over a cable you are pulling hard. Some thin cords can cut a finger; pull smoothly, and do not wrap a loaded line tight around your hand.</li>\n<li><strong>Anchorages and towers.</strong> A slipping hook or a tower that pops out of the base can move suddenly. Fix those parts to the board before you put a real load on the deck.</li>\n<li><strong>Load testing.</strong> Do not stand or sit on the model, or ask a person or a pet to be the load. Do not lean your face over the bridge as you add weight. Place a tray under the hanging deck, add weight slowly, and keep feet out from under hanging buckets.</li>\n<li><strong>Cleanup.</strong> Recap the glue, put the tools away, and collect scrap string and dowel ends.</li>\n</ul></div>"
+  },
+  {
+   "type": "image",
+   "key": "workspace",
+   "caption": "Illustration: everything for the model, with the empty baseboard ready.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"plan-the-span-and-the-cable-curve\">Plan the span and the cable curve</h2>\n<p>A suspension model is easier if the geometry is drawn first.</p>\n<h3 id=\"1-set-the-span-and-draw-the-elevation-at-full-si\">1. Set the span and draw the elevation at full size</h3>\n<p>If you are building for a contest, read the rule sheet first. If you are building from this guide alone, use the teaching size: an 18-inch main span from tower center to tower center, a side span of about 6 inches on each side, and a few more inches at each end for the anchorages, on a board about 32 to 36 inches long. Draw a side view at full size. Mark the base, the two towers about 8 to 10 inches tall, the main-cable curve, and a modest sag of about 2 to 2.5 inches below the tower tops at midspan. That sag is a starting point, not a rule of nature. Mark hanger locations every 2 to 2.5 inches along the main span, and label the main cables, hangers, saddles, towers, and anchorages.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "drawing",
+   "caption": "Illustration: the teaching size: 18 inches between towers, about 6-inch side spans plus room for anchors, on a 32-36 inch board.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"2-mark-the-baseboard\">2. Mark the baseboard</h3>\n<p>Transfer the tower centers, the anchorage points, and the centerline onto the baseboard. Keep the two cable lines parallel, about 3 to 4 inches apart, so the deck has a sensible width. Check that the two towers will be the same height and the same distance from the centerline.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "board",
+   "caption": "Illustration: tower centres, cable lines and anchorage points, all in line.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"build-the-base-towers-and-anchorages\">Build the base, towers, and anchorages</h2>\n<p>The cables cannot do their job if the towers rock or the anchors creep.</p>\n<h3 id=\"3-build-and-brace-the-towers\">3. Build and brace the towers</h3>\n<p>For each tower, a simple portal — two dowel legs and a short crosspiece at the top, with a light diagonal or a lower spreader — is stiffer than a single stick. Cut the legs square, and make the two towers a matching pair. Glue the legs so they stand vertical, and brace them to each other and to the base at the marked points. Check the height and the spacing with a square and a ruler. Let these joints dry until the towers can take a sideways nudge without rocking. A loose base joint is a common early failure.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "towers",
+   "caption": "Illustration: two dowel legs, cross pieces and bracing; check each leg is square to the board.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"4-make-saddles-at-the-tower-tops\">4. Make saddles at the tower tops</h3>\n<p>The main cables need a definite seat at each tower, like a tiny version of the steel saddles on a real crossing. A shallow notch, a small hook, or a smooth pin can work, as long as the cable cannot slip off sideways and is not cut by a sharp edge. Both main cables should sit at the same height.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "saddle",
+   "caption": "Illustration: a smooth notch lets the cable slide while you set the sag.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"5-install-the-anchorages\">5. Install the anchorages</h3>\n<p>At each end of the board, fix two firm anchor points, one for each main cable. Screw eyes, small hooks, or blocks that are fastened to the board are much better than tape or a loose weight. The pull on a main cable has a large horizontal component. If the anchorage can slide even a little, the sag in the main span will increase. Place the anchors so the side-span cables have a straight run from the saddle down to the hook.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "anchor",
+   "caption": "Illustration: firm screw eyes in line with the saddles take the biggest pull in the model.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "side-span",
+   "caption": "Illustration: the main cable runs over the saddle and down the side span to the anchorage.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"hang-the-main-cables\">Hang the main cables</h2>\n<h3 id=\"6-install-and-tension-the-two-main-cables\">6. Install and tension the two main cables</h3>\n<p>Cut two equal lengths of cord, long enough to run from one anchorage, over both saddles, to the other anchorage, with extra for tying. Seat the first cable in both saddles, secure one end, and tighten the other until the midspan sag matches your drawing, about 2 to 2.5 inches below the saddles. Repeat for the second cable. Pull smoothly, with glasses on. The two cables should look the same from the end of the board as well as from the side. If you use a stretchy string, wait a few minutes and check the sag again.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "seat-cables",
+   "caption": "Illustration: seat both cables, tie them at the anchorages, and measure the sag at midspan.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"7-equalize-the-sag-and-check-the-towers\">7. Equalize the sag and check the towers</h3>\n<p>Look from the side and from above. The lowest point of each main cable should be at midspan, and the two sags should match. The towers should still be vertical. If a tower has begun to lean toward midspan, the main-span cables may be tighter than the side-span cables, or an anchorage may have moved. Loosen, adjust, and retie rather than hoping the deck will pull it straight.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "equal-sag",
+   "caption": "Illustration: adjust until both cables sag equally and both towers stand vertical.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "endview",
+   "caption": "Illustration: from the end, the two cables should be level with each other and evenly spaced.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"build-a-stiffened-deck-and-attach-the-hangers\">Build a stiffened deck and attach the hangers</h2>\n<h3 id=\"8-compare-a-floppy-strip-with-a-stiffer-beam\">8. Compare a floppy strip with a stiffer beam</h3>\n<p>Take two strips of the same length and the same amount of material, long enough to span a short gap, about 8 to 10 inches. Leave one strip flat. Fold, laminate, or edge-stack the other into a deeper shape — a shallow C, a small I, or two strips on edge with light spacers. Support each strip at its ends and press gently in the middle. The deeper shape should sag less and twist less. This is not a formal test, and it will not show flutter. It is to help you feel why depth and torsion stiffness matter.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "depth-demo",
+   "caption": "Illustration: the same strip, flat and then folded deeper: depth gives the deck its stiffness.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"9-build-the-stiffened-deck\">9. Build the stiffened deck</h3>\n<p>Make a deck long enough for the 18-inch main span, and a little longer if you want it to continue a short way into the side spans. Give it some depth: two side beams or a shallow truss, with light cross-pieces so it cannot rack or twist easily, and a thin walking surface or slats on top. Mark the hanger points and midspan. A narrow, shallow, unbraced ribbon is the shape this guide is asking you not to use.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "deck-truss",
+   "caption": "Illustration: two shallow side trusses or deep side beams, light cross pieces and slats, with hanger points marked.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"10-add-a-midspan-loading-pad-then-dry-fit-the-ha\">10. Add a midspan loading pad, then dry-fit the hangers</h3>\n<p>Glue a small pad at midspan, stiff enough that a hook or a stacking load will bear on the side beams, not punch through a thin skin. Cut hanger strings a little long, and dry-loop or tape them from the cable marks down to the deck marks. If one hanger is short, that point will be high; if one is long, the deck will sag there. Adjust before you tie for good. The hangers should hang close to vertical. A long, diagonal hanger is starting to act like a stay.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "temp-hang",
+   "caption": "Illustration: support the deck level on blocks, then tie the hangers at even spacing.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"11-tie-the-hangers-and-hang-the-deck\">11. Tie the hangers and hang the deck</h3>\n<p>Working from midspan out, or from the towers in, attach each hanger so the deck sits level and follows a fair line. Small, tight knots or a wrap through a hole in the side beam can work; a thick blob of glue is a poor substitute for a measured length. Check that both cables are sharing the deck, and that the towers have not leaned. If the main cables have stretched, take up a little slack at an anchorage and then retrim the hangers. Let any glue dry before you load the model.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "hung",
+   "caption": "Illustration: remove the blocks: the deck hangs level, and both cables share the load.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "hangers",
+   "caption": "Illustration: even spacing, nearly vertical hangers, every knot glued.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"12-inspect-weigh-what-you-can-and-let-it-rest\">12. Inspect, weigh what you can, and let it rest</h3>\n<p>Check that the towers are vertical, the saddles still hold the cables, the anchorages have not crept, the two sags still match, and the deck does not twist. If the deck is removable, weigh the suspended parts and write that mass down. If everything is built onto a heavy base, note that the base is not part of the hanging structure, and record the mass of the deck and hangers if you can. Let glue cure. If you used a stretchy string, check the sag once more before you test. Do not decorate before the test.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "mass-check",
+   "caption": "Illustration: write down the mass and the sag, and check the towers and anchors one last time.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"load-test-the-bridge\">Load-test the bridge</h2>\n<p>Load the deck in small, recorded steps, and watch the cables, hangers, towers, and anchorages. Results vary. Test yours. Do not borrow a number from another bridge.</p>\n<h3 id=\"13-set-up-a-safe-test-stand\">13. Set up a safe test stand</h3>\n<p>The model already has a base, so you are not placing a 22-inch girder on two loose supports. Set the baseboard on a firm, level table, with a tray under the hanging deck. Put on safety glasses, and keep faces and feet out of the line of a falling bucket. Mark midspan and stand a ruler vertically behind the deck.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "test-setup",
+   "caption": "Illustration: a level table, a tray under the deck and a ruler behind midspan.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"14-record-the-zero-reading\">14. Record the zero reading</h3>\n<p>Copy a results table like the one below. Write the date, the string type, the glue, the time since the cables were tensioned, the main span, the tower height, the midspan sag, and the mass of the suspended parts if you have it.</p>\n<p><strong>Test record</strong></p>\n<ul>\n<li>Date:</li>\n<li>String type and glue:</li>\n<li>Time since the cables were tensioned:</li>\n<li>Main span, tower height, and midspan sag:</li>\n<li>Mass of the suspended parts, if known:</li>\n<li>Mass of the empty bucket, if used:</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th>Increment</th>\n<th>Total load</th>\n<th>Midspan reading</th>\n<th>Deflection from zero</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0 (no load)</td>\n<td>0</td>\n<td></td>\n<td>0</td>\n<td>Starting reading</td>\n</tr>\n<tr>\n<td>1 (empty bucket, if used)</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>3</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>4</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>5</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>6</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>7</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>8</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Highest load held</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Load at collapse, if tested to failure</td>\n<td></td>\n<td></td>\n<td></td>\n<td>Mode and location:</td>\n</tr>\n</tbody>\n</table></div>"
+  },
+  {
+   "type": "image",
+   "key": "results",
+   "caption": "Illustration: write the zero reading and the cable sag before adding load.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"15-add-weight-in-small-steps\">15. Add weight in small steps</h3>\n<p>Add weight slowly at midspan, centered between the two cables: a small bag of rice, washers, or water in a container that cannot drip onto the deck. After each increment, record the total load, wait a few seconds, watch the towers, saddles, anchorages, hangers, and deck, read the midspan deflection, and write a short note. Do not bounce the load. If an anchorage starts to creep, a tower starts to lean, or the deck starts to twist, stop and look before you add more. If you want to keep the bridge as a display piece, stop at a planned load well before things start to fail. There is no official load this design “should” hold, and this guide will not invent one.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "loading",
+   "caption": "Illustration: add equal steps of weight at midspan and read the drop each time.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"16-record-the-ending-and-the-failure-mode\">16. Record the ending and the failure mode</h3>\n<p>Pause if you see a tower leaning, a cable slipping in a saddle, an anchorage moving, a hanger going slack or snapping, the deck folding or twisting, or a sudden jump in deflection.</p>\n<p>If the bridge fails, do not grab at falling pieces. Let the tray do the work, then photograph the wreckage before you tidy it. Write down the highest load held, the load at collapse if they differ, where it started, and the mode: slipped anchorage, leaned tower, slipped saddle, broken hanger, folded deck, or twisted deck. A slipped anchorage is not a “weak cable.” A folded deck, with hangers still tight, points back to stiffening. A leaned tower often means the cable tensions were not balanced, or the base joint was soft. If you stopped before failure, remove the weight in steps and record whether the deck returns toward its original height.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "failure",
+   "caption": "Illustration: note what went first: it is the part to strengthen.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"how-to-read-your-results\">How to read your results</h2>\n<p><strong>Stiffness</strong> is how much the deck sags at a given load. On a suspension model, some of that sag is the deck itself, and some is the main cables stretching or the anchorages creeping. A curve that keeps dropping after you stop adding weight often means the string is still stretching.</p>\n<p><strong>Strength</strong> is the highest load the bridge actually carried. You only know this if you tested to failure, or to a point where the sag was growing quickly.</p>\n<p>The failure mode tells you what to change next. If you build another model, change only one main variable — sag, deck stiffness, hanger spacing, string type, or tower bracing — and use the same main span. A cable-stayed variation is a different type; keep a separate sheet for it.</p>\n<h2 id=\"tips\">Tips</h2>\n<ul>\n<li><strong>Draw the cable curve first.</strong> The string will follow the geometry you actually build, not the one you meant.</li>\n<li><strong>Make the two cables twins.</strong> Uneven sag is an uneven load.</li>\n<li><strong>Fix the anchorages to the board.</strong> Tape and loose weights are not anchors.</li>\n<li><strong>Give the deck some depth.</strong> A floppy ribbon hides the load path and fails early.</li>\n<li><strong>Keep the hangers nearly vertical and evenly spaced.</strong> A long diagonal hanger is a stay.</li>\n<li><strong>Wait, then check the sag again.</strong> Many strings stretch after the first tightening.</li>\n<li><strong>Load the deck on the centerline.</strong> An off-center bucket is a torsion test you may not have meant to run.</li>\n<li><strong>Write everything down.</strong> Keep the span, the sag, the string, the mass if you have it, and the failure mode.</li>\n</ul>\n<h2 id=\"common-mistakes\">Common mistakes</h2>\n<ul>\n<li>Running strings from the tower tops straight to the deck and calling the model a suspension bridge</li>\n<li>Using tape or a loose book as the only anchorage</li>\n<li>Leaving the towers as unbraced single sticks</li>\n<li>Sharp saddles that cut the main cables, or no saddles at all</li>\n<li>Hanging a flat, floppy deck with no stiffening</li>\n<li>Uneven hanger lengths, which give the deck a wavy profile</li>\n<li>Tightening the main span until the towers lean in, without adjusting the side spans</li>\n<li>Loading the deck before the tower glue has cured</li>\n<li>Testing with faces close to a taut string</li>\n<li>Treating a number from a video as a target load</li>\n</ul>\n<h2 id=\"variations\">Variations</h2>\n<p>Once you have a working suspension model, change one idea at a time.</p>\n<ul>\n<li><strong>A deeper or shallower cable sag.</strong> Keep the span and the deck, and change only the drape. Watch the pull on the towers and the anchors.</li>\n<li><strong>A stiffer or a more flexible deck.</strong> A shallow truss, a solid beam, and a nearly flat strip are three different decks.</li>\n<li><strong>Closer or wider hanger spacing.</strong> Closer hangers support the deck more often, and they add a little mass.</li>\n<li><strong>Portal towers versus single posts.</strong> A braced portal is usually more forgiving.</li>\n<li><strong>A cable-stayed comparison.</strong> On a second base, run stays from the tower directly to the deck, with no draped main cable. Test it the same way, and keep a separate results sheet.</li>\n<li><strong>A slightly longer main span.</strong> A 24-inch main span needs more careful stiffening and firmer anchors.</li>\n<li><strong>A display finish.</strong> After testing, you can paint the towers and the deck lightly. Do not paint before the test.</li>\n</ul></div>"
+  },
+  {
+   "type": "image",
+   "key": "variations",
+   "caption": "Illustration: a deeper sag, a truss deck, or a cable-stayed layout: change one thing at a time.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 class=\"obgs-gallery-h\">Photo gallery: real bridges and models</h3></div>"
+  },
+  {
+   "type": "image",
+   "key": "clifton",
+   "caption": "The Clifton Suspension Bridge, Bristol (completed 1864), on wrought-iron chains. Photo: mattbuck (category), CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "menai",
+   "caption": "Thomas Telford's Menai Suspension Bridge, Wales (1826). Photo: Nilfanion, CC BY-SA 4.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "brooklyn-cables",
+   "caption": "The Brooklyn Bridge (1883): steel-wire main cables and diagonal stays. Photo: Balon Greyjoy, CC0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "qeswachaka",
+   "caption": "Rope makers demonstrating the Q'eswachaka grass-rope bridge tradition (Smithsonian Folklife Festival, 2015). Photo: Jarek Tuszyński, CC BY 4.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "star-mine",
+   "caption": "The Star Mine Suspension Bridge, Alberta: a small footbridge on the same principle as your model. Photo: Mascdman, CC BY-SA 2.5, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "anchorage",
+   "caption": "A cable anchorage of a small suspension bridge in Gill, Massachusetts. Photo: John Phelan, CC BY 4.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "tacoma-diagram",
+   "caption": "Twisting (torsion) of a flexible deck, the motion that destroyed the first Tacoma Narrows Bridge. Photo: Barney Elliot, CC0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "menai-anchor",
+   "caption": "The anchorage house of the Menai Suspension Bridge. Photo: N Chadwick, CC BY-SA 2.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"troubleshooting\">Troubleshooting</h2>\n<p><strong>A tower leans toward midspan as soon as I tighten the cables.</strong> The main-span cable may be tighter than the side-span cable, or the tower base may still be soft. Ease the main span, adjust the side spans, and let the base joints cure fully.</p>\n<p><strong>The two main cables do not match.</strong> One may be longer, or one saddle may be lower. Untie, measure, and set them again as a pair.</p>\n<p><strong>An anchorage creeps when I pull the cable.</strong> The hook is not fixed well enough, or the board is too soft. Fasten a screw eye or a block through the board, not only to the surface, and keep the pull in line with the cable.</p>\n<p><strong>The main cable slips out of a saddle.</strong> The seat is too shallow, or the two sides of the cable are not balanced. Deepen the notch slightly and check the sag on both sides of the tower.</p>\n<p><strong>The string keeps stretching, and the deck sags overnight.</strong> Many household strings will do this. Take up the slack, retrim the hangers, and, on the next model, try a lower-stretch cord.</p>\n<p><strong>The deck looks wavy.</strong> The hangers are not the same effective length. Adjust them one at a time, and recheck the main-cable sag.</p>\n<p><strong>The deck folds between hangers, or twists when I add a little weight.</strong> The deck is not stiff enough in bending or in torsion. Add a little depth, or a few cross-pieces, and keep the load on the centerline.</p>\n<p><strong>A hanger goes slack while others go tight.</strong> A knot may have slipped, or the deck may be too stiff to follow a cable that has changed shape. Readjust the slack hanger, and look at the sag and the anchorages.</p>\n<p><strong>The model is actually a cable-stayed bridge.</strong> If the strings run from the tower to the deck and there is no draped main cable into the anchors, rename it and test it as a cable-stayed model, or rebuild the cable system.</p>\n<p><strong>It failed at a very low load.</strong> Look first at a moving anchorage, a soft tower base, a sharp saddle, a floppy deck, or uncured glue. Rebuild the weak detail and test again.</p>\n<p><strong>You want to repair a bridge after a test and try again.</strong> You can, for practice, but treat the second test as a new experiment. Replace the damaged part, reset the sag, and keep separate notes.</p>\n<h2 id=\"faq\">FAQ</h2>\n<p><strong>Why is the finished model longer than the 22-inch bridges in the earlier guides?</strong>\nThe 18-inch teaching span is still there, but here it is the distance between the towers. The side spans and the anchorages need room on the same board.</p>\n<p><strong>Can I skip the side spans and just anchor the cables at the towers?</strong>\nNo. The main cables have to continue past the saddles to anchors that can take the pull. A cable tied only at the tower top will try to bend the tower over.</p>\n<p><strong>How is this different from a cable-stayed bridge?</strong>\nA suspension bridge has a draped main cable, hangers, and end anchorages. A cable-stayed bridge has cables that run from the tower directly to the deck. If your strings do the second job, you have built a cable-stayed model.</p>\n<p><strong>Why not just use a flat popsicle-stick deck?</strong>\nA flat, shallow deck can fold between hangers and can twist if the load is off-center. A little depth and some cross-pieces make the hangers share the load, and they honor the lesson of the 1940 Tacoma Narrows Bridge.</p>\n<p><strong>Was the Tacoma Narrows collapse just resonance?</strong>\nA simple resonance story is often told, but it is incomplete. Engineers more often describe the failure as torsional flutter, a self-excited twisting of a very flexible deck. The practical lesson for this model is to stiffen the deck against bending and twist.</p>\n<p><strong>Do I have to copy the Golden Gate’s exact proportions?</strong>\nNo. The Golden Gate Bridge is a full-size crossing with a 4,200-foot main span. Your model uses the same parts at a teaching size.</p>\n<p><strong>Which string should I use?</strong>\nA smooth, strong, low-stretch cord is easier to keep in a set curve than a fuzzy, stretchy string. Avoid a line so thin that it cuts fingers, and avoid a stiff wire that can spring back. This guide does not name a brand.</p>\n<p><strong>Will this hold more than the truss or beam models?</strong>\nThere is no official answer, and this guide will not invent one. The support system is different, and the baseboard is part of the setup. Results vary.</p>\n<p><strong>Can I paint the bridge before I test it?</strong>\nNo, unless a rule sheet requires a finish and you are willing to count that mass. Decorate after the test if you want a display piece.</p>\n<p><strong>Can I use the same 18-inch supports as the earlier guides?</strong>\nNot in the same way. This model stands on its own base, with the main span measured between the towers. You can still use the same ruler, tray, scale, and increment method.</p>\n<h2 id=\"what-to-do-next\">What to do next</h2>\n<p>If this was your first suspension model, you have practiced a different habit from the truss and beam guides: building a load path through tensioned cables and into anchors, and giving the deck a stiffness of its own. The next guide in this series is a LEGO arch bridge. If you want to stay with cables, build a cable-stayed comparison, or change only one variable — sag, deck stiffness, or string type — and compare your result sheets. Keep the drawing, the sag, and the failure mode with the model.</p></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body obgs-credits\"><h2 id=\"photo-credits\">Photo credits</h2><p>Photographs from Wikimedia Commons, used under their licences. Drawings marked “Illustration” were made for Only Bridges.</p><ul><li><a href=\"https://commons.wikimedia.org/wiki/File:Tacoma_Narrows_still.png\" target=\"_blank\" rel=\"noopener\">Tacoma Narrows still.png</a> by Barney Elliot, <a href=\"https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/\" rel=\"license noopener\" target=\"_blank\">Public Domain</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Marshall%E2%80%99s_Beach,_March_2018.jpg\" target=\"_blank\" rel=\"noopener\">Golden Gate Bridge as seen from Marshall’s Beach, March 2018.jpg</a> by Frank Schulenburg, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 4.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Bristol_MMB_%C2%ABC1_Clifton_Suspension_Bridge.jpg\" target=\"_blank\" rel=\"noopener\">Bristol MMB «C1 Clifton Suspension Bridge.jpg</a> by mattbuck (category), <a href=\"https://creativecommons.org/licenses/by-sa/3.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Menai_Suspension_Bridge_(7604).jpg\" target=\"_blank\" rel=\"noopener\">Menai Suspension Bridge (7604).jpg</a> by Nilfanion, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 4.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Cables_2.jpg\" target=\"_blank\" rel=\"noopener\">Brooklyn Bridge Cables 2.jpg</a> by Balon Greyjoy, <a href=\"http://creativecommons.org/publicdomain/zero/1.0/deed.en\" rel=\"license noopener\" target=\"_blank\">CC0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:2015_Smithsonian_folklife_festival_DC_-Qeswachaka_Bridge_rope_making_-_02.jpg\" target=\"_blank\" rel=\"noopener\">2015 Smithsonian folklife festival DC -Qeswachaka Bridge rope making - 02.jpg</a> by Jarek Tuszyński, <a href=\"https://creativecommons.org/licenses/by/4.0\" rel=\"license noopener\" target=\"_blank\">CC BY 4.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Star_coal_mine_suspension_bridge.jpg\" target=\"_blank\" rel=\"noopener\">Star coal mine suspension bridge.jpg</a> by Mascdman, <a href=\"https://creativecommons.org/licenses/by-sa/2.5\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 2.5</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Red_Suspension_Bridge_Anchorage,_Gill_MA.jpg\" target=\"_blank\" rel=\"noopener\">Red Suspension Bridge Anchorage, Gill MA.jpg</a> by John Phelan, <a href=\"https://creativecommons.org/licenses/by/4.0\" rel=\"license noopener\" target=\"_blank\">CC BY 4.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Tacoma_bridge_torsional_instability.png\" target=\"_blank\" rel=\"noopener\">Tacoma bridge torsional instability.png</a> by Barney Elliot, <a href=\"http://creativecommons.org/publicdomain/zero/1.0/deed.en\" rel=\"license noopener\" target=\"_blank\">CC0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Southern_Anchor_House,_Menai_Suspension_Bridge_-_geograph.org.uk_-_4484286.jpg\" target=\"_blank\" rel=\"noopener\">Southern Anchor House, Menai Suspension Bridge - geograph.org.uk - 4484286.jpg</a> by N Chadwick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 2.0</a></li></ul></div><div class=\"obgs-more\"><h2>More how-to guides</h2><ul><li><a href=\"how-to-build-a-bridge.html\">How to build a bridge</a> <span>John's guide</span></li><li><a href=\"how-to-popsicle-stick-truss-bridge.html\">Popsicle-stick truss bridge</a> <span>Moderate</span></li><li><a href=\"how-to-spaghetti-bridge.html\">Spaghetti bridge</a> <span>Moderate to challenging</span></li><li><a href=\"how-to-paper-cardboard-beam-bridge.html\">Paper and cardboard beam bridge</a> <span>Easy to moderate</span></li><li><a href=\"how-to-balsa-warren-truss-bridge.html\">Balsa Warren truss bridge</a> <span>Moderate</span></li><li><a href=\"how-to-lego-arch-bridge.html\">LEGO arch bridge</a> <span>Easy</span></li><li><a href=\"how-to-leonardo-da-vinci-bridge.html\">Leonardo da Vinci stick bridge</a> <span>Easy</span></li><li><a href=\"how-to-backyard-garden-footbridge.html\">Backyard garden footbridge</a> <span>Moderate</span></li></ul><p><a class=\"obgs-btn\" href=\"how-to.html\">All How To guides</a></p></div>"
+  }
+ ],
+ "images": [
+  {
+   "key": "cover",
+   "path": "img/guides/string-dowel-suspension-bridge/cover.svg",
+   "alt": "Side view of the model: two towers on a baseboard, main cables over saddles to anchorages, hangers and a stiffened deck",
+   "caption": "Illustration: the model: an 18-inch main span between towers, side spans, anchorages at the board ends, and a stiffened deck on hangers.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-cover",
+   "credit": null
+  },
+  {
+   "key": "forces",
+   "path": "img/guides/string-dowel-suspension-bridge/forces.svg",
+   "alt": "Suspension bridge diagram with cables and hangers in tension, towers in compression and anchorages pulling",
+   "caption": "Illustration: cables and hangers pull, towers push down, and the anchorages hold the ends of the cables.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-forces",
+   "credit": null
+  },
+  {
+   "key": "vs-stayed",
+   "path": "img/guides/string-dowel-suspension-bridge/vs-stayed.svg",
+   "alt": "Side-by-side diagrams of a suspension bridge with draped cables and hangers, and a cable-stayed bridge with straight stays",
+   "caption": "Illustration: a suspension deck hangs from draped cables tied to anchorages; a cable-stayed deck hangs from straight stays.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-vs-stayed",
+   "credit": null
+  },
+  {
+   "key": "tacoma",
+   "path": "img/guides/string-dowel-suspension-bridge/tacoma.webp",
+   "alt": "The first Tacoma Narrows Bridge twisting in the wind in 1940",
+   "caption": "The first Tacoma Narrows Bridge, Washington, in November 1940: wind set its slender deck twisting (aeroelastic flutter) until it failed. Photo: Barney Elliot, Public Domain, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-tacoma",
+   "credit": {
+    "file": "Tacoma Narrows still.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tacoma_Narrows_still.png",
+    "license": "Public Domain",
+    "license_url": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
+    "author": "Barney Elliot",
+    "w": 1400,
+    "h": 1050
+   }
+  },
+  {
+   "key": "golden-gate",
+   "path": "img/guides/string-dowel-suspension-bridge/golden-gate.webp",
+   "alt": "The Golden Gate Bridge with its towers and main cables",
+   "caption": "The Golden Gate Bridge (1937): towers, draped main cables, hangers and a deep stiffening truss under the deck. Photo: Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-golden-gate",
+   "credit": {
+    "file": "Golden Gate Bridge as seen from Marshall’s Beach, March 2018.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Marshall%E2%80%99s_Beach,_March_2018.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Frank Schulenburg",
+    "w": 1400,
+    "h": 788
+   }
+  },
+  {
+   "key": "workspace",
+   "path": "img/guides/string-dowel-suspension-bridge/workspace.svg",
+   "alt": "Top view of a work area with mat, glasses, glue, dowels, cord, baseboard, ruler and screw eyes",
+   "caption": "Illustration: everything for the model, with the empty baseboard ready.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-workspace",
+   "credit": null
+  },
+  {
+   "key": "drawing",
+   "path": "img/guides/string-dowel-suspension-bridge/drawing.svg",
+   "alt": "Side elevation with an 18-inch main span, 6-inch side spans, a 32-36 inch baseboard, 8-10 inch towers and a 2-2.5 inch sag",
+   "caption": "Illustration: the teaching size: 18 inches between towers, about 6-inch side spans plus room for anchors, on a 32-36 inch board.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-drawing",
+   "credit": null
+  },
+  {
+   "key": "board",
+   "path": "img/guides/string-dowel-suspension-bridge/board.svg",
+   "alt": "Top view of the baseboard with centreline, tower centres 18 inches apart, cable lines 3-4 inches apart and anchorage points",
+   "caption": "Illustration: tower centres, cable lines and anchorage points, all in line.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-board",
+   "credit": null
+  },
+  {
+   "key": "towers",
+   "path": "img/guides/string-dowel-suspension-bridge/towers.svg",
+   "alt": "A portal tower of two dowel legs with cross pieces, an X brace and saddles, checked with a square",
+   "caption": "Illustration: two dowel legs, cross pieces and bracing; check each leg is square to the board.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-towers",
+   "credit": null
+  },
+  {
+   "key": "saddle",
+   "path": "img/guides/string-dowel-suspension-bridge/saddle.svg",
+   "alt": "Close-up of a smooth notch at a tower top with a cable passing through it",
+   "caption": "Illustration: a smooth notch lets the cable slide while you set the sag.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-saddle",
+   "credit": null
+  },
+  {
+   "key": "anchor",
+   "path": "img/guides/string-dowel-suspension-bridge/anchor.svg",
+   "alt": "Screw eyes at the end of the baseboard with cables pulling up toward the towers",
+   "caption": "Illustration: firm screw eyes in line with the saddles take the biggest pull in the model.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-anchor",
+   "credit": null
+  },
+  {
+   "key": "side-span",
+   "path": "img/guides/string-dowel-suspension-bridge/side-span.svg",
+   "alt": "Side view with the side-span cable highlighted from the saddle down to the anchorage",
+   "caption": "Illustration: the main cable runs over the saddle and down the side span to the anchorage.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-side-span",
+   "credit": null
+  },
+  {
+   "key": "seat-cables",
+   "path": "img/guides/string-dowel-suspension-bridge/seat-cables.svg",
+   "alt": "Side view of both cables on the saddles with a ruler measuring the sag at midspan",
+   "caption": "Illustration: seat both cables, tie them at the anchorages, and measure the sag at midspan.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-seat-cables",
+   "credit": null
+  },
+  {
+   "key": "equal-sag",
+   "path": "img/guides/string-dowel-suspension-bridge/equal-sag.svg",
+   "alt": "Side view of the cables after adjustment with equal sag",
+   "caption": "Illustration: adjust until both cables sag equally and both towers stand vertical.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-equal-sag",
+   "credit": null
+  },
+  {
+   "key": "endview",
+   "path": "img/guides/string-dowel-suspension-bridge/endview.svg",
+   "alt": "End view of two towers and two cables at equal height with the deck between",
+   "caption": "Illustration: from the end, the two cables should be level with each other and evenly spaced.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-endview",
+   "credit": null
+  },
+  {
+   "key": "depth-demo",
+   "path": "img/guides/string-dowel-suspension-bridge/depth-demo.svg",
+   "alt": "A flat strip sagging between supports beside the same strip folded into a deeper channel",
+   "caption": "Illustration: the same strip, flat and then folded deeper: depth gives the deck its stiffness.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-depth-demo",
+   "credit": null
+  },
+  {
+   "key": "deck-truss",
+   "path": "img/guides/string-dowel-suspension-bridge/deck-truss.svg",
+   "alt": "A shallow truss deck with cross pieces, marked hanger points and a midspan pad",
+   "caption": "Illustration: two shallow side trusses or deep side beams, light cross pieces and slats, with hanger points marked.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-deck-truss",
+   "credit": null
+  },
+  {
+   "key": "temp-hang",
+   "path": "img/guides/string-dowel-suspension-bridge/temp-hang.svg",
+   "alt": "Side view of the deck held level on temporary blocks under the cables while hangers are tied",
+   "caption": "Illustration: support the deck level on blocks, then tie the hangers at even spacing.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-temp-hang",
+   "credit": null
+  },
+  {
+   "key": "hung",
+   "path": "img/guides/string-dowel-suspension-bridge/hung.svg",
+   "alt": "Side view of the deck hanging level from evenly spaced hangers",
+   "caption": "Illustration: remove the blocks: the deck hangs level, and both cables share the load.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-hung",
+   "credit": null
+  },
+  {
+   "key": "hangers",
+   "path": "img/guides/string-dowel-suspension-bridge/hangers.svg",
+   "alt": "Close-up of evenly spaced, nearly vertical hangers tied along a cable",
+   "caption": "Illustration: even spacing, nearly vertical hangers, every knot glued.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-hangers",
+   "credit": null
+  },
+  {
+   "key": "mass-check",
+   "path": "img/guides/string-dowel-suspension-bridge/mass-check.svg",
+   "alt": "Checklist card for mass, sag, tower plumb and anchorages",
+   "caption": "Illustration: write down the mass and the sag, and check the towers and anchors one last time.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-mass-check",
+   "credit": null
+  },
+  {
+   "key": "test-setup",
+   "path": "img/guides/string-dowel-suspension-bridge/test-setup.svg",
+   "alt": "Side view of the model with a ruler standing at midspan",
+   "caption": "Illustration: a level table, a tray under the deck and a ruler behind midspan.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-test-setup",
+   "credit": null
+  },
+  {
+   "key": "results",
+   "path": "img/guides/string-dowel-suspension-bridge/results.svg",
+   "alt": "Results sheet with load, deck drop and notes",
+   "caption": "Illustration: write the zero reading and the cable sag before adding load.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-results",
+   "credit": null
+  },
+  {
+   "key": "loading",
+   "path": "img/guides/string-dowel-suspension-bridge/loading.svg",
+   "alt": "Side view with a cup hanging at midspan and the cable and deck dipping",
+   "caption": "Illustration: add equal steps of weight at midspan and read the drop each time.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-loading",
+   "credit": null
+  },
+  {
+   "key": "failure",
+   "path": "img/guides/string-dowel-suspension-bridge/failure.svg",
+   "alt": "Six small drawings of failures: twisted deck, slipped anchor, leaning tower, failed hanger, stretched cable and snapped deck member",
+   "caption": "Illustration: note what went first: it is the part to strengthen.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-failure",
+   "credit": null
+  },
+  {
+   "key": "variations",
+   "path": "img/guides/string-dowel-suspension-bridge/variations.svg",
+   "alt": "Three variations: deeper sag, a truss deck beside a beam deck, and a small cable-stayed layout",
+   "caption": "Illustration: a deeper sag, a truss deck, or a cable-stayed layout: change one thing at a time.",
+   "kind": "svg",
+   "title": "guide-string-dowel-suspension-bridge-variations",
+   "credit": null
+  },
+  {
+   "key": "clifton",
+   "path": "img/guides/string-dowel-suspension-bridge/clifton.webp",
+   "alt": "The Clifton Suspension Bridge over the Avon Gorge",
+   "caption": "The Clifton Suspension Bridge, Bristol (completed 1864), on wrought-iron chains. Photo: mattbuck (category), CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-clifton",
+   "credit": {
+    "file": "Bristol MMB «C1 Clifton Suspension Bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bristol_MMB_%C2%ABC1_Clifton_Suspension_Bridge.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "mattbuck (category)",
+    "w": 1400,
+    "h": 934
+   }
+  },
+  {
+   "key": "menai",
+   "path": "img/guides/string-dowel-suspension-bridge/menai.webp",
+   "alt": "The Menai Suspension Bridge in Wales",
+   "caption": "Thomas Telford's Menai Suspension Bridge, Wales (1826). Photo: Nilfanion, CC BY-SA 4.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-menai",
+   "credit": {
+    "file": "Menai Suspension Bridge (7604).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Menai_Suspension_Bridge_(7604).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Nilfanion",
+    "w": 1400,
+    "h": 930
+   }
+  },
+  {
+   "key": "brooklyn-cables",
+   "path": "img/guides/string-dowel-suspension-bridge/brooklyn-cables.webp",
+   "alt": "The main cables and stays of the Brooklyn Bridge",
+   "caption": "The Brooklyn Bridge (1883): steel-wire main cables and diagonal stays. Photo: Balon Greyjoy, CC0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-brooklyn-cables",
+   "credit": {
+    "file": "Brooklyn Bridge Cables 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Cables_2.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Balon Greyjoy",
+    "w": 1400,
+    "h": 933
+   }
+  },
+  {
+   "key": "qeswachaka",
+   "path": "img/guides/string-dowel-suspension-bridge/qeswachaka.webp",
+   "alt": "Peruvian rope makers twisting grass rope for the Q'eswachaka bridge",
+   "caption": "Rope makers demonstrating the Q'eswachaka grass-rope bridge tradition (Smithsonian Folklife Festival, 2015). Photo: Jarek Tuszyński, CC BY 4.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-qeswachaka",
+   "credit": {
+    "file": "2015 Smithsonian folklife festival DC -Qeswachaka Bridge rope making - 02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2015_Smithsonian_folklife_festival_DC_-Qeswachaka_Bridge_rope_making_-_02.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Jarek Tuszyński",
+    "w": 1400,
+    "h": 930
+   }
+  },
+  {
+   "key": "star-mine",
+   "path": "img/guides/string-dowel-suspension-bridge/star-mine.webp",
+   "alt": "A small pedestrian suspension bridge in Alberta",
+   "caption": "The Star Mine Suspension Bridge, Alberta: a small footbridge on the same principle as your model. Photo: Mascdman, CC BY-SA 2.5, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-star-mine",
+   "credit": {
+    "file": "Star coal mine suspension bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Star_coal_mine_suspension_bridge.jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+    "author": "Mascdman",
+    "w": 1400,
+    "h": 1050
+   }
+  },
+  {
+   "key": "anchorage",
+   "path": "img/guides/string-dowel-suspension-bridge/anchorage.webp",
+   "alt": "The anchorage of a small suspension bridge in Massachusetts",
+   "caption": "A cable anchorage of a small suspension bridge in Gill, Massachusetts. Photo: John Phelan, CC BY 4.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-anchorage",
+   "credit": {
+    "file": "Red Suspension Bridge Anchorage, Gill MA.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_Suspension_Bridge_Anchorage,_Gill_MA.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "John Phelan",
+    "w": 1400,
+    "h": 1050
+   }
+  },
+  {
+   "key": "tacoma-diagram",
+   "path": "img/guides/string-dowel-suspension-bridge/tacoma-diagram.webp",
+   "alt": "Diagram of torsional twisting of a bridge deck",
+   "caption": "Twisting (torsion) of a flexible deck, the motion that destroyed the first Tacoma Narrows Bridge. Photo: Barney Elliot, CC0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-tacoma-diagram",
+   "credit": {
+    "file": "Tacoma bridge torsional instability.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Tacoma_bridge_torsional_instability.png",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Barney Elliot",
+    "w": 629,
+    "h": 471
+   }
+  },
+  {
+   "key": "menai-anchor",
+   "path": "img/guides/string-dowel-suspension-bridge/menai-anchor.webp",
+   "alt": "The stone anchor house of the Menai Suspension Bridge",
+   "caption": "The anchorage house of the Menai Suspension Bridge. Photo: N Chadwick, CC BY-SA 2.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-string-dowel-suspension-bridge-menai-anchor",
+   "credit": {
+    "file": "Southern Anchor House, Menai Suspension Bridge - geograph.org.uk - 4484286.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Southern_Anchor_House,_Menai_Suspension_Bridge_-_geograph.org.uk_-_4484286.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "N Chadwick",
+    "w": 640,
+    "h": 426
+   }
+  }
+ ],
+ "words": 5290,
+ "image_count": 34,
+ "hero": "golden-gate"
+}
