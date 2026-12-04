@@ -27,6 +27,19 @@
     if (e.key === "Escape" && document.body.classList.contains("obh-searching")) { document.body.classList.remove("obh-searching"); sb.setAttribute("aria-expanded", "false"); sb.focus(); }
     if (e.key === "/" && !/input|textarea|select/i.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); if (getComputedStyle(input).display !== "none" && input.offsetParent) input.focus(); else sb.click(); }
   });
+  // the How To dropdown (built by the guides block, OBGS) also lists the guide to buying a bridge, before "All How To guides"
+  function addBuyGuide(tries) {
+    var menus = document.querySelectorAll(".obgs-dd-menu, .obnb-dd[data-obnb='howto'] .obnb-menu");
+    if (!menus.length) { if (tries < 20) setTimeout(function () { addBuyGuide(tries + 1); }, 150); return; }
+    [].forEach.call(menus, function (m) {
+      if (m.querySelector('a[href="buying-a-bridge.html"]')) return;
+      var a = document.createElement("a"); a.href = "buying-a-bridge.html"; a.textContent = "How to buy a bridge (and why not to)";
+      if (/buying-a-bridge\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
+      var all = m.querySelector('a[href="how-to.html"]');
+      m.insertBefore(a, all || null);
+    });
+  }
+  addBuyGuide(0);
   // the slim header once the page has scrolled
   var ticking = false;
   function onScroll() { ticking = false; document.body.classList.toggle("ob-scrolled", window.scrollY > 40); }
