@@ -670,3 +670,44 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 /* text the same width as the pictures: features and text blocks run the full content width */
 .ob-essay > p, .ob-essay > h3, .ob-essay > .obe-quote, .ob-essay > .obe-kicker, .ob-essay > .obe-title, .ob-essay > .obe-lead, .ob-essay > .obe-ways { max-width: none; }
 .text-block .narrow > * { max-width: none; }
+
+/* ================= THE GUIDE: How to Build a Bridge (tools/build_guide.py → data/cms/guide.json, installed by tools/cms-guide.js) =================
+   The page is text blocks (.ob-essay.obg) with native picture blocks between them. :has(.obg) scopes everything to that page. */
+main:has(.obg) .band, main:has(.obg) .band:nth-of-type(even) { padding: 0; background: none; }
+main:has(.obg) .band > .wrap > h2::after { display: none; }
+.obg.ob-essay { margin: 0 auto; }
+.obg.obg-sec { padding-top: 54px; }
+.obg.obg-cont { padding-top: 6px; }
+.ob-essay-page.obg { padding-top: 0; margin-top: 50px; }
+.obg .obe-title { margin-bottom: 14px; }
+.obg h1.obe-title { text-transform: uppercase; }
+.obg-num { margin: 0 0 2px; text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: .78rem; color: var(--ob-rust); }
+.obg h2.obg-h { margin: 0 0 14px; font-size: clamp(1.8rem, 4.4vw, 2.6rem); line-height: 1.05; color: var(--ob-girder); padding-bottom: 12px; position: relative; }
+.obg h2.obg-h::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; background: var(--ob-rust); }
+.obg h3 { text-transform: none; }
+.obg p { margin: 0 0 1em; }
+.obg-toc { background: #fff; border: 1px solid var(--ob-line); border-top: 4px solid var(--ob-girder); border-radius: 8px; padding: 16px 22px 10px; margin: 26px 0 0; }
+.obg-toc-h { margin: 0 0 6px !important; text-transform: uppercase; letter-spacing: .14em; font-weight: 800; font-size: .78rem; color: var(--ob-steel); }
+.obg-toc ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 28px; }
+.obg-toc li { break-inside: avoid; border-bottom: 1px solid #EEE9DF; }
+.obg-toc li:last-child { border-bottom: 0; }
+.obg-toc a { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; color: var(--ob-girder) !important; text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.obg-toc a b { flex: none; width: 1.7em; height: 1.7em; display: grid; place-items: center; border-radius: 50%; background: var(--ob-girder); color: #fff; font-size: .8rem; line-height: 1; transition: background .2s; }
+.obg-toc a:hover b, .obg-toc a:focus-visible b { background: var(--ob-rust); }
+.obg-toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* the pictures */
+main:has(.obg) .image-block { padding: 0; }
+main:has(.obg) .image-block figure { width: min(900px, 100% - 40px); margin: 26px auto; }
+main:has(.obg) .image-block figure.narrow { width: min(520px, 100% - 40px); }
+main:has(.obg) .image-block figure.full { width: min(1160px, 100% - 40px); margin-top: 8px; }
+main:has(.obg) .image-block img { display: block; width: 100%; height: auto; border-radius: 6px; background: #DDE3E8; }
+main:has(.obg) .image-block figcaption { font-size: .86rem; line-height: 1.45; color: #555; margin: 8px 2px 0; }
+main:has(.obg) .image-block figure.full img { aspect-ratio: 21 / 9; object-fit: cover; }
+.obg-credits { padding: 40px 0 70px; font-size: .95rem; }
+.obg-credit-list { padding-left: 1.3em; margin: 12px 0 0; font-size: .86rem; line-height: 1.5; color: #444; }
+.obg-credit-list li { margin: 0 0 7px; }
+.obg-credit-list span { color: #666; }
+.obg-credit-list a { word-break: break-word; }
+@media (max-width: 820px) { main:has(.obg) .image-block figure.full img { aspect-ratio: 16 / 10; } }
+@media (max-width: 700px) { .obg-toc ol { columns: 1; } .obg.obg-sec { padding-top: 40px; } }
+html:has(.obg) { scroll-padding-top: 90px; }

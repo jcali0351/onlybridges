@@ -1,0 +1,15 @@
+John's Word document, as uploaded (text only; the four images are in the .docx).
+The seven section bodies in the file are one paragraph repeated; it is shown once here.
+
+TITLE: How to Build a Bridge: A Step-by-Step Engineering Guide
+
+INTRO: Bridge construction is one of the most impressive achievements of civil engineering. A bridge must safely carry people, vehicles, trains, or utilities across obstacles such as rivers, valleys, roads, and railways. Building a bridge requires careful planning, surveying, design, environmental review, foundation construction, structural assembly, testing, and long-term maintenance. This guide explains the major stages involved in constructing a modern bridge. While actual bridge projects require licensed engineers and large construction teams, understanding the process provides insight into how these huge structures are created.
+
+FIGURE CAPTION (x4, one under each image): Figure: Bridge construction stage. Visual in this file was generated with Microsoft Copilot.
+
+HEADINGS: 1. Planning and Site Investigation | 2. Bridge Design | 3. Foundation Construction | 4. Building Piers and Abutments | 5. Erecting the Superstructure | 6. Deck Construction and Finishing | 7. Testing and Maintenance | Conclusion
+
+BODY (identical under every one of the seven headings; the last copy in each is cut off mid-sentence):
+Engineers evaluate geology, hydrology, traffic demand, environmental impacts, material selection, safety requirements, construction logistics, worker protection, cost estimates, and future maintenance needs. Surveys, soil borings, computer modeling, and design reviews help ensure the structure performs reliably for decades.
+
+CONCLUSION: Building a bridge is a complex process that combines science, mathematics, engineering, project management, and skilled construction labor. From the first site survey to final testing, every step must be carefully planned and executed. Modern bridges often last fifty to one hundred years or more when designed and maintained correctly. The success of a bridge depends on solid foundations, quality materials, precise construction methods, and ongoing inspections throughout its service life.

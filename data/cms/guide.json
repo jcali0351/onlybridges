@@ -1,0 +1,472 @@
+{
+ "slug": "how-to-build-a-bridge",
+ "title": "How to Build a Bridge",
+ "seo_title": "How to build a bridge: a step-by-step engineering guide | Only Bridges",
+ "seo_description": "How a bridge is built, in seven stages: site investigation, design, foundations, piers and abutments, the superstructure, the deck, and testing and maintenance, with photographs and diagrams.",
+ "images": [
+  {
+   "slug": "hero-finished-bridge",
+   "file": "img/guide/hero-finished-bridge.webp",
+   "title": "guide-hero-finished-bridge",
+   "alt": "A cable-stayed bridge at sunset, its pylons and fan of stay cables lit against an orange sky",
+   "caption": "A finished cable-stayed bridge at sunset. (Generated with Microsoft Copilot)"
+  },
+  {
+   "slug": "surveyors-total-station",
+   "file": "img/guide/surveyors-total-station.webp",
+   "title": "guide-surveyors-total-station",
+   "alt": "Two surveyors beside a road, one at a total station on a tripod and one holding a survey prism pole",
+   "caption": "Surveyors set up a total station to measure the site before design begins. (FBenjr123, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "beam-bridge-diagram",
+   "file": "img/guide/beam-bridge-diagram.webp",
+   "title": "guide-beam-bridge-diagram",
+   "alt": "Diagram of a beam bridge: a flat deck resting on two abutments over water",
+   "caption": "A beam bridge: the deck is a beam resting on an abutment at each end. (Noleander, CC0)"
+  },
+  {
+   "slug": "arch-bridge-nomenclature",
+   "file": "img/guide/arch-bridge-nomenclature.webp",
+   "title": "guide-arch-bridge-nomenclature",
+   "alt": "Line drawing of an arch bridge with the parts labelled: crown, springing, abutment, spandrel columns, span",
+   "caption": "The parts of an arch bridge. (Federal Highway Administration (Nettleton and Torkelson), public domain)"
+  },
+  {
+   "slug": "pont-du-gard",
+   "file": "img/guide/pont-du-gard.webp",
+   "title": "guide-pont-du-gard",
+   "alt": "The Pont du Gard, a Roman aqueduct bridge with three tiers of stone arches over a river valley",
+   "caption": "Arches carry loads as compression: the Pont du Gard in France, built by the Romans. (Krzysztof Golik, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "pratt-truss-bridge",
+   "file": "img/guide/pratt-truss-bridge.webp",
+   "title": "guide-pratt-truss-bridge",
+   "alt": "An old iron Pratt truss bridge with a timber deck crossing a river",
+   "caption": "A Pratt truss bridge in North Carolina: a rigid frame of triangles. (Warren LeMay, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "golden-gate-bridge",
+   "file": "img/guide/golden-gate-bridge.webp",
+   "title": "guide-golden-gate-bridge",
+   "alt": "The Golden Gate Bridge, a red suspension bridge with two tall towers, seen across the water",
+   "caption": "A suspension bridge: the Golden Gate Bridge, hung from cables over the towers. (Frank Schulenburg, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "deh-cho-bridge",
+   "file": "img/guide/deh-cho-bridge.webp",
+   "title": "guide-deh-cho-bridge",
+   "alt": "The Deh Cho Bridge in Canada, a cable-stayed bridge with two A-shaped pylons and stay cables fanning to the deck",
+   "caption": "A cable-stayed bridge: the Deh Cho Bridge in Canada, with stays running straight from pylon to deck. (Dhouserstantec, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "pile-driving-barge",
+   "file": "img/guide/pile-driving-barge.webp",
+   "title": "guide-pile-driving-barge",
+   "alt": "A pile-driving crane on a barge beside the shore, its tall leads standing upright over steel piles",
+   "caption": "Driving piles for the approach of the W. R. Bennett Bridge in Kelowna, Canada. (Stéphane Charette, CC BY-SA 3.0)"
+  },
+  {
+   "slug": "doc-foundation-pier-cage",
+   "file": "img/guide/doc-foundation-pier-cage.webp",
+   "title": "guide-doc-foundation-pier-cage",
+   "alt": "A reinforcing-steel cage for a bridge pier in the foreground, with finished concrete piers and a crane behind it",
+   "caption": "Reinforcing steel for a pier, with the first piers and a crane behind. (Generated with Microsoft Copilot)"
+  },
+  {
+   "slug": "pier-formwork",
+   "file": "img/guide/pier-formwork.webp",
+   "title": "guide-pier-formwork",
+   "alt": "Scaffolding and formwork rising around a bridge pier, with a crane standing beside it",
+   "caption": "Assembling the formwork for a bridge pier. (Christian odhiambo akuku, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "abutment-crane-lift",
+   "file": "img/guide/abutment-crane-lift.webp",
+   "title": "guide-abutment-crane-lift",
+   "alt": "A crane lowering a precast concrete abutment unit into place for a railroad bridge",
+   "caption": "A crane sets a precast abutment for a railroad bridge in Massachusetts. (MassDOT, public domain)"
+  },
+  {
+   "slug": "abutment-forces-diagram",
+   "file": "img/guide/abutment-forces-diagram.webp",
+   "title": "guide-abutment-forces-diagram",
+   "alt": "Two diagrams comparing abutment forces: a beam bridge pushes straight down, an arch bridge also pushes outward",
+   "caption": "Abutments carry the end of the bridge. A beam pushes straight down; an arch also pushes outward. (Noleander, CC0)"
+  },
+  {
+   "slug": "bearing-pads",
+   "file": "img/guide/bearing-pads.webp",
+   "title": "guide-bearing-pads",
+   "alt": "Workers aligning a bridge slab on elastomeric bearing pads at an abutment",
+   "caption": "Slab ends rest on elastomeric bearing pads, aligned carefully before the load comes on. (Federal Highway Administration, public domain)"
+  },
+  {
+   "slug": "doc-girder-lift",
+   "file": "img/guide/doc-girder-lift.webp",
+   "title": "guide-doc-girder-lift",
+   "alt": "Two cranes lifting a steel girder into position between piers",
+   "caption": "Two cranes lift a steel girder onto its piers. (Generated with Microsoft Copilot)"
+  },
+  {
+   "slug": "beam-erection-barge-crane",
+   "file": "img/guide/beam-erection-barge-crane.webp",
+   "title": "guide-beam-erection-barge-crane",
+   "alt": "Concrete beams being lifted onto piers of a new bridge by cranes, with a barge in the water below",
+   "caption": "Erecting 53-ton beams on the Dalton Bridge in Massachusetts with a barge-mounted crane. (MassDOT, public domain)"
+  },
+  {
+   "slug": "incremental-launching-nose",
+   "file": "img/guide/incremental-launching-nose.webp",
+   "title": "guide-incremental-launching-nose",
+   "alt": "The steel launching nose at the front of a concrete bridge deck being pushed out across the piers",
+   "caption": "Incremental launching: the deck is cast behind the abutment and pushed out over the piers, led by a steel nose. (Störfix, CC BY-SA 3.0)"
+  },
+  {
+   "slug": "balanced-cantilever-viaduct",
+   "file": "img/guide/balanced-cantilever-viaduct.webp",
+   "title": "guide-balanced-cantilever-viaduct",
+   "alt": "A long concrete viaduct on tall piers stretching across a river valley under a blue sky",
+   "caption": "A long-span concrete bridge built by balanced cantilever, with no support in the river. (P1898, CC BY 4.0)"
+  },
+  {
+   "slug": "whittier-steel-arch",
+   "file": "img/guide/whittier-steel-arch.webp",
+   "title": "guide-whittier-steel-arch",
+   "alt": "A completed steel arch spanning a river, with piers and a roadway beside it",
+   "caption": "A newly completed steel arch on the Whittier Bridge in Massachusetts, before its hanger cables go in. (MassDOT, public domain)"
+  },
+  {
+   "slug": "doc-deck-pour",
+   "file": "img/guide/doc-deck-pour.webp",
+   "title": "guide-doc-deck-pour",
+   "alt": "Workers on a bridge deck with rebar and a concrete pour under way, a crane in the background",
+   "caption": "Placing the concrete for the deck. (Generated with Microsoft Copilot)"
+  },
+  {
+   "slug": "deck-pour-longfellow",
+   "file": "img/guide/deck-pour-longfellow.webp",
+   "title": "guide-deck-pour-longfellow",
+   "alt": "A crew pouring and finishing concrete for a bridge deck, with a city skyline behind",
+   "caption": "Crews pour concrete for the deck of the Longfellow Bridge in Boston. (MassDOT, public domain)"
+  },
+  {
+   "slug": "expansion-joint",
+   "file": "img/guide/expansion-joint.webp",
+   "title": "guide-expansion-joint",
+   "alt": "A steel finger-type expansion joint set across the asphalt of a bridge deck",
+   "caption": "An expansion joint lets the deck grow and shrink with the temperature. (GT1976, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "bucana-bridge-deck",
+   "file": "img/guide/bucana-bridge-deck.webp",
+   "title": "guide-bucana-bridge-deck",
+   "alt": "A cable-stayed bridge pylon with stay cables fanning down to a finished deck slab",
+   "caption": "The Bucana Bridge in Davao City, Philippines, after the last deck concrete was poured. (Department of Public Works and Highways (DPWH), public domain)"
+  },
+  {
+   "slug": "load-test-trucks",
+   "file": "img/guide/load-test-trucks.webp",
+   "title": "guide-load-test-trucks",
+   "alt": "A new cable-stayed bridge over a river seen from below, built for a static load test with heavy trucks parked on its deck",
+   "caption": "Static load test of a new bridge over the San river in Sanok, Poland: heavy trucks park on the deck while sensors measure how far it bends. (Marsilar, CC BY-SA 4.0)"
+  },
+  {
+   "slug": "underwater-inspection",
+   "file": "img/guide/underwater-inspection.webp",
+   "title": "guide-underwater-inspection",
+   "alt": "A diver in a green underwater scene inspecting a bridge foundation",
+   "caption": "A diver inspects the underwater part of a bridge, which can't be seen from above. (Oregon Department of Transportation, CC BY 2.0)"
+  },
+  {
+   "slug": "drawbridge-repair",
+   "file": "img/guide/drawbridge-repair.webp",
+   "title": "guide-drawbridge-repair",
+   "alt": "Workers beside a steel truss drawbridge during repair work, with a generator and scaffolding",
+   "caption": "Repair work on the New Bedford-Fairhaven drawbridge, which was closed only for a short window. (MassDOT, public domain)"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay ob-essay-page obg\"><p class=\"obe-kicker\">A step-by-step guide</p><h1 class=\"obe-title\">How to Build a Bridge</h1><p class=\"obe-lead\">Bridge construction is one of the most impressive achievements of civil engineering. A bridge must safely carry people, vehicles, trains, or utilities across obstacles such as rivers, valleys, roads, and railways.</p><p>Building a bridge requires careful planning, surveying, design, environmental review, foundation construction, structural assembly, testing, and long-term maintenance. This guide explains the major stages involved in constructing a modern bridge. While actual bridge projects require licensed engineers and large construction teams, understanding the process provides insight into how these huge structures are created.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "hero-finished-bridge",
+   "width": "full",
+   "caption": "A finished cable-stayed bridge at sunset. Illustration generated with Microsoft Copilot."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg\"><div class=\"obg-toc\" role=\"navigation\" aria-label=\"In this guide\"><p class=\"obg-toc-h\">The seven stages</p><ol><li><a href=\"#planning\"><b>1</b> Planning and Site Investigation</a></li><li><a href=\"#design\"><b>2</b> Bridge Design</a></li><li><a href=\"#foundations\"><b>3</b> Foundation Construction</a></li><li><a href=\"#piers\"><b>4</b> Building Piers and Abutments</a></li><li><a href=\"#superstructure\"><b>5</b> Erecting the Superstructure</a></li><li><a href=\"#deck\"><b>6</b> Deck Construction and Finishing</a></li><li><a href=\"#testing\"><b>7</b> Testing and Maintenance</a></li><li><a href=\"#conclusion\"><b>&#10003;</b> Conclusion</a></li></ol></div></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"planning\"><p class=\"obg-num\">Stage 1</p><h2 class=\"obg-h\">Planning and Site Investigation</h2><p>Engineers evaluate geology, hydrology, traffic demand, environmental impacts, material selection, safety requirements, construction logistics, worker protection, cost estimates, and future maintenance needs. Surveys, soil borings, computer modeling, and design reviews help ensure the structure performs reliably for decades.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "surveyors-total-station",
+   "width": "wide",
+   "caption": "Surveyors set up a total station to measure the site before design begins. Photo: FBenjr123, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>Planning starts with a plain question: what does this crossing have to carry, and for how long? Engineers count the traffic and forecast how it will grow, measure the gap, and send surveyors to map the ground, the banks and the water. A total station and a GPS receiver fix every point to within a few millimetres, so the design can be drawn on the real site.</p><p>Drill rigs then take soil borings, long cores of earth and rock that show what lies under the riverbed, because the ground decides which foundations are possible. Hydrologists work out how high the water rises in a flood and how fast it runs, since moving water can scour soil away from a pier. Environmental review and permits follow, covering fish, wetlands, historic sites and the neighbours. Only when all of this is known does design begin.</p></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"design\"><p class=\"obg-num\">Stage 2</p><h2 class=\"obg-h\">Bridge Design</h2><p>Design turns what the investigation found into a structure. The designer picks a type, sizes every part for the loads it must carry, and checks the result with computer models and design reviews. The loads include the bridge&#x27;s own weight (the dead load), traffic (the live load), wind, earthquakes, temperature, flowing water, ice and the impact of a vehicle or a ship. Design codes, such as the AASHTO LRFD Bridge Design Specifications in the United States, set the safety margins. There are five main types.</p><h3>Beam bridges</h3><p>The simplest bridge is a beam or girder laid across a gap and held up at each end. Loads make the beam bend, so the top is squeezed and the bottom stretched. Beam bridges are cheap and quick, and they carry most of the short and medium spans in the world, from highway overpasses to river crossings.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "beam-bridge-diagram",
+   "width": "wide",
+   "caption": "A beam bridge: the deck is a beam resting on an abutment at each end. Diagram: Noleander, CC0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><h3>Arch bridges</h3><p>An arch turns load into compression along its curve and pushes outward at its feet, so it needs firm ground or strong abutments at each end. Stone, brick, concrete and steel all work. Some Roman arches, built with no mortar, still stand after nearly two thousand years.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "arch-bridge-nomenclature",
+   "width": "wide",
+   "caption": "The parts of an arch bridge. Diagram: Federal Highway Administration (Nettleton and Torkelson), public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"></div>"
+  },
+  {
+   "type": "image",
+   "slug": "pont-du-gard",
+   "width": "wide",
+   "caption": "Arches carry loads as compression: the Pont du Gard in France, built by the Romans. Photo: Krzysztof Golik, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><h3>Truss bridges</h3><p>A truss is a frame of triangles. Each bar is either pulled or pushed along its length, never bent, which lets a light frame of steel or timber carry heavy loads. Trusses were the workhorse of the railway age and are still used for long steel spans.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "pratt-truss-bridge",
+   "width": "wide",
+   "caption": "A Pratt truss bridge in North Carolina: a rigid frame of triangles. Photo: Warren LeMay, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><h3>Suspension bridges</h3><p>In a suspension bridge the deck hangs from vertical hangers fixed to two great cables, which are draped over tall towers and anchored firmly at each end. Because the cables carry everything in tension, suspension bridges can cross the longest gaps. The Golden Gate Bridge&#x27;s main span is 1,280 metres.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "golden-gate-bridge",
+   "width": "wide",
+   "caption": "A suspension bridge: the Golden Gate Bridge, hung from cables over the towers. Photo: Frank Schulenburg, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><h3>Cable-stayed bridges</h3><p>A cable-stayed bridge runs its cables straight from one or more pylons down to the deck. It needs less cable than a suspension bridge and no giant anchorages, and it can be built outward from the pylons in sections. It is the usual choice for spans of a few hundred metres up to about a kilometre.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "deh-cho-bridge",
+   "width": "wide",
+   "caption": "A cable-stayed bridge: the Deh Cho Bridge in Canada, with stays running straight from pylon to deck. Photo: Dhouserstantec, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>The right type depends on the span, the ground, the headroom needed below, the budget and what the neighbours will accept looking at. Often several types are designed and compared before one is chosen.</p></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"foundations\"><p class=\"obg-num\">Stage 3</p><h2 class=\"obg-h\">Foundation Construction</h2><p>Foundations carry the whole weight of the bridge down to ground that can hold it. On rock or firm soil, builders dig a pit and pour a wide concrete footing. On soft ground they go deeper, with piles: steel or concrete shafts hammered into the ground by a pile driver, or drilled shafts, where a hole is bored, a cage of reinforcing steel is lowered in and concrete is poured around it.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "pile-driving-barge",
+   "width": "narrow",
+   "caption": "Driving piles for the approach of the W. R. Bennett Bridge in Kelowna, Canada. Photo: Stéphane Charette, CC BY-SA 3.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>In a river the work is harder. Crews build a cofferdam, a ring of sheet piling pumped dry so they can work on the bed, or sink a caisson, a huge open-bottomed box, and dig out the ground beneath it until it reaches rock. They work from barges or from temporary trestles built out from the bank. Test piles are loaded before the real ones go in, to prove the ground is as strong as the borings promised.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "doc-foundation-pier-cage",
+   "width": "wide",
+   "caption": "Reinforcing steel for a pier, with the first piers and a crane behind. Illustration generated with Microsoft Copilot."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"piers\"><p class=\"obg-num\">Stage 4</p><h2 class=\"obg-h\">Building Piers and Abutments</h2><p>The substructure is what stands on the foundations. Abutments sit at the two ends: they carry the end of the bridge and hold back the earth of the approach roads. Piers stand in between and carry the bridge where the span is not supported by the banks.</p><p>Piers and abutments are built from reinforcing steel and concrete poured into formwork, the temporary mould that gives the concrete its shape. Tall piers are often cast in lifts of a few metres, with the formwork climbing the finished concrete, and many abutments and pier caps are precast off site and lifted into place by crane.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "pier-formwork",
+   "width": "narrow",
+   "caption": "Assembling the formwork for a bridge pier. Photo: Christian odhiambo akuku, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"></div>"
+  },
+  {
+   "type": "image",
+   "slug": "abutment-crane-lift",
+   "width": "narrow",
+   "caption": "A crane sets a precast abutment for a railroad bridge in Massachusetts. Photo: MassDOT, public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>How the abutment is loaded depends on the bridge type. A beam pushes straight down; an arch also pushes outward, so its abutments must resist sliding as well as settling.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "abutment-forces-diagram",
+   "width": "narrow",
+   "caption": "Abutments carry the end of the bridge. A beam pushes straight down; an arch also pushes outward. Diagram: Noleander, CC0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>On top of each pier and abutment go the bearings, steel or rubber pads that carry the weight of the girders while letting them turn and slide a little as traffic and temperature move them.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "bearing-pads",
+   "width": "wide",
+   "caption": "Slab ends rest on elastomeric bearing pads, aligned carefully before the load comes on. Photo: Federal Highway Administration, public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"superstructure\"><p class=\"obg-num\">Stage 5</p><h2 class=\"obg-h\">Erecting the Superstructure</h2><p>The superstructure is everything above the bearings: the girders, trusses, arches or cables that carry the deck. Crews choose the method to suit the site, and the loads on the structure part-built can be different from the loads on the finished bridge, so engineers check every stage.</p><p>For beam bridges the usual way is to lift each girder into place with one or two cranes, working from the bank or from a barge. The girders on the Dalton Bridge in Massachusetts weighed 53 tons each.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "doc-girder-lift",
+   "width": "wide",
+   "caption": "Two cranes lift a steel girder onto its piers. Illustration generated with Microsoft Copilot."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"></div>"
+  },
+  {
+   "type": "image",
+   "slug": "beam-erection-barge-crane",
+   "width": "wide",
+   "caption": "Erecting 53-ton beams on the Dalton Bridge in Massachusetts with a barge-mounted crane. Photo: MassDOT, public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>Where a river, a valley or a busy road can&#x27;t be filled with cranes and falsework, builders use a method that works from the piers. In incremental launching the deck is cast in a yard behind one abutment, then pushed out over the piers, led by a light steel nose, segment after segment.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "incremental-launching-nose",
+   "width": "wide",
+   "caption": "Incremental launching: the deck is cast behind the abutment and pushed out over the piers, led by a steel nose. Photo: Störfix, CC BY-SA 3.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>In balanced cantilever construction, segments are added one after another on both sides of a pier, each side balancing the other, until the arms meet the neighbouring arms at mid-span. Cable-stayed bridges are built the same way, with a pair of stay cables fixed to each new segment. Steel arches are lifted in pieces and held by temporary supports or cables until the last piece is closed.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "balanced-cantilever-viaduct",
+   "width": "wide",
+   "caption": "A long-span concrete bridge built by balanced cantilever, with no support in the river. Photo: P1898, CC BY 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"></div>"
+  },
+  {
+   "type": "image",
+   "slug": "whittier-steel-arch",
+   "width": "wide",
+   "caption": "A newly completed steel arch on the Whittier Bridge in Massachusetts, before its hanger cables go in. Photo: MassDOT, public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"deck\"><p class=\"obg-num\">Stage 6</p><h2 class=\"obg-h\">Deck Construction and Finishing</h2><p>The deck is the part people use. On most beam and girder bridges, crews lay a mat of reinforcing steel across the girders, set the formwork, and pour the concrete. A screed rides rails along the deck to level the surface, and the concrete is then covered and kept wet for days, so that it cures slowly and does not crack. Some decks use precast panels, and many steel bridges use a steel plate deck instead.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "doc-deck-pour",
+   "width": "wide",
+   "caption": "Placing the concrete for the deck. Illustration generated with Microsoft Copilot."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"></div>"
+  },
+  {
+   "type": "image",
+   "slug": "deck-pour-longfellow",
+   "width": "wide",
+   "caption": "Crews pour concrete for the deck of the Longfellow Bridge in Boston. Photo: MassDOT, public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>After the concrete comes the finishing. A waterproof membrane and an asphalt or concrete wearing surface protect the deck. Expansion joints are fitted at the ends and over the piers so the bridge can lengthen on a hot day and shorten on a cold one, drains carry rain away, and barriers, railings, lighting, signs and lane markings are added.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "expansion-joint",
+   "width": "wide",
+   "caption": "An expansion joint lets the deck grow and shrink with the temperature. Photo: GT1976, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"></div>"
+  },
+  {
+   "type": "image",
+   "slug": "bucana-bridge-deck",
+   "width": "wide",
+   "caption": "The Bucana Bridge in Davao City, Philippines, after the last deck concrete was poured. Photo: Department of Public Works and Highways (DPWH), public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"testing\"><p class=\"obg-num\">Stage 7</p><h2 class=\"obg-h\">Testing and Maintenance</h2><p>Before a new bridge opens, it is inspected from end to end: the welds and bolts, the concrete, the bearings, the joints and the drainage. Many are also load tested. Trucks of known weight are parked in set places on the deck while sensors measure how far it bends and how the steel strains, and the results are checked against what the designers predicted.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "load-test-trucks",
+   "width": "wide",
+   "caption": "Static load test of a new bridge over the San river in Sanok, Poland: heavy trucks park on the deck while sensors measure how far it bends. Photo: Marsilar, CC BY-SA 4.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>A bridge&#x27;s life then becomes a long routine of inspection and care. In the United States, highway bridges are inspected at least every two years under the National Bridge Inspection Standards. Inspectors climb, use ropes and snooper trucks to get under the deck, and send divers to look at the foundations in the water, where scour can quietly undermine a pier.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "underwater-inspection",
+   "width": "wide",
+   "caption": "A diver inspects the underwater part of a bridge, which can't be seen from above. Photo: Oregon Department of Transportation, CC BY 2.0."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-cont\"><p>Maintenance keeps small problems small: washing off road salt, repainting steel, sealing cracks, clearing drains, and replacing worn joints and bearings. Larger repairs can often be done in short closures, as was done on the New Bedford-Fairhaven drawbridge. Looked after like this, a bridge can serve for a century or more.</p></div>"
+  },
+  {
+   "type": "image",
+   "slug": "drawbridge-repair",
+   "width": "wide",
+   "caption": "Repair work on the New Bedford-Fairhaven drawbridge, which was closed only for a short window. Photo: MassDOT, public domain."
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-sec\" id=\"conclusion\"><p class=\"obg-num\">In short</p><h2 class=\"obg-h\">Conclusion</h2><p>Building a bridge is a complex process that combines science, mathematics, engineering, project management, and skilled construction labor. From the first site survey to final testing, every step must be carefully planned and executed. Modern bridges often last fifty to one hundred years or more when designed and maintained correctly. The success of a bridge depends on solid foundations, quality materials, precise construction methods, and ongoing inspections throughout its service life.</p><blockquote class=\"obe-quote\"><p>The success of a bridge depends on solid foundations, quality materials, precise construction methods, and ongoing inspections.</p></blockquote><h3>Keep going</h3><ul class=\"obe-ways\"><li><a href=\"history.html\"><b>A history of bridges</b><span>From fallen logs to two-kilometre spans</span></a></li><li><a href=\"blueprints.html\"><b>Bridge blueprints</b><span>Measured drawings of American bridges</span></a></li><li><a href=\"world.html\"><b>Famous bridges of the world</b><span>Each type in this guide, in the real world</span></a></li><li><a href=\"world-map.html\"><b>The world map</b><span>Find a bridge near you</span></a></li></ul></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"ob-essay obg obg-credits\" id=\"credits\"><h3>Picture credits</h3><p>26 pictures. Photographs and diagrams are from Wikimedia Commons under the licence named on each; where a licence needs credit, the author is named here and under the picture. Four illustrations (the sunset bridge, the pier steel, the girder lift and the deck pour) come from the author&#8217;s own document and were generated with Microsoft Copilot; they are impressions, not photographs of a real bridge.</p><ol class=\"obg-credit-list\"><li><b>A finished cable-stayed bridge at sunset.</b> <span>Generated with Microsoft Copilot (from John&#x27;s guide document), AI-generated, supplied by the author.</span></li><li><b>Surveyors set up a total station to measure the site before design begins.</b> <span>FBenjr123, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Highway_Calumpit_railway_station_construction_sites_01.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A beam bridge: the deck is a beam resting on an abutment at each end.</b> <span>Noleander, <a href=\"http://creativecommons.org/publicdomain/zero/1.0/deed.en\" rel=\"noopener\">CC0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Beam_bridge.svg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>The parts of an arch bridge.</b> <span>Federal Highway Administration (Douglas A. Nettleton and John S. Torkelson), public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Arch_bridge_nomenclature.png\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Arches carry loads as compression: the Pont du Gard in France, built by the Romans.</b> <span>Krzysztof Golik, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Pont_du_Gard_(02).jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A Pratt truss bridge in North Carolina: a rigid frame of triangles.</b> <span>Warren LeMay, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:West_Fork_Pigeon_River_Pratt_Truss_Bridge,_Bethel,_NC.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A suspension bridge: the Golden Gate Bridge, hung from cables over the towers.</b> <span>Frank Schulenburg, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A cable-stayed bridge: the Deh Cho Bridge in Canada, with stays running straight from pylon to deck.</b> <span>Dhouserstantec, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Inspection_of_the_Deh_Cho_Bridge.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Driving piles for the approach of the W. R. Bennett Bridge in Kelowna, Canada.</b> <span>Stéphane Charette, <a href=\"http://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:WRB_bridge_west_approach_pile_drive.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Reinforcing steel for a pier, with the first piers and a crane behind.</b> <span>Generated with Microsoft Copilot (from John&#x27;s guide document), AI-generated, supplied by the author.</span></li><li><b>Assembling the formwork for a bridge pier.</b> <span>Christian odhiambo akuku, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Formworks_assembly.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A crane sets a precast abutment for a railroad bridge in Massachusetts.</b> <span>MassDOT, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Abutment_construction_for_Fall_Brook_bridge,_July_2020.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Abutments carry the end of the bridge. A beam pushes straight down; an arch also pushes outward.</b> <span>Noleander, <a href=\"http://creativecommons.org/publicdomain/zero/1.0/deed.en\" rel=\"noopener\">CC0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Bridge_abutment_schematic_diagram.svg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Slab ends rest on elastomeric bearing pads, aligned carefully before the load comes on.</b> <span>Federal Highway Administration, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Alignment_of_Elastomeric_Bearing_Pads_MD_(8468556470).jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Two cranes lift a steel girder onto its piers.</b> <span>Generated with Microsoft Copilot (from John&#x27;s guide document), AI-generated, supplied by the author.</span></li><li><b>Erecting 53-ton beams on the Dalton Bridge in Massachusetts with a barge-mounted crane.</b> <span>MassDOT, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Wareham-Bourne,_Dalton_Bridge,_May_16,_2013_(8747030883).jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Incremental launching: the deck is cast behind the abutment and pushed out over the piers, led by a steel nose.</b> <span>Störfix, <a href=\"http://creativecommons.org/licenses/by-sa/3.0/\" rel=\"noopener\">CC BY-SA 3.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Itztalbruecke_2005-07-24.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A long-span concrete bridge built by balanced cantilever, with no support in the river.</b> <span>P1898, <a href=\"https://creativecommons.org/licenses/by/4.0\" rel=\"noopener\">CC BY 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Apalit_railway_station_cantilever_bridge_June_20_2026_Sulipan_Rio_Grande_construction_04.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A newly completed steel arch on the Whittier Bridge in Massachusetts, before its hanger cables go in.</b> <span>MassDOT, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Whittier_Bridge_Completed_Steel_Arch_(17636361050).jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Placing the concrete for the deck.</b> <span>Generated with Microsoft Copilot (from John&#x27;s guide document), AI-generated, supplied by the author.</span></li><li><b>Crews pour concrete for the deck of the Longfellow Bridge in Boston.</b> <span>MassDOT, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:Downstream_Pier_5_Concrete_Deck_Pour_(January_31,_2017)_(32652065385).jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>An expansion joint lets the deck grow and shrink with the temperature.</b> <span>GT1976, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:2018-10-22_(835)_Bridge_expansion_joint_at_Donaubr%C3%BCcke_in_Krems_an_der_Donau,_Austria.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>The Bucana Bridge in Davao City, Philippines, after the last deck concrete was poured.</b> <span>Department of Public Works and Highways (DPWH), public domain. <a href=\"https://commons.wikimedia.org/wiki/File:2025-07-19_Bucana_Bridge_003.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Static load test of a new bridge over the San river in Sanok, Poland: heavy trucks park on the deck while sensors measure how far it bends.</b> <span>Marsilar, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\" rel=\"noopener\">CC BY-SA 4.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:02026_0115_Trucks_during_load_testing_of_the_new_bridge_in_Sanok.jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>A diver inspects the underwater part of a bridge, which can&#x27;t be seen from above.</b> <span>Oregon Department of Transportation, <a href=\"https://creativecommons.org/licenses/by/2.0\" rel=\"noopener\">CC BY 2.0</a>. <a href=\"https://commons.wikimedia.org/wiki/File:Florence_Underwater_Bridge_Inspection_Image_4_(21801857112).jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li><li><b>Repair work on the New Bedford-Fairhaven drawbridge, which was closed only for a short window.</b> <span>MassDOT, public domain. <a href=\"https://commons.wikimedia.org/wiki/File:New_Bedford-Fairhaven_Bridge,_March_23,_2012_(6862783544).jpg\" rel=\"noopener\">Wikimedia Commons</a>.</span></li></ol></div>"
+  }
+ ]
+}
