@@ -2,8 +2,8 @@
 
   python tools/build_stats.py   →  data/cms/statistics.json (one CMS page, made by tools/cms-fan.js)
 
-Static HTML and inline SVG, so search engines read every figure. Each chart has a hover title on every mark and a
-"Show the numbers" table under it. Colours follow the reference data-viz palette (categorical blue first; condition in the
+Static HTML (bars are sized divs; the CMS keeps div/span/style/title but not SVG), so search engines read every figure.
+Each chart has a hover title on every mark and a "Show the numbers" table under it. Colours follow the reference data-viz palette (categorical blue first; condition in the
 fixed status colours, always labelled). Costs use the same rough replacement model as the repair bill (tools/build_fun.py):
 deck area × $3,770 per m² (about $350 per ft²); they are estimates, and the page says so.
 """
@@ -47,89 +47,55 @@ def deck_m2(r):
     return (r[7] or 0) * (lanes * 3.66 + 2.4 if lanes else 8.0)
 
 
-# ------------------------------------------------------------------ charts (inline SVG)
+# ------------------------------------------------------------------ charts (plain HTML and CSS: the CMS keeps div/span/style/title, not SVG)
 def table(head, rows):
-    return ('<details class="ob-st-tbl"><summary>Show the numbers</summary><div class="ob-tablewrap"><table class="ob-rank"><thead><tr>' + "".join("<th>" + e(h) + "</th>" for h in head) +
-            "</tr></thead><tbody>" + "".join("<tr>" + "".join("<td>" + e(c) + "</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div></details>")
+    return ('<div class="ob-st-tbl"><button type="button" class="ob-st-tbtn">Show the numbers</button><div class="ob-tablewrap"><table class="ob-rank"><thead><tr>' +
+            "".join("<th>" + e(h) + "</th>" for h in head) + "</tr></thead><tbody>" +
+            "".join("<tr>" + "".join("<td>" + e(c) + "</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div></div>")
 
 
 def hbar(rows, unit="", color=BLUE, label_w=190, fmtv=None, note=None):
-    """rows: [(label, value)] largest first. Horizontal bars, value labels at the end."""
+    """rows: [(label, value)]. Horizontal bars with the value at the end; hover for the exact figure."""
     fmtv = fmtv or (lambda v: fmt(v))
-    W, bh, gap = 760, 22, 8
     mx = max(v for _, v in rows) or 1
-    H = len(rows) * (bh + gap) + 6
-    plot = W - label_w - 90
-    out = []
-    for i, (lab, v) in enumerate(rows):
-        y = 3 + i * (bh + gap)
-        w = max(2, plot * v / mx)
-        out.append('<g><title>' + e(lab) + ": " + e(fmtv(v)) + (" " + unit if unit else "") + '</title><text x="' + str(label_w - 10) + '" y="' + str(y + bh * .7) + '" text-anchor="end" class="ob-st-l">' + e(lab) + "</text>" +
-                   '<rect x="' + str(label_w) + '" y="' + str(y) + '" width="' + "%.1f" % w + '" height="' + str(bh) + '" rx="4" fill="' + (color(lab) if callable(color) else color) + '"/>' +
-                   '<text x="' + "%.1f" % (label_w + w + 6) + '" y="' + str(y + bh * .7) + '" class="ob-st-v">' + e(fmtv(v)) + "</text></g>")
-    return '<svg class="ob-st-svg" viewBox="0 0 ' + str(W) + " " + str(H) + '" role="img" aria-label="Bar chart">' + "".join(out) + "</svg>"
+    return ('<div class="ob-st-chart ob-st-h" role="img" aria-label="Bar chart">' + "".join(
+        '<div class="ob-st-row" title="' + e(lab) + ": " + e(fmtv(v)) + (" " + unit if unit else "") + '"><span class="ob-st-l">' + e(lab) + '</span><span class="ob-st-track"><span class="ob-st-bar" style="width:' +
+        "%.2f" % max(.4, 100 * v / mx) + "%;background:" + (color(lab) if callable(color) else color) + '"></span><span class="ob-st-v">' + e(fmtv(v)) + "</span></span></div>" for lab, v in rows) + "</div>")
 
 
 def vbar(rows, color=BLUE, fmtv=None, every=1, H=260):
-    """rows: [(label, value)] in order (e.g. decades). Vertical bars with a light grid."""
+    """rows: [(label, value)] in order. Columns on a light grid, the axis maximum at the top left."""
     fmtv = fmtv or (lambda v: fmt(v))
-    W, L, B, T = 760, 56, 30, 12
-    n = len(rows); mx = max(v for _, v in rows) or 1
+    mx = max(v for _, v in rows) or 1
     step = 10 ** math.floor(math.log10(mx)); top = math.ceil(mx / step) * step
-    if top / step > 6: step *= 2; top = math.ceil(mx / step) * step
-    pw, ph = W - L - 8, H - B - T
-    bw = pw / n
-    out = []
-    for k in range(0, int(top / step) + 1):
-        y = T + ph - ph * (k * step) / top
-        out.append('<line x1="' + str(L) + '" x2="' + str(W - 8) + '" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>' % (y, y, GRID if k else BASE) +
-                   '<text x="' + str(L - 6) + '" y="%.1f" text-anchor="end" class="ob-st-a">%s</text>' % (y + 4, e(fmtv(k * step))))
-    for i, (lab, v) in enumerate(rows):
-        h = ph * v / top; x = L + i * bw + 1
-        out.append('<g><title>' + e(lab) + ": " + e(fmtv(v)) + '</title><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="3" fill="%s"/>' % (x, T + ph - h, max(1, bw - 2), max(.5, h), color) + "</g>")
-        if i % every == 0:
-            out.append('<text x="%.1f" y="%d" text-anchor="middle" class="ob-st-a">%s</text>' % (x + bw / 2, H - 10, e(lab)))
-    return '<svg class="ob-st-svg" viewBox="0 0 ' + str(W) + " " + str(H) + '" role="img" aria-label="Column chart">' + "".join(out) + "</svg>"
+    return ('<div class="ob-st-chart ob-st-vert" role="img" aria-label="Column chart"><span class="ob-st-max">' + e(fmtv(top)) + '</span><div class="ob-st-cols">' + "".join(
+        '<div class="ob-st-col" title="' + e(lab) + ": " + e(fmtv(v)) + '"><span class="ob-st-colbar" style="height:' + "%.2f" % max(.3, 100 * v / top) + "%;background:" + color + '"></span></div>' for lab, v in rows) +
+        '</div><div class="ob-st-xs">' + "".join('<span>' + (e(lab) if i % every == 0 else "") + "</span>" for i, (lab, v) in enumerate(rows)) + "</div></div>")
 
 
 def line(points, ylab, color=POOR, fmtv=None, ymin=0, ymax=None, H=260):
+    """A dot plot over time: one dot per point on a light grid (lines can't be drawn in plain HTML)."""
     fmtv = fmtv or (lambda v: fmt(v))
-    W, L, B, T, R = 760, 56, 30, 14, 24
-    xs = [p[0] for p in points]; x0, x1 = min(xs), max(xs)
     ymax = ymax or max(p[1] for p in points) * 1.15
-    pw, ph = W - L - R, H - B - T
-    X = lambda x: L + pw * (x - x0) / (x1 - x0 or 1); Y = lambda y: T + ph - ph * (y - ymin) / (ymax - ymin)
-    out = []
-    for k in range(5):
-        v = ymin + (ymax - ymin) * k / 4; y = Y(v)
-        out.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="%s"/>' % (L, W - R, y, y, GRID if k else BASE) + '<text x="%d" y="%.1f" text-anchor="end" class="ob-st-a">%s</text>' % (L - 6, y + 4, e(fmtv(v))))
-    for x in xs:
-        if len(xs) <= 16 or x % 10 == 0:
-            out.append('<text x="%.1f" y="%d" text-anchor="middle" class="ob-st-a">%s</text>' % (X(x), H - 10, x))
-    d = " ".join(("M" if i == 0 else "L") + "%.1f %.1f" % (X(x), Y(y)) for i, (x, y) in enumerate(points))
-    out.append('<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round"/>')
-    for x, y in points:
-        out.append('<g><title>%s: %s</title><circle cx="%.1f" cy="%.1f" r="9" fill="transparent"/><circle cx="%.1f" cy="%.1f" r="4.5" fill="%s" stroke="#fcfcfb" stroke-width="2"/></g>' % (x, e(fmtv(y) + " " + ylab), X(x), Y(y), X(x), Y(y), color))
-    return '<svg class="ob-st-svg" viewBox="0 0 ' + str(W) + " " + str(H) + '" role="img" aria-label="Line chart">' + "".join(out) + "</svg>"
+    n = len(points)
+    dots = "".join('<span class="ob-st-dot" title="%s: %s %s" style="left:%.2f%%;bottom:%.2f%%;background:%s"></span>' % (x, e(fmtv(y)), e(ylab), 100 * (i + .5) / n, 100 * (y - ymin) / (ymax - ymin), color)
+                   for i, (x, y) in enumerate(points))
+    every = 1 if n <= 16 else max(1, n // 10)
+    return ('<div class="ob-st-chart ob-st-vert ob-st-dots" role="img" aria-label="Dot chart"><span class="ob-st-max">' + e(fmtv(ymax)) + '</span><span class="ob-st-min">' + e(fmtv(ymin)) +
+            '</span><div class="ob-st-plot">' + dots + '</div><div class="ob-st-xs">' + "".join("<span>" + (e(x) if i % every == 0 else "") + "</span>" for i, (x, y) in enumerate(points)) + "</div></div>")
 
 
 def stack(rows, label_w=190):
-    """rows: [(label, good, fair, poor)] counts → 100% bars in the status colours, % labels inside wide segments."""
-    W, bh, gap = 760, 24, 9
-    H = len(rows) * (bh + gap) + 6
-    plot = W - label_w - 10
+    """rows: [(label, good, fair, poor)] → 100% bars in the status colours, with % inside wide segments."""
+    key = ('<p class="ob-st-key"><span style="--c:' + GOOD + '">✔ Good (7–9)</span><span style="--c:' + FAIR + '">● Fair (5–6)</span><span style="--c:' + POOR + '">▲ Poor (0–4)</span></p>')
     out = []
-    for i, (lab, g, f, p) in enumerate(rows):
-        y = 3 + i * (bh + gap); n = (g + f + p) or 1; x = label_w
-        out.append('<text x="' + str(label_w - 10) + '" y="' + str(y + bh * .7) + '" text-anchor="end" class="ob-st-l">' + e(lab) + "</text>")
-        for v, col, name, ink in ((g, GOOD, "good", "#fff"), (f, FAIR, "fair", INK), (p, POOR, "poor", "#fff")):
-            w = plot * v / n
-            if w <= 0: continue
-            out.append('<g><title>%s: %s%% %s (%s bridges)</title><rect x="%.1f" y="%d" width="%.1f" height="%d" fill="%s"/>' % (e(lab), "%.0f" % (100 * v / n), name, fmt(v), x, y, max(0, w - 2), bh, col) +
-                       ('<text x="%.1f" y="%.1f" text-anchor="middle" class="ob-st-in" fill="%s">%.0f%%</text>' % (x + w / 2 - 1, y + bh * .7, ink, 100 * v / n) if w > 34 else "") + "</g>")
-            x += w
-    return ('<p class="ob-st-key"><span style="--c:' + GOOD + '">✔ Good (7–9)</span><span style="--c:' + FAIR + '">● Fair (5–6)</span><span style="--c:' + POOR + '">▲ Poor (0–4)</span></p>' +
-            '<svg class="ob-st-svg" viewBox="0 0 ' + str(W) + " " + str(H) + '" role="img" aria-label="Condition shares">' + "".join(out) + "</svg>")
+    for lab, g, f, p in rows:
+        n = (g + f + p) or 1
+        segs = "".join('<span class="ob-st-seg" title="%s: %.0f%% %s (%s bridges)" style="width:%.2f%%;background:%s;color:%s">%s</span>' %
+                       (e(lab), 100 * v / n, name, fmt(v), 100 * v / n, col, ink, ("%.0f%%" % (100 * v / n)) if v / n >= .07 else "")
+                       for v, col, name, ink in ((g, GOOD, "good", "#fff"), (f, FAIR, "fair", INK), (p, POOR, "poor", "#fff")) if v)
+        out.append('<div class="ob-st-row"><span class="ob-st-l">' + e(lab) + '</span><span class="ob-st-stack">' + segs + "</span></div>")
+    return key + '<div class="ob-st-chart ob-st-h" role="img" aria-label="Condition shares">' + "".join(out) + "</div>"
 
 
 def tiles(items):

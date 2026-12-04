@@ -111,6 +111,11 @@
     }).catch(function () {});
   }
 
+  // the statistics page: "Show the numbers" opens the table under a chart
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".ob-st-tbtn"); if (!b) return;
+    var w = b.parentNode, on = !w.classList.contains("open"); w.classList.toggle("open", on); b.textContent = on ? "Hide the numbers" : "Show the numbers";
+  });
   document.querySelectorAll(".ob-news").forEach(initNews);
   document.querySelectorAll(".ob-challenge").forEach(initChallenge);
   if (/(^|\/)(index\.html)?$/.test(location.pathname)) home();
