@@ -814,3 +814,14 @@ ol.ob-more-list li::before { content: counter(obm) "."; font-weight: 800; color:
 .ob-county .ob-btn { margin: 4px 8px 4px 0; }
 /* the famous-bridge panels (condition review, blueprints) attach to any page named bridges-*.html: not on the state, country and county pages */
 .ob-list-page .ob-cr, .ob-list-page .ob-drawings, .ob-county .ob-cr, .ob-county .ob-drawings { display: none !important; }
+
+/* the About page's photographs (data/cms/about.html) */
+.ob-about-pic { margin: 22px 0 26px; }
+.ob-about-pic img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.ob-about-pic.wide img { max-height: 520px; object-fit: cover; }
+.ob-about-pic.side { float: right; width: min(42%, 380px); margin: 6px 0 16px 24px; }
+.ob-about-pic.side img { max-height: 460px; object-fit: cover; }
+.ob-about-pic figcaption { font-size: .92rem; color: #4A5560; margin-top: 8px; line-height: 1.45; }
+.ob-about-pic figcaption small { display: block; color: #6B7783; font-size: .8rem; margin-top: 2px; }
+main:has(.ob-about-pic) h2 { clear: both; }
+@media (max-width: 700px) { .ob-about-pic.side { float: none; width: 100%; margin: 18px 0; } }
