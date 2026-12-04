@@ -3,6 +3,7 @@ Every drawing is 1200 x 700 (or 1200 x H) with the site's ironwork palette. All 
 import math, html
 
 INK, STEEL, RIVER, RUST, EMBER, AMBER, PAPER, LINE, MUTED = "#1F2A36", "#34495E", "#2E6F95", "#C2552B", "#E07B39", "#E8B04A", "#F5F3EE", "#DCD8CE", "#7A8590"
+PANELS = None   # optional panel-count override for truss drawings (None = each drawing's default)
 TENS, COMP = "#2E6F95", "#C2552B"
 FONT = "font-family='Inter, Segoe UI, Arial, sans-serif'"
 
@@ -104,7 +105,7 @@ def draw_members(s, mem, groups=None, highlight=None, colour_by_force=False, w=9
 def structure(kind, title, sub=None, groups=None, highlight=None, force=False, labels=True, note=None, load=False):
     s = S(1200, 700, title); heading(s, title, sub)
     if kind in ("warren", "warren_v", "pratt", "howe"):
-        mem = truss_members(kind, 150, 1050, 520, 240, 6)
+        mem = truss_members(kind, 150, 1050, 520, 240, PANELS or 6)
         draw_supports(s, 150, 1050, 532)
         draw_members(s, mem, groups, highlight, force)
         if labels and groups is None and not force:
@@ -207,7 +208,7 @@ def step(kind, n, total, caption, groups, highlight, extra=None):
     title = f"Step {n} of {total}"
     if kind in ("warren", "warren_v", "pratt", "howe"):
         s = S(1200, 700, title + ": " + caption); heading(s, title, caption)
-        mem = truss_members(kind, 150, 1050, 540, 260, 6)
+        mem = truss_members(kind, 150, 1050, 540, 260, PANELS or 6)
         # template paper
         s.rect(110, 230, 980, 360, "#FFFFFF", LINE, 2)
         draw_members(s, mem, groups, highlight)
@@ -367,7 +368,7 @@ def loadtest(title, kind="truss", sub=None, note=None):
     s.rect(90, 356, 18, 300, "#B49F80", INK, 2); s.rect(1092, 356, 18, 300, "#B49F80", INK, 2)
     s.rect(342, 356, 18, 300, "#B49F80", INK, 2); s.rect(840, 356, 18, 300, "#B49F80", INK, 2)
     if kind == "truss":
-        for (a, b, c, d, g, sg) in truss_members("warren", 330, 870, 330, 120, 6): s.line(a, b, c, d, INK, 6)
+        for (a, b, c, d, g, sg) in truss_members("warren", 330, 870, 330, 120, PANELS or 6): s.line(a, b, c, d, INK, 6)
     elif kind == "arch":
         s.path("M330,330 Q600,120 870,330", INK, 16); s.line(330, 230, 870, 230, INK, 8)
     elif kind == "beam":
@@ -491,7 +492,7 @@ def iso_box(title, sub=None, stage=5, kind="warren", highlight=None, note=None, 
     """3/4 view of two side trusses: stage 1 one side, 2 both sides, 3 portals, 4 bracing, 5 deck"""
     s = S(1200, 700, title); heading(s, title, sub)
     dx, dy = 150, -90
-    mem = truss_members(kind, 140, 920, 560, 190, 5)
+    mem = truss_members(kind, 140, 920, 560, 190, PANELS or 5)
     if kind == "warren":  # deck truss: deck on the top chord
         pass
     def sidecol(g, back):
@@ -615,8 +616,8 @@ def template(title, mode="foam", sub=None, kind="warren", note=None):
     s.rect(110, 190, 980, 360, "#FDFDF8", LINE, 2)           # paper with grid
     for x in range(110, 1091, 35): s.line(x, 190, x, 550, "#CFE0EE", 1)
     for y in range(190, 551, 35): s.line(110, y, 1090, y, "#CFE0EE", 1)
-    for (a, b, c, d, g, sg) in truss_members(kind, 160, 1040, 500, 250, 5): s.line(a, b, c, d, MUTED, 3, dash="10 7")
-    for (a, b, c, d, g, sg) in truss_members(kind, 160, 1040, 500, 250, 5): s.circle(a, b, 5, RUST); s.circle(c, d, 5, RUST)
+    for (a, b, c, d, g, sg) in truss_members(kind, 160, 1040, 500, 250, PANELS or 5): s.line(a, b, c, d, MUTED, 3, dash="10 7")
+    for (a, b, c, d, g, sg) in truss_members(kind, 160, 1040, 500, 250, PANELS or 5): s.circle(a, b, 5, RUST); s.circle(c, d, 5, RUST)
     for (x, y) in ((110, 190), (1090, 190), (110, 550), (1090, 550)): s.rect(x - 22, y - 10, 44, 20, "#F2E3A0", "none", 0, 3, .9)
     if mode in ("wax", "rails"):
         s.rect(130, 205, 940, 330, "#E8EEF2", "#AFC3D0", 2, 2, .55); s.text(1060, 528, "wax paper", 18, STEEL, "end", 700)

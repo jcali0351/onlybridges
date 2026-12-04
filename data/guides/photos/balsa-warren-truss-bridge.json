@@ -1,0 +1,92 @@
+{
+ "hero": {
+  "file": "Balsa Bridge2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Balsa_Bridge2.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Benwildeboer (talk) (Uploads)",
+  "w": 800,
+  "h": 600
+ },
+ "kingston": {
+  "file": "Kingston-Rhinecliff Bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kingston-Rhinecliff_Bridge.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Daniel Case",
+  "w": 1400,
+  "h": 456
+ },
+ "balsa-model": {
+  "file": "Balsa wood model Bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Balsa_wood_model_Bridge.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "BrickArt!san from Canada",
+  "w": 1400,
+  "h": 462
+ },
+ "students": {
+  "file": "WHSAD students build and test bridges.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:WHSAD_students_build_and_test_bridges.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "71senojt (talk)",
+  "w": 720,
+  "h": 540
+ },
+ "texture": {
+  "file": "Balsa Wood Texture.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Balsa_Wood_Texture.jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Joseph Francis",
+  "w": 1400,
+  "h": 1400
+ },
+ "tree-drawing": {
+  "file": "Ochroma pyramidale1FrancesWHorne.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ochroma_pyramidale1FrancesWHorne.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "by Frances W. Horne for Flora Borinqueña",
+  "w": 756,
+  "h": 1000
+ },
+ "tree": {
+  "file": "Ochroma pyramidale Costa Rica 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ochroma_pyramidale_Costa_Rica_1.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Gabriele Kothe-Heinrich",
+  "w": 1200,
+  "h": 800
+ },
+ "airframe": {
+  "file": "Balsa airframe.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Balsa_airframe.jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Zach Vesoulis",
+  "w": 1023,
+  "h": 680
+ },
+ "kingston-wide": {
+  "file": "Catskill Escarpment and Kingston-Rhinecliff Bridge (cut).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Catskill_Escarpment_and_Kingston-Rhinecliff_Bridge_(cut).jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Daniel Case",
+  "w": 1400,
+  "h": 694
+ },
+ "warren-uk": {
+  "file": "Warren Truss bridge - geograph.org.uk - 4306003.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Truss_bridge_-_geograph.org.uk_-_4306003.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "John Winder",
+  "w": 1400,
+  "h": 1421
+ }
+}

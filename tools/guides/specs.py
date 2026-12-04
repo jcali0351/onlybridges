@@ -324,3 +324,59 @@ def lego():
         difficulty="Easy", time="About 1.5 hours with testing", cost="", type="Arch", card="pont-du-gard", images=imgs, extras=extras, parts=parts, tools=tools, test=test, extras_after="Variations", gallery_title="More pictures: arches old and new")
 
 lego()
+
+def balsa():
+    import svg_balsa as B
+    V.PANELS = 4
+    w = "warren"; G3 = ["bottom chord", "top chord", "diagonals"]
+    imgs = [
+      P("hero", "Balsa Bridge2.JPG", "A balsa wood truss bridge model", "A balsa truss bridge model. Yours will be a four-panel Warren on an 18-inch span."),
+      D("forces", V.structure(w, "A Warren truss under a midspan load", "blue = tension, rust = compression", force=True, load=True, labels=False, note="Top chord squeezed, bottom chord stretched, diagonals alternate."), "Four-panel Warren truss with members coloured by force", "the top chord is in compression, the bottom chord in tension, and the diagonals alternate between the two."),
+      D("efficiency", V.note_card("Efficiency", ["Efficiency = load supported ÷ mass of the bridge", "Load supported: ______ g", "Bridge mass: ______ g", "Efficiency: ______", "Use the same units for both numbers"], "how contests score", "scale"), "Card showing the efficiency formula with blank lines", "efficiency rewards a light bridge that carries a lot, not just a strong one."),
+      P("kingston", "Kingston-Rhinecliff Bridge.jpg", "The Kingston-Rhinecliff Bridge over the Hudson River, with a truss under its deck", "The Kingston-Rhinecliff Bridge (1957) over the Hudson River, New York: a deck truss carries the road on top, like your model."),
+      D("workspace", V.workspace("Set up the work area", [("mat", "cutting mat"), ("glasses", "safety glasses"), ("glue", "wood glue, capped"), ("epoxy", "CA glue, capped"), ("knife", "fresh blade"), ("stick", "balsa sticks"), ("ruler", "steel ruler"), ("pencil", "pencil")], "before you cut", "No cotton swabs or cotton cloth near CA glue."), "Top view of a work table with mat, glasses, capped wood glue and CA, knife, balsa, ruler and pencil", "keep both glues capped, and keep cotton away from CA glue."),
+      D("sketch", B.elevation("The teaching size", "step 1"), "Elevation sketch with 22-inch overall length, 18-inch clear span, 4-inch height and 4.5-inch panels", "22 inches overall, an 18-inch clear span, about 4 inches high, four 4.5-inch panels."),
+      D("sort", V.mistakes("Sort the balsa", [("Straight stick, grain running along its length", "Bowed stick, or grain running out the side", "straight")], "step 2"), "Comparison of a straight balsa stick and a bowed one", "save the straightest, most even sticks for the top chords, which buckle first."),
+      D("elevation", B.elevation("Full-size side elevation", "step 3", dims=True, labels=True), "Full-size Warren elevation with chords and diagonals labelled and the span, height and panel length marked", "the full-size drawing is your jig: draw it once, carefully."),
+      D("board", V.template("Tape the drawing to a flat board", "foam", "step 4", w), "Full-size drawing taped flat on a foam building board", "tape the drawing flat on a building board at the corners."),
+      D("wax", V.template("Cover it with wax paper", "wax", "step 5", w), "Wax paper taped smoothly over the drawing on the board", "smooth wax paper over the drawing stops glue sticking the truss to the plan."),
+      D("pins", B.elevation("Pin the jig", "step 6", dims=False, pins=True), "Warren elevation with pins placed just outside every joint", "pins just outside each joint hold the members in place without piercing them."),
+      D("members", V.cutlist("Members for one bridge (approximate)", [("Chords (2 per side)", 22, 4), ("Diagonals", 4.6, 16), ("Portal and cross pieces", 3, 6), ("Lateral bracing", 5, 4), ("Gussets (sheet)", 0.75, 24)], "in", "step 7"), "Chart of members: four 22-inch chords, sixteen diagonals about 4.6 inches, cross pieces, bracing and gussets", "cut members square, grain along each stick. Lengths come from your own drawing."),
+      D("dryfit", V.step(w, 8, 20, "Dry-fit one side in the pin jig", G3, None), "A complete Warren side laid in the jig without glue", "dry-fit the side first, gussets beside each joint, before any glue."),
+      D("glue-side", V.step(w, 9, 20, "Glue the first side", G3, "diagonals", "glue"), "Warren side on the jig with glue dots at the joints", "a thin film of glue at each joint, and a small gusset where the plan calls for one."),
+      D("first-side", V.mistakes("Check the side against a straightedge", [("Chords straight along a steel rule", "Chord bowed: rebuild or re-glue it", "straight")], "step 10"), "Comparison of a straight chord along a ruler and a bowed chord", "free the side from the jig and check both chords against a straightedge."),
+      D("second-side", V.step(w, 11, 20, "Build the second side on the same jig", G3, "diagonals"), "Second Warren side being built on the same jig", "the same pins and drawing guarantee the second side matches the first."),
+      D("compare-sides", V.iso_box("Compare the two sides", "step 12", 2, w, note="Ends, joints and heights should line up exactly."), "Two matching Warren sides shown together", "lay the sides together: lengths, heights and joints should match."),
+      D("portal", V.iso_box("Stand the sides in a width jig", "step 13", 3, w, highlight="portal", note="Square each portal before the glue grabs."), "Two Warren sides joined by an end portal, highlighted", "stand the sides in a width jig and glue the portals square."),
+      D("bracing", V.iso_box("Add light lateral bracing", "step 14", 4, w, highlight="bracing", note="X-bracing between the top chords stops them buckling sideways."), "X-bracing between the top chords highlighted", "light bracing between the top chords keeps them from buckling sideways."),
+      D("deck", V.iso_box("Light deck and a reinforced loading point", "step 15", 5, w, load=True, note="A doubled pad at midspan carries the hook."), "Finished bridge with a load arrow at a midspan pad", "a light deck on the bottom chords, with a reinforced pad and a centred hook."),
+      D("weigh", V.note_card("Weigh the finished bridge", ["Weigh it as precisely as your scale allows", "Bridge mass: ______ g", "Glue cure before test: 24 h", "Efficiency later = load ÷ mass"], "step 16", "scale"), "Note card for the bridge mass with a scale icon", "weigh the bridge before the test and write the mass down."),
+      D("teststand", V.loadtest("Set up the test stand", "truss", "18-inch clear span", "Tray underneath, ruler at midspan, glasses on."), "Truss on two supports with a bucket hanging from midspan", "an 18-inch clear span, the load hung from the midspan pad."),
+      D("results", V.results_sheet("Record mass and the zero reading", [("0 (empty bucket)", "0", "mass: ___ g"), ("500", "", ""), ("1,000", "", ""), ("2,000", "", ""), ("3,000", "", ""), ("…", "", "")], "step 18", "Efficiency = load supported ÷ bridge mass."), "Results sheet with load, sag and notes columns, bridge mass written at the top", "record the mass first, then the load and the sag at every step."),
+      D("add-weight", V.deflection("Add weight in measured steps", "step 19", 32, "Read the ruler at eye level after each step."), "Truss with exaggerated sag under a hanging load and a ruler at midspan", "add weight in equal steps and read the midspan sag after each."),
+      D("failure", V.failure_modes("How balsa trusses fail", [("buckle", "Top chord buckles"), ("peel", "A gusset peels off"), ("split", "A member splits along the grain"), ("crush", "End crushes on the support"), ("twist", "Sides lean and rack"), ("sag", "Steady sag, then a snap")], "step 20"), "Six small drawings of balsa truss failures", "note where and how it failed; that is the member to change next time."),
+      D("variations", V.compare3("Variations to try", ("warren", "warren_v", "pratt"), "same span, different webs", ("Warren", "Warren with verticals", "Pratt, for comparison")), "Three truss patterns: Warren, Warren with verticals, and Pratt", "add verticals, try a deeper or built-up chord, or compare with a Pratt."),
+    ]
+    V.PANELS = None
+    extras = [
+      P("balsa-model", "Balsa wood model Bridge.jpg", "A long balsa wood bridge model", "Another balsa bridge model."),
+      P("students", "WHSAD students build and test bridges.jpg", "High school students building and testing model bridges", "Students building and testing model bridges."),
+      P("texture", "Balsa Wood Texture.jpg", "Close-up of balsa wood grain", "Balsa wood grain: very light, and much stronger along the grain than across it."),
+      P("tree-drawing", "Ochroma pyramidale1FrancesWHorne.jpg", "A botanical drawing of the balsa tree, Ochroma pyramidale", "The balsa tree, Ochroma pyramidale, in a botanical illustration by Frances W. Horne."),
+      P("tree", "Ochroma pyramidale Costa Rica 1.jpg", "A balsa tree growing in Costa Rica", "A balsa tree in Costa Rica. Balsa grows very fast in tropical forests."),
+      P("airframe", "Balsa airframe.jpg", "The balsa wood framework of a model aircraft", "A balsa model aircraft frame: the same light trusses, in the air."),
+      P("kingston-wide", "Catskill Escarpment and Kingston-Rhinecliff Bridge (cut).jpg", "The Kingston-Rhinecliff Bridge with mountains behind", "The Kingston-Rhinecliff Bridge with the Catskills behind."),
+      P("warren-uk", "Warren Truss bridge - geograph.org.uk - 4306003.jpg", "A steel Warren truss bridge", "A full-size Warren truss bridge in the UK."),
+    ]
+    parts = [("balsa_strips_hl", "about 2-3 dozen sticks", "chords, diagonals, bracing (check the strip size on the page)"), ("balsa_michaels", "or 1-2 packs", "1/8-in square balsa alternative"),
+             ("balsa_sheet_generic", "1-2 sheets", "gussets, midspan pad"), ("titebond_amz", "1 bottle", "main joints (PVA)"), ("ca_amz", "optional", "CA glue, adult use only"),
+             ("parch_amz", "1 roll", "release sheet over the drawing"), ("pins_generic", "about 24", "the jig"), ("graph_generic", "a few sheets", "full-size drawing"),
+             ("foamboard_hl", "1 sheet", "building board"), ("sand_generic", "1 sheet", "fine sanding"), ("tape_amz", "1 roll", "taping the drawing")]
+    tools = [("xacto_amz", "1", "cutting balsa (adult)"), ("mat_amz", "1", "cutting surface"), ("ruler_generic", "1", "straightedge"), ("square_small_generic", "1", "squaring portals"),
+             ("glasses_amz", "1 pack", "cutting, CA and testing"), ("clips_hl", "optional", "light clamping")]
+    test = [("scale_amz", "1", "bridge mass and load"), ("bucket_lowes", "1", "hanging load"), ("shook_lowes", "1 pack", "hook"), ("jute_amz", "1", "strong string"),
+            ("water_generic", "as needed", "test weight"), ("books_generic", "2 stacks", "level supports")]
+    GUIDES["balsa-warren-truss-bridge"] = dict(num=4, title="Balsa Warren truss bridge", source="04-balsa-warren-truss.md", blurb="A light four-panel Warren truss in balsa, built on a pin jig and scored by efficiency, the way bridge contests do.",
+        difficulty="Moderate", time="5 to 8 hours over 2-3 days", cost="", type="Truss", card="hero", images=imgs, extras=extras, parts=parts, tools=tools, test=test, extras_after="Variations")
+
+balsa()

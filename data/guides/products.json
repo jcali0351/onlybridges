@@ -494,5 +494,29 @@
   "price": null,
   "price_source": null,
   "checked": null
+ },
+ "pins_generic": {
+  "name": "Sewing pins or map pins, about two dozen",
+  "store": "any craft or sewing store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "balsa_sheet_generic": {
+  "name": "Balsa sheet, 1/32 in or 1/16 in thick, 1-2 small sheets",
+  "store": "hobby or craft store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "graph_generic": {
+  "name": "Graph paper or a printed full-size elevation",
+  "store": "any store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
  }
 }

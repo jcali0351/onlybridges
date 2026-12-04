@@ -1,0 +1,724 @@
+{
+ "slug": "how-to-balsa-warren-truss-bridge",
+ "title": "Balsa Warren truss bridge",
+ "h1": "How to Build a Balsa Wood Warren Truss Bridge",
+ "seo_title": "How to Build a Balsa Wood Warren Truss Bridge | Only Bridges",
+ "seo_description": "A light four-panel Warren truss in balsa, built on a pin jig and scored by efficiency, the way bridge contests do. Parts list with store links, step-by-step photos and illustrations, and a load test.",
+ "blocks": [
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-head\"><p class=\"obgs-kicker\"><a href=\"how-to.html\">How To</a> · Guide 4 of 8</p><h1>How to Build a Balsa Wood Warren Truss Bridge</h1><p class=\"obgs-lead\">A light four-panel Warren truss in balsa, built on a pin jig and scored by efficiency, the way bridge contests do.</p><dl class=\"obgs-facts\"><div><dt>Difficulty</dt><dd>Moderate</dd></div><div><dt>Time</dt><dd>5 to 8 hours over 2-3 days</dd></div><div><dt>Parts cost</dt><dd>about $22 at checked prices</dd></div><div><dt>Bridge type</dt><dd>Truss</dd></div><div><dt>Pictures</dt><dd>34</dd></div><div><dt>Reading time</dt><dd>24 min</dd></div></dl><nav class=\"obgs-toc\" aria-label=\"On this page\"><b>On this page</b><ol><li><a href=\"#how-a-balsa-warren-truss-works\">How a balsa Warren truss works</a></li><li><a href=\"#at-a-glance\">At a glance</a></li><li><a href=\"#what-you-will-make\">What you will make</a></li><li><a href=\"#tools\">Tools</a></li><li><a href=\"#safety-notes\">Safety notes</a></li><li><a href=\"#choose-the-stock-and-draw-the-plan\">Choose the stock and draw the plan</a></li><li><a href=\"#build-a-precise-jig\">Build a precise jig</a></li><li><a href=\"#cut-the-members\">Cut the members</a></li><li><a href=\"#glue-the-side-trusses\">Glue the side trusses</a></li><li><a href=\"#assemble-the-bridge\">Assemble the bridge</a></li><li><a href=\"#load-test-the-bridge-and-record-efficiency\">Load-test the bridge and record efficiency</a></li><li><a href=\"#how-to-read-your-results\">How to read your results</a></li><li><a href=\"#tips\">Tips</a></li><li><a href=\"#common-mistakes\">Common mistakes</a></li><li><a href=\"#variations\">Variations</a></li><li><a href=\"#troubleshooting\">Troubleshooting</a></li><li><a href=\"#faq\">FAQ</a></li><li><a href=\"#what-to-do-next\">What to do next</a></li></ol></nav></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>A truss is a framework of triangles. A Warren truss uses a zigzag of diagonals between a top chord and a bottom chord, forming a row of triangles. Under a midspan load, the top chord goes into compression, the bottom chord goes into tension, and the diagonals take turns in tension and compression as you move along the span. That is the same pattern as the popsicle-stick Warren in the first guide of this series, but balsa changes the problem: the sticks are light, the grain matters, and many school contests score the bridge on how little it weighs as well as on how much it holds.</p>\n<p>This guide is about that difference. You will learn how to choose balsa stock and read the grain, how to build a precise pin jig so the two sides match, and how to use cyanoacrylate (CA) glue or wood glue without treating them as interchangeable. You will then build a small Warren truss, load-test it on an 18-inch clear span — the same teaching size as the earlier guides — and record an efficiency ratio: the load supported, divided by the mass of the bridge. This guide gives the formula only. It does not invent a score you should get. Results vary. Test yours.</p>\n<p>A real Warren, at a very different scale, is the Kingston-Rhinecliff Bridge, a continuous deck truss over the Hudson River since 1957. Your model is simply supported, much smaller, and not meant to carry a person.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "hero",
+   "caption": "A balsa truss bridge model. Yours will be a four-panel Warren on an 18-inch span. Photo: Benwildeboer (talk) (Uploads), CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"how-a-balsa-warren-truss-works\">How a balsa Warren truss works</h2>\n<p>A triangle is a stable shape: once the three sides are fixed in length, the corners cannot change angle without stretching or crushing a member. A Warren truss, patented in 1848 by James Warren and Willoughby Monzani, strings those triangles together in a zigzag. The model in this guide is a simple Warren without verticals, unless a later variation or a rule sheet asks for them.</p>\n<p>On a simply supported span — a support at each end, and no continuity over a row of piers — a midspan load puts the <strong>top chord</strong> into <strong>compression</strong> and the <strong>bottom chord</strong> into <strong>tension</strong>. In a Warren, the <strong>diagonals</strong> usually alternate: one in compression, the next in tension, and so on. A sloppy joint, a gap, or a thick puddle of glue is a weak place in the load path.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "forces",
+   "caption": "Illustration: the top chord is in compression, the bottom chord in tension, and the diagonals alternate between the two.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>Balsa fails differently from a popsicle stick. It is much lighter, and a slender piece in compression will often <strong>buckle</strong> — bow sideways or out of plane — before the wood actually crushes. A straight compression chord and <strong>lateral bracing</strong> between the two side trusses matter as much as the glue. Extra wood can raise the failing load and still lower an <strong>efficiency</strong> score, because the mass in the denominator goes up too.</p>\n<p><strong>Efficiency</strong>, in many school and club bridge contests, is a strength-to-weight ratio:</p>\n<p><strong>Efficiency = (load supported) / (mass of the bridge)</strong></p>\n<p>Use the same kind of unit on the top and the bottom, for example grams of load divided by grams of bridge. If you weigh the bridge in grams and add load in pounds or kilograms, convert so the units match before you divide. Some rule sheets cap the load used in the formula, or define failure at a set deflection. This guide will not invent a target efficiency. Record the mass, the highest load held, and the ratio. Results vary.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "efficiency",
+   "caption": "Illustration: efficiency rewards a light bridge that carries a lot, not just a strong one.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p><strong>Choosing the stock</strong> is part of the design. Balsa density can vary a lot from stick to stick, and even along one stick. Pick pieces that are straight, with the <strong>grain running along the length</strong> of each member. Grain that runs off the edge, or a stick that is already bowed, is a weak compression member waiting to buckle. For gusset sheet, use a stiff, even sheet that lies flat. You can compare sticks by heft, or by weighing pieces of the same size.</p>\n<p><strong>A precise jig</strong> is how you get two matching sides. If one side is even a little longer or more bowed than the other, the finished bridge will twist. Build on a full-size drawing, under wax paper, with pins at the joint points.</p>\n<p><strong>CA glue and wood glue</strong> are not the same tool. Wood glue, a PVA, gives you time to align a joint and needs a longer cure. CA, or cyanoacrylate, grabs in seconds, can wick into a tight joint, and is unforgiving: a crooked member is stuck, fingers bond, and the fumes irritate eyes and breathing passages. A large amount of CA in contact with cotton or similar fibers can heat suddenly and can smolder or catch fire. This guide treats CA as an optional, adult-supervised glue, not as a guarantee of a stronger bridge.</p>\n<p>A clear standing example of a Warren truss is the <strong>Kingston-Rhinecliff Bridge</strong>, ceremonially named the George Clinton Kingston-Rhinecliff Bridge, which carries New York State Route 199 across the Hudson River between Ulster County and Dutchess County, near Kingston and the Rhinebeck–Rhinecliff area. It is a continuous <strong>Warren deck truss</strong>: the roadway sits on top of the trusses, rather than passing between them as it does on a through truss. It opened to the public on February 2, 1957. The New York State Bridge Authority lists the overall length at 7,793 feet (about 2,375 metres). The two main spans are each 800 feet (243.8 metres) long. The real crossing is a long, continuous, multi-span structure, not a simply supported tabletop model.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "kingston",
+   "caption": "The Kingston-Rhinecliff Bridge (1957) over the Hudson River, New York: a deck truss carries the road on top, like your model. Photo: Daniel Case, CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><p>On a balsa model, watch for a compression member bowing, a tension joint peeling, or the box racking sideways if the bracing is light. Weigh what you made, load it in small steps, and write down the efficiency you actually get.</p>\n<h2 id=\"at-a-glance\">At a glance</h2>\n<ul>\n<li><strong>Difficulty:</strong> Moderate. The Warren layout is straightforward, but balsa is easy to crush or snap while cutting, and the two sides need to match. A careful beginner can do this with adult help for the knife and for any CA glue.</li>\n<li><strong>Time:</strong> About 4 to 6 hours of hands-on work. With wood glue, spread that over two days so the sides and the assembled box can dry. With CA, you can build faster, but you should still wait before you test, and you cannot rush the jig. Allow 30 to 45 minutes for the test.</li>\n<li><strong>Budget:</strong> Low to moderate. The materials are balsa sticks and sheet, glue, and a simple building board.</li>\n<li><strong>Suggested size:</strong> A finished bridge about 22 inches long, tested on an 18-inch clear span, with a truss height of about 4 inches and four panels along the span. Those dimensions fit the same test stand as the earlier guides.</li>\n</ul>\n<p>The 18-inch clear span is a teaching size, not a contest rule. If you are building to a rule sheet, adjust the span, height, width, mass limit, materials, and the official efficiency formula before you cut anything.</p>\n<h2 id=\"what-you-will-make\">What you will make</h2>\n<p>You will make a small <strong>Warren truss bridge</strong> from balsa: two matching side trusses, end portals, lateral bracing, a light deck, and a reinforced midspan loading point. Before you glue, you will sort the wood and build a pin jig on a full-size drawing. After the bridge has cured, you will weigh it, load-test it, and record its efficiency.</p>\n<div class=\"obgs-parts\"><h3 id=\"materials-store-products\">Materials (store products)</h3><div class=\"obgs-table-wrap\"><table class=\"obgs-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.hobbylobby.com/crafts-hobbies/hobbies-collecting/balsa-hobby-wood/balsa-wood-strips---36/p/p81261055\" target=\"_blank\" rel=\"nofollow noopener\">Balsa Wood Strips - 36&quot;</a></td><td data-l=\"Store\">Hobby Lobby</td><td data-l=\"Price\">$2.79</td><td data-l=\"Qty\">about 2-3 dozen sticks</td><td data-l=\"Used for\">chords, diagonals, bracing (check the strip size on the page)</td></tr><tr class=\"obgs-alt\"><td data-l=\"Item\">Guillow&#x27;s 1/8 in x 36 in balsa square dowels, 10 ct</td><td data-l=\"Store\">Michaels</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">or 1-2 packs</td><td data-l=\"Used for\">1/8-in square balsa alternative</td></tr><tr><td data-l=\"Item\">Balsa sheet, 1/32 in or 1/16 in thick, 1-2 small sheets</td><td data-l=\"Store\">hobby or craft store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">1-2 sheets</td><td data-l=\"Used for\">gussets, midspan pad</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0002YWZPW\" target=\"_blank\" rel=\"nofollow noopener\">Titebond Original Wood Glue 5063, Industry Standard for Woodworking, Furniture Repair/Assembly, Construction,</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$3.97</td><td data-l=\"Qty\">1 bottle</td><td data-l=\"Used for\">main joints (PVA)</td></tr><tr class=\"obgs-alt\"><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0GPG3S5WF\" target=\"_blank\" rel=\"nofollow noopener\">Gorilla Super Glue Gel, Value Size, Fast-Setting Bond, Clear, 28 g</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$9.99</td><td data-l=\"Qty\">optional</td><td data-l=\"Used for\">CA glue, adult use only</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B07PFYT8MC\" target=\"_blank\" rel=\"nofollow noopener\">Reynolds Kitchens Unbleached Parchment Paper Roll, 45sq ft</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$3.59</td><td data-l=\"Qty\">1 roll</td><td data-l=\"Used for\">release sheet over the drawing</td></tr><tr><td data-l=\"Item\">Sewing pins or map pins, about two dozen</td><td data-l=\"Store\">any craft or sewing store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">about 24</td><td data-l=\"Used for\">the jig</td></tr><tr><td data-l=\"Item\">Graph paper or a printed full-size elevation</td><td data-l=\"Store\">any store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">a few sheets</td><td data-l=\"Used for\">full-size drawing</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.hobbylobby.com/art-supplies/project-supplies/poster-projects/white---foam-board---20-x-30/p/101651\" target=\"_blank\" rel=\"nofollow noopener\">Foam Board - 20&quot; x 30&quot;</a></td><td data-l=\"Store\">Hobby Lobby</td><td data-l=\"Price\">$1.99</td><td data-l=\"Qty\">1 sheet</td><td data-l=\"Used for\">building board</td></tr><tr><td data-l=\"Item\">Sandpaper, 150-220 grit</td><td data-l=\"Store\">any hardware store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">1 sheet</td><td data-l=\"Used for\">fine sanding</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0GKXKT2WY\" target=\"_blank\" rel=\"nofollow noopener\">Duccinp Blue Painters Tape 1 Inch Wide, 2 Rolls Masking Tape 0.98 in x 55 Yd, Blue Masking Tape No Residue, Ea</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$9.99</td><td data-l=\"Qty\">1 roll</td><td data-l=\"Used for\">taping the drawing</td></tr></tbody></table></div></div><div class=\"obgs-parts\"><h3 id=\"tools\">Tools</h3><div class=\"obgs-table-wrap\"><table class=\"obgs-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B005KRSWM6\" target=\"_blank\" rel=\"nofollow noopener\">X-ACTO #1 Z-Series Precision Utility Knife, Aluminum Handle, Safety Cap</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.09</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">cutting balsa (adult)</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B07NRQY829\" target=\"_blank\" rel=\"nofollow noopener\">WORKLION 12&quot; x 18&quot; Art Self Healing PVC Cutting Mat, Double Sided, Gridded Rotary Cutting Board for</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$8.98</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">cutting surface</td></tr><tr><td data-l=\"Item\">Steel ruler, 12 in or 18 in</td><td data-l=\"Store\">any office or craft store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">straightedge</td></tr><tr><td data-l=\"Item\">Small try square or a drafting triangle</td><td data-l=\"Store\">any craft or hardware store</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">squaring portals</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BGSFQJF6\" target=\"_blank\" rel=\"nofollow noopener\">TICONN 12PK Clear Safety Glasses for Men &amp; Women, ANSI Z87.1 Safety Goggles</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$14.95</td><td data-l=\"Qty\">1 pack</td><td data-l=\"Used for\">cutting, CA and testing</td></tr><tr class=\"obgs-alt\"><td data-l=\"Item\"><a href=\"https://www.hobbylobby.com/art-supplies/project-supplies/office-supplies/black-binder-clips/p/8505\" target=\"_blank\" rel=\"nofollow noopener\">Black Binder Clips</a></td><td data-l=\"Store\">Hobby Lobby</td><td data-l=\"Price\">$1.29</td><td data-l=\"Qty\">optional</td><td data-l=\"Used for\">light clamping</td></tr></tbody></table></div></div><div class=\"obgs-parts\"><h3 id=\"for-the-load-test\">For the load test</h3><div class=\"obgs-table-wrap\"><table class=\"obgs-table\"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B08CZDYNF7\" target=\"_blank\" rel=\"nofollow noopener\">Ultrean Food Scale, Digital Kitchen Scale with LCD Display, Weight Grams and Ounces for Baking Cooking and Mea</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$6.98</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">bridge mass and load</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/United-Solutions-5-Gallon-General-Bucket/1000462835\" target=\"_blank\" rel=\"nofollow noopener\">Lowe&#x27;s 5-gallon Plastic Blue General bucket</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$4.58</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">hanging load</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.lowes.com/pd/National-Hardware-3-in-Zinc-Plated-Zinc-S-hook-2-Pack/5015750013\" target=\"_blank\" rel=\"nofollow noopener\">RELIABILT 3.0-in Zinc Plated S-hook, 2-Pack (120 lb safe working load)</a></td><td data-l=\"Store\">Lowe&#x27;s</td><td data-l=\"Price\">$3.98</td><td data-l=\"Qty\">1 pack</td><td data-l=\"Used for\">hook</td></tr><tr><td data-l=\"Item\"><a href=\"https://www.amazon.com/dp/B0BP14N9M5\" target=\"_blank\" rel=\"nofollow noopener\">984 Ft Twine String, Natural Jute Twine, 2mm White Cotton Rope, 10ply Black Cotton for Crafts, Art, Gardening</a></td><td data-l=\"Store\">Amazon</td><td data-l=\"Price\">$5.99</td><td data-l=\"Qty\">1</td><td data-l=\"Used for\">strong string</td></tr><tr><td data-l=\"Item\">Water jugs, sand or bags of rice as test weights</td><td data-l=\"Store\">at home</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">as needed</td><td data-l=\"Used for\">test weight</td></tr><tr><td data-l=\"Item\">Two stacks of books or two tables of equal height</td><td data-l=\"Store\">at home</td><td data-l=\"Price\"><span class=\"obgs-muted\">check in store</span></td><td data-l=\"Qty\">2 stacks</td><td data-l=\"Used for\">level supports</td></tr></tbody></table></div></div><p class=\"obgs-small\">Prices are as shown on each store's product page or listing, checked December 3, 2026; they change often, and links open the store's own page. Items without a link are common things to pick up anywhere (we could not verify a single product page for them). Rows in italics are alternatives or optional.</p>\n<p>Generic materials the steps below depend on (no brands or prices):</p>\n<ul>\n<li>Balsa sticks, about 1/8 inch or 3/16 inch square, enough for two side trusses, portals, bracing, and a light deck — roughly two to three dozen sticks, 24 to 36 inches long</li>\n<li>Thin balsa sheet, about 1/32 inch or 1/16 inch thick, one or two small sheets, for gussets and a midspan pad</li>\n<li>Optional: a few slightly stiffer or thicker sticks, only if you want to try built-up chords as a later variation</li>\n<li>Wood glue (PVA), one small bottle, and/or a small bottle of CA (cyanoacrylate) glue, used only as the safety notes describe</li>\n<li>Optional: CA accelerator, only if the label allows it and an adult is using it</li>\n<li>Wax paper or parchment, enough to cover the drawing</li>\n<li>Sewing pins or map pins, a couple of dozen, for the jig</li>\n<li>Graph paper, or a printed full-size side elevation</li>\n<li>A flat building board: a scrap of foam board, cork, or plywood large enough for one 22-inch side</li>\n<li>Fine sandpaper</li>\n<li>Masking or painter’s tape</li>\n<li>For the load test: a small bucket, strong string, a hook or loop, a scale that can read the bridge’s mass as precisely as you can (to 0.1 gram if you have one), a ruler, and incremental weight such as bags of rice, washers, or water in a closed container</li>\n<li>A notebook or a printed results sheet, and a pen</li>\n</ul>\n<p>Use dry, straight balsa. A warped or crushed stick is a poorer member than a clean one of the same size.</p>\n<h2 id=\"tools\">Tools</h2>\n<ul>\n<li>Pencil, eraser, and a straight ruler, 24 inches or 60 centimeters if you have one</li>\n<li>A small square, or anything with a reliable right angle</li>\n<li>A cutting mat</li>\n<li>A sharp craft knife, used by an adult or with close adult help</li>\n<li>Optional: a fine razor saw, for square cuts on thicker sticks</li>\n<li>Scissors, for paper and tape</li>\n<li>Safety glasses, for cutting, for CA work, and for the load test</li>\n<li>A well-ventilated work space, required if you use CA</li>\n<li>Optional: a small clamp or two, only for a portal or a jig fence, never crushing a balsa chord</li>\n</ul>\n<h2 id=\"safety-notes\">Safety notes</h2>\n<p>This is a tabletop project, but it uses a sharp knife, a glue that can bond skin and catch fire on cotton, and a test that can drop weights.</p>\n<ul>\n<li><strong>Adult supervision.</strong> An adult should handle the craft knife, or watch closely if an older student is cutting, and should run or closely watch any CA work and the load test. This project is a good fit for about age 10 and up with help.</li>\n<li><strong>Cutting and sanding.</strong> Cut on a mat, with a straightedge. Keep the holding hand behind the straightedge. Several light passes are safer than one hard pass, and they crush the end grain less. Do not blow balsa dust toward your face.</li>\n<li><strong>Wood glue.</strong> Use it only as directed on the label. Do not get it in eyes or mouths. Wash skin with water.</li>\n<li><strong>CA glue, if you use it.</strong> Work in a well-ventilated area, and wear safety glasses. CA fumes can irritate the eyes, nose, and throat. The glue can bond skin in seconds; do not pull bonded skin apart by force. Follow the first-aid directions on the label, and get medical help if glue is in the eyes. Keep CA off cotton, cotton swabs, and similar fibers: the glue can heat suddenly and can smolder or catch fire. Do not use a cotton swab to spread CA. Cap the bottle when you pause. Accelerators have their own fumes; use them only as the label directs, if at all. CA is not required for this bridge.</li>\n<li><strong>Load testing.</strong> Do not stand or sit on the model, or ask a person or a pet to be the load. Do not lean your face over the bridge as you add weight. Place a tray under the test, add weight slowly, and keep feet out from under hanging buckets.</li>\n<li><strong>Cleanup.</strong> Recap every glue bottle, put the knife away, and discard blade waste safely.</li>\n</ul></div>"
+  },
+  {
+   "type": "image",
+   "key": "workspace",
+   "caption": "Illustration: keep both glues capped, and keep cotton away from CA glue.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"choose-the-stock-and-draw-the-plan\">Choose the stock and draw the plan</h2>\n<p>The lightest stick is not always the right stick, and a drawing is wasted if the two sides are built freehand.</p>\n<h3 id=\"1-check-any-rule-sheet-and-set-the-span\">1. Check any rule sheet and set the span</h3>\n<p>If you are building for a contest, read the rule sheet first. Note the clear span, height, width, mass limit, allowed materials and glues, where the load will be applied, and the exact efficiency formula. Then draw to those limits.</p>\n<p>If you are building from this guide alone, use the teaching size: a 22-inch overall length, an 18-inch clear span, a truss height of about 4 inches, and four equal panels, each 4.5 inches long along the bottom chord. That layout is close to a row of equilateral triangles and fits the same test stand as the earlier guides. Leave about 2 inches of chord at each end so the bearings do not sit on the last joint.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "sketch",
+   "caption": "Illustration: 22 inches overall, an 18-inch clear span, about 4 inches high, four 4.5-inch panels.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"2-sort-the-balsa-by-grain-straightness-and-heft\">2. Sort the balsa by grain, straightness, and heft</h3>\n<p>Look down each stick. The grain should run along the length, not peel off the side. Roll the stick on a flat table; a bow or a twist will show up at once. Reject pieces that are crushed or badly warped. Compare sticks of the same size by heft, or weigh them. Set the straightest, more consistent pieces aside for the top chords, which work in compression and buckle easily. Slightly less perfect sticks can often be used as bracing or deck slats.</p>\n<p>For gusset sheet, look for an even thickness and a sheet that lies flat. A stiff quarter-grain sheet is often easier to cut into small plates than a very stringy one.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "sort",
+   "caption": "Illustration: save the straightest, most even sticks for the top chords, which buckle first.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"3-draw-the-warren-side-elevation-at-full-size\">3. Draw the Warren side elevation at full size</h3>\n<p>On graph paper or a long sheet, draw one side of the bridge at full size. Draw the bottom chord 22 inches long, mark the 18-inch clear span, and mark the four panel points, 4.5 inches apart, in that span. Draw the top chord parallel to it, about 4 inches above, and draw the zigzag diagonals so they form a continuous row of triangles. Label the top chord, bottom chord, and each diagonal. This drawing is the jig.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "elevation",
+   "caption": "Illustration: the full-size drawing is your jig: draw it once, carefully.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"build-a-precise-jig\">Build a precise jig</h2>\n<p>The jig is how both sides follow the same geometry.</p>\n<h3 id=\"4-attach-the-drawing-to-a-flat-board\">4. Attach the drawing to a flat board</h3>\n<p>Tape the drawing to the building board so it cannot creep. The board itself should be flat; a warped board will build a warped truss. Check the board with a straightedge before you tape anything down.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "board",
+   "caption": "Illustration: tape the drawing flat on a building board at the corners.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"5-cover-the-drawing-with-wax-paper\">5. Cover the drawing with wax paper</h3>\n<p>Lay wax paper or parchment over the drawing and tape it at the edges. The glue should stick to the balsa, not to the paper plan. If the wax paper wrinkles, pull it smooth before you place the pins.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "wax",
+   "caption": "Illustration: smooth wax paper over the drawing stops glue sticking the truss to the plan.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"6-place-pins-exactly-at-the-joints\">6. Place pins exactly at the joints</h3>\n<p>At each joint, push pins into the board just outside the member lines, so a stick laid on the drawing is held against the pins and cannot drift. You are building a fence around each member, not driving a pin through the balsa. Check, with a ruler, that the pin-to-pin distances match the drawing: 4.5 inches along each bottom-chord panel, about 4 inches of height, and equal diagonals in a regular Warren. If a pin is off, move it now. Optional light rails, pinned along the chords, can help keep long members straight.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "pins",
+   "caption": "Illustration: pins just outside each joint hold the members in place without piercing them.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"cut-the-members\">Cut the members</h2>\n<p>Cut lightly. A crushed end will not sit square in a joint.</p>\n<h3 id=\"7-cut-the-chords-and-web-members-with-the-grain\">7. Cut the chords and web members with the grain</h3>\n<p>Transfer the lengths from the drawing. Cut two bottom chords and two top chords, each long enough for the 22-inch overall length. Cut all of the diagonals in pairs, so the two sides can be identical. Keep the grain running along every stick. Use a sharp blade and a square, or a fine saw, and support the stick close to the cut so it does not snap. Label the pieces “top,” “bottom,” and “diagonal.”</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "members",
+   "caption": "Illustration: cut members square, grain along each stick. Lengths come from your own drawing.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"8-cut-the-gussets-and-dry-fit-one-side\">8. Cut the gussets and dry-fit one side</h3>\n<p>From the thin sheet, cut small gusset plates for the joints — enough for both faces of the busy joints, or at least for the outside face of every joint. Keep them small. A huge gusset adds mass and is not a substitute for a tight stick fit. Dry-fit one entire side in the jig. Every member should sit against its pins, and the ends should meet without a wide gap. Trim a too-long diagonal now, not after the glue has grabbed.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "dryfit",
+   "caption": "Illustration: dry-fit the side first, gussets beside each joint, before any glue.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"glue-the-side-trusses\">Glue the side trusses</h2>\n<p>A thin film in a tight joint is the aim, whether you use PVA or CA.</p>\n<h3 id=\"9-glue-the-first-side-in-the-jig\">9. Glue the first side in the jig</h3>\n<p>Leave the dry-fit in the pins. Glue the bottom chord first, then the top chord, then one triangle at a time, so the zigzag cannot wander. If you use wood glue, apply a thin film, hold or pin the joint, and wipe the squeeze-out. If you use CA, an adult should apply a tiny amount to a tight, already aligned joint, with glasses on and ventilation running, and should keep cotton well away from the bottle. Do not flood the joint. Add the gussets while you can still seat them flat. Let a PVA side dry in the jig until it can be moved without creeping.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "glue-side",
+   "caption": "Illustration: a thin film of glue at each joint, and a small gusset where the plan calls for one.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"10-free-the-first-side-and-inspect-it\">10. Free the first side and inspect it</h3>\n<p>When the joints are firm, pull the pins and lift the side. Check that the side lies flat, that the height is even, and that no diagonal is bowed. If a joint has a gap, add a little fresh glue and a gusset, and wait again. If the whole side dried in a banana curve, remake it on the jig.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "first-side",
+   "caption": "Illustration: free the side from the jig and check both chords against a straightedge.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"11-build-the-second-side-on-the-same-jig\">11. Build the second side on the same jig</h3>\n<p>Reset any pins that moved. Build the second side on the same drawing, with the same lengths and the same glue method. The two sides should be copies, not cousins.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "second-side",
+   "caption": "Illustration: the same pins and drawing guarantee the second side matches the first.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"12-compare-the-two-sides\">12. Compare the two sides</h3>\n<p>Lay the two sides on top of each other, or back on the drawing, and compare length, height, and the locations of the joints. If one side is longer or taller, the portals will rack. A small miss can sometimes be sanded at a portal; a large miss means remaking the weaker side.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "compare-sides",
+   "caption": "Illustration: lay the sides together: lengths, heights and joints should match.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"assemble-the-bridge\">Assemble the bridge</h2>\n<p>The sides become a bridge when they are held at a fixed width and braced against twisting.</p>\n<h3 id=\"13-set-the-width-and-glue-the-portals\">13. Set the width and glue the portals</h3>\n<p>Decide a clear width that fits your loading pad — about 2 to 3 inches between the inner faces is a reasonable teaching width, unless a rule sheet says otherwise. Cut matching end posts or portal frames, and glue the two sides to them on a flat table. Use a square so the sides are vertical and parallel. A simple width jig — two scrap blocks taped to the table — helps more than holding everything in your hands. Let those end frames firm up before you ask the bridge to stand alone.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "portal",
+   "caption": "Illustration: stand the sides in a width jig and glue the portals square.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"14-add-lateral-bracing\">14. Add lateral bracing</h3>\n<p>Add light cross-pieces or diagonals between the two top chords, and between the two bottom chords, so the box cannot rack into a parallelogram. Bracing near midspan and near the ends is a good start. Keep the pieces light: too little bracing lets a tall model twist, and a heavy lattice can cost more in mass than it returns in load.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "bracing",
+   "caption": "Illustration: light bracing between the top chords keeps them from buckling sideways.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"15-add-a-light-deck-and-a-midspan-loading-pad\">15. Add a light deck and a midspan loading pad</h3>\n<p>Glue a light deck across the bottom chords, leaving the last inch or so at each end clear so the deck does not hit the test supports first. At midspan, glue a small pad over both bottom chords, with a gap or a hole for a hook, or a flat platform if you will stack weights. The pad should pour the load into both trusses, not punch through a thin deck skin. Do not build a thick roadway “just in case.” On an efficiency test, that mass is always in the denominator.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "deck",
+   "caption": "Illustration: a light deck on the bottom chords, with a reinforced pad and a centred hook.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"16-weigh-the-bridge-and-let-it-cure\">16. Weigh the bridge and let it cure</h3>\n<p>Check that every intended joint is closed, the sides are parallel, and the ends will sit cleanly on the supports. Weigh the finished bridge on the most precise scale you have and write down the mass, with the unit. If you plan to decorate it, wait until after the load test. Let a PVA bridge cure overnight, and longer if the label says a full cure takes 24 hours. Even a CA bridge should sit in a dry room before you test it. Balsa can change mass overnight with humidity.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "weigh",
+   "caption": "Illustration: weigh the bridge before the test and write the mass down.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"load-test-the-bridge-and-record-efficiency\">Load-test the bridge and record efficiency</h2>\n<p>Load the bridge in small, recorded steps, and write down the highest load it held, the mass, and the efficiency. Results vary. Test yours. Do not borrow a number from another bridge.</p>\n<h3 id=\"17-set-up-a-safe-test-stand\">17. Set up a safe test stand</h3>\n<p>Place two level supports so the clear opening between them is 18 inches, or the clear span your rule sheet requires. The ends of the bottom chords should sit fully on the supports. Set a tray under the span, put on safety glasses, and keep faces and feet out of the line of a falling bucket. Mark midspan and stand a ruler vertically behind it so you can read deflection.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "teststand",
+   "caption": "Illustration: an 18-inch clear span, the load hung from the midspan pad.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"18-record-the-mass-the-zero-reading-and-the-form\">18. Record the mass, the zero reading, and the formula</h3>\n<p>Copy a results table like the one below. Write the date, the glue type, how long the model cured, the clear span, the truss height, the mass, and the units you will use for efficiency. Weigh the empty bucket separately if you use one.</p>\n<p><strong>Efficiency = (load supported) / (mass of the bridge)</strong></p>\n<p>Convert so the load and the mass use the same unit before you divide. If a contest cap applies, note it.</p>\n<p><strong>Test record</strong></p>\n<ul>\n<li>Date:</li>\n<li>Glue type and cure time:</li>\n<li>Clear span and truss height:</li>\n<li>Mass of the bridge (with unit):</li>\n<li>Mass of the empty bucket, if used:</li>\n<li>Units used for efficiency:</li>\n<li>Efficiency (highest load held ÷ mass):</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th>Increment</th>\n<th>Total load</th>\n<th>Midspan reading</th>\n<th>Deflection from zero</th>\n<th>Notes</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0 (no load)</td>\n<td>0</td>\n<td></td>\n<td>0</td>\n<td>Starting reading</td>\n</tr>\n<tr>\n<td>1 (empty bucket, if used)</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>3</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>4</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>5</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>6</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>7</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>8</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Highest load held</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>Load at collapse, if tested to failure</td>\n<td></td>\n<td></td>\n<td></td>\n<td>Mode and location:</td>\n</tr>\n<tr>\n<td>Efficiency</td>\n<td></td>\n<td></td>\n<td></td>\n<td>Highest load held ÷ mass, same units</td>\n</tr>\n</tbody>\n</table></div>"
+  },
+  {
+   "type": "image",
+   "key": "results",
+   "caption": "Illustration: record the mass first, then the load and the sag at every step.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"19-add-weight-in-small-steps\">19. Add weight in small steps</h3>\n<p>Add weight slowly: a small bag of rice, a counted handful of washers, or water in a container that cannot drip onto the balsa. After each increment, record the total load, wait a few seconds, watch the top chords, the diagonals, the joints, and the bracing, read the midspan deflection, and write a short note. Do not bounce the load. If a top chord begins to bow, or the box begins to twist, stop and look before you add more. If you want to keep the bridge as a display piece, stop at a planned load well before things start to fail, and record that the test was not taken to failure. There is no official load or efficiency this design “should” hold.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "add-weight",
+   "caption": "Illustration: add weight in equal steps and read the midspan sag after each.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 id=\"20-record-the-ending-the-failure-mode-and-the-ef\">20. Record the ending, the failure mode, and the efficiency</h3>\n<p>Pause if you see a top chord or a compression diagonal bowing, a joint opening, a gusset peeling, the box twisting, or a sudden jump in deflection.</p>\n<p>If the bridge fails, do not grab at falling pieces. Let the tray do the work, then photograph the wreckage before you tidy it. Write down the highest load held, the load at collapse if they differ, where it started, and the mode: buckled top chord, buckled diagonal, peeled tension joint, punched deck, or a sideways rack. A midspan buckle in a top chord often means that member needed a stiffer stick or better lateral support, not simply “more glue.” A peeled joint points to a tighter fit and a full cure. A sideways collapse points to bracing. Compute the efficiency from the highest load held and the mass, in the same units, and write it on the sheet. If you stopped before failure, remove the weight in steps and record whether the bridge returns toward its original height.</p></div>"
+  },
+  {
+   "type": "image",
+   "key": "failure",
+   "caption": "Illustration: note where and how it failed; that is the member to change next time.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"how-to-read-your-results\">How to read your results</h2>\n<p><strong>Stiffness</strong> is how much the bridge sags at a given load. If you plot load against deflection, a stiffer bridge makes a steeper line. If the line starts to curve, a member is probably beginning to buckle or a joint is beginning to slip.</p>\n<p><strong>Strength</strong> is the highest load the bridge actually carried. You only know this if you tested to failure, or at least to a point where the sag was growing quickly.</p>\n<p><strong>Efficiency</strong> is the ratio of that load to the mass of the bridge, in consistent units. A heavier bridge can hold more and still be less efficient. If you build another balsa Warren, change only one main variable — stick size, height, gusset size, glue type, or bracing — and use the same test stand, span, and formula.</p>\n<h2 id=\"tips\">Tips</h2>\n<ul>\n<li><strong>Sort the wood before you cut.</strong> Straight grain and a consistent heft matter more than using every stick in the bundle.</li>\n<li><strong>Build both sides on the same jig.</strong> Matching sides are part of the structure.</li>\n<li><strong>Keep compression members straight.</strong> A top chord that is already bowed is already failing.</li>\n<li><strong>Use a thin glue film.</strong> Glue is mass, and a puddle is a weak joint as well as a heavy one.</li>\n<li><strong>Treat CA as a tool, not a shortcut.</strong> Ventilation, glasses, no cotton, and no rushing a misaligned joint.</li>\n<li><strong>Brace the box, but keep the bracing light.</strong> Sidesway is a common failure; a heavy deck is a common way to lose efficiency.</li>\n<li><strong>Weigh the bridge just before you test.</strong> Balsa can change mass with the room’s humidity.</li>\n<li><strong>Write the units down.</strong> An efficiency number without units is hard to compare later.</li>\n</ul>\n<h2 id=\"common-mistakes\">Common mistakes</h2>\n<ul>\n<li>Using a bowed or cross-grain stick for a top chord</li>\n<li>Building the two sides freehand, then discovering they do not match</li>\n<li>Flooding joints with glue, especially CA, and calling the extra mass “reinforcement”</li>\n<li>Skipping gussets at busy joints, or covering the whole side in sheet</li>\n<li>Leaving out top or bottom lateral bracing</li>\n<li>Testing while the glue is still soft</li>\n<li>Weighing the bridge in grams and the load in pounds, then dividing without converting</li>\n<li>Comparing your efficiency with a number from a different span, a different rule sheet, or a different formula</li>\n<li>Standing pins through the members instead of beside them, and splitting the sticks</li>\n</ul>\n<h2 id=\"variations\">Variations</h2>\n<p>Once you have a working Warren, change one idea at a time.</p>\n<ul>\n<li><strong>A slightly deeper or shallower truss.</strong> Keep the span and the stick size, and change only the height. Watch for buckling in the longer compression members of a deeper truss.</li>\n<li><strong>Warren with verticals.</strong> Short verticals can support the top chord or shorten a deck panel. They also add mass.</li>\n<li><strong>Built-up chords.</strong> Two thin sticks laminated into a chord can be straighter than one thick stick. Let the lamination cure before you cut it to length.</li>\n<li><strong>Different stick sizes.</strong> A slightly stiffer top chord and lighter diagonals is a different design from using one size everywhere.</li>\n<li><strong>A deck-truss layout.</strong> Put the deck on top of the trusses, closer to the Kingston-Rhinecliff idea, and compare it with your through-style or pony-style model at the same span.</li>\n<li><strong>A contest rule sheet.</strong> Rebuild to that span, mass limit, and official formula, and treat the teaching-size results as practice.</li>\n<li><strong>A display finish.</strong> After testing, you can paint or stain the bridge lightly. Do not paint before the test.</li>\n</ul></div>"
+  },
+  {
+   "type": "image",
+   "key": "variations",
+   "caption": "Illustration: add verticals, try a deeper or built-up chord, or compare with a Pratt.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h3 class=\"obgs-gallery-h\">Photo gallery: real bridges and models</h3></div>"
+  },
+  {
+   "type": "image",
+   "key": "balsa-model",
+   "caption": "Another balsa bridge model. Photo: BrickArt!san from Canada, CC BY-SA 2.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "students",
+   "caption": "Students building and testing model bridges. Photo: 71senojt (talk), CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "texture",
+   "caption": "Balsa wood grain: very light, and much stronger along the grain than across it. Photo: Joseph Francis, CC BY 2.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "tree-drawing",
+   "caption": "The balsa tree, Ochroma pyramidale, in a botanical illustration by Frances W. Horne. Photo: by Frances W. Horne for Flora Borinqueña, Public domain, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "tree",
+   "caption": "A balsa tree in Costa Rica. Balsa grows very fast in tropical forests. Photo: Gabriele Kothe-Heinrich, CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "airframe",
+   "caption": "A balsa model aircraft frame: the same light trusses, in the air. Photo: Zach Vesoulis, Public domain, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "kingston-wide",
+   "caption": "The Kingston-Rhinecliff Bridge with the Catskills behind. Photo: Daniel Case, CC BY-SA 3.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "image",
+   "key": "warren-uk",
+   "caption": "A full-size Warren truss bridge in the UK. Photo: John Winder, CC BY-SA 2.0, via Wikimedia Commons.",
+   "width": "wide"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body\"><h2 id=\"troubleshooting\">Troubleshooting</h2>\n<p><strong>The sticks keep crushing or splitting when I cut them.</strong> The blade may be dull, or you may be pressing too far from a support. Use a sharp knife, support the stick close to the cut, and make light passes.</p>\n<p><strong>The pins will not hold a consistent layout.</strong> The board may be too hard or too soft, or the wax paper may be wrinkled. Use a board the pins can enter cleanly, pull the paper smooth, and measure each panel again.</p>\n<p><strong>The first side dried curved.</strong> It may have been glued under a twist, or pulled up while the glue was still soft. Remake it on the jig, and leave a PVA side in the pins until it is firm.</p>\n<p><strong>The two sides do not match.</strong> Build the second side on the same drawing, and cut the members as pairs. If the difference is large, remake the worse side.</p>\n<p><strong>A joint will not close.</strong> The member is too long, or the end is not square. Trim and dry-fit again. Do not fill a wide gap with a glue blob.</p>\n<p><strong>CA bonded my fingers, or the fumes bother me.</strong> Follow the label’s first-aid directions; do not rip skin apart. Move to fresh air if the fumes are irritating, and switch to wood glue if CA is not required. Get medical help if glue is in the eyes.</p>\n<p><strong>The bridge twists under a light load.</strong> The sides may not be parallel, or the lateral bracing may be missing. Add light bracing, let it cure, and check the portals with a square.</p>\n<p><strong>A top chord or a diagonal buckled.</strong> That member was in compression. On the next model, use a straighter or slightly stiffer stick there, and improve the bracing that keeps it from moving sideways.</p>\n<p><strong>The efficiency looks “too low,” or you want a number to beat.</strong> There is no official target in this guide. Check that your units match, then look at the failure mode and the mass.</p>\n<p><strong>You want to repair a bridge after a test and try again.</strong> You can, for practice, but treat the second test as a new experiment. Replace the damaged part, cure fully, and weigh the repaired bridge again.</p>\n<h2 id=\"faq\">FAQ</h2>\n<p><strong>How is this different from the popsicle-stick Warren in this series?</strong>\nThe layout is the same family of triangles, but the material is lighter, the grain and the jig matter more, and many balsa contests care about efficiency, not only the failing load.</p>\n<p><strong>Which glue should I use, CA or wood glue?</strong>\nEither can work if the joint is tight and fully cured. Wood glue gives you time to align the work and has milder fumes. CA is faster and less forgiving, and it has extra safety rules. Do not assume CA is automatically stronger.</p>\n<p><strong>Does the grain really matter?</strong>\nYes. A member should have the grain running along its length. A bowed or run-out stick is a poor choice for a compression chord.</p>\n<p><strong>Do I have to use 1/8-inch or 3/16-inch sticks?</strong>\nNo. Those sizes are a convenient teaching start. A contest rule sheet may limit member size, or require a different stock.</p>\n<p><strong>Why four panels and a 4-inch height?</strong>\nThat layout makes a tidy row of near-equilateral triangles on an 18-inch teaching span. It is a starting point, not a rule of nature.</p>\n<p><strong>How do I calculate efficiency if the load is in pounds and the bridge is in grams?</strong>\nConvert first so both numbers use the same unit, then divide.</p>\n<p><strong>Will this hold more than the popsicle-stick or spaghetti bridge?</strong>\nThere is no official answer, and this guide will not invent one. The only fair comparison is written test records. Results vary.</p>\n<p><strong>Can I use basswood instead of balsa?</strong>\nSome contests require basswood, or allow it. Basswood is usually denser and a bit less fragile to cut. If you switch, treat the bridge as a different experiment.</p>\n<p><strong>Can I paint the bridge before I test it?</strong>\nNo, unless a rule sheet requires a finish and you are willing to count that mass. Paint adds weight and can hide a crack.</p>\n<p><strong>Can I use the same test stand as the earlier guides?</strong>\nYes, if you used the 18-inch clear span. Keep the supports level, use a tray, and weigh this bridge on a scale precise enough for its mass.</p>\n<h2 id=\"what-to-do-next\">What to do next</h2>\n<p>If this was your first balsa truss, you have practiced a different habit from the popsicle-stick Warren: choosing the wood, trusting a jig, and scoring the bridge as a ratio, not only as a load. The next guide in this series is a string-and-dowel suspension bridge. If you want to stay with balsa, change only one variable next time — height, stick size, bracing, or a deck-truss layout — and compare your efficiency sheets. Keep the drawing, the mass, the failure mode, and the formula with the model.</p></div>"
+  },
+  {
+   "type": "html",
+   "html": "<div class=\"obgs-body obgs-credits\"><h2 id=\"photo-credits\">Photo credits</h2><p>Photographs from Wikimedia Commons, used under their licences. Drawings marked “Illustration” were made for Only Bridges.</p><ul><li><a href=\"https://commons.wikimedia.org/wiki/File:Balsa_Bridge2.JPG\" target=\"_blank\" rel=\"noopener\">Balsa Bridge2.JPG</a> by Benwildeboer (talk) (Uploads), <a href=\"http://creativecommons.org/licenses/by-sa/3.0/\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Kingston-Rhinecliff_Bridge.jpg\" target=\"_blank\" rel=\"noopener\">Kingston-Rhinecliff Bridge.jpg</a> by Daniel Case, <a href=\"http://creativecommons.org/licenses/by-sa/3.0/\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Balsa_wood_model_Bridge.jpg\" target=\"_blank\" rel=\"noopener\">Balsa wood model Bridge.jpg</a> by BrickArt!san from Canada, <a href=\"https://creativecommons.org/licenses/by-sa/2.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 2.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:WHSAD_students_build_and_test_bridges.jpg\" target=\"_blank\" rel=\"noopener\">WHSAD students build and test bridges.jpg</a> by 71senojt (talk), <a href=\"https://creativecommons.org/licenses/by-sa/3.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Balsa_Wood_Texture.jpg\" target=\"_blank\" rel=\"noopener\">Balsa Wood Texture.jpg</a> by Joseph Francis, <a href=\"https://creativecommons.org/licenses/by/2.0\" rel=\"license noopener\" target=\"_blank\">CC BY 2.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Ochroma_pyramidale1FrancesWHorne.jpg\" target=\"_blank\" rel=\"noopener\">Ochroma pyramidale1FrancesWHorne.jpg</a> by by Frances W. Horne for Flora Borinqueña, Public domain</li><li><a href=\"https://commons.wikimedia.org/wiki/File:Ochroma_pyramidale_Costa_Rica_1.jpg\" target=\"_blank\" rel=\"noopener\">Ochroma pyramidale Costa Rica 1.jpg</a> by Gabriele Kothe-Heinrich, <a href=\"https://creativecommons.org/licenses/by-sa/3.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Balsa_airframe.jpg\" target=\"_blank\" rel=\"noopener\">Balsa airframe.jpg</a> by Zach Vesoulis, Public domain</li><li><a href=\"https://commons.wikimedia.org/wiki/File:Catskill_Escarpment_and_Kingston-Rhinecliff_Bridge_(cut).jpg\" target=\"_blank\" rel=\"noopener\">Catskill Escarpment and Kingston-Rhinecliff Bridge (cut).jpg</a> by Daniel Case, <a href=\"https://creativecommons.org/licenses/by-sa/3.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 3.0</a></li><li><a href=\"https://commons.wikimedia.org/wiki/File:Warren_Truss_bridge_-_geograph.org.uk_-_4306003.jpg\" target=\"_blank\" rel=\"noopener\">Warren Truss bridge - geograph.org.uk - 4306003.jpg</a> by John Winder, <a href=\"https://creativecommons.org/licenses/by-sa/2.0\" rel=\"license noopener\" target=\"_blank\">CC BY-SA 2.0</a></li></ul></div><div class=\"obgs-more\"><h2>More how-to guides</h2><ul><li><a href=\"how-to-build-a-bridge.html\">How to build a bridge</a> <span>John's guide</span></li><li><a href=\"how-to-popsicle-stick-truss-bridge.html\">Popsicle-stick truss bridge</a> <span>Moderate</span></li><li><a href=\"how-to-spaghetti-bridge.html\">Spaghetti bridge</a> <span>Moderate to challenging</span></li><li><a href=\"how-to-paper-cardboard-beam-bridge.html\">Paper and cardboard beam bridge</a> <span>Easy to moderate</span></li><li><a href=\"how-to-lego-arch-bridge.html\">LEGO arch bridge</a> <span>Easy</span></li><li><a href=\"how-to-leonardo-da-vinci-bridge.html\">Leonardo da Vinci stick bridge</a> <span>Easy</span></li><li><a href=\"how-to-backyard-garden-footbridge.html\">Backyard garden footbridge</a> <span>Moderate</span></li></ul><p><a class=\"obgs-btn\" href=\"how-to.html\">All How To guides</a></p></div>"
+  }
+ ],
+ "images": [
+  {
+   "key": "hero",
+   "path": "img/guides/balsa-warren-truss-bridge/hero.webp",
+   "alt": "A balsa wood truss bridge model",
+   "caption": "A balsa truss bridge model. Yours will be a four-panel Warren on an 18-inch span. Photo: Benwildeboer (talk) (Uploads), CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-hero",
+   "credit": {
+    "file": "Balsa Bridge2.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Balsa_Bridge2.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Benwildeboer (talk) (Uploads)",
+    "w": 800,
+    "h": 600
+   }
+  },
+  {
+   "key": "forces",
+   "path": "img/guides/balsa-warren-truss-bridge/forces.svg",
+   "alt": "Four-panel Warren truss with members coloured by force",
+   "caption": "Illustration: the top chord is in compression, the bottom chord in tension, and the diagonals alternate between the two.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-forces",
+   "credit": null
+  },
+  {
+   "key": "efficiency",
+   "path": "img/guides/balsa-warren-truss-bridge/efficiency.svg",
+   "alt": "Card showing the efficiency formula with blank lines",
+   "caption": "Illustration: efficiency rewards a light bridge that carries a lot, not just a strong one.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-efficiency",
+   "credit": null
+  },
+  {
+   "key": "kingston",
+   "path": "img/guides/balsa-warren-truss-bridge/kingston.webp",
+   "alt": "The Kingston-Rhinecliff Bridge over the Hudson River, with a truss under its deck",
+   "caption": "The Kingston-Rhinecliff Bridge (1957) over the Hudson River, New York: a deck truss carries the road on top, like your model. Photo: Daniel Case, CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-kingston",
+   "credit": {
+    "file": "Kingston-Rhinecliff Bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kingston-Rhinecliff_Bridge.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Daniel Case",
+    "w": 1400,
+    "h": 456
+   }
+  },
+  {
+   "key": "workspace",
+   "path": "img/guides/balsa-warren-truss-bridge/workspace.svg",
+   "alt": "Top view of a work table with mat, glasses, capped wood glue and CA, knife, balsa, ruler and pencil",
+   "caption": "Illustration: keep both glues capped, and keep cotton away from CA glue.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-workspace",
+   "credit": null
+  },
+  {
+   "key": "sketch",
+   "path": "img/guides/balsa-warren-truss-bridge/sketch.svg",
+   "alt": "Elevation sketch with 22-inch overall length, 18-inch clear span, 4-inch height and 4.5-inch panels",
+   "caption": "Illustration: 22 inches overall, an 18-inch clear span, about 4 inches high, four 4.5-inch panels.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-sketch",
+   "credit": null
+  },
+  {
+   "key": "sort",
+   "path": "img/guides/balsa-warren-truss-bridge/sort.svg",
+   "alt": "Comparison of a straight balsa stick and a bowed one",
+   "caption": "Illustration: save the straightest, most even sticks for the top chords, which buckle first.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-sort",
+   "credit": null
+  },
+  {
+   "key": "elevation",
+   "path": "img/guides/balsa-warren-truss-bridge/elevation.svg",
+   "alt": "Full-size Warren elevation with chords and diagonals labelled and the span, height and panel length marked",
+   "caption": "Illustration: the full-size drawing is your jig: draw it once, carefully.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-elevation",
+   "credit": null
+  },
+  {
+   "key": "board",
+   "path": "img/guides/balsa-warren-truss-bridge/board.svg",
+   "alt": "Full-size drawing taped flat on a foam building board",
+   "caption": "Illustration: tape the drawing flat on a building board at the corners.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-board",
+   "credit": null
+  },
+  {
+   "key": "wax",
+   "path": "img/guides/balsa-warren-truss-bridge/wax.svg",
+   "alt": "Wax paper taped smoothly over the drawing on the board",
+   "caption": "Illustration: smooth wax paper over the drawing stops glue sticking the truss to the plan.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-wax",
+   "credit": null
+  },
+  {
+   "key": "pins",
+   "path": "img/guides/balsa-warren-truss-bridge/pins.svg",
+   "alt": "Warren elevation with pins placed just outside every joint",
+   "caption": "Illustration: pins just outside each joint hold the members in place without piercing them.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-pins",
+   "credit": null
+  },
+  {
+   "key": "members",
+   "path": "img/guides/balsa-warren-truss-bridge/members.svg",
+   "alt": "Chart of members: four 22-inch chords, sixteen diagonals about 4.6 inches, cross pieces, bracing and gussets",
+   "caption": "Illustration: cut members square, grain along each stick. Lengths come from your own drawing.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-members",
+   "credit": null
+  },
+  {
+   "key": "dryfit",
+   "path": "img/guides/balsa-warren-truss-bridge/dryfit.svg",
+   "alt": "A complete Warren side laid in the jig without glue",
+   "caption": "Illustration: dry-fit the side first, gussets beside each joint, before any glue.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-dryfit",
+   "credit": null
+  },
+  {
+   "key": "glue-side",
+   "path": "img/guides/balsa-warren-truss-bridge/glue-side.svg",
+   "alt": "Warren side on the jig with glue dots at the joints",
+   "caption": "Illustration: a thin film of glue at each joint, and a small gusset where the plan calls for one.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-glue-side",
+   "credit": null
+  },
+  {
+   "key": "first-side",
+   "path": "img/guides/balsa-warren-truss-bridge/first-side.svg",
+   "alt": "Comparison of a straight chord along a ruler and a bowed chord",
+   "caption": "Illustration: free the side from the jig and check both chords against a straightedge.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-first-side",
+   "credit": null
+  },
+  {
+   "key": "second-side",
+   "path": "img/guides/balsa-warren-truss-bridge/second-side.svg",
+   "alt": "Second Warren side being built on the same jig",
+   "caption": "Illustration: the same pins and drawing guarantee the second side matches the first.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-second-side",
+   "credit": null
+  },
+  {
+   "key": "compare-sides",
+   "path": "img/guides/balsa-warren-truss-bridge/compare-sides.svg",
+   "alt": "Two matching Warren sides shown together",
+   "caption": "Illustration: lay the sides together: lengths, heights and joints should match.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-compare-sides",
+   "credit": null
+  },
+  {
+   "key": "portal",
+   "path": "img/guides/balsa-warren-truss-bridge/portal.svg",
+   "alt": "Two Warren sides joined by an end portal, highlighted",
+   "caption": "Illustration: stand the sides in a width jig and glue the portals square.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-portal",
+   "credit": null
+  },
+  {
+   "key": "bracing",
+   "path": "img/guides/balsa-warren-truss-bridge/bracing.svg",
+   "alt": "X-bracing between the top chords highlighted",
+   "caption": "Illustration: light bracing between the top chords keeps them from buckling sideways.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-bracing",
+   "credit": null
+  },
+  {
+   "key": "deck",
+   "path": "img/guides/balsa-warren-truss-bridge/deck.svg",
+   "alt": "Finished bridge with a load arrow at a midspan pad",
+   "caption": "Illustration: a light deck on the bottom chords, with a reinforced pad and a centred hook.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-deck",
+   "credit": null
+  },
+  {
+   "key": "weigh",
+   "path": "img/guides/balsa-warren-truss-bridge/weigh.svg",
+   "alt": "Note card for the bridge mass with a scale icon",
+   "caption": "Illustration: weigh the bridge before the test and write the mass down.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-weigh",
+   "credit": null
+  },
+  {
+   "key": "teststand",
+   "path": "img/guides/balsa-warren-truss-bridge/teststand.svg",
+   "alt": "Truss on two supports with a bucket hanging from midspan",
+   "caption": "Illustration: an 18-inch clear span, the load hung from the midspan pad.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-teststand",
+   "credit": null
+  },
+  {
+   "key": "results",
+   "path": "img/guides/balsa-warren-truss-bridge/results.svg",
+   "alt": "Results sheet with load, sag and notes columns, bridge mass written at the top",
+   "caption": "Illustration: record the mass first, then the load and the sag at every step.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-results",
+   "credit": null
+  },
+  {
+   "key": "add-weight",
+   "path": "img/guides/balsa-warren-truss-bridge/add-weight.svg",
+   "alt": "Truss with exaggerated sag under a hanging load and a ruler at midspan",
+   "caption": "Illustration: add weight in equal steps and read the midspan sag after each.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-add-weight",
+   "credit": null
+  },
+  {
+   "key": "failure",
+   "path": "img/guides/balsa-warren-truss-bridge/failure.svg",
+   "alt": "Six small drawings of balsa truss failures",
+   "caption": "Illustration: note where and how it failed; that is the member to change next time.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-failure",
+   "credit": null
+  },
+  {
+   "key": "variations",
+   "path": "img/guides/balsa-warren-truss-bridge/variations.svg",
+   "alt": "Three truss patterns: Warren, Warren with verticals, and Pratt",
+   "caption": "Illustration: add verticals, try a deeper or built-up chord, or compare with a Pratt.",
+   "kind": "svg",
+   "title": "guide-balsa-warren-truss-bridge-variations",
+   "credit": null
+  },
+  {
+   "key": "balsa-model",
+   "path": "img/guides/balsa-warren-truss-bridge/balsa-model.webp",
+   "alt": "A long balsa wood bridge model",
+   "caption": "Another balsa bridge model. Photo: BrickArt!san from Canada, CC BY-SA 2.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-balsa-model",
+   "credit": {
+    "file": "Balsa wood model Bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Balsa_wood_model_Bridge.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "BrickArt!san from Canada",
+    "w": 1400,
+    "h": 462
+   }
+  },
+  {
+   "key": "students",
+   "path": "img/guides/balsa-warren-truss-bridge/students.webp",
+   "alt": "High school students building and testing model bridges",
+   "caption": "Students building and testing model bridges. Photo: 71senojt (talk), CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-students",
+   "credit": {
+    "file": "WHSAD students build and test bridges.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:WHSAD_students_build_and_test_bridges.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "71senojt (talk)",
+    "w": 720,
+    "h": 540
+   }
+  },
+  {
+   "key": "texture",
+   "path": "img/guides/balsa-warren-truss-bridge/texture.webp",
+   "alt": "Close-up of balsa wood grain",
+   "caption": "Balsa wood grain: very light, and much stronger along the grain than across it. Photo: Joseph Francis, CC BY 2.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-texture",
+   "credit": {
+    "file": "Balsa Wood Texture.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Balsa_Wood_Texture.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Joseph Francis",
+    "w": 1400,
+    "h": 1400
+   }
+  },
+  {
+   "key": "tree-drawing",
+   "path": "img/guides/balsa-warren-truss-bridge/tree-drawing.webp",
+   "alt": "A botanical drawing of the balsa tree, Ochroma pyramidale",
+   "caption": "The balsa tree, Ochroma pyramidale, in a botanical illustration by Frances W. Horne. Photo: by Frances W. Horne for Flora Borinqueña, Public domain, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-tree-drawing",
+   "credit": {
+    "file": "Ochroma pyramidale1FrancesWHorne.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ochroma_pyramidale1FrancesWHorne.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "author": "by Frances W. Horne for Flora Borinqueña",
+    "w": 756,
+    "h": 1000
+   }
+  },
+  {
+   "key": "tree",
+   "path": "img/guides/balsa-warren-truss-bridge/tree.webp",
+   "alt": "A balsa tree growing in Costa Rica",
+   "caption": "A balsa tree in Costa Rica. Balsa grows very fast in tropical forests. Photo: Gabriele Kothe-Heinrich, CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-tree",
+   "credit": {
+    "file": "Ochroma pyramidale Costa Rica 1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ochroma_pyramidale_Costa_Rica_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gabriele Kothe-Heinrich",
+    "w": 1200,
+    "h": 800
+   }
+  },
+  {
+   "key": "airframe",
+   "path": "img/guides/balsa-warren-truss-bridge/airframe.webp",
+   "alt": "The balsa wood framework of a model aircraft",
+   "caption": "A balsa model aircraft frame: the same light trusses, in the air. Photo: Zach Vesoulis, Public domain, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-airframe",
+   "credit": {
+    "file": "Balsa airframe.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Balsa_airframe.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "author": "Zach Vesoulis",
+    "w": 1023,
+    "h": 680
+   }
+  },
+  {
+   "key": "kingston-wide",
+   "path": "img/guides/balsa-warren-truss-bridge/kingston-wide.webp",
+   "alt": "The Kingston-Rhinecliff Bridge with mountains behind",
+   "caption": "The Kingston-Rhinecliff Bridge with the Catskills behind. Photo: Daniel Case, CC BY-SA 3.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-kingston-wide",
+   "credit": {
+    "file": "Catskill Escarpment and Kingston-Rhinecliff Bridge (cut).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Catskill_Escarpment_and_Kingston-Rhinecliff_Bridge_(cut).jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Daniel Case",
+    "w": 1400,
+    "h": 694
+   }
+  },
+  {
+   "key": "warren-uk",
+   "path": "img/guides/balsa-warren-truss-bridge/warren-uk.webp",
+   "alt": "A steel Warren truss bridge",
+   "caption": "A full-size Warren truss bridge in the UK. Photo: John Winder, CC BY-SA 2.0, via Wikimedia Commons.",
+   "kind": "photo",
+   "title": "guide-balsa-warren-truss-bridge-warren-uk",
+   "credit": {
+    "file": "Warren Truss bridge - geograph.org.uk - 4306003.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Warren_Truss_bridge_-_geograph.org.uk_-_4306003.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "John Winder",
+    "w": 1400,
+    "h": 1421
+   }
+  }
+ ],
+ "words": 5333,
+ "image_count": 34,
+ "hero": "hero"
+}
