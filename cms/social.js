@@ -12,10 +12,57 @@
   function ago(t) { var s = (Date.now() - t) / 1000; return s < 90 ? "just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 129600 ? Math.round(s / 3600) + " h ago" : s < 5184000 ? Math.round(s / 86400) + " days ago" : new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
   // forum text: plain text with paragraphs, line breaks and bare links made clickable
-  function rich(t) {
+  function rich(t, mine) {
     return String(t || "").split(/\n{2,}/).map(function (p) {
-      return "<p>" + esc(p).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" rel="nofollow ugc noopener" target="_blank">$1</a>') + "</p>";
-    }).join("");
+      return "<p>" + esc(p).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" rel="nofollow ugc noopener" target="_blank">$1</a>')
+        .replace(/\[img:(\d{1,9})\]/g, function (_, id) {
+          return '<span class="ob-fimg"><a href="' + WALL + "/fp/" + id + '.jpg" target="_blank" rel="noopener"><img src="' + WALL + "/fp/" + id + '.jpg" alt="Picture shared in the forum" loading="lazy"></a>' +
+            (mine ? '<button type="button" class="ob-fimg-av" data-av="' + id + '">Use as my profile photo</button>' : "") + "</span>";
+        }) + "</p>";
+    }).join("").replace(/<p>(<br>)*<\/p>/g, "");
+  }
+  // a post's text in a list: pictures become a camera
+  function plain(t) { return String(t || "").replace(/\[img:\d{1,9}\]/g, "📷").replace(/\s+/g, " ").trim(); }
+  // pictures for posts: resized in the browser (1600 px, thumbnail 480 px), uploaded, and written into the text as [img:<id>]
+  function shrink(file, max, q) {
+    return new Promise(function (ok, no) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+        var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+        URL.revokeObjectURL(u); ok({ data: c.toDataURL("image/jpeg", q), w: w, h: h });
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); no(new Error("That file isn't a picture this browser can open.")); };
+      im.src = u;
+    });
+  }
+  function uploadPic(file) {
+    return Promise.all([shrink(file, 1600, .85), shrink(file, 480, .8)]).then(function (a) {
+      return api("/forum/pic", { img: a[0].data, thumb: a[1].data, w: a[0].w, h: a[0].h });
+    });
+  }
+  // the "Add pictures" button under a post's text box
+  function picButton(ta, row) {
+    var inp = el("input", { type: "file", accept: "image/*", multiple: "", hidden: "" });
+    var bt = el("button", { type: "button", "class": "ob-fan-cancel ob-pic-add" }, "📷 Add pictures");
+    var strip = el("div", { "class": "ob-pic-strip" });
+    row.insertBefore(bt, row.children[1] || null); row.parentNode.insertBefore(strip, row); row.appendChild(inp);
+    bt.addEventListener("click", function () { needProfile().then(function () { inp.click(); }).catch(function () {}); });
+    inp.addEventListener("change", function () {
+      var files = [].slice.call(inp.files || [], 0, 6); inp.value = "";
+      files.reduce(function (chain, f) {
+        return chain.then(function () {
+          var tile = el("span", { "class": "ob-pic-tile ob-pic-wait" }, "Uploading…"); strip.appendChild(tile);
+          return uploadPic(f).then(function (j) {
+            if (!j.ok) { tile.textContent = j.error || "That didn't work."; tile.classList.add("ob-pic-err"); return; }
+            tile.className = "ob-pic-tile"; tile.innerHTML = '<img src="' + WALL + "/fp/" + j.id + '/t.jpg" alt="">';
+            var tag = "[img:" + j.id + "]", at = ta.selectionStart != null ? ta.selectionStart : ta.value.length, before = ta.value.slice(0, at), after = ta.value.slice(at);
+            ta.value = before + (before && !/\n$/.test(before) ? "\n" : "") + tag + "\n" + after;
+            ta.removeAttribute("required");
+          }).catch(function (e) { tile.textContent = e.message || "That didn't work."; tile.classList.add("ob-pic-err"); });
+        });
+      }, Promise.resolve());
+    });
   }
 
   // ------------------------------------------------------------------ who you are
@@ -26,7 +73,8 @@
     return fetch(WALL + path, body ? { method: "POST", headers: h, body: JSON.stringify(body) } : { headers: ME ? { "X-User-Key": ME.key } : {} })
       .then(function (r) { return r.json(); });
   }
-  function avatar(name, big) {
+  function avatar(name, big, av) {
+    if (av > 0) return '<img class="ob-fan-av ob-av-img' + (big ? " ob-av-big" : "") + '" src="' + WALL + "/fp/" + av + '/t.jpg" alt="" loading="lazy">';
     var n = String(name || "Visitor").trim() || "Visitor", hue = 0; for (var i = 0; i < n.length; i++) hue = (hue * 31 + n.charCodeAt(i)) % 360;
     return '<span class="ob-fan-av' + (big ? " ob-av-big" : "") + '" style="background:hsl(' + hue + ',55%,42%)" aria-hidden="true">' + esc(n.charAt(0).toUpperCase()) + "</span>";
   }
@@ -46,9 +94,33 @@
           '<label>Your name<input name="name" maxlength="30" required value="' + esc(ME ? ME.name : "") + '"></label>' +
           '<label>Home town <small>(optional)</small><input name="home" maxlength="60" value="' + esc(ME && ME.home || "") + '"></label>' +
           '<label>About you <small>(optional)</small><textarea name="bio" maxlength="300" rows="3">' + esc(ME && ME.bio || "") + "</textarea></label>" +
+          (edit ? '<fieldset class="ob-avpick" data-av="' + (ME.av || 0) + '"><legend>Profile photo</legend><p class="ob-small">Pick one of the pictures you\'ve posted in the forum, or upload a new one.</p><div class="ob-avpick-grid"><span class="ob-small">Loading…</span></div></fieldset>' : "") +
           '<p class="ob-dlg-msg" role="status"></p><div class="ob-fan-row"><button type="submit" class="ob-fan-post">' + (edit ? "Save" : "Join") + "</button>" +
           (edit ? '<button type="button" class="ob-fan-cancel ob-dlg-code">Show my recovery code</button><button type="button" class="ob-fan-cancel ob-dlg-out">Sign out</button>' : '<button type="button" class="ob-fan-cancel ob-dlg-in">I have a recovery code</button>') + "</div></form>";
         $("input", ov).focus();
+        if (edit) avPicker($(".ob-avpick", ov));
+      }
+      function avPicker(fs) {
+        var grid = $(".ob-avpick-grid", fs);
+        function paint(pics) {
+          var cur = +fs.getAttribute("data-av") || 0;
+          grid.innerHTML = '<button type="button" class="ob-avpick-o' + (cur ? "" : " on") + '" data-av="0" aria-pressed="' + !cur + '">' + avatar(ME.name) + "<small>Letter</small></button>" +
+            pics.map(function (p) { return '<button type="button" class="ob-avpick-o' + (p.id === cur ? " on" : "") + '" data-av="' + p.id + '" aria-pressed="' + (p.id === cur) + '"><img src="' + WALL + "/fp/" + p.id + '/t.jpg" alt="Your picture"></button>'; }).join("") +
+            '<label class="ob-avpick-o ob-avpick-up"><input type="file" accept="image/*" hidden><span>＋</span><small>Upload</small></label>';
+        }
+        api("/forum/pics").then(function (j) { paint(j.pics || []); fs._pics = j.pics || []; }).catch(function () { paint([]); fs._pics = []; });
+        grid.addEventListener("click", function (e) {
+          var o = e.target.closest("button.ob-avpick-o"); if (!o) return;
+          fs.setAttribute("data-av", o.getAttribute("data-av")); paint(fs._pics || []);
+        });
+        grid.addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0]; if (!f) return;
+          grid.insertAdjacentHTML("beforeend", '<span class="ob-small ob-avpick-wait">Uploading…</span>');
+          uploadPic(f).then(function (j) {
+            if (!j.ok) throw new Error(j.error);
+            fs._pics = [{ id: j.id }].concat(fs._pics || []); fs.setAttribute("data-av", j.id); paint(fs._pics);
+          }).catch(function (er) { var w = $(".ob-avpick-wait", grid); if (w) w.textContent = er.message || "That didn't work."; });
+        });
       }
       function shown(code) {
         ov.innerHTML = '<div class="ob-dlg"><button type="button" class="ob-dlg-x" aria-label="Close">×</button><h2 id="ob-dlg-h">Keep your recovery code</h2>' +
@@ -73,15 +145,16 @@
           var code = f.code.value.trim();
           fetch(WALL + "/me", { headers: { "X-User-Key": code } }).then(function (r) { return r.json(); }).then(function (j) {
             if (j.error) { msg.textContent = j.error; return; }
-            save({ id: j.id, key: code, name: j.name, bio: j.bio, home: j.home }); close();
+            save({ id: j.id, key: code, name: j.name, bio: j.bio, home: j.home, av: j.av || 0 }); close();
           }).catch(function () { msg.textContent = "Couldn't reach the server. Try again."; });
           return;
         }
-        var b = { name: f.name.value.trim(), home: f.home.value.trim(), bio: f.bio.value.trim() };
+        var b = { name: f.name.value.trim(), home: f.home.value.trim(), bio: f.bio.value.trim() }, pick = $(".ob-avpick", f);
+        if (pick) b.avatar = +pick.getAttribute("data-av") || 0;
         api("/me", b).then(function (j) {
           if (!j.ok) { msg.textContent = j.error || "That didn't work."; return; }
           var fresh = !ME;
-          save({ id: j.id, key: j.key || ME.key, name: b.name, home: b.home, bio: b.bio });
+          save({ id: j.id, key: j.key || ME.key, name: b.name, home: b.home, bio: b.bio, av: j.av != null ? j.av : (ME && ME.av) || 0 });
           if (fresh) shown(ME.key); else close();
         }).catch(function () { msg.textContent = "Couldn't reach the server. Try again."; });
       });
@@ -97,7 +170,7 @@
     var tools = $(".obh-tools"); if (!tools) return;
     var chip = $(".obh-me", tools);
     if (!chip) { chip = el("a", { "class": "obh-me" }); tools.appendChild(chip); }
-    if (ME) { chip.href = "profile.html?u=" + ME.id; chip.innerHTML = avatar(ME.name) + '<span class="obh-me-n">' + esc(ME.name) + "</span>"; chip.setAttribute("aria-label", "Your profile"); }
+    if (ME) { chip.href = "profile.html?u=" + ME.id; chip.innerHTML = avatar(ME.name, false, ME.av) + '<span class="obh-me-n">' + esc(ME.name) + "</span>"; chip.setAttribute("aria-label", "Your profile"); }
     else { chip.href = "#join"; chip.innerHTML = '<span class="obh-me-n">Join</span>'; chip.setAttribute("aria-label", "Join Only Bridges"); }
   }
   document.addEventListener("click", function (e) {
@@ -202,7 +275,7 @@
         : '<ul class="ob-cats">' + CATS.map(function (c) { var n = counts[c[0]] || {}; return '<li><a href="forum.html?cat=' + c[0] + '"><b>' + esc(c[1]) + "</b><span>" + esc(c[2]) + "</span><small>" + fmt(n.n) + " threads · " + fmt((n.n || 0) + (n.r || 0)) + " posts" + (n.last ? " · last " + ago(n.last) : "") + "</small></a></li>"; }).join("") + "</ul>";
       main.innerHTML = head + '<div class="ob-forum-bar"><h2>' + (cat ? "Threads" : "Latest threads") + '</h2><button type="button" class="ob-fan-post ob-newt">+ New thread</button></div><div class="ob-newt-box"></div>' +
         (j.threads.length ? '<ol class="ob-threads">' + j.threads.map(function (t) {
-          return '<li>' + avatar(t.name) + '<div><a class="ob-tt" href="forum.html?t=' + t.id + '">' + esc(t.title) + '</a><p>' + esc(t.body) + "</p><small>" + who(t.uid, t.name) + " · " + '<a href="forum.html?cat=' + esc(t.cat) + '">' + esc((CAT[t.cat] || ["", "General"])[1]) + "</a>" +
+          return '<li>' + avatar(t.name, false, t.av) + '<div><a class="ob-tt" href="forum.html?t=' + t.id + '">' + esc(t.title) + '</a><p>' + esc(plain(t.body)) + "</p><small>" + who(t.uid, t.name) + " · " + '<a href="forum.html?cat=' + esc(t.cat) + '">' + esc((CAT[t.cat] || ["", "General"])[1]) + "</a>" +
             (t.label ? ' · on <a href="' + esc(t.url || "#") + '">' + esc(t.label) + "</a>" : "") + " · " + ago(t.t) + '</small></div><div class="ob-tn-n"><b>' + fmt(t.replies) + "</b><span>replies</span><b>" + fmt(t.views) + "</b><span>views</span></div></li>";
         }).join("") + "</ol>" : '<p class="ob-fan-empty"><b>No threads yet.</b> Start the first one.</p>') +
         '<p class="ob-pager">' + (page ? '<a href="forum.html?' + (cat ? "cat=" + cat + "&" : "") + "page=" + (page - 1) + '">← Newer</a> ' : "") + (j.more ? '<a href="forum.html?' + (cat ? "cat=" + cat + "&" : "") + "page=" + (page + 1) + '">Older →</a>' : "") + "</p>";
@@ -217,6 +290,7 @@
         '<label>Title<input name="title" maxlength="140" required></label><label>Your post<textarea name="body" rows="7" maxlength="8000" required></textarea></label>' +
         '<div class="ob-fan-row"><button type="submit" class="ob-fan-post">Post thread</button><span class="ob-fan-msg" role="status"></span></div></form>';
       $("input", host).focus();
+      picButton($("textarea", host), $(".ob-fan-row", host));
       $("form", host).addEventListener("submit", function (e) {
         e.preventDefault(); var f = e.target;
         api("/forum/thread", { cat: f.cat.value, title: f.title.value, body: f.body.value, bridge: o.bridge || "", label: o.label || "", url: o.url || "" }).then(function (j) {
@@ -230,24 +304,33 @@
       if (j.error) { main.innerHTML = "<p>" + esc(j.error) + ' <a href="forum.html">Back to the forum</a>.</p>'; return; }
       var t = j.thread; document.title = t.title + " | Only Bridges forum";
       var post = function (p, first) {
-        return '<article class="ob-post' + (first ? " ob-post-op" : "") + '" id="p' + (first ? "0" : p.id) + '">' + avatar(p.name) + '<div><header>' + who(p.uid, p.name) + " <small>" + ago(p.t) + "</small></header>" + rich(p.body) +
+        return '<article class="ob-post' + (first ? " ob-post-op" : "") + '" id="p' + (first ? "0" : p.id) + '">' + avatar(p.name, false, p.av) + '<div><header>' + who(p.uid, p.name) + " <small>" + ago(p.t) + "</small></header>" + rich(p.body, ME && ME.id === p.uid) +
           '<footer><button type="button" class="ob-fan-flag" data-k="' + (first ? "thread" : "post") + '" data-id="' + (first ? t.id : p.id) + '">Report</button></footer></div></article>';
       };
       main.innerHTML = '<p class="ob-back"><a href="forum.html?cat=' + esc(t.cat) + '">← ' + esc((CAT[t.cat] || ["", "General"])[1]) + "</a></p><h2 class=\"ob-thread-h\">" + esc(t.title) + "</h2>" +
         (t.label ? '<p class="ob-small">About <a href="' + esc(t.url || "#") + '">' + esc(t.label) + "</a></p>" : "") +
         post(t, true) + j.posts.map(function (p) { return post(p); }).join("") +
-        '<form class="ob-reply">' + avatar(ME ? ME.name : "") + '<div><label class="ob-sr" for="ob-reply-b">Your reply</label><textarea id="ob-reply-b" name="body" rows="4" maxlength="8000" placeholder="Write a reply…" required></textarea>' +
+        '<form class="ob-reply">' + avatar(ME ? ME.name : "", false, ME && ME.av) + '<div><label class="ob-sr" for="ob-reply-b">Your reply</label><textarea id="ob-reply-b" name="body" rows="4" maxlength="8000" placeholder="Write a reply…" required></textarea>' +
         '<div class="ob-fan-row"><button type="submit" class="ob-fan-post">Reply</button><span class="ob-fan-msg" role="status"></span></div></div></form>';
+      picButton($(".ob-reply textarea", main), $(".ob-reply .ob-fan-row", main));
       $(".ob-reply", main).addEventListener("submit", function (e) {
         e.preventDefault(); var f = e.target;
         needProfile().then(function () {
           return api("/forum/reply", { id: t.id, body: f.body.value }).then(function (r) {
             if (!r.ok) { $(".ob-fan-msg", f).textContent = r.error; return; }
-            f.insertAdjacentHTML("beforebegin", post(r.post)); f.body.value = "";
+            f.insertAdjacentHTML("beforebegin", post(r.post)); f.body.value = ""; f.body.setAttribute("required", ""); var sp = $(".ob-pic-strip", f); if (sp) sp.innerHTML = "";
           });
         }).catch(function () {});
       });
       main.addEventListener("click", function (e) {
+        var ub = e.target.closest(".ob-fimg-av");
+        if (ub && ME) {
+          api("/me", { name: ME.name, bio: ME.bio || "", home: ME.home || "", avatar: +ub.getAttribute("data-av") }).then(function (j) {
+            if (!j.ok) { ub.textContent = j.error || "That didn't work."; return; }
+            ME.av = j.av; save(ME); ub.textContent = "✓ Your profile photo"; ub.disabled = true;
+          });
+          return;
+        }
         var fl = e.target.closest(".ob-fan-flag"); if (!fl || !confirm("Report this to the moderators?")) return;
         api("/flag", { kind: fl.getAttribute("data-k"), id: +fl.getAttribute("data-id") }).then(function () { fl.textContent = "Reported"; fl.disabled = true; });
       });
@@ -256,10 +339,10 @@
   function leaders(side) {
     side.innerHTML = '<div class="ob-side-card ob-side-me"></div><div class="ob-side-card"><h3>Top travellers</h3><ol class="ob-lead-list ob-l1"><li class="ob-small">…</li></ol></div>' +
       '<div class="ob-side-card"><h3>Top photographers</h3><ol class="ob-lead-list ob-l2"></ol></div><div class="ob-side-card"><h3>Most posts</h3><ol class="ob-lead-list ob-l3"></ol></div>';
-    $(".ob-side-me", side).innerHTML = ME ? avatar(ME.name) + ' <a href="profile.html?u=' + ME.id + '">' + esc(ME.name) + '</a><p class="ob-small"><a href="passport.html">Your bridge passport</a></p>'
+    $(".ob-side-me", side).innerHTML = ME ? avatar(ME.name, false, ME.av) + ' <a href="profile.html?u=' + ME.id + '">' + esc(ME.name) + '</a><p class="ob-small"><a href="passport.html">Your bridge passport</a></p>'
       : "<h3>Join the crossing</h3><p class=\"ob-small\">Pick a name to post, share photos and keep a passport of the bridges you've crossed. No password, no email.</p><button type=\"button\" class=\"ob-fan-post ob-join-btn\">Join</button>";
     api("/leaders").then(function (j) {
-      var li = function (rows, f) { return rows.length ? rows.map(function (r) { return "<li>" + avatar(r.name) + " " + who(r.id, r.name) + "<span>" + f(r) + "</span></li>"; }).join("") : '<li class="ob-small">Nobody yet. Be the first.</li>'; };
+      var li = function (rows, f) { return rows.length ? rows.map(function (r) { return "<li>" + avatar(r.name, false, r.av) + " " + who(r.id, r.name) + "<span>" + f(r) + "</span></li>"; }).join("") : '<li class="ob-small">Nobody yet. Be the first.</li>'; };
       $(".ob-l1", side).innerHTML = li(j.travellers || [], function (r) { return fmt(r.n) + " bridges"; });
       $(".ob-l2", side).innerHTML = li(j.photographers || [], function (r) { return fmt(r.n) + " photos"; });
       $(".ob-l3", side).innerHTML = li(j.posters || [], function (r) { return fmt(r.n) + " posts"; });
@@ -274,13 +357,13 @@
     api("/u?id=" + id).then(function (j) {
       if (j.error) { box.innerHTML = "<p>" + esc(j.error) + "</p>"; return; }
       var u = j.user, own = ME && ME.id === u.id; document.title = u.name + " | Only Bridges";
-      box.innerHTML = '<header class="ob-prof-head">' + avatar(u.name, true) + "<div><h1>" + esc(u.name) + "</h1><p>" + esc([u.home, "joined " + ago(u.t)].filter(Boolean).join(" · ")) + "</p>" + (u.bio ? '<p class="ob-prof-bio">' + esc(u.bio) + "</p>" : "") +
+      box.innerHTML = '<header class="ob-prof-head">' + avatar(u.name, true, u.av) + "<div><h1>" + esc(u.name) + "</h1><p>" + esc([u.home, "joined " + ago(u.t)].filter(Boolean).join(" · ")) + "</p>" + (u.bio ? '<p class="ob-prof-bio">' + esc(u.bio) + "</p>" : "") +
         (own ? '<button type="button" class="ob-fan-cancel ob-prof-edit">Edit profile</button>' : "") + '</div><ul class="ob-prof-n"><li><b>' + fmt(j.crossings.length) + "</b>bridges</li><li><b>" + fmt(j.photos.length) + "</b>photos</li><li><b>" + fmt(j.threads.length + j.posts.length) + "</b>posts</li></ul></header>" +
         '<div class="ob-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="pass">Passport</button><button role="tab" aria-selected="false" data-t="photos">Photos</button><button role="tab" aria-selected="false" data-t="posts">Forum</button></div>' +
         '<section class="ob-tab" data-t="pass">' + passportHtml(j.crossings, own) + "</section>" +
         '<section class="ob-tab" data-t="photos" hidden>' + (j.photos.length ? '<div class="ob-fan-grid ob-fan-n5">' + j.photos.map(function (p) { return '<a class="ob-fan-tile" href="' + esc((p.url || "#") + "#photos") + '"><img src="' + WALL + "/p/" + p.id + '/t.jpg" alt="' + esc(p.caption || p.label) + '" loading="lazy"><span class="ob-fan-meta">' + esc(p.label) + "</span></a>"; }).join("") + "</div>" : '<p class="ob-fan-empty"><b>No photos yet.</b></p>') + "</section>" +
         '<section class="ob-tab" data-t="posts" hidden>' + (j.threads.length + j.posts.length ? '<ol class="ob-pass-list">' + j.threads.map(function (t) { return '<li><a href="forum.html?t=' + t.id + '">' + esc(t.title) + "</a><small>started " + ago(t.t) + " · " + fmt(t.replies) + " replies</small></li>"; }).join("") +
-          j.posts.map(function (p) { return '<li><a href="forum.html?t=' + p.thread + "#p" + p.id + '">Re: ' + esc(p.title) + "</a><small>" + esc(p.body) + " · " + ago(p.t) + "</small></li>"; }).join("") + "</ol>" : '<p class="ob-fan-empty"><b>No posts yet.</b></p>') + "</section>";
+          j.posts.map(function (p) { return '<li><a href="forum.html?t=' + p.thread + "#p" + p.id + '">Re: ' + esc(p.title) + "</a><small>" + esc(plain(p.body)) + " · " + ago(p.t) + "</small></li>"; }).join("") + "</ol>" : '<p class="ob-fan-empty"><b>No posts yet.</b></p>') + "</section>";
       passportMap(box, j.crossings);
       box.addEventListener("click", function (e) {
         var tb = e.target.closest(".ob-tabs button");

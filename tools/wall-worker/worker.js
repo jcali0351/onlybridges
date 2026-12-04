@@ -34,6 +34,14 @@
    GET  /cross?bridge=<key>  how many travellers crossed it, and whether you did
    /flag and /mod also take kind "thread" and "post".
 
+   Pictures in forum posts and profile photos (pics.sql):
+   POST /forum/pic           { img, thumb, w, h }   (profile needed) a picture for a post; returns its id, which the post's text
+                             carries as [img:<id>]
+   GET  /fp/<id>.jpg, /fp/<id>/t.jpg   the picture (1600 px) and its thumbnail (480 px)
+   GET  /forum/pics          your own forum pictures, newest first (to pick a profile photo)
+   POST /me                  also takes { avatar: <id of one of your forum pictures> | 0 }
+   /mod takes kind "fpic"; a hidden picture stops being served, and a hidden profile photo falls back to the letter.
+
    Bridge keys: "Q123" (Wikidata), "nbi:ST-structure" (U.S. National Bridge Inventory), "osm:w123" (OpenStreetMap).
    No word filter: graffiti may say anything (the site owner's choice); links are refused because they are how spam works.
    Visitors are not identified: the address is only used, salted and hashed (secret SALT), to apply the rate limits and to keep
@@ -54,8 +62,9 @@ async function sha(s) { const d = await crypto.subtle.digest("SHA-256", new Text
 async function me(req, env) {
   const k = req.headers.get("X-User-Key") || "";
   if (k.length < 20) return null;
-  return await env.DB.prepare("SELECT id, name, bio, home, hidden FROM users WHERE keyhash = ?").bind(await sha(k)).first();
+  return await env.DB.prepare("SELECT id, name, bio, home, hidden, avatar FROM users WHERE keyhash = ?").bind(await sha(k)).first();
 }
+const AV = (u) => "(SELECT CASE WHEN EXISTS (SELECT 1 FROM forum_pics f WHERE f.id = " + u + ".avatar AND f.hidden = 0) THEN " + u + ".avatar ELSE 0 END)";
 const URLISH = /(https?:|www\.|\b[a-z0-9-]+\.(com|net|org|io|ru|xyz|info|biz|ly|gg|me|co|tk|top|click|link|shop|app|site|online)\b|\bdiscord\.gg\b|t\.me\/)/i;
 
 function cors(req) {
@@ -114,6 +123,17 @@ export default {
         if (!row || (row.hidden && !(env.MODKEY && same(req.headers.get("X-Mod-Key") || "", env.MODKEY)))) return new Response("Not found", { status: 404, headers: { "Access-Control-Allow-Origin": "*" } });
         return new Response(new Uint8Array(row.d), { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" } });
       }
+      const fm = path.match(/^\/fp\/(\d+)(\/t)?\.jpg$/);
+      if (req.method === "GET" && fm) {
+        const row = await env.DB.prepare("SELECT " + (fm[2] ? "thumb" : "data") + " AS d, hidden FROM forum_pics WHERE id = ?").bind(+fm[1]).first();
+        if (!row || (row.hidden && !(env.MODKEY && same(req.headers.get("X-Mod-Key") || "", env.MODKEY)))) return new Response("Not found", { status: 404, headers: { "Access-Control-Allow-Origin": "*" } });
+        return new Response(new Uint8Array(row.d), { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400", "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" } });
+      }
+      if (req.method === "GET" && path === "/forum/pics") {
+        const u = await me(req, env); if (!u) return json(req, { pics: [] });
+        const r = await env.DB.prepare("SELECT id, w, h, created AS t FROM forum_pics WHERE uid = ? AND hidden = 0 ORDER BY created DESC LIMIT 60").bind(u.id).all();
+        return json(req, { pics: r.results, avatar: u.avatar || 0 });
+      }
       if (req.method === "GET" && path === "/photos") {
         const b = url.searchParams.get("b") || "";
         if (!KEY.test(b)) return json(req, { error: "bad bridge" }, 400);
@@ -136,7 +156,8 @@ export default {
         const T = { photo: ["photos", "id, bridge, label, url, name, caption, created AS t, reports, hidden"], comment: ["photo_comments", "id, photo, name, msg, created AS t, reports, hidden"], tag: ["graffiti", "id, bridge, label, url, name, msg, created AS t, reports, hidden"],
           thread: ["threads", "id, cat, title, body AS msg, uid, (SELECT name FROM users WHERE users.id = threads.uid) AS name, created AS t, reports, hidden"],
           post: ["posts", "id, thread, body AS msg, uid, (SELECT name FROM users WHERE users.id = posts.uid) AS name, created AS t, reports, hidden"],
-          user: ["users", "id, name, bio AS msg, created AS t, 0 AS reports, hidden"] };
+          user: ["users", "id, name, bio AS msg, created AS t, 0 AS reports, hidden"],
+          fpic: ["forum_pics", "id, uid, (SELECT name FROM users WHERE users.id = forum_pics.uid) AS name, '' AS msg, created AS t, reports, hidden"] };
         if (req.method === "GET") {
           const k = T[url.searchParams.get("kind")] || T.photo, only = url.searchParams.get("only");
           const where = only === "reported" && url.searchParams.get("kind") !== "user" ? "WHERE reports > 0" : only === "hidden" ? "WHERE hidden = 1" : "";
@@ -159,7 +180,7 @@ export default {
       // ---- profiles, forum, passport: reading
       if (req.method === "GET" && path === "/u") {
         const id = parseInt(url.searchParams.get("id"), 10);
-        const u = await env.DB.prepare("SELECT id, name, bio, home, created AS t FROM users WHERE id = ? AND hidden = 0").bind(id).first();
+        const u = await env.DB.prepare("SELECT id, name, bio, home, created AS t, " + AV("users") + " AS av FROM users WHERE id = ? AND hidden = 0").bind(id).first();
         if (!u) return json(req, { error: "No such traveller." }, 404);
         const [ph, th, po, cr] = await env.DB.batch([
           env.DB.prepare("SELECT id, bridge, label, url, caption, likes, comments, created AS t FROM photos WHERE uid = ? AND hidden = 0 ORDER BY created DESC LIMIT 60").bind(id),
@@ -170,18 +191,18 @@ export default {
       }
       if (req.method === "GET" && path === "/me") {
         const u = await me(req, env);
-        return u ? json(req, { id: u.id, name: u.name, bio: u.bio, home: u.home }) : json(req, { error: "That recovery code doesn't match a profile." }, 404);
+        return u ? json(req, { id: u.id, name: u.name, bio: u.bio, home: u.home, av: u.avatar || 0 }) : json(req, { error: "That recovery code doesn't match a profile." }, 404);
       }
       if (req.method === "GET" && path === "/leaders") {
         const [a, b, c] = await env.DB.batch([
-          env.DB.prepare("SELECT u.id, u.name, COUNT(*) AS n, SUM(p.likes) AS likes FROM photos p JOIN users u ON u.id = p.uid WHERE p.hidden = 0 AND u.hidden = 0 GROUP BY u.id ORDER BY n DESC LIMIT 15"),
-          env.DB.prepare("SELECT u.id, u.name, COUNT(*) AS n FROM crossings c JOIN users u ON u.id = c.uid WHERE u.hidden = 0 GROUP BY u.id ORDER BY n DESC LIMIT 15"),
-          env.DB.prepare("SELECT u.id, u.name, COUNT(*) AS n FROM posts p JOIN users u ON u.id = p.uid WHERE p.hidden = 0 AND u.hidden = 0 GROUP BY u.id ORDER BY n DESC LIMIT 15")]);
+          env.DB.prepare("SELECT u.id, u.name, " + AV("u") + " AS av, COUNT(*) AS n, SUM(p.likes) AS likes FROM photos p JOIN users u ON u.id = p.uid WHERE p.hidden = 0 AND u.hidden = 0 GROUP BY u.id ORDER BY n DESC LIMIT 15"),
+          env.DB.prepare("SELECT u.id, u.name, " + AV("u") + " AS av, COUNT(*) AS n FROM crossings c JOIN users u ON u.id = c.uid WHERE u.hidden = 0 GROUP BY u.id ORDER BY n DESC LIMIT 15"),
+          env.DB.prepare("SELECT u.id, u.name, " + AV("u") + " AS av, COUNT(*) AS n FROM posts p JOIN users u ON u.id = p.uid WHERE p.hidden = 0 AND u.hidden = 0 GROUP BY u.id ORDER BY n DESC LIMIT 15")]);
         return json(req, { photographers: a.results, travellers: b.results, posters: c.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
       if (req.method === "GET" && path === "/forum") {
         const cat = url.searchParams.get("cat") || "", br = url.searchParams.get("bridge") || "", page = Math.max(0, parseInt(url.searchParams.get("page"), 10) || 0);
-        let q = "SELECT t.id, t.cat, t.title, substr(t.body, 1, 220) AS body, t.uid, u.name, t.bridge, t.label, t.url, t.created AS t, t.last, t.replies, t.views FROM threads t JOIN users u ON u.id = t.uid WHERE t.hidden = 0", args = [];
+        let q = "SELECT t.id, t.cat, t.title, substr(t.body, 1, 220) AS body, t.uid, u.name, " + AV("u") + " AS av, t.bridge, t.label, t.url, t.created AS t, t.last, t.replies, t.views FROM threads t JOIN users u ON u.id = t.uid WHERE t.hidden = 0", args = [];
         if (CATS.includes(cat)) { q += " AND t.cat = ?"; args.push(cat); }
         if (KEY.test(br)) { q += " AND t.bridge = ?"; args.push(br); }
         q += " ORDER BY t.last DESC LIMIT 31 OFFSET ?"; args.push(page * 30);
@@ -191,9 +212,9 @@ export default {
       }
       if (req.method === "GET" && path === "/forum/t") {
         const id = parseInt(url.searchParams.get("id"), 10);
-        const t = await env.DB.prepare("SELECT t.id, t.cat, t.title, t.body, t.uid, u.name, t.bridge, t.label, t.url, t.created AS t, t.replies, t.views FROM threads t JOIN users u ON u.id = t.uid WHERE t.id = ? AND t.hidden = 0").bind(id).first();
+        const t = await env.DB.prepare("SELECT t.id, t.cat, t.title, t.body, t.uid, u.name, " + AV("u") + " AS av, t.bridge, t.label, t.url, t.created AS t, t.replies, t.views FROM threads t JOIN users u ON u.id = t.uid WHERE t.id = ? AND t.hidden = 0").bind(id).first();
         if (!t) return json(req, { error: "That thread is gone." }, 404);
-        const p = await env.DB.prepare("SELECT p.id, p.body, p.uid, u.name, p.created AS t FROM posts p JOIN users u ON u.id = p.uid WHERE p.thread = ? AND p.hidden = 0 ORDER BY p.created ASC LIMIT 500").bind(id).all();
+        const p = await env.DB.prepare("SELECT p.id, p.body, p.uid, u.name, " + AV("u") + " AS av, p.created AS t FROM posts p JOIN users u ON u.id = p.uid WHERE p.thread = ? AND p.hidden = 0 ORDER BY p.created ASC LIMIT 500").bind(id).all();
         await env.DB.prepare("UPDATE threads SET views = views + 1 WHERE id = ?").bind(id).run();
         return json(req, { thread: t, posts: p.results });
       }
@@ -243,17 +264,41 @@ export default {
         if (name.length < 2) return json(req, { error: "Pick a name of at least two letters." }, 400);
         if (URLISH.test(name) || URLISH.test(bio) || URLISH.test(home)) return json(req, { error: "Links are not allowed in profiles." }, 400);
         const u = await me(req, env);
-        if (u) { await env.DB.prepare("UPDATE users SET name = ?, bio = ?, home = ? WHERE id = ?").bind(name, bio, home, u.id).run(); return json(req, { ok: true, id: u.id, name }); }
+        if (u) {
+          let av = u.avatar || 0;
+          if (body.avatar !== undefined) {
+            const want = parseInt(body.avatar, 10) || 0;
+            if (want && !(await env.DB.prepare("SELECT 1 AS x FROM forum_pics WHERE id = ? AND uid = ? AND hidden = 0").bind(want, u.id).first())) return json(req, { error: "Pick one of your own pictures." }, 400);
+            av = want;
+          }
+          await env.DB.prepare("UPDATE users SET name = ?, bio = ?, home = ?, avatar = ? WHERE id = ?").bind(name, bio, home, av, u.id).run();
+          return json(req, { ok: true, id: u.id, name, av });
+        }
         const day = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE who = ? AND created > ?").bind(who, now - 86400e3).first();
         if (day.n >= 5) return json(req, { error: "Too many new profiles from here today." }, 429);
         const key = [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
         const r = await env.DB.prepare("INSERT INTO users (keyhash, name, bio, home, created, who) VALUES (?, ?, ?, ?, ?, ?)").bind(await sha(key), name, bio, home, now, who).run();
         return json(req, { ok: true, id: r.meta.last_row_id, key, name });
       }
-      if (path === "/forum/thread" || path === "/forum/reply" || path === "/cross") {
+      if (path === "/forum/thread" || path === "/forum/reply" || path === "/cross" || path === "/forum/pic") {
         const u = await me(req, env);
         if (!u) return json(req, { error: "Make a profile first (just a name)." }, 401);
         if (u.hidden) return json(req, { error: "This profile has been paused by a moderator." }, 403);
+        if (path === "/forum/pic") {
+          const mi = JPEG.exec(String(body.img || "")), mt = JPEG.exec(String(body.thumb || ""));
+          if (!mi || !mt) return json(req, { error: "That picture couldn't be read. Try a JPEG or PNG photo." }, 400);
+          const img = b64bytes(mi[1]), th = b64bytes(mt[1]);
+          if (img.length > MAXIMG || th.length > MAXTHUMB) return json(req, { error: "That picture is too large." }, 413);
+          if (img[0] !== 0xff || img[1] !== 0xd8 || th[0] !== 0xff || th[1] !== 0xd8) return json(req, { error: "That picture couldn't be read." }, 400);
+          const [hr, dy, fl] = await env.DB.batch([env.DB.prepare("SELECT COUNT(*) AS n FROM forum_pics WHERE uid = ? AND created > ?").bind(u.id, now - 3600e3),
+            env.DB.prepare("SELECT COUNT(*) AS n FROM forum_pics WHERE who = ? AND created > ?").bind(who, now - 86400e3), env.DB.prepare("SELECT COUNT(*) AS n FROM forum_pics WHERE created > ?").bind(now - 3600e3)]);
+          if (hr.results[0].n >= 20) return json(req, { error: "You've added a lot of pictures this hour. Come back later." }, 429);
+          if (dy.results[0].n >= 60) return json(req, { error: "That's today's limit of pictures. Come back tomorrow." }, 429);
+          if (fl.results[0].n >= 400) return json(req, { error: "Lots of pictures are arriving right now. Try again soon." }, 503);
+          const w = Math.min(4000, Math.max(1, parseInt(body.w, 10) || 1)), h = Math.min(4000, Math.max(1, parseInt(body.h, 10) || 1));
+          const r = await env.DB.prepare("INSERT INTO forum_pics (uid, w, h, data, thumb, created, who) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(u.id, w, h, img, th, now, who).run();
+          return json(req, { ok: true, id: r.meta.last_row_id, w, h });
+        }
         if (path === "/cross") {
           const b = String(body.b || body.bridge || ""); if (!KEY.test(b)) return json(req, { error: "Unknown bridge." }, 400);
           if (body.on === false) await env.DB.prepare("DELETE FROM crossings WHERE uid = ? AND bridge = ?").bind(u.id, b).run();
@@ -283,7 +328,7 @@ export default {
         if (!t) return json(req, { error: "That thread is gone." }, 404);
         const r = await env.DB.prepare("INSERT INTO posts (thread, body, uid, created, who) VALUES (?, ?, ?, ?, ?)").bind(id, text, u.id, now, who).run();
         await env.DB.prepare("UPDATE threads SET replies = replies + 1, last = ? WHERE id = ?").bind(now, id).run();
-        return json(req, { ok: true, post: { id: r.meta.last_row_id, body: text, uid: u.id, name: u.name, t: now } });
+        return json(req, { ok: true, post: { id: r.meta.last_row_id, body: text, uid: u.id, name: u.name, av: u.avatar || 0, t: now } });
       }
       // ---- photos: posting, liking, commenting, reporting
       if (path === "/photo") {
