@@ -46,8 +46,23 @@ def name(r):
     return (r[I["carries"]] or "Bridge") + (" over " + r[I["crosses"]] if r[I["crosses"]] else "")
 
 
+# the bridges' and counties' own pages (tools/build_bridge_pages.py): link them when they exist, so search engines find them
+SEO = os.path.join(ROOT, "data", "cms", "seo")
+PAGES = json.load(open(os.path.join(SEO, "pages.json"), encoding="utf-8")) if os.path.exists(os.path.join(SEO, "pages.json")) else {}
+CPAGES = json.load(open(os.path.join(SEO, "county-pages.json"), encoding="utf-8")) if os.path.exists(os.path.join(SEO, "county-pages.json")) else {}
+_CN = {}
+
+
+def county_page(st, cname):
+    if st not in _CN:
+        d = json.load(open(os.path.join(NBI, st + ".json"), encoding="utf-8"))
+        _CN[st] = {v: CPAGES.get(st + "-" + k) for k, v in d["counties"].items()}
+    return _CN[st].get(cname)
+
+
 def rec(st, r):
-    return "bridge.html?id=" + st + "-" + r[I["id"]].replace(" ", "%20")
+    k = st + "-" + r[I["id"]]
+    return PAGES.get(k) or "bridge.html?id=" + k.replace(" ", "%20")
 
 
 def grade(c):
@@ -168,8 +183,8 @@ def main():
                 "<h2>The busiest bridges in %s</h2>" % e(sn) + table(["#", "Bridge", "Where", "Built", "Type", "Condition", "Traffic"], nbi_rows(top(lambda x: -(x[1][I["adt"]] or 0)), adt)) +
                 "<h2>Bridges in poor condition that carry the most traffic</h2>" + table(["#", "Bridge", "Where", "Built", "Type", "Condition", "Traffic"],
                     nbi_rows(sorted([x for x in lst if x[1][I["cond"]] == "P"], key=lambda x: -(x[1][I["adt"]] or 0))[:10], adt)) +
-                "<h2>Every county</h2><p>How many bridges each county has and how many are rated poor. Each opens that county's bridges in the directory.</p>" +
-                table(["#", "County", "Bridges", "Poor", "Share poor", "Good"], [[i + 1, '<a href="directory.html?st=%s&amp;q=%s">%s</a>' % (st, e(re.sub(r"\s+(County|Parish|Borough|Census Area|Municipality)$", "", k).replace(" ", "+")), e(k or "Unknown")),
+                "<h2>Every county</h2><p>How many bridges each county has and how many are rated poor. Each opens that county's own page: its busiest, oldest, longest and poor bridges.</p>" +
+                table(["#", "County", "Bridges", "Poor", "Share poor", "Good"], [[i + 1, ('<a href="%s">%s</a>' % (county_page(st, k), e(k))) if county_page(st, k) else '<a href="directory.html?st=%s&amp;q=%s">%s</a>' % (st, e(re.sub(r"\s+(County|Parish|Borough|Census Area|Municipality)$", "", k).replace(" ", "+")), e(k or "Unknown")),
                     fmt(v[0]), fmt(v[1]), "%.1f%%" % (100 * v[1] / v[0]), fmt(v[2])] for i, (k, v) in enumerate(sorted(bycounty.items(), key=lambda x: -x[1][0]))]))
         pages.append(page("bridges-in-" + slug(sn), "Bridges in " + sn, "Bridges in %s: %s bridges, their condition and the longest | Only Bridges" % (sn, fmt(n)),
             "All %s highway bridges in %s: %s rated poor, the longest, oldest and busiest, and every county's bridges, from the National Bridge Inventory." % (fmt(n), sn, fmt(cnt["P"])), body))
