@@ -229,7 +229,7 @@ def main():
     sec.append("<h3>Condition by owner</h3><p>Who owns a bridge matters: states keep the big highway bridges; counties and towns own most of the small rural ones.</p>" + stack(rows_own) +
                table(["Owner", "Good", "Fair", "Poor"], [(a, fmt(b), fmt(c), fmt(d)) for a, b, c, d in rows_own]))
 
-    sec.append('<h2 id="age">Age</h2><p>Most of America's bridges still standing went up between the 1960s and the 1990s, the Interstate era, when far more were built than in any decade before. An earlier burst in the 1930s came with the New Deal road programs; few bridges from before then survive.</p>' +
+    sec.append('<h2 id="age">Age</h2><p>Most of America’s bridges still standing went up between the 1960s and the 1990s, the Interstate era, when far more were built than in any decade before. An earlier burst in the 1930s came with the New Deal road programs; few bridges from before then survive.</p>' +
                "<h3>Bridges still standing, by decade built</h3>" + vbar(decades, BLUE, every=2) + table(["Decade", "Bridges"], [(a, fmt(b)) for a, b in decades]))
     sec.append("<h3>Condition by age</h3><p>Older bridges are much more likely to be poor, unless they have been rebuilt.</p>" + stack(age_rows) +
                table(["Age", "Good", "Fair", "Poor"], [(a, fmt(b), fmt(c), fmt(d)) for a, b, c, d in age_rows]))
