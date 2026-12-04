@@ -54,5 +54,6 @@ months older than the newest inspection in the inventory). Bridges outside the N
 inspection is published. It summarises FHWA data and says it is not an engineering assessment.
 
 ## Logo
-White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the dark header (`#1E2430`, white on it is 15.55:1).
+White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the black header (`#000000`, white on it is 21:1).
 Files in `img/brand/`; the tab icon is `img/brand/favicon.svg` (the badge).
+The header background is set by `--ob-header` in `cms/bridges.css`. To change only that colour on the live template, without touching the logo or the rest of the CSS: `window.HB = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(HB.raw + "tools/cms-header-black.js")).text())`.

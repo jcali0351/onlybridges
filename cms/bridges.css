@@ -1,9 +1,9 @@
 /* ===================== ONLY BRIDGES (bridges.js) =====================
    Ironwork over a river: a deep girder-steel header, hero and footer crossed by a faint truss lattice, warm paper
-   pages, river blue for the everyday and rivet-rust for the historic. Tokens: girder #1F2A36, header #1E2430, steel #34495E,
+   pages, river blue for the everyday and rivet-rust for the historic. Tokens: girder #1F2A36, header #000000, steel #34495E,
    river #2E6F95, rust #C2552B, ember #E07B39, amber #E8B04A, gold #D9A21B, paper #F5F3EE, line #DCD8CE. */
 :root { --ob-girder: #1F2A36; --ob-steel: #34495E; --ob-river: #2E6F95; --ob-rust: #C2552B; --ob-ember: #E07B39; --ob-amber: #E8B04A;
-  --ob-gold: #D9A21B; --ob-header: #1E2430; --ob-paper: #F5F3EE; --ob-line: #DCD8CE; }
+  --ob-gold: #D9A21B; --ob-header: #000000; --ob-paper: #F5F3EE; --ob-line: #DCD8CE; }
 body { background: var(--ob-paper); }
 a { color: #1F5F84; }
 :focus-visible { outline: 3px solid var(--ob-gold); outline-offset: 2px; }
@@ -16,7 +16,7 @@ a { color: #1F5F84; }
     linear-gradient(0deg, transparent 96%, rgba(255,255,255,.06) 96%);
   background-size: 64px 110px;
 }
-/* header and mobile menu: #1E2430 so the white wordmark reads (15.55:1). The CSS truss icon hides once the logo image is present. */
+/* header and mobile menu: #000000 so the wordmark reads (21:1). The CSS truss icon hides once the logo image is present. The orange bottom border is unchanged. */
 body .style-bold .top, body .top.tc-header { background-color: var(--ob-header); border-bottom: 3px solid var(--ob-rust); box-shadow: 0 8px 24px -16px rgba(0,0,0,.8); }
 .top-in { min-height: 72px; }
 .top .brand, .top .brand span, .top .brand b { color: #fff !important; font-weight: 800; letter-spacing: .03em; }
