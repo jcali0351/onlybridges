@@ -52,7 +52,9 @@
 
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const links = (ch.header && ch.header.links) || [];
-  if (!links.some((l) => l.link === "webcams")) { const at = links.findIndex((l) => l.link === "history"); links.splice(at < 0 ? links.length : at, 0, { label: "Webcams", link: "webcams" }); ch.header.links = links; }
+  if (links.some((l) => (l.label || "").trim().toLowerCase() === "bridges")) {
+    // menu is nested under Bridges (tools/cms-nav-bridges.js); do not add a top-level item
+  } else if (!links.some((l) => l.link === "webcams")) { const at = links.findIndex((l) => l.link === "history"); links.splice(at < 0 ? links.length : at, 0, { label: "Webcams", link: "webcams" }); ch.header.links = links; }
   const col = (ch.footer.columns || []).find((c) => c.heading === "The world") || (ch.footer.columns || [])[0];
   if (col && !(ch.footer.columns || []).some((c) => (c.links || []).some((l) => l.link === "webcams"))) col.links.push({ label: "Bridge webcams", link: "webcams" });
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);

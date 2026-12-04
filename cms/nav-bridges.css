@@ -1,0 +1,21 @@
+/* ===== Only Bridges · Bridges dropdown (tools/cms-nav-bridges.js keeps this between the OBNB markers) ===== */
+.obnb-dd { position: relative; display: flex; align-items: center; }
+.obnb-dd > .obnb-btn { background: none; border: 0; color: #E9EDF2; cursor: pointer; padding: 4px 6px; margin-left: -4px; font: inherit; line-height: 1; }
+.obnb-dd > .obnb-btn::after { content: ""; display: inline-block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
+.obnb-dd.open > .obnb-btn::after { transform: rotate(-135deg) translateY(-1px); }
+.obnb-menu { display: none; position: absolute; top: 100%; left: 0; z-index: 50; min-width: 280px; max-height: calc(100vh - 90px); overflow: auto; background: var(--ob-header, #000000); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid var(--ob-ember, #E07B39); border-radius: 0 0 8px 8px; padding: 6px 0; box-shadow: 0 18px 30px -18px rgba(0,0,0,.8); }
+.obnb-menu a { display: block; padding: 9px 16px !important; border: 0 !important; white-space: nowrap; font-weight: 500 !important; color: #E9EDF2 !important; }
+.obnb-menu a:hover, .obnb-menu a:focus-visible { background: rgba(255,255,255,.07) !important; }
+.obnb-menu a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--ob-ember, #E07B39); }
+.obnb-label { display: block; padding: 8px 16px 2px; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ob-amber, #E8B04A); }
+@media (min-width: 1361px) {
+  .obnb-dd:hover .obnb-menu, .obnb-dd:focus-within .obnb-menu, .obnb-dd.open .obnb-menu { display: block; }
+}
+@media (max-width: 1360px) {
+  .obnb-dd { flex-wrap: wrap; }
+  .obnb-dd > a { flex: 1; }
+  .obnb-dd > .obnb-btn { padding: 12px 14px; border-left: 1px solid rgba(255,255,255,.1); }
+  .obnb-menu { position: static; width: 100%; max-height: none; box-shadow: none; border: 0; border-left: 3px solid var(--ob-ember, #E07B39); border-radius: 0; margin: 0 0 6px 4px; }
+  .obnb-dd.open .obnb-menu { display: block; }
+  .obnb-menu a { padding: 10px 14px !important; border-bottom: 1px solid rgba(255,255,255,.06) !important; }
+}

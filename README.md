@@ -34,6 +34,9 @@ highlighted, 2,000 featured American bridges, and a world catalogue of 64,991 br
    - Condition badges, blueprints and galleries: `window.OM = { siteId: 96, raw: "…/<commit>/", deploy: true }; eval(await (await fetch(OM.raw + "tools/cms-media.js")).text())`
    All three are safe to run again: they upload only missing pictures and create only missing entries.
 
+## Top menu
+A single "Bridges" parent holds every current header link in a dropdown (hover and focus on desktop, toggle in the mobile menu). The CMS chrome only supports a flat list, so `tools/cms-nav-bridges.js` writes one header item and patches the live `style.css` / `site.js` in place. `window.NB = { raw: "…/<commit>/", deploy: true }; eval(await (await fetch(NB.raw + "tools/cms-nav-bridges.js")).text())`. Other installers leave that parent in place if they see it.
+
 ## Front-end
 `cms/bridges.css` and `cms/bridges.js` + `cms/world.js` are appended to the Atlas template's style.css and site.js
 (all three installers write them the same way, so none reverts another): `.ob-map`, `.ob-dir`, `.ob-record` (U.S.),

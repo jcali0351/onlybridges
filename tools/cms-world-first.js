@@ -126,7 +126,12 @@
   // 4. menu and footer
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   ch.header.menu = "custom";
-  ch.header.links = [["World map", "world-map"], ["Famous bridges", "world"], ["Countries", "world-directory"], ["United States", "map"], ["Blueprints", "blueprints"], ["Webcams", "webcams"], ["History", "history"], ["About", "about"]].map(([label, link]) => ({ label, link }));
+  const hasBridges = (ch.header.links || []).some((l) => (l.label || "").trim().toLowerCase() === "bridges");
+  if (hasBridges) {
+    // tools/cms-nav-bridges.js nests every item under Bridges; do not flatten the menu again
+  } else {
+    ch.header.links = [["World map", "world-map"], ["Famous bridges", "world"], ["Countries", "world-directory"], ["United States", "map"], ["Blueprints", "blueprints"], ["Webcams", "webcams"], ["History", "history"], ["About", "about"]].map(([label, link]) => ({ label, link }));
+  }
   ch.header.cta_text = "Search"; ch.header.cta_link = "world-directory";
   ch.footer.about = "The bridges of the world: " + fmt(W.world) + " of them in " + fmt(W.countries) + " countries, with photographs, maps and blueprints, and the inspection ratings of every U.S. highway bridge. A free public project from Tenshi Systems, not connected with any government agency.";
   ch.footer.columns = [

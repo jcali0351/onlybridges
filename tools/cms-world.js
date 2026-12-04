@@ -147,7 +147,9 @@
   // 4. menu and footer
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const links = (ch.header && ch.header.links) || [];
-  if (!links.some((l) => l.link === "world-map")) {
+  if (links.some((l) => (l.label || "").trim().toLowerCase() === "bridges")) {
+    // menu is nested under Bridges (tools/cms-nav-bridges.js); do not add a top-level item
+  } else if (!links.some((l) => l.link === "world-map")) {
     const at = links.findIndex((l) => l.link === "about");
     links.splice(at < 0 ? links.length : at, 0, { label: "World", link: "world-map" });
     ch.header.links = links;

@@ -41,7 +41,9 @@
 
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   const links = (ch.header && ch.header.links) || [];
-  if (!links.some((l) => l.link === "history")) {
+  if (links.some((l) => (l.label || "").trim().toLowerCase() === "bridges")) {
+    // menu is nested under Bridges (tools/cms-nav-bridges.js); do not add a top-level item
+  } else if (!links.some((l) => l.link === "history")) {
     const at = links.findIndex((l) => l.link === "blueprints");
     links.splice(at < 0 ? links.length : at + 1, 0, { label: "History", link: "history" });
     ch.header.links = links;
