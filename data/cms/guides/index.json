@@ -4,6 +4,7 @@
   "how-to-popsicle-stick-truss-bridge",
   "how-to-spaghetti-bridge",
   "how-to-paper-cardboard-beam-bridge",
+  "how-to-lego-arch-bridge",
   "how-to-leonardo-da-vinci-bridge",
   "how-to-backyard-garden-footbridge"
  ],
@@ -23,6 +24,10 @@
   {
    "label": "Paper and cardboard beam bridge",
    "link": "how-to-paper-cardboard-beam-bridge"
+  },
+  {
+   "label": "LEGO arch bridge",
+   "link": "how-to-lego-arch-bridge"
   },
   {
    "label": "Leonardo da Vinci stick bridge",

@@ -279,3 +279,48 @@ def davinci():
         difficulty="Easy", time="20 to 45 minutes", cost="", type="Arch (reciprocal frame)", card="hero", images=imgs, extras=extras, parts=parts, tools=tools, test=test, extras_after="Variations", gallery_title="More pictures: Leonardo's bridges, big and small")
 
 davinci()
+
+def lego():
+    import svg_lego as L
+    imgs = [
+      D("cover", L.side("A LEGO arch bridge", "ordinary bricks on a baseplate", 9, True, True, labels=True), "Side view of a LEGO bridge: two grey piers stepping inward in red courses to an orange crown course, a yellow tie course and a deck", "the bridge you will build: piers that step in one stud per course, a crown course, a tie course and a deck."),
+      D("forces", V.structure("arch", "An arch under load", "every block squeezed", force=True, load=True, labels=True), "Diagram of a stone arch with voussoirs, a keystone, and abutments resisting outward thrust", "an arch turns the load into squeezing all the way to its feet, and pushes outward on its abutments."),
+      D("corbel-vs-true", L.corbel_vs_true("True arch or corbel arch?", "two ways to span with blocks"), "A true arch of wedge-shaped voussoirs beside a corbel arch of flat courses stepping inward", "a true arch uses wedges whose joints point to a centre; a corbel arch steps flat courses inward. Yours is a corbel arch."),
+      P("pont-du-gard", "Pont du Gard (24).jpg", "The Pont du Gard, a three-tier Roman stone aqueduct bridge", "The Pont du Gard, southern France: a Roman aqueduct bridge of the first century AD."),
+      P("alcantara", "Puente de Alcántara.jpg", "The Roman bridge of Alcántara with tall stone arches over a river", "The Alcántara Bridge over the Tagus, Spain, built under Trajan in the early second century."),
+      P("stari-most", "Mostar Stari Most BW 2024-10-01 12-58-38.jpg", "The Stari Most single stone arch over the Neretva river in Mostar", "Stari Most, Mostar (1566; rebuilt and reopened 2004): a single, slender stone arch."),
+      P("corbel", "Corbel Arch passage way - Cobá Maya site QR 2020.jpg", "A Maya corbel arch passage of stepped stones at Cobá, Mexico", "A Maya corbel arch at Cobá, Mexico: flat stones stepping inward until they meet."),
+      P("wuppertal", "Wuppertal, Lego-Brücke Dahler Str., SW-Seite (4).jpg", "A concrete bridge in Wuppertal painted to look like giant LEGO bricks", "The 'LEGO bridge' in Wuppertal, Germany: a concrete bridge painted to look like giant bricks."),
+      D("workspace", V.workspace("Set up the work area", [("plate", "baseplate"), ("brick", "2x4 bricks"), ("brick", "2x2 and 1x2 bricks"), ("plate", "plates for the deck"), ("ruler", "mm ruler"), ("scale", "kitchen scale"), ("bucket", "cup for weights"), ("pencil", "notebook + pencil")], "sort first", "Sort bricks by size into trays before you start."), "Top view of a work area with a baseplate, bricks by size, plates, ruler, scale, cup and notebook", "sort the bricks by size first; it makes the running bond easy to plan."),
+      P("bricks", "Lego Color Bricks.jpg", "A pile of colourful LEGO bricks", "A pile of ordinary LEGO bricks: all you need."),
+      D("plan", L.plan("Lay out the plan", "step 2"), "Top view of a baseplate with two 6 by 4 stud pier footprints and a 16-stud gap between them", "two pier footprints, 6 by 4 studs, with exactly 16 studs between their inside faces."),
+      D("steps", L.side("The steps of the arch", "step 3", 9, labels=False, note="Course 1: base. Courses 2-8: one stud further in each side. Course 9: closes the gap."), "Side view of nine courses: a base course, seven courses stepping inward one stud each side, and a crown course", "seven courses step in one stud each side; the ninth closes the two-stud gap."),
+      D("bond", L.pier_bond("Lay every course in a running bond", "step 5"), "Side view of a pier with the joints in each course staggered over the bricks below", "stagger every joint over the middle of a brick below."),
+      D("first-courses", L.side("Step the courses into the gap", "step 6", 3, hi=3, note="Each new course reaches one stud further in; build both sides together."), "Side view of the first three courses with the newest one stepping one stud further into the gap", "each course reaches one stud further into the gap than the one below it."),
+      D("eighth", L.side("Keep both sides even", "step 7", 8, ruler=True, note="The gap shrinks by two studs per course; at course 8 it is two studs wide."), "Side view of eight courses with the remaining two-stud gap marked", "count the remaining gap after every course: it shrinks by exactly two studs."),
+      D("crown", L.side("Close the crown", "step 8", 9, hi=9, note="A full course across the bridge locks the two halves together."), "Side view with the crown course highlighted, spanning the last gap", "the crown course spans the last gap and locks the halves into one structure."),
+      D("tie", L.side("Add a tie course", "step 9", 9, tie=True, hi="tie", note="Overlap every joint of the crown course."), "Side view with a yellow tie course across the whole bridge above the crown", "a tie course adds weight above the arch and ties the piers and crown together."),
+      D("deck", L.side("Add the deck", "step 10", 9, tie=True, deck=True, note="Plates with offset joints, and a low parapet at each end."), "Side view of the finished bridge with a dark deck of plates", "a deck of plates, joints offset, finishes the bridge."),
+      D("beam", L.beam("The comparison beam", "step 11"), "Side view of two plain piers with a flat beam of overlapping plates across the same 16-stud gap", "a flat beam of overlapping plates across the same gap, for a fair comparison."),
+      D("load-test", L.side("Load test setup", "step 12", 9, tie=True, deck=True, load=True, note="Read the drop at midspan on the upright ruler after each step."), "Side view of the bridge with a cup of weights at midspan and an upright ruler beside it", "a cup at midspan and an upright ruler to read the drop after each step."),
+      D("results", V.results_sheet("Record each step", [("0 (empty cup)", "0", "arch: / beam:"), ("+5 coins", "", ""), ("+10 coins", "", ""), ("+15 coins", "", ""), ("+20 coins", "", ""), ("…", "", "")], "step 13", "Note which joints open: open joints are being pulled apart."), "Results sheet with columns for load, midspan drop and notes for the arch and the beam", "record the load, the drop and which joints open, for both bridges."),
+      D("failures", V.failure_modes("How LEGO bridges fail", [("peel", "Beam: bottom joints pull open"), ("sag", "Arch: crown drops as hinges form"), ("slip", "Pier slides outward (thrust)"), ("split", "Pier splits along stacked joints"), ("twist", "Narrow bridge tips sideways"), ("crush", "A step tips forward under load")], "step 14"), "Six small drawings of LEGO bridge failures", "the beam's bottom joints open first; the arch fails by hinging at the crown and springings, or by pushing its piers apart."),
+      D("bond-compare", L.pier_bond("Running bond vs stack bond", "common mistakes", compare=True), "Comparison of a running bond with staggered joints and a stack bond with one straight crack line", "staggered joints tie a wall together; stacked joints leave a straight line to split along."),
+      D("variations", L.variations("Variations to try", "variations"), "Three variations: a taller arch stepped by half a stud, a two-span viaduct and a three-tier aqueduct", "a taller arch, a two-span viaduct, or a mini Pont du Gard."),
+    ]
+    extras = [
+      P("pont-du-gard-2", "Pont du Gard (30).jpg", "Another view of the Pont du Gard's stone arches", "The Pont du Gard's lower tier of large arches."),
+      P("ponte-vecchio", "Ponte Vecchio at dusk 1.JPG", "The Ponte Vecchio in Florence at dusk, with its segmental arches", "The Ponte Vecchio, Florence: flatter segmental arches."),
+      P("stari-most-night", "Mostar, Stari Most at night.jpg", "Stari Most lit up at night", "Stari Most at night."),
+      P("atreus", "Treasury of Atreus Entrance Mycenae.jpg", "The entrance to the Treasury of Atreus at Mycenae", "The Treasury of Atreus, Mycenae: a Bronze Age corbelled tomb."),
+      P("chichen", "Chichen Itza Siblings Arch.jpg", "A Maya corbel arch at Chichén Itzá", "A corbel arch at Chichén Itzá, Mexico."),
+      P("wuppertal-2", "Wuppertal, Lego-Brücke Dahler Str., SW-Seite (14).jpg", "Another view of the Wuppertal LEGO-painted bridge", "The Wuppertal LEGO bridge from street level."),
+      P("brick", "Lego 2x4 brick.jpg", "A single 2x4 LEGO brick", "The 2x4 brick: 8 mm stud spacing, 9.6 mm tall."),
+    ]
+    parts = [("lego_wm", "1 box", "piers, arch, deck"), ("base_wm", "1", "locks the piers down"), ("cardboard_generic", "optional", "bonus true-arch wedges"), ("titebond_amz", "optional", "gluing cardboard layers")]
+    tools = [("ruler_generic", "1", "measuring span and drop"), ("pencil_generic", "1", "recording"), ("xacto_amz", "optional", "cutting wedges (adult)"), ("books_generic", "optional", "bonus arch abutments")]
+    test = [("scale_amz", "1", "weighing bridge and load"), ("coins_generic", "a handful", "test weights")]
+    GUIDES["lego-arch-bridge"] = dict(num=6, title="LEGO arch bridge", source="own draft (no Content Bot file yet)", blurb="A stepped arch of ordinary LEGO bricks on a baseplate, tested against a flat beam to show why arches carry so much.",
+        difficulty="Easy", time="About 1.5 hours with testing", cost="", type="Arch", card="pont-du-gard", images=imgs, extras=extras, parts=parts, tools=tools, test=test, extras_after="Variations", gallery_title="More pictures: arches old and new")
+
+lego()
