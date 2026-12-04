@@ -150,7 +150,7 @@
       '<canvas class="ob-tr-cv" width="960" height="460" aria-label="Truss builder: click two joints to join them with a beam"></canvas>' +
       '<p class="ob-small ob-tr-msg" role="status">Click a joint, then another joint, to lay a beam between them. Click empty space above or below the deck to add a joint. The deck joints sit on the dashed line; the two red ones are fixed to the cliffs. Triangles are strong; squares fold.</p>';
     var cv = $("canvas", box), cx = cv.getContext("2d"), msg = $(".ob-tr-msg", box), mode = "wood", sel = -1, running = false, raf = 0;
-    var W = 960, H = 460, DY = 270, X0 = 140, X1 = 820, NDECK = 7, MAT = { wood: { k: 1, lim: .022, c: 100, col: "#B9772E" }, steel: { k: 2.2, lim: .035, c: 250, col: "#5E7EA3" }, deck: { k: 1.6, lim: .03, c: 0, col: "#333" } };
+    var W = 960, H = 460, DY = 270, X0 = 140, X1 = 820, NDECK = 7, MAT = { wood: { k: 1, lim: .01, c: 100, col: "#B9772E" }, steel: { k: 2.2, lim: .02, c: 250, col: "#5E7EA3" }, deck: { k: 1.6, lim: .005, c: 0, col: "#333" } };   // tuned so a bare deck or a frame without diagonals falls and a triangulated truss holds
     var N, E, truck;
     function reset() {
       N = []; E = [];
@@ -207,11 +207,11 @@
       var steps = 0, deckIdx = N.map(function (n, i) { return n.deck ? i : -1; }).filter(function (i) { return i >= 0; });
       (function tick() {
         for (var sub = 0; sub < 8; sub++) {
-          N.forEach(function (n) { if (n.fixed) return; var vx = (n.x - n.px) * .99, vy = (n.y - n.py) * .99; n.px = n.x; n.py = n.y; n.x += vx; n.y += vy + .02; });
+          N.forEach(function (n) { if (n.fixed) return; var vx = (n.x - n.px) * .99, vy = (n.y - n.py) * .99; n.px = n.x; n.py = n.y; n.x += vx; n.y += vy + .03; });
           // the truck's weight on the deck joints under it
           if (truck.x > X0 && truck.x < X1) {
             var seg = (truck.x - X0) / ((X1 - X0) / (NDECK - 1)), k = Math.floor(seg), f = seg - k, a = N[deckIdx[k]], b = N[deckIdx[Math.min(k + 1, NDECK - 1)]];
-            if (a && !a.fixed) a.y += .09 * (1 - f); if (b && !b.fixed) b.y += .09 * f;
+            if (a && !a.fixed) a.y += .3 * (1 - f); if (b && !b.fixed) b.y += .3 * f;
             truck.y = a && b ? a.y + (b.y - a.y) * f : DY;
           } else truck.y = DY;
           for (var it = 0; it < 6; it++) E.forEach(function (e) {
