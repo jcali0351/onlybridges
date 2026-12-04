@@ -96,3 +96,14 @@
 .ob-extras span { font-size: 2rem; line-height: 1; }
 .ob-extras b { font-size: 1.15rem; }
 .ob-extras small { color: #6B7783; font-size: .95rem; }
+
+/* share rows (bridge pages, Bridge Madness picks) */
+.ob-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 18px; }
+.ob-share button, .ob-share a { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D4DAE0; background: #fff;
+  color: #1F2A36 !important; font: inherit; font-size: .88rem; font-weight: 700; text-decoration: none !important; cursor: pointer; }
+.ob-share button:hover, .ob-share a:hover { border-color: #E8B04A; }
+.ob-share .ob-share-main { background: linear-gradient(135deg, #E8B04A, #E07B39); border: 0; color: #1A1F27 !important; }
+.ob-share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ob-bm-share { margin: 14px 0; padding: 14px 18px; border-radius: 14px; background: #FFF7E8; border: 1px solid #F0D49A; }
+.ob-bm-share p { margin: 0; }
+.ob-bm-share .ob-share { margin: 10px 0 0; }

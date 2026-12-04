@@ -5,7 +5,9 @@
    .ob-repair    the repair bill: what replacing every poor bridge would roughly cost, by state and county (fun/repair.json)
    .ob-films     bridges in film: famous scenes on real bridges, on a map (fun/films.json)
    On every U.S. record: "Embed this bridge's condition" (the Worker's embed.js badge) and, for bridges built or rebuilt since
-   2015, a satellite slider between Esri's oldest Wayback imagery (February 2014) and today's. */
+   2015, a satellite slider between Esri's oldest Wayback imagery (February 2014) and today's.
+   Share buttons on every bridge page, Bridgle scores and Madness picks, through the Worker's share links (/s/…), which carry a
+   proper link preview for X, Facebook, Discord and the rest. */
 (function () {
   "use strict";
   var WALL = "https://onlybridges-wall.jcali0351.workers.dev";
@@ -25,6 +27,48 @@
     var base = [].filter.call(document.scripts, function (s) { return /site\.js(\?|$)/.test(s.src); })[0], root = base ? base.src.replace(/site\.js(\?.*)?$/, "") : "";
     document.head.appendChild(el("link", { rel: "stylesheet", href: root + "vendor/leaflet.css" }));
     var s = el("script", { src: root + "vendor/leaflet.js" }); s.onload = function () { cb(window.L); }; document.head.appendChild(s);
+  }
+
+  // ------------------------------------------------------------------ sharing
+  var SH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>';
+  function shareRow(url, title, text) {
+    var row = el("div", { "class": "ob-share" });
+    var e = encodeURIComponent, t = text || title;
+    row.innerHTML = '<button type="button" class="ob-share-main">' + SH_ICON + "<span>Share</span></button>" +
+      '<button type="button" class="ob-share-copy">Copy link</button>' +
+      '<a class="ob-share-x" target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + e(t) + "&url=" + e(url) + '">X</a>' +
+      '<a class="ob-share-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '">Facebook</a>' +
+      '<a class="ob-share-rd" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=' + e(url) + "&title=" + e(title) + '">Reddit</a>' +
+      '<a class="ob-share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + e(t + " " + url) + '">WhatsApp</a>';
+    var main = $(".ob-share-main", row), copy = $(".ob-share-copy", row);
+    if (!navigator.share) main.hidden = true;
+    main.addEventListener("click", function () { navigator.share({ title: title, text: text || "", url: url }).catch(function () {}); });
+    copy.addEventListener("click", function () {
+      var done = function () { copy.textContent = "✓ Link copied"; setTimeout(function () { copy.textContent = "Copy link"; }, 2500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt("Copy this link:", url); });
+      else prompt("Copy this link:", url);
+    });
+    return row;
+  }
+  // a Share row on every bridge page: U.S. records, OpenStreetMap records and the famous bridges' own pages
+  function bridgeShare() {
+    var q = new URLSearchParams(location.search), file = location.pathname.split("/").pop(), url = "", spot = null;
+    function place() {
+      if (document.querySelector(".ob-share-bridge")) return true;
+      if (file === "bridge.html" && q.get("id")) { spot = $(".ob-record .ob-lead"); url = WALL + "/s/b/" + encodeURIComponent(q.get("id")); }
+      else if (file === "osm-bridge.html" && q.get("id") && q.get("c")) { spot = $(".ob-orecord .ob-lead"); url = WALL + "/s/o/" + encodeURIComponent(q.get("c").toUpperCase()) + "/" + encodeURIComponent(q.get("id")); }
+      else if ($(".tw-entry h1") && /(^|-)bridges?-/.test(file)) { spot = $(".tw-entry h1"); url = location.origin + location.pathname; }
+      else return true;
+      if (!spot) return false;
+      var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "This bridge";
+      var row = shareRow(url, name + " | Only Bridges", name + " on Only Bridges"); row.classList.add("ob-share-bridge");
+      spot.parentNode.insertBefore(row, spot.nextSibling);
+      return true;
+    }
+    if (place()) return;
+    var mo = new MutationObserver(function () { if (place()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 20000);
   }
 
   // ------------------------------------------------------------------ Bridgle
@@ -68,8 +112,8 @@
         }
         var sh = $(".ob-bg-share", box);
         if (sh) sh.addEventListener("click", function () {
-          var t = "Bridgle #" + n + " " + (st.won ? st.guesses.length : "X") + "/6\n" + grid() + "\nhttps://onlybridges.tenshisystems.com/bridgle.html";
-          if (navigator.share) navigator.share({ text: t }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { sh.textContent = "✓ Copied"; });
+          var g = st.won ? st.guesses.length : "X", link = WALL + "/s/bridgle?n=" + n + "&g=" + g, t = "Bridgle #" + n + " " + g + "/6\n" + grid();
+          if (navigator.share) navigator.share({ text: t, url: link }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(t + "\n" + link).then(function () { sh.textContent = "✓ Copied"; });
         });
       }
       function guess(g) {
@@ -137,6 +181,12 @@
           mine[p[0] + ":" + p[1]] = p[2]; count[p[0] + ":" + p[1] + ":0"] = 0; count[p[0] + ":" + p[1] + ":1"] = 0;
           (j.counts || []).forEach(function (x) { count[p[0] + ":" + p[1] + ":" + x.p] = x.n; });
           draw(p[0]);
+          var me = rounds[p[0]][2 * p[1] + p[2]], vs = rounds[p[0]][2 * p[1] + 1 - p[2]];
+          if (me) {
+            var bar = el("div", { "class": "ob-bm-share" }, "<p>You picked <b>" + esc(me.b[0]) + "</b>" + (vs ? " over " + esc(vs.b[0]) : "") + ". Get your friends to back it:</p>");
+            bar.appendChild(shareRow(WALL + "/s/madness?b=" + pool.indexOf(me.b) + "&o=" + (vs ? pool.indexOf(vs.b) : -1), "I'm backing " + me.b[0] + " in Bridge Madness", "I'm backing " + me.b[0] + (vs ? " over " + vs.b[0] : "") + " in Bridge Madness. Vote:"));
+            var head = $(".ob-bm-head", box); head.parentNode.insertBefore(bar, head.nextSibling);
+          }
         });
       });
       draw(show);
@@ -310,6 +360,7 @@
   }
 
   document.querySelectorAll(".ob-bridgle").forEach(initBridgle);
+  bridgeShare();
   document.querySelectorAll(".ob-bracket").forEach(initBracket);
   document.querySelectorAll(".ob-truss").forEach(initTruss);
   document.querySelectorAll(".ob-repair").forEach(initRepair);

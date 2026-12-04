@@ -53,7 +53,7 @@ export async function share(req, env, url, path) {
   try {
     // ---- pictures
     const cm = path.match(/^\/card\/([a-z-]+)\.jpg$/);
-    if (cm && cm[1] !== "sat") {
+    if (cm && cm[1] !== "sat" && cm[1] !== "w") {
       if (!CARDS.has(cm[1])) return new Response("Not found", { status: 404 });
       const r = await fetch(RAW + "data/site/cards/" + cm[1] + ".jpg", { cf: { cacheTtl: 86400, cacheEverything: true } });
       if (!r.ok) return new Response("Not found", { status: 404 });
@@ -68,6 +68,14 @@ export async function share(req, env, url, path) {
       const r = await fetch(esri, { cf: { cacheTtl: 604800, cacheEverything: true } });
       if (!r.ok || !/image/.test(r.headers.get("Content-Type") || "")) return Response.redirect(origin + "/card/site.jpg", 302);
       return new Response(r.body, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=604800", "Access-Control-Allow-Origin": "*" } });
+    }
+    // a bracket bridge's Wikimedia Commons photo (Commons refuses some crawlers, so it comes through here); bracket bridges only
+    if (path === "/card/w.jpg") {
+      const pool = await siteJSON("fun/bracket.json"), b = pool[parseInt(url.searchParams.get("b"), 10)];
+      if (!b || !b[2]) return Response.redirect(origin + "/card/bridge-madness.jpg", 302);
+      const r = await fetch(await commons(b[2], 1280), { headers: { "User-Agent": "OnlyBridgesPreview/1.0 (+https://onlybridges.tenshisystems.com/)" }, cf: { cacheTtl: 604800, cacheEverything: true } });
+      if (!r.ok || !/image/.test(r.headers.get("Content-Type") || "")) return Response.redirect(origin + "/card/bridge-madness.jpg", 302);
+      return new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type"), "Cache-Control": "public, max-age=604800", "Access-Control-Allow-Origin": "*" } });
     }
     // ---- a U.S. bridge record
     const bm = path.match(/^\/s\/b\/([A-Z]{2})-([A-Za-z0-9 ._\-]{1,24})$/) || decodeURIComponent(path).match(/^\/s\/b\/([A-Z]{2})-([A-Za-z0-9 ._\-]{1,24})$/);
@@ -110,7 +118,7 @@ export async function share(req, env, url, path) {
       if (!B) return Response.redirect(SITE + "bridge-madness.html", 302);
       return page(origin, self, SITE + "bridge-madness.html", "I'm backing " + B[0] + (O ? " over " + O[0] : "") + " in Bridge Madness",
         "64 of the world's best-known bridges, one champion. " + B[0] + " (" + B[3] + (B[4] ? ", " + (B[4] < 0 ? -B[4] + " BC" : B[4]) : "") + ") needs your vote.",
-        B[2] ? await commons(B[2], 1280) : origin + "/card/bridge-madness.jpg", B[0]);
+        B[2] ? origin + "/card/w.jpg?b=" + b : origin + "/card/bridge-madness.jpg", B[0]);
     }
   } catch (e) {
     return Response.redirect(SITE, 302);

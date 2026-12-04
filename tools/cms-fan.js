@@ -99,7 +99,10 @@
   const P = {};
   const loadPages = async () => { (await (await fetch("/sites/" + sid + "/pages", { cache: "no-store" })).text()).replace(/data-id="(\d+)"[\s\S]*?<small>\/([a-z0-9-]*?)(?:\.html)? ·/g, (_, id, s) => { P[s || "index"] = +id; return ""; }); };
   await loadPages();
+  // the game and extras pages carry their card (tools/build_cards.py) as a hidden first picture: the CMS makes it the link preview
+  const CARDS = ["bridgle", "bridge-madness", "truss-builder", "repair-bill", "bridges-in-film", "downloads", "extras", "forum", "passport", "near", "alerts"];
   async function page(slug, title, html, seoT, seoD, essay) {
+    if (CARDS.includes(slug)) html = '<img src="https://onlybridges-wall.jcali0351.workers.dev/card/' + slug + '.jpg" alt="' + title.replace(/"/g, "") + ' on Only Bridges" width="1200" height="630" hidden loading="lazy">' + html;
     let id = P[slug];
     if (!id) { id = (await api("POST", "/api/sites/" + sid + "/pages", { title, slug })).id; P[slug] = id; }
     const blocks = [nb("html", { html })];
