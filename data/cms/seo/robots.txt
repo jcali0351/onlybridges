@@ -4,3 +4,4 @@ Disallow: /mod.html
 Sitemap: https://onlybridges.tenshisystems.com/sitemap.xml
 Sitemap: https://onlybridges.tenshisystems.com/sitemap-bridges.txt
 Sitemap: https://onlybridges.tenshisystems.com/sitemap-counties.txt
+Sitemap: https://onlybridges.tenshisystems.com/sitemap-districts.txt

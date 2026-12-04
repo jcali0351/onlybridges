@@ -17,7 +17,7 @@ def H(s):
     return html.escape(str(s if s is not None else ""), quote=True)
 
 
-def main(out):
+def main(out, only=None):
     req = urllib.request.Request(SHELL, headers={"User-Agent": "OnlyBridgesBuilder/1.0", "Origin": "https://cms.tenshisystems.com"})
     shell = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
     shell = re.sub(r"<title>[\s\S]*?</title>", "", shell, count=1, flags=re.I)
@@ -33,7 +33,8 @@ def main(out):
             data = text.encode("utf-8")
             ti = tarfile.TarInfo(name); ti.size = len(data); ti.mode = 0o664
             tar.addfile(ti, io.BytesIO(data))
-        for f in sorted(glob.glob(os.path.join(SEO, "p[0-9]*.json"))):
+        chunks = sorted(glob.glob(os.path.join(SEO, "p[0-9]*.json"))) + sorted(glob.glob(os.path.join(SEO, "d[0-9]*.json")))   # bridges and counties; districts
+        for f in [c for c in chunks if not only or os.path.basename(c).startswith(only)]:
             for p in json.load(open(f, encoding="utf-8")):
                 ld = "\n".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>" for x in p.get("ld") or [])
                 head = ("<title>" + H(p["t"]) + '</title>\n<meta name="description" content="' + H(p["d"]) + '">\n<link rel="canonical" href="' + BASE + p["f"] + '">\n' +
@@ -45,10 +46,11 @@ def main(out):
                 page = main_re.sub(lambda m: m.group(1) + '<section class="band html-block"><div class="wrap">' + p["h"] + "</div></section>" + m.group(2), page, count=1)
                 add(p["f"], page)
                 n += 1
-        for f in ("sitemap-bridges.txt", "sitemap-counties.txt", "robots.txt"):
+        for f in ("sitemap-bridges.txt", "sitemap-counties.txt", "sitemap-districts.txt", "robots.txt"):
             add(f, open(os.path.join(SEO, f), encoding="utf-8").read())
     print(n, "pages in", out, "%.1f MB" % (os.path.getsize(out) / 1e6))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "seo-pages.tar")
+    # python tools/seo_pack.py OUT.tar [d]   ("d": only the district pages)
+    main(sys.argv[1] if len(sys.argv) > 1 else "seo-pages.tar", sys.argv[2] if len(sys.argv) > 2 else None)

@@ -24,7 +24,7 @@
   (function menu(tries) {
     var m = document.querySelector(".obnb-dd[data-obnb='Bridges'] .obnb-menu");
     if (!m) { if (tries < 20) setTimeout(function () { menu(tries + 1); }, 150); return; }
-    [["low-clearance", "Truck &amp; RV bridge checker"], ["life", "Bridges of your life"], ["strikes", "Bridge strikes"], ["is-it-up", "Is the drawbridge up?"]].forEach(function (x) {
+    [["low-clearance", "Truck &amp; RV bridge checker"], ["life", "Bridges of your life"], ["strikes", "Bridge strikes"], ["is-it-up", "Is the drawbridge up?"], ["districts", "Your district's bridges"]].forEach(function (x) {
       if (m.querySelector('a[href="' + x[0] + '.html"]')) return;
       var a = el("a", { href: x[0] + ".html" }, x[1]);
       if (new RegExp("(^|/)" + x[0] + "\.html$").test(location.pathname)) a.setAttribute("aria-current", "page");
