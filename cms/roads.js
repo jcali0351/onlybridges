@@ -360,29 +360,67 @@
   }
 
   // ------------------------------------------------------------------ is it up? (is-it-up.html, .ob-lifts)
+  // live/lifts.json (tools/build_lifts.py): each drawbridge with its Coast Guard rule and no-opening windows, nearby webcams,
+  // official links, and how often boats pass (NOAA ship tracking, tools/build_ais.py). Driver reports come from the Worker.
+  function localNow(tz) {
+    var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var h = +p.hour % 24, m = +p.minute;
+    return { day: p.weekday, min: h * 60 + m, hour: h };
+  }
+  function hm(min) { var h = Math.floor(min / 60) % 24, m = min % 60, ap = h < 12 ? "a.m." : "p.m.", hh = h % 12 || 12; return min >= 1440 ? "midnight" : min === 720 ? "noon" : hh + (m ? ":" + (m < 10 ? "0" : "") + m : "") + " " + ap; }
+  function ruleNow(r) {
+    if (!r.cfr) return "";
+    var now = localNow(r.tz), wk = /Mon|Tue|Wed|Thu|Fri/.test(now.day), hit = null;
+    (r.cfr.closures || []).forEach(function (c) {
+      if ((c[0] === "wk" && !wk) || (c[0] === "we" && wk)) return;
+      var a = c[1], b = c[2], inside = a < b ? now.min >= a && now.min < b : now.min >= a || now.min < b;
+      if (inside && (!hit || c[2] > hit[2])) hit = c;
+    });
+    if (hit) return '<span class="ob-li-rule ob-li-rule-no">🕒 Openings restricted right now under the Coast Guard rule, until about ' + hm(hit[2]) + "</span>";
+    if ((r.cfr.closures || []).length) return '<span class="ob-li-rule ob-li-rule-ok">✔ Outside its no-opening hours: it can open now if a boat needs it</span>';
+    return '<span class="ob-li-rule">⚓ Opens for boats under the Coast Guard rule (see the rule below)</span>';
+  }
+  function boats(r) {
+    var a = r.ais; if (!a) return "";
+    var now = localNow(r.tz), share = a.hours[now.hour] || 0, peak = a.hours.indexOf(Math.max.apply(null, a.hours));
+    var level = share * a.per_day >= 1 ? "busy" : share * a.per_day >= .3 ? "some" : "quiet";
+    var bars = a.hours.map(function (x, i) { return '<span title="' + hm(i * 60) + ": " + Math.round(x * 100) + '% of boats" style="height:' + Math.max(4, Math.round(x / Math.max.apply(null, a.hours) * 100)) + "%" + (i === now.hour ? ";background:#E07B39" : "") + '"></span>'; }).join("");
+    return '<div class="ob-li-ais"><span>⛴ About <b>' + (a.per_day >= 1 ? Math.round(a.per_day) : a.per_day) + "</b> boat" + (a.per_day === 1 ? "" : "s") + " a day pass, busiest around " + hm(peak * 60) +
+      ". Right now is usually " + (level === "busy" ? "<b>busy</b>" : level === "some" ? "<b>fairly quiet</b>" : "<b>quiet</b>") + " on the water.</span><span class=\"ob-li-bars\" aria-hidden=\"true\">" + bars + "</span></div>";
+  }
   function initLifts(box) {
     box.innerHTML = '<div class="ob-li-bar"><input class="ob-li-q" placeholder="Filter by name, city or state"><button type="button" class="ob-lb-unit ob-li-near">📍 Nearest to me</button></div><ol class="ob-li-list"><li class="ob-small">Loading…</li></ol>' +
-      '<p class="ob-small">Status comes from drivers like you: tap <b>It\'s up</b> when a bridge is raised or swung open for a boat, and <b>It\'s down</b> when traffic is moving again. Reports older than two hours are dropped. Never use your phone while driving: let a passenger report, or report once you\'re stopped.</p>';
-    var list = $(".ob-li-list", box), rows = [], here = null;
-    function paint(status) {
+      '<p class="ob-small">How it works: <b>driver reports</b> are live (tap <b>It\'s up</b> when a bridge is open for boats, <b>It\'s down</b> when traffic moves again; reports older than two hours drop off). ' +
+      "<b>Right now</b> is our reading of the bridge's Coast Guard rule (33 CFR Part 117) at its local time; temporary changes are in the Coast Guard's notices to mariners. " +
+      "<b>Boats a day</b> comes from NOAA's ship tracking on 8 sample days across the seasons; many small boats don't broadcast their position, so real openings can be more frequent. " +
+      "Never use your phone while driving: let a passenger report, or report once you're stopped.</p>";
+    var list = $(".ob-li-list", box), rows = [], here = null, status = {};
+    function latest(r) { var s = null; r.ids.forEach(function (id) { var x = status[id]; if (x && (!s || x.t > s.t)) s = x; }); return s; }
+    function paint() {
       var q = $(".ob-li-q", box).value.trim().toLowerCase();
-      var show = rows.filter(function (r) { return !q || (r[1] + " " + r[2]).toLowerCase().indexOf(q) >= 0; });
-      if (here) show.sort(function (a, b) { return Math.hypot(a[3] - here[0], a[4] - here[1]) - Math.hypot(b[3] - here[0], b[4] - here[1]); });
+      var show = rows.filter(function (r) { return !q || (r.name + " " + r.place).toLowerCase().indexOf(q) >= 0; });
+      if (here) show.sort(function (a, b) { return Math.hypot(a.lat - here[0], a.lon - here[1]) - Math.hypot(b.lat - here[0], b.lon - here[1]); });
       list.innerHTML = show.slice(0, 60).map(function (r) {
-        var s = status[r[0]], age = s ? (Date.now() - s.t) / 60000 : 0;
-        var st = !s ? '<span class="ob-li-st ob-li-unk">No recent reports</span>' : s.up ? '<span class="ob-li-st ob-li-up">▲ UP · reported ' + ago(s.t) + "</span>" : '<span class="ob-li-st ob-li-down">✔ DOWN · traffic moving · ' + ago(s.t) + "</span>";
-        return '<li class="ob-li"><div><a href="' + esc(r[8]) + '"><b>' + esc(r[1]) + "</b></a><small>" + esc(r[2]) + " · " + esc(r[5]) + (r[6] ? ", " + r[6] : "") + " · " + fmt(r[7]) + " vehicles a day</small>" + st + (s && s.n > 1 ? '<small class="ob-li-n">' + s.n + " reports in the last two hours</small>" : "") + "</div>" +
-          '<div class="ob-li-btns"><button type="button" class="ob-li-b ob-li-bu" data-id="' + esc(r[0]) + '" data-up="1">It\'s up</button><button type="button" class="ob-li-b ob-li-bd" data-id="' + esc(r[0]) + '" data-up="0">It\'s down</button></div></li>';
+        var s = latest(r);
+        var st = !s ? '<span class="ob-li-st ob-li-unk">No reports yet: be the first to tell drivers behind you</span>' : s.up ? '<span class="ob-li-st ob-li-up">▲ UP · reported ' + ago(s.t) + "</span>" : '<span class="ob-li-st ob-li-down">✔ DOWN · traffic moving · ' + ago(s.t) + "</span>";
+        var cam = r.cams && r.cams[0];
+        return '<li class="ob-li"><div class="ob-li-main"><a href="' + esc(r.page) + '"><b>' + esc(r.name) + "</b></a><small>" + esc(r.place) + " · " + esc(r.kind) + (r.year ? ", " + r.year : "") + " · " + fmt(r.adt) + " vehicles a day</small>" +
+          '<div class="ob-li-sts">' + st + (s && s.n > 1 ? '<small class="ob-li-n">' + s.n + " reports in the last two hours</small>" : "") + ruleNow(r) + "</div>" + boats(r) +
+          (cam ? '<a class="ob-li-cam" href="' + esc(cam[2] || cam[1]) + '" target="_blank" rel="noopener"><img src="' + esc(cam[1]) + '" alt="' + esc(cam[0]) + '" loading="lazy"><span>📷 Live camera ' + (cam[3] ? cam[3] + " m away" : "") + ": " + esc(cam[0]) + "</span></a>" : "") +
+          (r.cfr ? '<details class="ob-li-cfr"><summary>Coast Guard rule: § ' + esc(r.cfr.sec) + " " + esc(r.cfr.water) + (r.cfr.named ? "" : " (the waterway's general rule)") + "</summary><p>" + esc(r.cfr.text) + (r.cfr.text.length >= 1600 ? "…" : "") +
+            '</p><p><a href="' + esc(r.cfr.url) + '" target="_blank" rel="noopener">Read the full rule at eCFR</a>' + r.links.map(function (l) { return ' · <a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + "</a>"; }).join("") + "</p></details>"
+            : '<p class="ob-small">' + r.links.map(function (l) { return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + "</a>"; }).join(" · ") + "</p>") +
+          '</div><div class="ob-li-btns"><button type="button" class="ob-li-b ob-li-bu" data-id="' + esc(r.ids[0]) + '" data-up="1">It\'s up</button><button type="button" class="ob-li-b ob-li-bd" data-id="' + esc(r.ids[0]) + '" data-up="0">It\'s down</button></div></li>';
       }).join("") || '<li class="ob-small">No drawbridge matches.</li>';
     }
-    var status = {};
     function refresh() {
-      return fetch(WALL + "/lifts?b=" + encodeURIComponent(rows.map(function (r) { return r[0]; }).join(","))).then(function (r) { return r.json(); }).then(function (j) { status = j.lifts || {}; paint(status); }).catch(function () { paint(status); });
+      var all = [].concat.apply([], rows.map(function (r) { return r.ids; }));
+      return fetch(WALL + "/lifts?b=" + encodeURIComponent(all.join(","))).then(function (r) { return r.json(); }).then(function (j) { status = j.lifts || {}; paint(); }).catch(function () { paint(); });
     }
-    getJSON("live/lifts.json").then(function (r) { rows = r; paint({}); refresh(); setInterval(function () { if (!document.hidden) refresh(); }, 60000); });
-    $(".ob-li-q", box).addEventListener("input", function () { paint(status); });
+    getJSON("live/lifts.json").then(function (r) { rows = r; paint(); refresh(); setInterval(function () { if (!document.hidden) refresh(); }, 60000); });
+    $(".ob-li-q", box).addEventListener("input", paint);
     $(".ob-li-near", box).addEventListener("click", function (e) {
-      navigator.geolocation && navigator.geolocation.getCurrentPosition(function (p) { here = [p.coords.latitude, p.coords.longitude]; paint(status); }, function () { e.target.textContent = "Location not available"; });
+      navigator.geolocation && navigator.geolocation.getCurrentPosition(function (p) { here = [p.coords.latitude, p.coords.longitude]; paint(); }, function () { e.target.textContent = "Location not available"; });
     });
     list.addEventListener("click", function (e) {
       var b = e.target.closest(".ob-li-b"); if (!b) return;

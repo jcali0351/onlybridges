@@ -59,3 +59,19 @@ label.ob-lb-heavy { display: flex; align-items: center; gap: 8px; font-weight: 6
 .ob-li-bu { background: #d03b3b; color: #fff; } .ob-li-bd { background: #1E6B35; color: #fff; }
 .ob-li-b:disabled { opacity: .5; }
 @media (max-width: 640px) { .ob-li { flex-direction: column; align-items: stretch; } }
+
+/* is it up?: the rule, the boats, the camera */
+.ob-li-main { flex: 1; min-width: 0; }
+.ob-li-sts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.ob-li-sts .ob-li-st { margin-top: 0; }
+.ob-li-rule { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; background: #EEF3FA; color: #1c5cab; }
+.ob-li-rule-no { background: #FFF4DC; color: #7A5200; } .ob-li-rule-ok { background: #E8F5EC; color: #1E6B35; }
+.ob-li-ais { display: flex; gap: 12px; align-items: flex-end; margin-top: 8px; font-size: .88rem; color: #3A444F; }
+.ob-li-ais > span:first-child { flex: 1; }
+.ob-li-bars { display: flex; align-items: flex-end; gap: 1px; height: 32px; width: 120px; flex: none; }
+.ob-li-bars span { flex: 1; background: #86b6ef; border-radius: 1px 1px 0 0; }
+.ob-li-cam { display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: .85rem; text-decoration: none; }
+.ob-li-cam img { width: 120px; height: 68px; object-fit: cover; border-radius: 8px; background: #E1E6EB; }
+.ob-li-cfr { margin-top: 8px; font-size: .88rem; } .ob-li-cfr summary { cursor: pointer; color: #1c5cab; font-weight: 600; }
+.ob-li-cfr p { margin: 6px 0; color: #3A444F; }
+@media (max-width: 640px) { .ob-li-ais { flex-direction: column; align-items: stretch; } .ob-li-bars { width: 100%; } }
