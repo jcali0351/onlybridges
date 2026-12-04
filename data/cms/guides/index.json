@@ -2,7 +2,8 @@
  "pages": [
   "how-to",
   "how-to-popsicle-stick-truss-bridge",
-  "how-to-spaghetti-bridge"
+  "how-to-spaghetti-bridge",
+  "how-to-backyard-garden-footbridge"
  ],
  "menu": [
   {
@@ -16,11 +17,16 @@
   {
    "label": "Spaghetti bridge",
    "link": "how-to-spaghetti-bridge"
+  },
+  {
+   "label": "Backyard garden footbridge",
+   "link": "how-to-backyard-garden-footbridge"
   }
  ],
  "john": "how-to-build-a-bridge",
  "stubs": {
   "popsicle-stick-truss-bridge": "how-to-popsicle-stick-truss-bridge",
-  "spaghetti-bridge": "how-to-spaghetti-bridge"
+  "spaghetti-bridge": "how-to-spaghetti-bridge",
+  "backyard-garden-footbridge": "how-to-backyard-garden-footbridge"
  }
 }

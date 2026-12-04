@@ -1,0 +1,92 @@
+{
+ "hero": {
+  "file": "Wooden footbridge over stream, McKinstry Brook WMA 2026-04-08.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_footbridge_over_stream,_McKinstry_Brook_WMA_2026-04-08.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Peter Cooper Jr.",
+  "w": 1400,
+  "h": 933
+ },
+ "tarr-steps": {
+  "file": "Tarr Steps (clapper bridge), Somerset - geograph.org.uk - 5657709.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tarr_Steps_(clapper_bridge),_Somerset_-_geograph.org.uk_-_5657709.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Jeff Buck",
+  "w": 1400,
+  "h": 981
+ },
+ "japanese-garden": {
+  "file": "Wooden footbridge in Shinjuku Gyoen National Garden, Tokyo, Japan, a sunny day with blue sky.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_footbridge_in_Shinjuku_Gyoen_National_Garden,_Tokyo,_Japan,_a_sunny_day_with_blue_sky.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Basile Morin",
+  "w": 1400,
+  "h": 933
+ },
+ "stowe": {
+  "file": "Wooden Bridge, Stowe Gardens.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_Bridge,_Stowe_Gardens.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "DeFacto",
+  "w": 1400,
+  "h": 642
+ },
+ "pamplemousses": {
+  "file": "Footbridge at Sir Seewoosagur Ramgoolam Botanical Garden.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Footbridge_at_Sir_Seewoosagur_Ramgoolam_Botanical_Garden.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Benoît Prieur",
+  "w": 1400,
+  "h": 1000
+ },
+ "hearthstone": {
+  "file": "Hearthstone Botanical Gardens, Japanese Garden footbridge and pond 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hearthstone_Botanical_Gardens,_Japanese_Garden_footbridge_and_pond_1.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Mjrmtg",
+  "w": 1400,
+  "h": 933
+ },
+ "japanese-trad": {
+  "file": "Traditional wooden bridge in a Japanese Garden.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditional_wooden_bridge_in_a_Japanese_Garden.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Simonilja",
+  "w": 1400,
+  "h": 1050
+ },
+ "tarr-2": {
+  "file": "Ancient bridge at Tarr Steps - geograph.org.uk - 1331947.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ancient_bridge_at_Tarr_Steps_-_geograph.org.uk_-_1331947.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Rick Sykes",
+  "w": 640,
+  "h": 480
+ },
+ "walk-test": {
+  "file": "Wooden Footbridge over a Stream - geograph.org.uk - 7222277.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wooden_Footbridge_over_a_Stream_-_geograph.org.uk_-_7222277.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "John P Reeves",
+  "w": 1400,
+  "h": 1050
+ },
+ "powis": {
+  "file": "Japanese style wooden bridge in Powis Castle gardens - geograph.org.uk - 1912826.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_style_wooden_bridge_in_Powis_Castle_gardens_-_geograph.org.uk_-_1912826.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Jeremy Bolwell",
+  "w": 640,
+  "h": 480
+ }
+}

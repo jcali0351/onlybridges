@@ -48,7 +48,7 @@ def total(rows):
         p = money(PRODUCTS[key].get("price") or "")
         if p is None: continue
         m = re.match(r"(\d+)", qty); n = int(m.group(1)) if m and not re.search(r"pack|bottle|roll|sheet|pair|box", qty) else 1
-        if re.match(r"(\d+) packs", qty): n = int(re.match(r"(\d+)", qty).group(1))
+        if re.match(r"(\d+) (packs|boxes)", qty): n = int(re.match(r"(\d+)", qty).group(1))
         t += p * n
     return t
 
@@ -110,7 +110,7 @@ def build(slug, g):
         if l.startswith("## "):
             if section == g.get("extras_after") and g.get("extras"):
                 flush()
-                blocks.append({"type": "html", "html": '<div class="obg-body"><h3 class="obg-gallery-h">Photo gallery: real bridges and models</h3></div>'})
+                blocks.append({"type": "html", "html": '<div class="obg-body"><h3 class="obg-gallery-h">' + e(g.get("gallery_title", "Photo gallery: real bridges and models")) + '</h3></div>'})
                 for im in g["extras"]: image_block(im)
             section = l[3:].strip()
         chunk.append(l)

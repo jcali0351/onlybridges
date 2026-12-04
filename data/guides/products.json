@@ -406,5 +406,61 @@
   "price": null,
   "price_source": null,
   "checked": null
+ },
+ "post44_generic": {
+  "name": "4x4 x 8-ft ground-contact pressure-treated post",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "nutwasher_generic": {
+  "name": "3/8-in galvanized nuts and flat washers (to fit the carriage bolts)",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "endcut_generic": {
+  "name": "End-cut wood preservative for treated lumber",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "tamper_generic": {
+  "name": "Hand tamper (steel plate on a handle)",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "shovel_generic": {
+  "name": "Round shovel and flat spade",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "stringline_generic": {
+  "name": "Mason's string line, line level and wooden stakes",
+  "store": "The Home Depot or Lowe's",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "gloves_generic": {
+  "name": "Work gloves and a dust mask",
+  "store": "any hardware store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
  }
 }
