@@ -40,3 +40,22 @@ label.ob-lb-heavy { display: flex; align-items: center; gap: 8px; font-weight: 6
 .ob-lf-k { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: #C9D3DD; margin: 0; }
 .ob-lf-big { font-size: 1.4rem; margin: 4px 0 10px; } .ob-lf-big b { font-size: 3rem; font-family: var(--font-head); display: block; line-height: 1.05; }
 @media (max-width: 700px) { .ob-lf-trip { grid-template-columns: 1fr auto; } }
+
+/* bridge strikes and is it up? */
+.ob-sk-cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.ob-sk-map { height: 520px; border-radius: 14px; overflow: hidden; border: 1px solid #E1E6EB; cursor: crosshair; }
+.ob-sk-form label { display: grid; gap: 4px; font-weight: 700; }
+.ob-sk-form select, .ob-sk-form textarea, .ob-sk-form input:not([type=checkbox]) { font: inherit; padding: 9px 11px; border-radius: 10px; border: 1px solid #D4DAE0; }
+.ob-sk-search { display: flex; gap: 8px; } .ob-sk-search input { flex: 1; }
+@media (max-width: 860px) { .ob-sk-cols { grid-template-columns: 1fr; } .ob-sk-map { height: 380px; } }
+.ob-li-bar { display: flex; gap: 10px; margin: 10px 0 14px; } .ob-li-q { flex: 1; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #D4DAE0; }
+.ob-li-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.ob-li { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid #E1E6EB; }
+.ob-li small { display: block; color: #52514e; }
+.ob-li-st { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; }
+.ob-li-up { background: #FDECEA; color: #B3261E; } .ob-li-down { background: #E8F5EC; color: #1E6B35; } .ob-li-unk { background: #F1F2F4; color: #6B7783; }
+.ob-li-btns { display: flex; gap: 6px; flex: none; }
+.ob-li-b { border: 0; border-radius: 999px; padding: 9px 14px; font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; }
+.ob-li-bu { background: #d03b3b; color: #fff; } .ob-li-bd { background: #1E6B35; color: #fff; }
+.ob-li-b:disabled { opacity: .5; }
+@media (max-width: 640px) { .ob-li { flex-direction: column; align-items: stretch; } }

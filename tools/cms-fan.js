@@ -156,6 +156,11 @@
     "Truck & RV low bridge checker: find low clearances on your route | Only Bridges", "Check your route for low bridges, weight limits and closed bridges before you go. Free, for trucks, RVs, buses and box trucks, from federal bridge data and OpenStreetMap.");
   await page("life", "Bridges of your life", "<h1>Bridges of your life</h1><p class=\"ob-lead\">How many times have you crossed your bridges? Add the trips you make every week, now or years ago, and see every bridge on them, how often you have crossed each one, and the one you have crossed most.</p><div class=\"ob-life\"></div>",
     "Bridges of your life: how many bridges have you crossed? | Only Bridges", "Add your regular trips and find out how many times you've crossed each bridge, your most-crossed bridge and the oldest one on your way.");
+  await put("live/lifts.json", await (await raw("data/site/live/lifts.json")).text());
+  await page("strikes", "Bridge strikes", "<h1>Bridge strikes</h1><p class=\"ob-lead\">Trucks that don't fit, barges that drift, floods that rise: a live map of bridges that have been hit, reported by people who saw it, with the most-struck bridges and the latest crashes in the news.</p><div class=\"ob-strikes\"></div>",
+    "Bridge strikes: a live map of bridges hit by trucks, boats and floods | Only Bridges", "Report a bridge hit by a truck, bus, RV, boat or flood, see the most-struck bridges and the latest bridge crashes in the news.");
+  await page("is-it-up", "Is the drawbridge up?", "<h1>Is the drawbridge up?</h1><p class=\"ob-lead\">The busiest drawbridges, lift bridges and swing bridges in the United States, with their latest status reported by drivers. Stuck at one? Tell everyone behind you.</p><div class=\"ob-lifts\"></div>",
+    "Is the drawbridge up? Live status of the busiest U.S. drawbridges | Only Bridges", "Live, driver-reported status of America's 150 busiest drawbridges, lift and swing bridges. See if it's up before you go, and report it when you're there.");
   const STP = await (await raw("data/cms/statistics.json")).json();
   await page(STP.slug, STP.title, STP.html, STP.seo_title, STP.seo_description);
   const CH = await (await raw("data/cms/changes.json")).json();

@@ -24,7 +24,7 @@
   (function menu(tries) {
     var m = document.querySelector(".obnb-dd[data-obnb='Bridges'] .obnb-menu");
     if (!m) { if (tries < 20) setTimeout(function () { menu(tries + 1); }, 150); return; }
-    [["low-clearance", "Truck &amp; RV bridge checker"], ["life", "Bridges of your life"]].forEach(function (x) {
+    [["low-clearance", "Truck &amp; RV bridge checker"], ["life", "Bridges of your life"], ["strikes", "Bridge strikes"], ["is-it-up", "Is the drawbridge up?"]].forEach(function (x) {
       if (m.querySelector('a[href="' + x[0] + '.html"]')) return;
       var a = el("a", { href: x[0] + ".html" }, x[1]);
       if (new RegExp("(^|/)" + x[0] + "\.html$").test(location.pathname)) a.setAttribute("aria-current", "page");
@@ -279,7 +279,7 @@
         out.innerHTML = list.length ? '<div class="ob-lf-card"><p class="ob-lf-k">Your bridges, over ' + years + " year" + (years > 1 ? "s" : "") + '</p><p class="ob-lf-big"><b>' + fmt(total) + "</b> bridge crossings</p>" +
           "<p>across <b>" + fmt(list.length) + "</b> different bridges. Your most-crossed: <b>" + esc(nm(top.x)) + "</b>, about <b>" + fmt(top.n) + " times</b>.</p>" +
           (oldest ? "<p>The oldest you cross was built in <b>" + oldest.x[4] + "</b>: " + esc(nm(oldest.x)) + ".</p>" : "") +
-          (poor.length ? "<p>" + poor.length + " of them " + (poor.length === 1 ? "is" : "are") + " rated poor (it needs major repair; it is open and inspected more often).</p>" : "<p>None of them is rated poor.</p>") +
+          (poor.length ? "<p>" + poor.length + " of them " + (poor.length === 1 ? "is rated poor: it needs major repair, though it is open and inspected more often." : "are rated poor: they need major repair, though they are open and inspected more often.") + "</p>" : "<p>None of them is rated poor.</p>") +
           '<p><button type="button" class="ob-fan-post ob-lf-share">Share my bridge count</button></p></div>' +
           "<h3>Your bridges, most crossed first</h3><ol class=\"ob-more-list ob-lf-list\">" + list.slice(0, 60).map(function (b) {
             return '<li><a href="bridge.html?id=' + encodeURIComponent(b.x[0] + "-" + b.x[1]) + '">' + esc(nm(b.x)) + "</a><small>about " + fmt(b.n) + " crossings · " + (b.x[4] ? "built " + b.x[4] + " · " : "") + (COND[b.x[6]] || "not rated") + "</small></li>";
@@ -296,6 +296,104 @@
     });
   }
 
+  // ------------------------------------------------------------------ bridge strikes (strikes.html, .ob-strikes)
+  var WALL = "https://onlybridges-wall.jcali0351.workers.dev";
+  function ago(t) { var s = (Date.now() - t) / 1000; return s < 90 ? "just now" : s < 5400 ? Math.round(s / 60) + " min ago" : s < 129600 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " days ago"; }
+  var SK = { truck: "🚚 Truck", bus: "🚌 Bus", rv: "🚐 RV or camper", boat: "🚢 Boat or barge", flood: "🌊 Flood", fire: "🔥 Fire", other: "💥 Other" };
+  function initStrikes(box) {
+    box.innerHTML = '<div class="ob-sk-cols"><div><div class="ob-sk-map"></div><p class="ob-small">Red: struck bridges reported by visitors. Click the map to report a strike there.</p></div>' +
+      '<div><h3>Report a strike</h3><form class="ob-lb-form ob-sk-form"><p class="ob-small ob-sk-where">Click the map where it happened, or search a place:</p><div class="ob-sk-search"><input name="q" placeholder="Street and town"><button type="button" class="ob-lb-unit ob-sk-go">Find</button></div>' +
+      '<label>What hit it<select name="kind">' + Object.keys(SK).map(function (k) { return '<option value="' + k + '">' + SK[k] + "</option>"; }).join("") + "</select></label>" +
+      '<label>When<input name="happened" type="date"></label><label>What happened <small>(optional)</small><textarea name="note" rows="3" maxlength="400"></textarea></label><label>Your name <small>(optional)</small><input name="name" maxlength="30"></label>' +
+      '<input name="hp" class="ob-sr" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="ob-fan-row"><button type="submit" class="ob-fan-post">Report it</button><span class="ob-fan-msg" role="status"></span></div>' +
+      '<p class="ob-small">If anyone is hurt or the bridge looks damaged, call 911 first. Reports appear at once; moderators remove false ones.</p></form></div></div>' +
+      '<h3>Most-struck bridges</h3><ol class="ob-more-list ob-sk-top"><li class="ob-small">Loading…</li></ol><h3>Latest strikes reported</h3><ol class="ob-lb-hits ob-sk-list"></ol>' +
+      '<h3>In the news: crashes and collapses</h3><ol class="ob-news-list ob-sk-news"></ol><p class="ob-small"><a href="news.html?kind=collapse">More bridge news</a> · Driving something tall? <a href="low-clearance.html">Check your route for low bridges</a>.</p>';
+    var f = $(".ob-sk-form", box), msg = $(".ob-fan-msg", f), map = null, L = null, pin = null, spot = null, layer = null;
+    f.happened.value = new Date().toISOString().slice(0, 10);
+    function setSpot(lat, lon) {
+      // the nearest low bridge or height limit within 80 m names the spot
+      var k = Math.floor(lat) + "_" + Math.floor(lon);
+      getJSON("nbi/clr/" + k + ".json").catch(function () { return { rows: [] }; }).then(function (t) {
+        var best = null, bd = 80, kx = Math.cos(lat * Math.PI / 180) * 111320;
+        t.rows.forEach(function (r) { var d = Math.hypot((r[3] - lon) * kx, (r[2] - lat) * 110540); if (d < bd) { bd = d; best = r; } });
+        spot = best ? { lat: best[2], lon: best[3], bridge: best[0] === "OSM" ? "osm:" + best[1] : best[0] + "-" + best[1], label: (best[7] || "Bridge") + (best[8] ? " over " + best[8] : "") + (best[4] ? " (" + ftin(best[4]) + ")" : ""),
+          url: best[0] === "OSM" ? "" : "bridge.html?id=" + encodeURIComponent(best[0] + "-" + best[1]) } : { lat: lat, lon: lon, bridge: "", label: "", url: "" };
+        if (pin) map.removeLayer(pin);
+        pin = L.marker([spot.lat, spot.lon]).addTo(map);
+        $(".ob-sk-where", f).innerHTML = spot.label ? "Reporting: <b>" + esc(spot.label) + "</b>" : "Reporting the spot you picked (no bridge found within 80 m).";
+      });
+    }
+    function load() {
+      fetch(WALL + "/strikes").then(function (r) { return r.json(); }).then(function (j) {
+        $(".ob-sk-top", box).innerHTML = j.top.length ? j.top.map(function (x) { return '<li><a href="' + esc(x.url || "#") + '">' + esc(x.label || "A bridge") + "</a><small>" + x.n + " strike" + (x.n === 1 ? "" : "s") + " reported · last " + esc(x.last) + "</small></li>"; }).join("") : '<li class="ob-small">No strikes reported yet. Seen one? Report it above.</li>';
+        $(".ob-sk-list", box).innerHTML = j.strikes.slice(0, 30).map(function (s) { return '<li class="ob-lb-bad"><b>' + esc(SK[s.kind] || s.kind) + "</b> " + esc(s.happened) + (s.label ? ' · <a href="' + esc(s.url || "#") + '">' + esc(s.label) + "</a>" : "") + "<span>" + esc(s.note) + (s.name ? " — " + esc(s.name) : "") + " · reported " + ago(s.t) + "</span></li>"; }).join("") || '<li class="ob-small">None yet.</li>';
+        leaflet(function (LL) {
+          L = LL;
+          if (!map) {
+            map = L.map($(".ob-sk-map", box), { scrollWheelZoom: false }).setView([39, -97], 4);
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+            map.on("click", function (e) { setSpot(e.latlng.lat, e.latlng.lng); });
+          }
+          if (layer) map.removeLayer(layer);
+          layer = L.layerGroup(j.strikes.map(function (s) { return L.circleMarker([s.lat, s.lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#d03b3b", fillOpacity: 1 }).bindTooltip((SK[s.kind] || "") + " · " + s.happened + (s.label ? " · " + s.label : "")); })).addTo(map);
+        });
+      }).catch(function () {});
+      fetch(WALL + "/news?kind=collapse&limit=8").then(function (r) { return r.json(); }).then(function (j) {
+        $(".ob-sk-news", box).innerHTML = j.news.map(function (n) { return '<li class="ob-news-i ob-news-collapse"><span class="ob-news-k">💥</span><div><a class="ob-news-t" href="' + esc(n.url) + '" target="_blank" rel="noopener nofollow">' + esc(n.title) + "</a><small>" + esc(n.domain) + " · " + ago(n.t) + "</small></div></li>"; }).join("") || '<li class="ob-small">No stories right now.</li>';
+      }).catch(function () {});
+    }
+    $(".ob-sk-go", f).addEventListener("click", function () {
+      if (!f.q.value.trim()) return;
+      geocode(f.q.value).then(function (p) { map.setView([p.lat, p.lon], 17); setSpot(p.lat, p.lon); }).catch(function (e) { msg.textContent = e.message; });
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!spot) { msg.textContent = "Click the map where it happened first."; return; }
+      fetch(WALL + "/strikes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bridge: spot.bridge, label: spot.label, url: spot.url, lat: spot.lat, lon: spot.lon, kind: f.kind.value, happened: f.happened.value, note: f.note.value, name: f.name.value, hp: f.hp.value }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (!j.ok) { msg.textContent = j.error || "That didn't work."; return; }
+          msg.textContent = "✓ Thanks, it's on the map."; f.note.value = ""; load();
+        }).catch(function () { msg.textContent = "Couldn't reach the server. Try again."; });
+    });
+    load();
+  }
+
+  // ------------------------------------------------------------------ is it up? (is-it-up.html, .ob-lifts)
+  function initLifts(box) {
+    box.innerHTML = '<div class="ob-li-bar"><input class="ob-li-q" placeholder="Filter by name, city or state"><button type="button" class="ob-lb-unit ob-li-near">📍 Nearest to me</button></div><ol class="ob-li-list"><li class="ob-small">Loading…</li></ol>' +
+      '<p class="ob-small">Status comes from drivers like you: tap <b>It\'s up</b> when a bridge is raised or swung open for a boat, and <b>It\'s down</b> when traffic is moving again. Reports older than two hours are dropped. Never use your phone while driving: let a passenger report, or report once you\'re stopped.</p>';
+    var list = $(".ob-li-list", box), rows = [], here = null;
+    function paint(status) {
+      var q = $(".ob-li-q", box).value.trim().toLowerCase();
+      var show = rows.filter(function (r) { return !q || (r[1] + " " + r[2]).toLowerCase().indexOf(q) >= 0; });
+      if (here) show.sort(function (a, b) { return Math.hypot(a[3] - here[0], a[4] - here[1]) - Math.hypot(b[3] - here[0], b[4] - here[1]); });
+      list.innerHTML = show.slice(0, 60).map(function (r) {
+        var s = status[r[0]], age = s ? (Date.now() - s.t) / 60000 : 0;
+        var st = !s ? '<span class="ob-li-st ob-li-unk">No recent reports</span>' : s.up ? '<span class="ob-li-st ob-li-up">▲ UP · reported ' + ago(s.t) + "</span>" : '<span class="ob-li-st ob-li-down">✔ DOWN · traffic moving · ' + ago(s.t) + "</span>";
+        return '<li class="ob-li"><div><a href="' + esc(r[8]) + '"><b>' + esc(r[1]) + "</b></a><small>" + esc(r[2]) + " · " + esc(r[5]) + (r[6] ? ", " + r[6] : "") + " · " + fmt(r[7]) + " vehicles a day</small>" + st + (s && s.n > 1 ? '<small class="ob-li-n">' + s.n + " reports in the last two hours</small>" : "") + "</div>" +
+          '<div class="ob-li-btns"><button type="button" class="ob-li-b ob-li-bu" data-id="' + esc(r[0]) + '" data-up="1">It\'s up</button><button type="button" class="ob-li-b ob-li-bd" data-id="' + esc(r[0]) + '" data-up="0">It\'s down</button></div></li>';
+      }).join("") || '<li class="ob-small">No drawbridge matches.</li>';
+    }
+    var status = {};
+    function refresh() {
+      return fetch(WALL + "/lifts?b=" + encodeURIComponent(rows.map(function (r) { return r[0]; }).join(","))).then(function (r) { return r.json(); }).then(function (j) { status = j.lifts || {}; paint(status); }).catch(function () { paint(status); });
+    }
+    getJSON("live/lifts.json").then(function (r) { rows = r; paint({}); refresh(); setInterval(function () { if (!document.hidden) refresh(); }, 60000); });
+    $(".ob-li-q", box).addEventListener("input", function () { paint(status); });
+    $(".ob-li-near", box).addEventListener("click", function (e) {
+      navigator.geolocation && navigator.geolocation.getCurrentPosition(function (p) { here = [p.coords.latitude, p.coords.longitude]; paint(status); }, function () { e.target.textContent = "Location not available"; });
+    });
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest(".ob-li-b"); if (!b) return;
+      b.disabled = true;
+      fetch(WALL + "/lifts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bridge: b.getAttribute("data-id"), up: b.getAttribute("data-up") === "1" }) })
+        .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) alert(j.error); return refresh(); }).catch(function () {});
+    });
+  }
+
   document.querySelectorAll(".ob-lowbridge").forEach(initLow);
+  document.querySelectorAll(".ob-strikes").forEach(initStrikes);
+  document.querySelectorAll(".ob-lifts").forEach(initLifts);
   document.querySelectorAll(".ob-life").forEach(initLife);
 })();
