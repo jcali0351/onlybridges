@@ -56,3 +56,5 @@
 .ob-gd-ideas button { padding: 7px 12px; border-radius: 999px; border: 1px solid #D4DAE0; background: #fff; font: inherit; font-size: .86rem; cursor: pointer; }
 .ob-gd-ideas button:hover { border-color: #E8B04A; }
 .ob-gd-clear { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+/* bridges-in-3d.html is named like a famous bridge's page: keep the famous-bridge panels off it */
+main:has(.ob-tour3d) .ob-cr, main:has(.ob-tour3d) .ob-drawings { display: none !important; }
