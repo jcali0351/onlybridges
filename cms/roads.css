@@ -25,3 +25,5 @@ label.ob-lb-heavy { display: flex; align-items: center; gap: 8px; font-weight: 6
 .ob-lb-hits .ob-lb-tight { border-left-color: #fab219; }
 .ob-lb-hits .ob-lb-weight { border-left-color: #6250d6; }
 .ob-lb-warn { margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #FFF6E0; border: 1px solid #F0D49A; font-size: .92rem; }
+.ob-lb-hits .ob-lb-check { border-left-color: #C3C2B7; background: #FAFAF8; }
+.ob-lb-maybe { margin-top: 10px; } .ob-lb-maybe summary { cursor: pointer; color: #52514e; }

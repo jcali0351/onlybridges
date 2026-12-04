@@ -35,27 +35,47 @@
     return fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q=" + encodeURIComponent(q), { headers: { "Accept-Language": "en" } })
       .then(function (r) { return r.json(); }).then(function (j) { if (!j.length) throw new Error("Couldn't find “" + q + "”. Try a town and state."); return { lat: +j[0].lat, lon: +j[0].lon, name: j[0].display_name.split(",").slice(0, 2).join(",") }; });
   }
-  // the route's segments in a grid of ~1 km cells, so each bridge is only measured against the segments near it
-  function grid(route) {
-    var g = {};
-    for (var i = 1; i < route.length; i++) {
-      var a = route[i - 1], b = route[i], x0 = Math.floor(Math.min(a[0], b[0]) * 100), x1 = Math.floor(Math.max(a[0], b[0]) * 100), y0 = Math.floor(Math.min(a[1], b[1]) * 100), y1 = Math.floor(Math.max(a[1], b[1]) * 100);
-      for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) (g[x + "_" + y] = g[x + "_" + y] || []).push(i);
-    }
-    return g;
+  // road names: "I-376", "Interstate 376", "I 376" → "i376"; "Penn Lincoln Pkwy" → "penn lincoln parkway"
+  var ABBR = { st: "street", ave: "avenue", av: "avenue", rd: "road", pkwy: "parkway", pky: "parkway", hwy: "highway", blvd: "boulevard", dr: "drive", ln: "lane", expy: "expressway", fwy: "freeway", tpke: "turnpike", tpk: "turnpike", n: "north", s: "south", e: "east", w: "west", mt: "mount" };
+  function ids(text) {
+    var t = String(text || "").toLowerCase().replace(/interstate\s*/g, "i ").replace(/u\.?s\.?\s*(highway|hwy|route|rte)?\s*/g, "us ").replace(/(state\s*(route|road|highway)|sr|hwy|route|rte)\s*(?=\d)/g, "sr ");
+    var refs = (t.match(/\b([a-z]{1,3})[\s-]*(\d{1,4})[a-z]?\b/g) || []).map(function (x) { return x.replace(/[\s-]/g, "").replace(/[a-z]$/, function (m, o, str) { return /\d/.test(str[o - 1]) ? "" : m; }); });
+    var words = t.replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean).map(function (w) { return ABBR[w] || w; }).filter(function (w) { return !/^(over|the|of|and|ramp|ramps|to|from|at|rr|railroad|creek|river|br|bridge|nb|sb|eb|wb|northbound|southbound|eastbound|westbound)$/.test(w); });
+    return { refs: refs, name: words.join(" ") };
   }
-  // distance in metres from a point to the route, and the index of the nearest segment (for ordering along the trip)
-  function near(route, g, lat, lon) {
-    var k = Math.cos(lat * Math.PI / 180) * 111320, best = 1e9, bi = 0, cx = Math.floor(lon * 100), cy = Math.floor(lat * 100), seen = {};
-    for (var dx0 = -1; dx0 <= 1; dx0++) for (var dy0 = -1; dy0 <= 1; dy0++) (g[(cx + dx0) + "_" + (cy + dy0)] || []).forEach(function (i) {
+  function same(a, b) {
+    if (a.refs.some(function (r) { return b.refs.indexOf(r) >= 0; })) return true;
+    if (!a.name || !b.name) return false;
+    var sa = a.name.replace(/\b(street|avenue|road|parkway|highway|boulevard|drive|lane|expressway|freeway|turnpike|north|south|east|west)\b/g, "").trim(), sb = b.name.replace(/\b(street|avenue|road|parkway|highway|boulevard|drive|lane|expressway|freeway|turnpike|north|south|east|west)\b/g, "").trim();
+    return !!sa && !!sb && sa.length > 2 && sb.length > 2 && (sa.indexOf(sb) >= 0 || sb.indexOf(sa) >= 0);
+  }
+  // the route as segments, each with the road it's on (from OSRM's steps), in a grid of ~1 km cells
+  function segments(rt) {
+    var segs = [];
+    rt.legs.forEach(function (l) { l.steps.forEach(function (st) {
+      var c = st.geometry.coordinates, road = ids((st.name || "") + " " + (st.ref || ""));
+      for (var i = 1; i < c.length; i++) segs.push([c[i - 1], c[i], road]);
+    }); });
+    var g = {};
+    segs.forEach(function (sg, i) {
+      var a = sg[0], b = sg[1], x0 = Math.floor(Math.min(a[0], b[0]) * 100), x1 = Math.floor(Math.max(a[0], b[0]) * 100), y0 = Math.floor(Math.min(a[1], b[1]) * 100), y1 = Math.floor(Math.max(a[1], b[1]) * 100);
+      for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) (g[x + "_" + y] = g[x + "_" + y] || []).push(i);
+    });
+    return { segs: segs, g: g };
+  }
+  // distance in metres from a point to the route, the nearest segment (its position along the trip) and the roads within reach
+  function near(S, lat, lon, reach) {
+    var k = Math.cos(lat * Math.PI / 180) * 111320, best = 1e9, bi = 0, cx = Math.floor(lon * 100), cy = Math.floor(lat * 100), seen = {}, roads = [];
+    for (var dx0 = -1; dx0 <= 1; dx0++) for (var dy0 = -1; dy0 <= 1; dy0++) (S.g[(cx + dx0) + "_" + (cy + dy0)] || []).forEach(function (i) {
       if (seen[i]) return; seen[i] = 1;
-      var a = route[i - 1], b = route[i];
+      var a = S.segs[i][0], b = S.segs[i][1];
       var ax = (a[0] - lon) * k, ay = (a[1] - lat) * 110540, bx = (b[0] - lon) * k, by = (b[1] - lat) * 110540;
       var dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
       var x = ax + t * dx, y = ay + t * dy, d = Math.sqrt(x * x + y * y);
       if (d < best) { best = d; bi = i; }
+      if (d <= reach) roads.push(S.segs[i][2]);
     });
-    return { d: best, i: bi };
+    return { d: best, i: bi, roads: roads };
   }
   var tileCache = {};
   function tilesFor(route) {
@@ -67,22 +87,36 @@
       }));
     }).then(function (all) { return [].concat.apply([], all); });
   }
-  // what along a route matters for this vehicle
-  function check(route, rows, h, heavy) {
-    var minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+  // what along a route matters for this vehicle. A bridge's clearance UNDER it counts when the route is on the road beneath
+  // (its "crosses" name), its clearance ON the deck and its weight posting when the route is on the bridge (its "carries" name);
+  // an OpenStreetMap height limit when the route is on that road. When the names don't settle it, it's listed as "check".
+  function check(rt, rows, h, heavy) {
+    var route = rt.geometry.coordinates, minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
     route.forEach(function (c) { if (c[1] < minLat) minLat = c[1]; if (c[1] > maxLat) maxLat = c[1]; if (c[0] < minLon) minLon = c[0]; if (c[0] > maxLon) maxLon = c[0]; });
-    var out = [], g = grid(route);
+    var out = [], S = segments(rt);
     rows.forEach(function (r) {
       var lat = r[2], lon = r[3];
       if (lat < minLat - .01 || lat > maxLat + .01 || lon < minLon - .01 || lon > maxLon + .01) return;
       var under = r[4], over = r[5], status = r[6], osm = r[0] === "OSM";
-      var clr = [under, over].filter(function (x) { return x > 0; }).sort()[0] || 0;
-      var low = clr && clr < h + .08, tight = clr && !low && clr < h + .3;
-      var weight = status && status !== "K" && heavy, closed = status === "K";
-      if (!low && !tight && !weight && !closed) return;
-      var n = near(route, g, lat, lon);
-      if (n.d > (osm ? 22 : 35)) return;
-      out.push({ r: r, clr: clr, low: low, tight: tight, weight: weight, closed: closed, osm: osm, at: n.i, over: over > 0 && over === clr });
+      var lowU = under && under < h + .3, lowO = over && over < h + .3, wt = status && (status === "K" || heavy);
+      if (!lowU && !lowO && !wt) return;
+      var reach = osm ? 22 : 35, n = near(S, lat, lon, reach);
+      if (n.d > reach) return;
+      var onRoad = function (name) { var x = ids(name); return n.roads.some(function (rd) { return same(rd, x); }); };
+      var carries = onRoad(r[7]), crosses = !osm && onRoad(r[8]);
+      var issues = [];
+      function add(kind, clr, applies, what) { issues.push({ kind: kind, clr: clr, applies: applies, what: what }); }
+      if (osm) { if (lowU) { if (carries) add("height", under, true, "signed height limit"); else if (!r[7]) add("height", under, false, "signed height limit nearby"); } }
+      else {
+        if (lowU && !carries) add("height", under, crosses, "clearance under the bridge");
+        if (lowO && !crosses) add("height", over, carries, "clearance on the bridge");
+        if (wt && !crosses) add(status === "K" ? "closed" : "weight", 0, carries, STATUS[status] || "");
+      }
+      issues.forEach(function (x) {
+        var low = x.clr && x.clr < h + .08;
+        out.push({ r: r, osm: osm, at: n.i, clr: x.clr, what: x.what, applies: x.applies, kind: x.kind,
+          sev: x.kind === "closed" ? (x.applies ? "bad" : "check") : x.kind === "weight" ? (x.applies ? "weight" : "check") : !x.applies ? "check" : low ? "bad" : "tight" });
+      });
     });
     out.sort(function (a, b) { return a.at - b.at; });
     return out;
@@ -115,16 +149,16 @@
       msg.textContent = "Finding the places…";
       Promise.all([geocode(f.a.value), geocode(f.b.value)]).then(function (pts) {
         msg.textContent = "Finding routes…";
-        return fetch("https://router.project-osrm.org/route/v1/driving/" + pts[0].lon + "," + pts[0].lat + ";" + pts[1].lon + "," + pts[1].lat + "?overview=full&geometries=geojson&alternatives=3")
+        return fetch("https://router.project-osrm.org/route/v1/driving/" + pts[0].lon + "," + pts[0].lat + ";" + pts[1].lon + "," + pts[1].lat + "?overview=full&geometries=geojson&alternatives=3&steps=true")
           .then(function (r) { return r.json(); }).then(function (j) {
             if (j.code !== "Ok" || !j.routes.length) throw new Error("No route found between those places.");
             msg.textContent = "Checking " + j.routes.length + " route" + (j.routes.length > 1 ? "s" : "") + " for low and weight-limited bridges…";
             return Promise.all(j.routes.map(function (rt) { return tilesFor(rt.geometry.coordinates); })).then(function (rows) {
               var res = j.routes.map(function (rt, i) {
-                var hits = check(rt.geometry.coordinates, rows[i], h, heavy);
-                return { rt: rt, hits: hits, low: hits.filter(function (x) { return x.low || x.closed; }).length, warn: hits.length };
+                var hits = check(rt, rows[i], h, heavy);
+                return { rt: rt, hits: hits, low: hits.filter(function (x) { return x.sev === "bad"; }).length, warn: hits.filter(function (x) { return x.sev !== "check"; }).length, chk: hits.filter(function (x) { return x.sev === "check"; }).length };
               });
-              var best = res.slice().sort(function (a, b) { return a.low - b.low || a.warn - b.warn || a.rt.duration - b.rt.duration; })[0];
+              var best = res.slice().sort(function (a, b) { return a.low - b.low || a.warn - b.warn || a.chk - b.chk || a.rt.duration - b.rt.duration; })[0];
               msg.textContent = "";
               show(res, best, pts, h);
             });
@@ -137,20 +171,23 @@
         '<div class="ob-lb-choices">' + res.map(function (x, i) {
           return '<button type="button" class="ob-lb-choice' + (x === best ? " on" : "") + '" data-i="' + i + '"><b>Route ' + (i + 1) + (x === best ? " · recommended" : "") + "</b><span>" + fmt(Math.round(x.rt.distance / 1609.34)) + " mi · " +
             Math.floor(x.rt.duration / 3600) + " h " + Math.round(x.rt.duration % 3600 / 60) + " min</span><span class=\"" + (x.low ? "ob-lb-bad" : "ob-lb-ok") + '">' +
-            (x.low ? "⚠ " + x.low + " too low or closed" : "✔ No low bridges found") + (x.warn - x.low ? " · " + (x.warn - x.low) + " to check" : "") + "</span></button>";
+            (x.low ? "⚠ " + x.low + " too low or closed" : "✔ Nothing too low found") + (x.warn - x.low ? " · " + (x.warn - x.low) + " tight or weight-limited" : "") + (x.chk ? " · " + x.chk + " to check" : "") + "</span></button>";
         }).join("") + "</div>";
       function pick(i) {
         [].forEach.call(box.querySelectorAll(".ob-lb-choice"), function (b) { b.classList.toggle("on", +b.getAttribute("data-i") === i); });
         var x = res[i];
-        $(".ob-lb-list", box).innerHTML = x.hits.length ? "<h3>Along route " + (i + 1) + "</h3><ol class=\"ob-lb-hits\">" + x.hits.map(function (hit) {
-          var r = hit.r, id = r[0] + "-" + r[1], link = hit.osm ? "https://www.openstreetmap.org/" + r[1] : "bridge.html?id=" + encodeURIComponent(id);
-          var what = hit.closed ? "Closed" : hit.low ? "Too low" : hit.tight ? "Tight fit" : "Weight limit";
-          var cls = hit.closed || hit.low ? "bad" : hit.tight ? "tight" : "weight";
-          return '<li class="ob-lb-' + cls + '"><b>' + (cls === "bad" ? "▲ " : cls === "tight" ? "● " : "◆ ") + what + "</b> " +
-            (hit.clr ? ftin(hit.clr) + " (" + hit.clr.toFixed(2) + " m) " + (hit.osm ? "signed height limit" : hit.over ? "clearance on the bridge" : "clearance under the bridge") : "") +
-            (r[6] ? (hit.clr ? " · " : "") + esc(STATUS[r[6]] || "") : "") + '<span><a href="' + esc(link) + '"' + (hit.osm ? ' target="_blank" rel="noopener"' : "") + ">" + esc(r[7] || (hit.osm ? "Height limit" : "Bridge")) + (r[8] ? " over " + esc(r[8]) : "") + "</a>" +
-            " · " + (hit.osm ? "OpenStreetMap" : "National Bridge Inventory") + (hit.osm || hit.over ? "" : " · applies if the route passes under it") + "</span></li>";
-        }).join("") + "</ol>" : "<h3>Along route " + (i + 1) + '</h3><p class="ob-lb-ok">✔ No bridges lower than your vehicle, no weight-posted and no closed bridges found on this route in the data.</p>';
+        var LABEL = { bad: "▲ Too low", tight: "● Tight fit", weight: "◆ Weight limit", check: "? Check" };
+        var shown = x.hits.filter(function (hit) { return hit.sev !== "check"; }), maybe = x.hits.filter(function (hit) { return hit.sev === "check"; });
+        function li(hit) {
+          var r = hit.r, link = hit.osm ? "https://www.openstreetmap.org/" + r[1] : "bridge.html?id=" + encodeURIComponent(r[0] + "-" + r[1]);
+          var head = hit.kind === "closed" ? (hit.applies ? "▲ Closed" : "? Closed bridge nearby") : LABEL[hit.sev];
+          return '<li class="ob-lb-' + hit.sev + '"><b>' + head + "</b> " + (hit.clr ? ftin(hit.clr) + " (" + hit.clr.toFixed(2) + " m) " : "") + esc(hit.what) +
+            '<span><a href="' + esc(link) + '"' + (hit.osm ? ' target="_blank" rel="noopener"' : "") + ">" + esc(r[7] || (hit.osm ? "Height limit" : "Bridge")) + (r[8] ? " over " + esc(r[8]) : "") + "</a> · " +
+            (hit.osm ? "OpenStreetMap" : "National Bridge Inventory") + (hit.sev === "check" ? " · next to your route, but we couldn't tell whether you pass under or over it" : "") + "</span></li>";
+        }
+        $(".ob-lb-list", box).innerHTML = "<h3>Along route " + (i + 1) + "</h3>" +
+          (shown.length ? '<ol class="ob-lb-hits">' + shown.map(li).join("") + "</ol>" : '<p class="ob-lb-ok">✔ No bridge lower than your vehicle, no weight-posted and no closed bridge found on this route in the data.</p>') +
+          (maybe.length ? '<details class="ob-lb-maybe"><summary>' + maybe.length + " more beside the route to check</summary><ol class=\"ob-lb-hits\">" + maybe.map(li).join("") + "</ol></details>" : "");
         leaflet(function (LL) {
           L = LL;
           if (!map) { map = L.map($(".ob-lb-map", box), { scrollWheelZoom: false }); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map); }
@@ -158,7 +195,8 @@
           res.forEach(function (y, j) { if (j !== i) layers.push(L.polyline(y.rt.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }), { color: "#9AA5B1", weight: 4, opacity: .7 }).addTo(map)); });
           var line = L.polyline(x.rt.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }), { color: "#2a78d6", weight: 6 }).addTo(map); layers.push(line);
           x.hits.forEach(function (hit) {
-            var col = hit.closed || hit.low ? "#d03b3b" : hit.tight ? "#fab219" : "#6250d6";
+            if (hit.sev === "check") return;
+            var col = hit.sev === "bad" ? "#d03b3b" : hit.sev === "tight" ? "#fab219" : "#6250d6";
             layers.push(L.circleMarker([hit.r[2], hit.r[3]], { radius: 8, color: "#fff", weight: 2, fillColor: col, fillOpacity: 1 }).bindTooltip((hit.r[7] || "Bridge") + (hit.clr ? ": " + ftin(hit.clr) : "")).addTo(map));
           });
           map.fitBounds(line.getBounds(), { padding: [20, 20] });
