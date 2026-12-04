@@ -25,6 +25,9 @@
   const raw = async (p) => { const r = await fetch(O.raw + p, { cache: "no-store" }); if (!r.ok) throw new Error(p + " " + r.status); return r; };
   const nb = (type, data) => ({ id: Math.random().toString(16).slice(2, 10), type, data });
   const sid = O.siteId, TPL = "only-bridges";
+  const DOWNLOADS = [["longest-bridges-usa.csv", "The 1,000 longest U.S. bridges"], ["oldest-bridges-usa.csv", "The 1,000 oldest U.S. bridges"], ["busiest-bridges-usa.csv", "The 1,000 busiest U.S. bridges"],
+    ["poor-bridges-usa.csv", "Every U.S. bridge rated poor, busiest first"], ["states-usa.csv", "Every state: bridges, condition and the repair estimate"], ["counties-usa.csv", "Every county: bridges, poor bridges and the repair estimate"],
+    ["longest-bridges-world.csv", "The 1,000 longest bridges in the world"], ["oldest-bridges-world.csv", "The 1,000 oldest bridges in the world"], ["famous-bridges-world.csv", "Every famous bridge with its own page"]];
   const put = (path, text) => api("PUT", "/api/templates/" + TPL + "/file", { path, text });
   const keepEssay = async (pid, blocks) => { try { const d = JSON.parse(new DOMParser().parseFromString(await (await fetch("/sites/" + sid + "/builder/" + pid, { cache: "no-store" })).text(), "text/html").querySelector("#builder-data").textContent); return blocks.concat((d.blocks || []).filter((b) => b.type === "html" && /ob-essay-page/.test((b.data || {}).html || ""))); } catch (e) { return blocks; } };
 
@@ -32,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => m[1] !== "OBHDR" && m[1] !== "OBSOC").map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
@@ -80,9 +83,16 @@
     say("OpenStreetMap files: " + O.osm.length);
   }
 
+  // the games' data (tools/build_fun.py) and the free downloads
+  if (O.fun !== false) {
+    for (const f of ["bridgle", "bracket", "repair", "films"]) await put("fun/" + f + ".json", await (await raw("data/site/fun/" + f + ".json")).text());
+    for (const f of DOWNLOADS) await put("downloads/" + f[0], await (await raw("data/site/downloads/" + f[0])).text());
+    say("games data and " + DOWNLOADS.length + " downloads");
+  }
+
   // 3. the place search on Bridges near me, and the webcam list from GitHub
   const sec = await api("GET", "/api/sites/" + sid + "/security"); const st0 = sec.settings || sec;
-  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st0.extra_hosts || []).concat(["nominatim.openstreetmap.org", "raw.githubusercontent.com", "onlybridges-wall.jcali0351.workers.dev"]))], report_only: !!st0.report_only });
+  await api("PUT", "/api/sites/" + sid + "/security", { extra_hosts: [...new Set((st0.extra_hosts || []).concat(["nominatim.openstreetmap.org", "raw.githubusercontent.com", "onlybridges-wall.jcali0351.workers.dev", "server.arcgisonline.com", "wayback.maptiles.arcgis.com"]))], report_only: !!st0.report_only });
   say("security hosts set");
 
   // 4. the pages
@@ -108,6 +118,21 @@
     "Your bridge passport: collect the bridges you cross | Only Bridges", "Keep a passport of every bridge you cross: a map, your list and badges for covered bridges, old bridges, states and countries.");
   await page("alerts", "Email alerts", "<h1>Your bridge alerts</h1><div class=\"ob-alerts\"></div>",
     "Email alerts | Only Bridges", "Follow bridges and counties and get one short weekly email when there are new photos, forum threads, graffiti or inspection ratings.");
+  await page("bridgle", "Bridgle", "<h1>Bridgle</h1><p>One famous bridge a day. Guess it from a close-up photo that zooms out with every wrong guess: six tries, hints from the third. Share your score and come back tomorrow.</p><div class=\"ob-bridgle\"></div>",
+    "Bridgle: the daily guess-the-bridge game | Only Bridges", "Guess today's famous bridge from a zoomed-in photo in six tries. A new bridge every day.");
+  await page("bridge-madness", "Bridge Madness", "<h1>Bridge Madness</h1><p>Sixty-four of the world's best-known bridges, one winner. Vote in every match; each round lasts three days, and the bridges with the most votes go through until a champion is crowned. Then a new season begins.</p><div class=\"ob-bracket\"></div>",
+    "Bridge Madness: vote for the world's greatest bridge | Only Bridges", "64 famous bridges go head to head. Vote in every round until one is crowned the world's greatest bridge.");
+  await page("truss-builder", "Truss builder", "<h1>Truss builder</h1><p>Can you get the truck across? Build a bridge over the gap from wood and steel beams, then drive a truck over it and watch the forces flow: green beams are relaxed, red ones are close to snapping. Triangles are your friend. Learn why on <a href=\"how-bridges-work.html#truss\">how bridges work</a>.</p><div class=\"ob-truss\"></div>",
+    "Truss builder: build a bridge and test it with a truck | Only Bridges", "A free bridge-building game: lay wood and steel beams, drive a truck over your truss and see whether it holds.");
+  await page("repair-bill", "The repair bill", "<h1>The repair bill</h1><p>What would it cost to replace every bridge rated poor in the United States? A rough estimate for every state and county, from each poor bridge's size in the National Bridge Inventory.</p><div class=\"ob-repair\"></div>",
+    "The bridge repair bill: what fixing every poor bridge would cost | Only Bridges", "A rough estimate of what replacing every bridge rated poor would cost, state by state and county by county.");
+  await page("bridges-in-film", "Bridges in film", "<h1>Bridges in film</h1><p>Famous scenes shot on real bridges, from Vertigo under the Golden Gate to Inception on the Pont de Bir-Hakeim, on a map.</p><div class=\"ob-films\"></div>",
+    "Bridges in film: famous movie scenes on real bridges | Only Bridges", "Famous film scenes on real bridges, from Vertigo and Superman on the Golden Gate to Inception in Paris, on a map.");
+  await page("downloads", "Free data downloads", "<h1>Free data downloads</h1><p>The rankings and tables behind Only Bridges as CSV files, free to use. U.S. data comes from the FHWA National Bridge Inventory (public domain) and world data from Wikidata (CC0). A credit to Only Bridges is appreciated but not required.</p><ul class=\"ob-dl-list\">" +
+    DOWNLOADS.map((d) => '<li><a href="downloads/' + d[0] + '" download>' + d[1] + "<small>" + d[0] + "</small></a></li>").join("") + "</ul>" +
+    "<h2>Embed a bridge's condition</h2><p>Every U.S. bridge record has an <b>Embed this bridge's condition</b> box with one line of code: paste it into any web page and it shows the bridge's latest inspection rating, linked back to its record. Handy for local news stories about a bridge.</p>",
+    "Free bridge data downloads (CSV) | Only Bridges", "Download the longest, oldest, busiest and poor bridges, and every state and county, as free CSV files.");
+  say("games and extras pages");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
   say("forum, profile, passport and " + G.length + " guides");
@@ -123,7 +148,7 @@
   // a footer column holds at most 10 links: use the first one with room
   const has = (l) => (ch.footer.columns || []).some((c) => (c.links || []).some((x) => x.link === l));
   const room = () => (ch.footer.columns || []).find((c) => (c.links || []).length < 10);
-  for (const [label, link] of [["Bridges near me", "near"], ["Bridge rankings", "rankings"], ["Forum", "forum"], ["Bridge passport", "passport"], ["How bridges work", "how-bridges-work"], ["Bridge disasters", "bridge-disasters"], ["Bridge trips", "bridge-trips"], ["Buying a bridge", "buying-a-bridge"]]) {
+  for (const [label, link] of [["Bridges near me", "near"], ["Bridge rankings", "rankings"], ["Forum", "forum"], ["Bridge passport", "passport"], ["How bridges work", "how-bridges-work"], ["Bridge disasters", "bridge-disasters"], ["Bridge trips", "bridge-trips"], ["Buying a bridge", "buying-a-bridge"], ["Bridgle", "bridgle"], ["Bridge Madness", "bridge-madness"], ["Truss builder", "truss-builder"], ["The repair bill", "repair-bill"], ["Bridges in film", "bridges-in-film"], ["Free data", "downloads"]]) {
     const c = room(); if (has(link)) continue; if (c) c.links.push({ label, link }); else say("no footer room for " + label);
   }
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);

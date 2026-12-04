@@ -633,7 +633,7 @@
       (opts.extra || "");
     host.appendChild(f);
     var q = new URLSearchParams(location.search);
-    ["st", "era", "type", "hist", "q"].forEach(function (k) { if (q.get(k) && f.elements[k]) f.elements[k].value = q.get(k); });
+    ["st", "era", "type", "hist", "q", "cond", "sort", "mat"].forEach(function (k) { if (q.get(k) && f.elements[k]) f.elements[k].value = q.get(k); });
     f.addEventListener("submit", function (e) { e.preventDefault(); });
     var t; f.addEventListener("input", function () { clearTimeout(t); t = setTimeout(opts.change, 220); });
     f.addEventListener("change", function () { clearTimeout(t); opts.change(); });
