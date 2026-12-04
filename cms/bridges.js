@@ -1052,12 +1052,12 @@
     if (q0) { $("#ob-nm-q", box).value = q0; $(".ob-nm-form", box).dispatchEvent(new Event("submit", { cancelable: true })); }
   }
 
-  // ------------------------------------------------------------------ moderation (mod.html, .ob-mod): photos, comments and graffiti
+  // ------------------------------------------------------------------ moderation (mod.html, .ob-mod): photos, comments, graffiti and the forum
   // The moderator key (secret MODKEY of the wall Worker) is typed here and kept in this browser tab only (sessionStorage).
   function initMod(box) {
     var key = ""; try { key = sessionStorage.getItem("ob-mod-key") || ""; } catch (e) {}
     box.innerHTML = '<form class="ob-mod-bar"><label class="ob-sr" for="ob-mod-k">Moderator key</label><input id="ob-mod-k" type="password" placeholder="Moderator key" autocomplete="off" value="' + esc(key) + '">' +
-      '<select name="kind" aria-label="What to moderate"><option value="photo">Photos</option><option value="comment">Photo comments</option><option value="tag">Graffiti</option></select>' +
+      '<select name="kind" aria-label="What to moderate"><option value="photo">Photos</option><option value="comment">Photo comments</option><option value="tag">Graffiti</option><option value="thread">Forum threads</option><option value="post">Forum replies</option><option value="fpic">Forum pictures</option><option value="user">Profiles</option></select>' +
       '<select name="only" aria-label="Which ones"><option value="all">Newest</option><option value="reported">Reported</option><option value="hidden">Hidden</option></select><button type="submit">Show</button></form>' +
       '<p class="ob-small ob-mod-msg" role="status"></p><div class="ob-mod-list"></div>';
     var f = $(".ob-mod-bar", box), list = $(".ob-mod-list", box), msg = $(".ob-mod-msg", box), urls = [];
@@ -1070,13 +1070,14 @@
         urls.forEach(URL.revokeObjectURL); urls = [];
         msg.textContent = j.items.length + " shown, newest first.";
         list.innerHTML = j.items.map(function (x) {
-          return '<div class="ob-mod-item' + (x.hidden ? " hidden" : "") + '" id="m' + x.id + '">' + (kind === "photo" ? '<img alt="" data-id="' + x.id + '">' : "") +
-            "<p><b>" + esc(x.name || "Visitor") + "</b> " + esc(x.msg || x.caption || "") + "</p><p class=\"ob-small\">" + ago(x.t) + " · " + (x.url ? '<a href="' + esc(x.url) + '">' + esc(x.label || x.bridge) + "</a>" : esc(x.label || x.bridge || "photo " + x.photo)) +
+          return '<div class="ob-mod-item' + (x.hidden ? " hidden" : "") + '" id="m' + x.id + '">' + (kind === "photo" || kind === "fpic" ? '<img alt="" data-id="' + x.id + '">' : "") +
+            "<p><b>" + esc(x.name || "Visitor") + "</b> " + esc(x.title ? x.title + ": " : "") + esc(x.msg || x.caption || "") + "</p><p class=\"ob-small\">" + ago(x.t) + " · " + (x.url ? '<a href="' + esc(x.url) + '">' + esc(x.label || x.bridge) + "</a>" :
+              kind === "thread" ? '<a href="forum.html?t=' + x.id + '">thread</a>' : kind === "post" ? '<a href="forum.html?t=' + x.thread + "#p" + x.id + '">in thread ' + x.thread + "</a>" : kind === "user" || kind === "fpic" ? '<a href="profile.html?u=' + (x.uid || x.id) + '">profile</a>' : esc(x.label || x.bridge || "photo " + x.photo)) +
             " · " + x.reports + " report" + (x.reports === 1 ? "" : "s") + (x.hidden ? " · <b>hidden</b>" : "") + '</p><div class="ob-fan-row">' +
             '<button type="button" data-a="' + (x.hidden ? "show" : "hide") + '" data-id="' + x.id + '">' + (x.hidden ? "Show" : "Hide") + '</button><button type="button" class="ob-mod-del" data-a="delete" data-id="' + x.id + '">Delete</button></div></div>';
         }).join("");
-        if (kind === "photo") [].forEach.call(list.querySelectorAll("img[data-id]"), function (im) {
-          fetch(WALL + "/p/" + im.getAttribute("data-id") + "/t.jpg", { headers: { "X-Mod-Key": key } }).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b) { var u = URL.createObjectURL(b); urls.push(u); im.src = u; } });
+        if (kind === "photo" || kind === "fpic") [].forEach.call(list.querySelectorAll("img[data-id]"), function (im) {
+          fetch(WALL + (kind === "fpic" ? "/fp/" : "/p/") + im.getAttribute("data-id") + "/t.jpg", { headers: { "X-Mod-Key": key } }).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { if (b) { var u = URL.createObjectURL(b); urls.push(u); im.src = u; } });
         });
       }).catch(function () { msg.textContent = "The moderation service isn't answering."; });
     }
