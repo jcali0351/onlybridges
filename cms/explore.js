@@ -135,7 +135,7 @@
     function show(k) {
       cur = k; var t = TYPES[k];
       [].forEach.call(box.querySelectorAll("[data-k]"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-k") === k); });
-      $(".ob-fz-body", box).innerHTML = '<div class="ob-fz-pic">' + diagram(k) + '</div><div class="ob-fz-txt">' + (only ? "<h3>How a " + t.name.toLowerCase() + " bridge carries its load</h3>" : "<h3>" + t.name + "</h3>") +
+      $(".ob-fz-body", box).innerHTML = '<div class="ob-fz-pic">' + diagram(k) + '</div><div class="ob-fz-txt">' + (only ? "<h3>How " + (/^[aeiou]/i.test(t.name) ? "an " : "a ") + t.name.toLowerCase() + " bridge carries its load</h3>" : "<h3>" + t.name + "</h3>") +
         "<p>" + t.text + '</p><p class="ob-small"><b>Typical spans:</b> ' + t.span + '</p><p class="ob-fz-key"><span class="ob-fz-kc">squeezed (compression)</span><span class="ob-fz-kt">stretched (tension)</span></p>' +
         (only ? '<p><a href="engineering.html#' + k + '">Compare every bridge type →</a></p>' : "") + "</div>";
       animate($(".ob-fz-body svg", box), k);
@@ -205,19 +205,24 @@
       });
       return isFinite(lat) && isFinite(lon) && lat !== null ? [lat, lon] : null;
     }
+    // the button lives in the Share row; records redraw themselves after loading, so keep it there for a while
+    var btn = null;
     function tryIt() {
-      if ($(".ob-3d-btn")) return true;
-      var ll = coords(); if (!ll) return false;
-      var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "This bridge";
-      var share = $(".ob-share-bridge"), b = el("button", { type: "button", "class": "ob-3d-btn" }, "🧭 View in 3D");
-      b.addEventListener("click", function () { modal3d(ll[0], ll[1], name); });
-      if (share) share.insertBefore(b, share.firstChild); else if (h1) h1.parentNode.insertBefore(el("p", {}, ""), h1.nextSibling).appendChild(b);
-      return true;
+      var share = $(".ob-share-bridge");
+      if (btn && btn.isConnected && (!share || share.contains(btn))) return;
+      var ll = coords(); if (!ll) return;
+      if (!btn) {
+        btn = el("button", { type: "button", "class": "ob-3d-btn" }, "🧭 View in 3D");
+        btn.addEventListener("click", function () { var h1 = document.querySelector("main h1"); modal3d(ll[0], ll[1], h1 ? h1.textContent.trim() : "This bridge"); });
+      }
+      if (share) share.insertBefore(btn, share.firstChild);
+      else { var h1 = document.querySelector("main h1"); if (h1) { var p = el("p", { "class": "ob-3d-p" }); h1.parentNode.insertBefore(p, h1.nextSibling); p.appendChild(btn); } }
+      var old = document.querySelectorAll(".ob-3d-p"); [].forEach.call(old, function (x) { if (!x.contains(btn)) x.remove(); });
     }
     var file = location.pathname.split("/").pop() || "";
     if (!/^(bridge|osm-bridge)\.html$|^bridge-|^(world-)?bridges-/.test(file) || /^bridges-in-/.test(file)) return;
-    if (tryIt()) return;
-    var mo = new MutationObserver(function () { if ($(".ob-share-bridge") && tryIt()) mo.disconnect(); }); mo.observe(document.body, { childList: true, subtree: true }); setTimeout(function () { mo.disconnect(); tryIt(); }, 8000);
+    tryIt();
+    var mo = new MutationObserver(tryIt); mo.observe(document.body, { childList: true, subtree: true }); setTimeout(function () { mo.disconnect(); }, 20000);
   }
   // bridges-in-3d.html: a flying tour of famous bridges
   var TOUR = [["Golden Gate Bridge", 37.8199, -122.4783, "bridges-golden-gate-bridge.html", 14.8], ["Tower Bridge", 51.5055, -0.0754, "world-bridges-tower-bridge.html", 16.2], ["Millau Viaduct", 44.0794, 3.0222, "", 14.2],
