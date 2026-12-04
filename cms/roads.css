@@ -27,3 +27,16 @@ label.ob-lb-heavy { display: flex; align-items: center; gap: 8px; font-weight: 6
 .ob-lb-warn { margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #FFF6E0; border: 1px solid #F0D49A; font-size: .92rem; }
 .ob-lb-hits .ob-lb-check { border-left-color: #C3C2B7; background: #FAFAF8; }
 .ob-lb-maybe { margin-top: 10px; } .ob-lb-maybe summary { cursor: pointer; color: #52514e; }
+
+/* bridges of your life */
+.ob-lf-trips { display: grid; gap: 8px; }
+.ob-lf-trip { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px; align-items: center; }
+.ob-lf-trip input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #D4DAE0; min-width: 0; }
+.ob-lf-trip label { white-space: nowrap; font-size: .9rem; } .ob-lf-trip label input { width: 64px; }
+.ob-lf-del { background: none; border: 0; font-size: 1.4rem; cursor: pointer; color: #6B7783; }
+.ob-lf-years input { width: 70px; font: inherit; padding: 8px; border-radius: 10px; border: 1px solid #D4DAE0; }
+.ob-lf-card { margin: 22px 0; padding: 24px 26px; border-radius: 18px; background: linear-gradient(135deg, #0F1720, #1F2A36); color: #fff; }
+.ob-lf-card b { color: #F2C46A; }
+.ob-lf-k { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: #C9D3DD; margin: 0; }
+.ob-lf-big { font-size: 1.4rem; margin: 4px 0 10px; } .ob-lf-big b { font-size: 3rem; font-family: var(--font-head); display: block; line-height: 1.05; }
+@media (max-width: 700px) { .ob-lf-trip { grid-template-columns: 1fr auto; } }

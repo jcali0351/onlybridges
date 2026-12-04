@@ -154,6 +154,8 @@
     "The monthly bridge spotter challenge | Only Bridges", "A new bridge-spotting theme every month: cross bridges that fit, add them to your passport and climb the leaderboard.");
   await page("low-clearance", "Truck & RV bridge checker", "<h1>Truck &amp; RV bridge checker</h1><p class=\"ob-lead\">Too tall for that bridge? Enter your trip and your vehicle's height, and we'll check every low bridge, weight-limited and closed bridge on up to three routes, and point you to the one without any.</p><div class=\"ob-lowbridge\"></div>",
     "Truck & RV low bridge checker: find low clearances on your route | Only Bridges", "Check your route for low bridges, weight limits and closed bridges before you go. Free, for trucks, RVs, buses and box trucks, from federal bridge data and OpenStreetMap.");
+  await page("life", "Bridges of your life", "<h1>Bridges of your life</h1><p class=\"ob-lead\">How many times have you crossed your bridges? Add the trips you make every week, now or years ago, and see every bridge on them, how often you have crossed each one, and the one you have crossed most.</p><div class=\"ob-life\"></div>",
+    "Bridges of your life: how many bridges have you crossed? | Only Bridges", "Add your regular trips and find out how many times you've crossed each bridge, your most-crossed bridge and the oldest one on your way.");
   const STP = await (await raw("data/cms/statistics.json")).json();
   await page(STP.slug, STP.title, STP.html, STP.seo_title, STP.seo_description);
   const CH = await (await raw("data/cms/changes.json")).json();

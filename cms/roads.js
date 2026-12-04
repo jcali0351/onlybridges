@@ -24,10 +24,12 @@
   (function menu(tries) {
     var m = document.querySelector(".obnb-dd[data-obnb='Bridges'] .obnb-menu");
     if (!m) { if (tries < 20) setTimeout(function () { menu(tries + 1); }, 150); return; }
-    if (m.querySelector('a[href="low-clearance.html"]')) return;
-    var a = el("a", { href: "low-clearance.html" }, "Truck &amp; RV bridge checker");
-    if (/low-clearance\.html$/.test(location.pathname)) a.setAttribute("aria-current", "page");
-    m.appendChild(a);
+    [["low-clearance", "Truck &amp; RV bridge checker"], ["life", "Bridges of your life"]].forEach(function (x) {
+      if (m.querySelector('a[href="' + x[0] + '.html"]')) return;
+      var a = el("a", { href: x[0] + ".html" }, x[1]);
+      if (new RegExp("(^|/)" + x[0] + "\.html$").test(location.pathname)) a.setAttribute("aria-current", "page");
+      m.appendChild(a);
+    });
   })(0);
 
   // ------------------------------------------------------------------ geometry
@@ -208,5 +210,89 @@
     }
   }
 
+  // ------------------------------------------------------------------ bridges of your life (life.html, .ob-life)
+  // Your regular trips → OSRM routes → the inventory bridges each route goes over (its road matches the bridge's "carries"
+  // name, within 30 m) → crossings per week × 52 × years. U.S. highway bridges only (the National Bridge Inventory).
+  var allTiles = {};
+  function bridgesOn(rt) {
+    var S = segments(rt), keys = {};
+    rt.geometry.coordinates.forEach(function (c) { keys[Math.floor(c[1]) + "_" + Math.floor(c[0])] = 1; });
+    return getJSON("nbi/t/index.json").then(function (ix) {
+      return Promise.all(Object.keys(keys).filter(function (k) { return ix[k]; }).map(function (k) {
+        return allTiles[k] || (allTiles[k] = getJSON("nbi/t/" + k + ".json").then(function (t) { return t.rows; }).catch(function () { return []; }));
+      }));
+    }).then(function (all) {
+      var rows = [].concat.apply([], all), out = [];
+      rows.forEach(function (x) {
+        if (x[5] === 19) return;
+        var n = near(S, x[2], x[3], 30); if (n.d > 30) return;
+        var mine = ids(x[8]), onIt = n.roads.some(function (rd) { return same(rd, mine); });
+        if (!onIt && !(n.d < 12 && !mine.name && !mine.refs.length)) return;
+        out.push({ x: x, at: n.i });
+      });
+      out.sort(function (a, b) { return a.at - b.at; });
+      return out;
+    });
+  }
+  function initLife(box) {
+    var rowHtml = function (a, b, n) { return '<div class="ob-lf-trip"><input name="a" placeholder="From (e.g. home: a street and town)" value="' + esc(a || "") + '"><input name="b" placeholder="To (work, school, family…)" value="' + esc(b || "") + '"><label><input name="n" type="number" min="1" max="40" value="' + (n || 10) + '"> trips a week</label><button type="button" class="ob-lf-del" aria-label="Remove this trip">×</button></div>'; };
+    box.innerHTML = '<form class="ob-lb-form ob-lf-form"><p class="ob-small">Add the trips you make regularly, now or in the past. Count each direction: a weekday commute there and back is 10 trips a week.</p><div class="ob-lf-trips">' + rowHtml("", "", 10) + rowHtml("", "", 2) + "</div>" +
+      '<p><button type="button" class="ob-lb-unit ob-lf-add">+ Add a trip</button></p><label class="ob-lf-years">For how many years? <input name="years" type="number" min="1" max="80" value="5"></label>' +
+      '<div class="ob-fan-row"><button type="submit" class="ob-fan-post">Count my bridges</button><span class="ob-fan-msg" role="status"></span></div></form><div class="ob-lf-out"></div>' +
+      '<p class="ob-small">U.S. highway bridges only, from the National Bridge Inventory; routes from OpenStreetMap (OSRM) are the likeliest way, not necessarily yours. Nothing you type is stored.</p>';
+    var f = $("form", box), msg = $(".ob-fan-msg", box), out = $(".ob-lf-out", box);
+    box.addEventListener("click", function (e) {
+      if (e.target.closest(".ob-lf-add")) $(".ob-lf-trips", box).insertAdjacentHTML("beforeend", rowHtml("", "", 2));
+      var d = e.target.closest(".ob-lf-del"); if (d && box.querySelectorAll(".ob-lf-trip").length > 1) d.parentNode.remove();
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var trips = [].map.call(box.querySelectorAll(".ob-lf-trip"), function (t) { return { a: $("[name=a]", t).value.trim(), b: $("[name=b]", t).value.trim(), n: +$("[name=n]", t).value || 0 }; }).filter(function (t) { return t.a && t.b && t.n > 0; });
+      var years = Math.max(1, Math.min(80, +f.years.value || 1));
+      if (!trips.length) { msg.textContent = "Add at least one trip."; return; }
+      msg.textContent = "Mapping your trips…"; out.innerHTML = "";
+      var tally = {}, perTrip = [];
+      trips.reduce(function (chain, t, ti) {
+        return chain.then(function () {
+          return Promise.all([geocode(t.a), geocode(t.b)]).then(function (pts) {
+            return fetch("https://router.project-osrm.org/route/v1/driving/" + pts[0].lon + "," + pts[0].lat + ";" + pts[1].lon + "," + pts[1].lat + "?overview=full&geometries=geojson&steps=true").then(function (r) { return r.json(); }).then(function (j) {
+              if (j.code !== "Ok" || !j.routes.length) throw new Error("No route for trip " + (ti + 1) + ".");
+              msg.textContent = "Finding the bridges on trip " + (ti + 1) + "…";
+              return bridgesOn(j.routes[0]).then(function (bs) {
+                var times = t.n * 52 * years;
+                perTrip.push({ t: t, pts: pts, n: bs.length, miles: j.routes[0].distance / 1609.34 });
+                bs.forEach(function (b) { var k = b.x[0] + "-" + b.x[1]; (tally[k] = tally[k] || { x: b.x, n: 0 }).n += times; });
+              });
+            });
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        msg.textContent = "";
+        var list = Object.keys(tally).map(function (k) { return tally[k]; }).sort(function (a, b) { return b.n - a.n; });
+        var total = list.reduce(function (s, b) { return s + b.n; }, 0), top = list[0];
+        var oldest = list.filter(function (b) { return b.x[4]; }).sort(function (a, b) { return a.x[4] - b.x[4]; })[0], poor = list.filter(function (b) { return b.x[6] === "P"; });
+        var nm = function (x) { return (x[8] || "Bridge") + (x[9] ? " over " + x[9] : ""); };
+        var COND = { G: "good", F: "fair", P: "poor" };
+        out.innerHTML = list.length ? '<div class="ob-lf-card"><p class="ob-lf-k">Your bridges, over ' + years + " year" + (years > 1 ? "s" : "") + '</p><p class="ob-lf-big"><b>' + fmt(total) + "</b> bridge crossings</p>" +
+          "<p>across <b>" + fmt(list.length) + "</b> different bridges. Your most-crossed: <b>" + esc(nm(top.x)) + "</b>, about <b>" + fmt(top.n) + " times</b>.</p>" +
+          (oldest ? "<p>The oldest you cross was built in <b>" + oldest.x[4] + "</b>: " + esc(nm(oldest.x)) + ".</p>" : "") +
+          (poor.length ? "<p>" + poor.length + " of them " + (poor.length === 1 ? "is" : "are") + " rated poor (it needs major repair; it is open and inspected more often).</p>" : "<p>None of them is rated poor.</p>") +
+          '<p><button type="button" class="ob-fan-post ob-lf-share">Share my bridge count</button></p></div>' +
+          "<h3>Your bridges, most crossed first</h3><ol class=\"ob-more-list ob-lf-list\">" + list.slice(0, 60).map(function (b) {
+            return '<li><a href="bridge.html?id=' + encodeURIComponent(b.x[0] + "-" + b.x[1]) + '">' + esc(nm(b.x)) + "</a><small>about " + fmt(b.n) + " crossings · " + (b.x[4] ? "built " + b.x[4] + " · " : "") + (COND[b.x[6]] || "not rated") + "</small></li>";
+          }).join("") + "</ol>" + (list.length > 60 ? '<p class="ob-small">And ' + fmt(list.length - 60) + " more.</p>" : "") +
+          '<p class="ob-small">' + perTrip.map(function (p) { return esc(p.pts[0].name) + " → " + esc(p.pts[1].name) + ": " + p.n + " bridges, " + p.miles.toFixed(1) + " mi, " + p.t.n + " a week"; }).join("<br>") + "</p>"
+          : '<p class="ob-fan-empty"><b>No U.S. highway bridges found on those trips.</b> Check the places, or add a longer trip.</p>';
+        var sh = $(".ob-lf-share", out);
+        if (sh) sh.addEventListener("click", function () {
+          var t = "I've crossed bridges about " + fmt(total) + " times in " + years + " year" + (years > 1 ? "s" : "") + ", most often " + nm(top.x) + " (about " + fmt(top.n) + " times). Count yours:", url = location.origin + location.pathname;
+          if (navigator.share) navigator.share({ text: t, url: url }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(t + " " + url).then(function () { sh.textContent = "✓ Copied"; });
+        });
+        out.scrollIntoView({ behavior: "smooth", block: "start" });
+      }).catch(function (er) { msg.textContent = er.message || "Something went wrong. Try again."; });
+    });
+  }
+
   document.querySelectorAll(".ob-lowbridge").forEach(initLow);
+  document.querySelectorAll(".ob-life").forEach(initLife);
 })();
