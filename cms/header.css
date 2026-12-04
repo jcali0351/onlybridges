@@ -33,6 +33,9 @@ body.ob-scrolled .top .brand img { height: 44px; padding: 8px 0; }
     box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8) !important;
   }
   .obnb-menu a, .obgs-dd-menu a { border-radius: 9px; padding: 10px 14px !important; }
+  /* an invisible bridge over the 10px gap, so the menu stays open while the pointer moves down into it */
+  .obnb-dd, .obgs-dd { position: relative; }
+  .obnb-dd:hover::after, .obgs-dd:hover::after, .obnb-dd.open::after, .obgs-dd.open::after { content: ""; position: absolute; left: -8px; right: -8px; top: 100%; height: 14px; }
   .obnb-menu a:hover, .obgs-dd-menu a:hover, .obnb-menu a:focus-visible, .obgs-dd-menu a:focus-visible { background: rgba(232, 176, 74, .14) !important; color: #fff !important; }
 }
 
