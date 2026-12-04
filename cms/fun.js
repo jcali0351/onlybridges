@@ -53,8 +53,9 @@
   // a Share row on every bridge page: U.S. records, OpenStreetMap records and the famous bridges' own pages
   function bridgeShare() {
     var q = new URLSearchParams(location.search), file = location.pathname.split("/").pop(), url = "", spot = null;
+    var made = null;
     function place() {
-      if (document.querySelector(".ob-share-bridge")) return true;
+      if (made && document.contains(made)) { if (spot && document.contains(spot) && spot.nextElementSibling !== made) spot.parentNode.insertBefore(made, spot.nextSibling); return true; }
       if (file === "bridge.html" && q.get("id")) { spot = $(".ob-record h1 + .ob-lead"); url = WALL + "/s/b/" + encodeURIComponent(q.get("id")); }
       else if (file === "osm-bridge.html" && q.get("id") && q.get("c")) { spot = $(".ob-orecord h1 + .ob-lead"); url = WALL + "/s/o/" + encodeURIComponent(q.get("c").toUpperCase()) + "/" + encodeURIComponent(q.get("id")); }
       else if ($(".tw-entry h1") && /(^|-)bridges?-/.test(file)) { spot = $(".tw-entry h1"); url = location.origin + location.pathname; }
@@ -62,7 +63,7 @@
       if (!spot) return false;
       var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "This bridge";
       var row = shareRow(url, name + " | Only Bridges", name + " on Only Bridges"); row.classList.add("ob-share-bridge");
-      spot.parentNode.insertBefore(row, spot.nextSibling);
+      spot.parentNode.insertBefore(row, spot.nextSibling); made = row;
       return true;
     }
     place();
