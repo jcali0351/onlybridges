@@ -462,5 +462,21 @@
   "price": null,
   "price_source": null,
   "checked": null
+ },
+ "cardstock_generic": {
+  "name": "Cardstock or poster board, 4-6 sheets",
+  "store": "any craft or office store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
+ },
+ "square_small_generic": {
+  "name": "Small try square or a drafting triangle",
+  "store": "any craft or hardware store",
+  "url": null,
+  "price": null,
+  "price_source": null,
+  "checked": null
  }
 }

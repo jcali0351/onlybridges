@@ -3,6 +3,7 @@
   "how-to",
   "how-to-popsicle-stick-truss-bridge",
   "how-to-spaghetti-bridge",
+  "how-to-paper-cardboard-beam-bridge",
   "how-to-backyard-garden-footbridge"
  ],
  "menu": [
@@ -19,6 +20,10 @@
    "link": "how-to-spaghetti-bridge"
   },
   {
+   "label": "Paper and cardboard beam bridge",
+   "link": "how-to-paper-cardboard-beam-bridge"
+  },
+  {
    "label": "Backyard garden footbridge",
    "link": "how-to-backyard-garden-footbridge"
   }
@@ -27,6 +32,7 @@
  "stubs": {
   "popsicle-stick-truss-bridge": "how-to-popsicle-stick-truss-bridge",
   "spaghetti-bridge": "how-to-spaghetti-bridge",
+  "paper-cardboard-beam-bridge": "how-to-paper-cardboard-beam-bridge",
   "backyard-garden-footbridge": "how-to-backyard-garden-footbridge"
  }
 }

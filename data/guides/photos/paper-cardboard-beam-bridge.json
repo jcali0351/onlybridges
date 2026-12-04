@@ -1,0 +1,92 @@
+{
+ "confederation": {
+  "file": "NB - Confederation Bridge1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NB_-_Confederation_Bridge1.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Wladyslaw",
+  "w": 1400,
+  "h": 473
+ },
+ "girders": {
+  "file": "High Performance Steel Girders-1 IA (8424273122).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:High_Performance_Steel_Girders-1_IA_(8424273122).jpg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "Federal Highway Administration",
+  "w": 1400,
+  "h": 1045
+ },
+ "corrugated-photo": {
+  "file": "Corrugated Cardboard.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Corrugated_Cardboard.JPG",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Richard Wheeler (Zephyris)",
+  "w": 1400,
+  "h": 1050
+ },
+ "confed-under": {
+  "file": "Confederation Bridge - Blick von unten.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Confederation_Bridge_-_Blick_von_unten.jpg",
+  "license": "CC BY-SA 3.0 de",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "author": "Wladyslaw",
+  "w": 1400,
+  "h": 1077
+ },
+ "britannia": {
+  "file": "The Britannia Tubular Bridge, over the Menai Straits.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Britannia_Tubular_Bridge,_over_the_Menai_Straits.jpeg",
+  "license": "Public domain",
+  "license_url": "",
+  "author": "James Fagan",
+  "w": 900,
+  "h": 602
+ },
+ "menai-wellcome": {
+  "file": "Civil engineering; the Menai box girder bridge, viewed from Wellcome V0024349.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Civil_engineering;_the_Menai_box_girder_bridge,_viewed_from_Wellcome_V0024349.jpg",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Unknown",
+  "w": 1400,
+  "h": 1113
+ },
+ "transpennine": {
+  "file": "Box girder bridge over the Transpennine Trail - geograph.org.uk - 3163210.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Box_girder_bridge_over_the_Transpennine_Trail_-_geograph.org.uk_-_3163210.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Neil Theasby",
+  "w": 1400,
+  "h": 933
+ },
+ "plate-girder": {
+  "file": "Plate girder bridge on the metre gauge railway line near Voi Station, Kenya.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Plate_girder_bridge_on_the_metre_gauge_railway_line_near_Voi_Station,_Kenya.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "TTC dude",
+  "w": 1400,
+  "h": 1050
+ },
+ "precast": {
+  "file": "RCC-Precast-girder-for-elevated-Viaduct-BMRCL.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:RCC-Precast-girder-for-elevated-Viaduct-BMRCL.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Rsrikanth05",
+  "w": 1400,
+  "h": 1050
+ },
+ "paper-mockup": {
+  "file": "Paper Mockup of London Bridge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paper_Mockup_of_London_Bridge.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "TheJRB",
+  "w": 1400,
+  "h": 930
+ }
+}
