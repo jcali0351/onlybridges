@@ -289,7 +289,7 @@
         msg.textContent = rows.length ? "" : "No U.S. highway bridges without a guardian near " + label + ". Try another place.";
         var nm = function (x) { return (x[8] || "Bridge") + (x[9] ? " over " + x[9] : ""); }, link = function (x) { return "bridge.html?id=" + encodeURIComponent(x[0] + "-" + x[1]); };
         $(".ob-ad-need", box).innerHTML = rows.map(function (x) {
-          return '<li><div><a href="' + link(x) + '#guardians"><b>' + esc(nm(x)) + "</b></a><small>" + [x[4] ? "built " + x[4] : "", TYPE[x[5]] || "", x[10] ? x[10] + " County" : "", x[11].toFixed(1) + " km away"].filter(Boolean).map(esc).join(" · ") + "</small></div>" +
+          return '<li><div><a href="' + link(x) + '#guardians"><b>' + esc(nm(x)) + "</b></a><small>" + [x[4] ? "built " + x[4] : "", TYPE[x[5]] || "", x[10] ? (/county|parish|borough/i.test(x[10]) ? x[10] : x[10] + " County") : "", x[11].toFixed(1) + " km away"].filter(Boolean).map(esc).join(" · ") + "</small></div>" +
             '<span class="ob-grade ob-grade-' + (x[6] || "x") + '"><b>' + ({ G: "Good", F: "Fair", P: "Poor" }[x[6]] || "Not rated") + '</b></span><a class="ob-fan-post ob-ad-adopt" href="' + link(x) + '#adopt">🛡 Adopt</a></li>';
         }).join("");
         leaflet(function () {

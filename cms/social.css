@@ -26,7 +26,8 @@
 .ob-cross { padding: 10px 18px; border-radius: 999px; border: 2px solid #2F7D4F; background: #fff; color: #2F7D4F; font-weight: 800; cursor: pointer; }
 .ob-cross.on { background: #2F7D4F; color: #fff; }
 .ob-cross-n { color: #5B6875; font-weight: 600; }
-.ob-fan-talk { margin-left: auto; font-weight: 700; color: #2E6F95; }
+.ob-fan-talk { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; border: 2px solid #6250d6; background: #fff; color: #6250d6 !important; font-weight: 800; text-decoration: none !important; }
+.ob-fan-talk:hover { background: #6250d6; color: #fff !important; }
 
 /* then and now */
 .ob-tn { margin: 20px 0 0; }
