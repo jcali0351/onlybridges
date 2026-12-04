@@ -1,0 +1,44 @@
+/* ===================== ONLY BRIDGES · the living parts: news, inspection changes, the spotter challenge ===================== */
+.ob-news-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.ob-news-i { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid #E1E6EB; }
+.ob-news-k { font-size: 1.3rem; line-height: 1.2; text-align: center; }
+.ob-news-t { font-weight: 700; color: #1F2A36; text-decoration: none; display: block; line-height: 1.35; }
+.ob-news-t:hover { text-decoration: underline; }
+.ob-news-i small { color: #6B7783; display: block; margin-top: 3px; }
+.ob-news-collapse { border-left: 4px solid #B3261E; }
+.ob-news-closure { border-left: 4px solid #D9A21B; }
+.ob-news-opening { border-left: 4px solid #2F7D4F; }
+.ob-news-demolition { border-left: 4px solid #6B7783; }
+.ob-news-repair { border-left: 4px solid #2A6F97; }
+.ob-news-tabs { flex-wrap: wrap; }
+.ob-news-box { margin: 26px 0; }
+
+.ob-live-home { padding: 48px 0; background: #F3F5F7; }
+.ob-live-home h2 { margin: 0 0 18px; }
+.ob-live-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+.ob-live-card { background: #fff; border-radius: 16px; padding: 20px 22px; border: 1px solid #E1E6EB; box-shadow: 0 10px 28px -22px rgba(0, 0, 0, .4); }
+.ob-live-card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+.ob-live-card .ob-news-i { padding: 9px 10px; grid-template-columns: 26px 1fr; }
+.ob-live-card .ob-news-t { font-size: .92rem; }
+.ob-lc-list { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.ob-lc-list li { display: grid; }
+.ob-lc-list small, .ob-live-card .ob-small { color: #6B7783; }
+.ob-live-card .ob-fan-av { width: 24px; height: 24px; font-size: .75rem; vertical-align: middle; }
+@media (max-width: 980px) { .ob-live-grid { grid-template-columns: 1fr; } }
+
+.ob-ch-hero { padding: 24px 26px; border-radius: 18px; background: linear-gradient(135deg, #0F1720, #1F2A36); color: #fff; margin: 10px 0 24px; }
+.ob-ch-hero h2 { color: #F2C46A; margin: 4px 0 8px; font-size: 2rem; }
+.ob-ch-k { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: #C9D3DD; margin: 0; }
+.ob-ch-you { font-size: 1.1rem; }
+.ob-ch-board { list-style: none; padding: 0; display: grid; gap: 8px; max-width: 640px; }
+.ob-ch-board li { display: grid; grid-template-columns: 40px 36px 1fr auto; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #fff; border: 1px solid #E1E6EB; }
+.ob-ch-board .ob-ch-top { background: #FFF8E8; border-color: #F0D49A; }
+.ob-ch-board .ob-ch-me { box-shadow: 0 0 0 2px #E8B04A; }
+.ob-ch-n { font-weight: 800; text-align: center; font-size: 1.1rem; }
+.ob-ch-board .ob-fan-av { width: 32px; height: 32px; }
+.ob-ch-last { margin-top: 16px; }
+.ob-ch-last .ob-fan-av { width: 24px; height: 24px; vertical-align: middle; }
+
+.ob-stat-row { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0 26px; }
+.ob-stat-row li { background: #fff; border: 1px solid #E1E6EB; border-radius: 14px; padding: 16px; text-align: center; color: #6B7783; }
+.ob-stat-row b { display: block; font-size: 1.8rem; color: #1F2A36; }

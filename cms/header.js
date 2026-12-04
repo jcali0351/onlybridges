@@ -42,7 +42,8 @@
   addBuyGuide(0);
   // the Games & Extras dropdown, styled like the Bridges and How To menus (OBNB)
   var EXTRAS = [["bridgle", "Bridgle"], ["bridge-madness", "Bridge Madness"], ["truss-builder", "Truss builder"], ["passport", "Bridge passport"],
-    ["repair-bill", "The repair bill"], ["bridges-in-film", "Bridges in film"], ["downloads", "Free data downloads"], ["extras", "All games & extras"]];
+    ["repair-bill", "The repair bill"], ["bridges-in-film", "Bridges in film"], ["downloads", "Free data downloads"], ["news", "Bridge news"], ["challenge", "Spotter challenge"],
+    ["inspection-changes", "Inspection changes"], ["extras", "All games & extras"]];
   (function extras() {
     var link = menu && menu.querySelector(':scope > a[href="extras.html"]');
     if (!link || link.closest(".obnb-dd")) return;

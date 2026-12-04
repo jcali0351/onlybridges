@@ -35,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN"].includes(m[1])).map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
@@ -138,11 +138,21 @@
   const EXTRAS = [["bridgle", "🧩", "Bridgle", "Guess the day's famous bridge from a close-up photo, in six tries."], ["bridge-madness", "🏆", "Bridge Madness", "64 famous bridges, one champion. Vote in every round."],
     ["truss-builder", "🚚", "Truss builder", "Build a bridge from wood and steel and drive a truck over it."], ["passport", "🛂", "Bridge passport", "Collect the bridges you cross and earn badges."],
     ["repair-bill", "💸", "The repair bill", "What fixing every poor U.S. bridge would cost, state by state."], ["bridges-in-film", "🎬", "Bridges in film", "Famous movie scenes on real bridges, on a map."],
-    ["downloads", "📊", "Free data", "The rankings and tables as free CSV files, and the embed badge."]];
+    ["downloads", "📊", "Free data", "The rankings and tables as free CSV files, and the embed badge."], ["news", "🚧", "Bridge news", "Closures, collapses, openings and demolitions, updated every few hours."],
+    ["challenge", "🏁", "Spotter challenge", "A new theme every month and a leaderboard. Get crossing."], ["inspection-changes", "📉", "Inspection changes", "Which bridges got worse, and which got better, in the newest inventory."]];
   await page("extras", "Games & Extras", "<h1>Games &amp; Extras</h1><p>Play, vote, build and dig into the numbers.</p><div class=\"ob-extras\">" +
     EXTRAS.map((e) => '<a href="' + e[0] + '.html"><span aria-hidden="true">' + e[1] + "</span><b>" + e[2] + "</b><small>" + e[3] + "</small></a>").join("") + "</div>",
     "Games & Extras: bridge games, votes and free data | Only Bridges", "Bridgle, Bridge Madness, the truss builder, the bridge passport, the repair bill, bridges in film and free data downloads.");
   say("games and extras pages");
+  // the living parts (cms/live.*): bridge news, the spotter challenge, the latest inspection changes
+  await put("live/changes.json", await (await raw("data/site/live/changes.json")).text());
+  await page("news", "Bridge news", "<h1>Bridge news</h1><p>Bridge closures, crashes and collapses, openings, demolitions and repairs from around the world, gathered every few hours.</p><div class=\"ob-news\"></div>",
+    "Bridge news: closures, collapses, openings and demolitions | Only Bridges", "The latest bridge news from around the world: closures, crashes and collapses, openings, demolitions and repairs, updated every few hours.");
+  await page("challenge", "Spotter challenge", "<h1>The spotter challenge</h1><p>A new theme every month. Cross bridges that fit it, add them to your bridge passport and climb the leaderboard.</p><div class=\"ob-challenge\"></div>",
+    "The monthly bridge spotter challenge | Only Bridges", "A new bridge-spotting theme every month: cross bridges that fit, add them to your passport and climb the leaderboard.");
+  const CH = await (await raw("data/cms/changes.json")).json();
+  await page(CH.slug, CH.title, CH.html, CH.seo_title, CH.seo_description);
+  say("news, challenge and inspection changes pages");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
   say("forum, profile, passport and " + G.length + " guides");
