@@ -796,3 +796,19 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 .ob-rank-cards b { display: block; font-size: 1.2rem; margin-bottom: 8px; color: #F2C46A; }
 .ob-rank-cards span { color: #D5DDE5; }
 .ob-fan-new[hidden], .ob-nm-map[hidden], [hidden].ob-fan-new { display: none !important; }
+
+/* a bridge's own page and the county pages (tools/build_bridge_pages.py): "Is it safe?" and the links around it */
+.ob-safe { margin: 18px 0 22px; padding: 18px 22px; border-radius: 14px; border: 1px solid #E1E6EB; border-left: 6px solid #6B7783; background: #fff; }
+.ob-safe h2 { margin: 0 0 8px; font-size: 1.35rem; }
+.ob-safe p { margin: 0 0 8px; }
+.ob-safe-good { border-left-color: #2F7D4F; background: #F3FAF5; }
+.ob-safe-fair { border-left-color: #D9A21B; background: #FFFAEE; }
+.ob-safe-poor { border-left-color: #B3261E; background: #FDF3F2; }
+.ob-more-list { list-style: none; padding: 0; margin: 10px 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+ol.ob-more-list { counter-reset: obm; }
+.ob-more-list li { padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #E1E6EB; display: grid; gap: 2px; }
+ol.ob-more-list li { counter-increment: obm; }
+ol.ob-more-list li::before { content: counter(obm) "."; font-weight: 800; color: #E07B39; font-size: .85rem; }
+.ob-more-list a { font-weight: 700; }
+.ob-more-list small { color: #6B7783; }
+.ob-county .ob-btn { margin: 4px 8px 4px 0; }

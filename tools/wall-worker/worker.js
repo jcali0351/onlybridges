@@ -115,7 +115,7 @@ export default {
         const tagged = await env.DB.prepare("SELECT bridge, MAX(label) AS label, MAX(url) AS url, COUNT(*) AS n FROM graffiti WHERE hidden = 0 GROUP BY bridge ORDER BY n DESC LIMIT 20").all();
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
-      if (path.startsWith("/s/") || path.startsWith("/card/")) { const r = await share(req, env, url, path); if (r) return r; }
+      if (path.startsWith("/s/") || path.startsWith("/card/") || path === "/shell") { const r = await share(req, env, url, path); if (r) return r; }
       if (path === "/bracket" || path === "/bracket/vote" || path === "/badge" || path === "/embed.js") { const r = await fun(req, env, url, path, json, visitor); if (r) return r; }
       if (path.startsWith("/alerts/")) { const r = await alerts(req, env, url, path, json, visitor, same); if (r) return r; }
       // ---- photos: reading

@@ -878,9 +878,12 @@
   }
   // ------------------------------------------------------------------ 3. one bridge's record (bridge.html?id=ST-structure)
   function initRecord(box) {
-    var id = new URLSearchParams(location.search).get("id") || "", st = id.split("-")[0], sn = id.slice(st.length + 1);
+    // a bridge's own page (bridge-<st>-<name>.html, tools/build_bridge_pages.py) names it in data-id and already holds its facts as
+    // text: keep that text on screen until the record is ready, and keep its "Is it safe?" answer and county links
+    var id = box.getAttribute("data-id") || new URLSearchParams(location.search).get("id") || "", st = id.split("-")[0], sn = id.slice(st.length + 1);
     if (!STATES[st] || !sn) { box.innerHTML = '<p>Open a bridge from the <a href="map.html">map</a> or the <a href="directory.html">directory</a> to see its record here.</p>'; return; }
-    box.innerHTML = "<p>Loading the record…</p>";
+    var keepSafe = box.querySelector(".ob-safe"), keepMore = box.querySelector(".ob-more");
+    if (!box.hasAttribute("data-static")) box.innerHTML = "<p>Loading the record…</p>";
     Promise.all([nbiRecord(st, sn), getJSON("nbi/featured.json")]).then(function (a) {
       var d = a[0], r = d.rows.find(function (x) { return x[0] === sn; });
       if (!r) { box.innerHTML = "<p>There is no bridge " + esc(sn) + " in " + esc(STATES[st]) + " in the 2025 National Bridge Inventory.</p>"; return; }
@@ -910,6 +913,8 @@
         histChart(r[25], r[C.year]) +
         '<div class="ob-live"></div><div class="ob-wall"></div><div class="ob-around"></div><div class="ob-media"></div>' +
         '<p class="ob-small">Source: <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">FHWA National Bridge Inventory</a>, 2025 submission (public domain). Names are the inventory\'s own road and feature names. <a href="sources.html">About the data</a>.</p>';
+      if (keepSafe) { var lde = $(".ob-lead", box); lde.parentNode.insertBefore(keepSafe, lde.nextSibling); }
+      if (keepMore) { var mde = $(".ob-media", box); mde.parentNode.insertBefore(keepMore, mde.nextSibling); }
       // blueprints and drawings, under the bridge's introduction (an NBI record has no photo)
       // the condition review, prominently under the introduction, then blueprints and drawings
       var cc = { cond: r[C.cond], deck: r[C.deck], sup: r[C.sup], sub: r[C.sub], culv: r[C.culv], insp: r[C.insp], year: r[C.year], rebuilt: r[C.rebuilt], adt: r[C.adt] };

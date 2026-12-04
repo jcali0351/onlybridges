@@ -6,6 +6,7 @@
    GET /s/o/<CC>/<osm id>         an OpenStreetMap bridge record (osm-bridge.html?id=…&c=…)
    GET /s/bridgle?n=<day>&g=<1-6|X>   a Bridgle score (never gives away the bridge)
    GET /s/madness?b=<pick>&o=<other>  a Bridge Madness pick (indexes into fun/bracket.json)
+   GET /shell                     the live bridge.html, for the page builder (tools/cms-seo.js)
    GET /card/<name>.jpg           the branded cards (data/site/cards, drawn by tools/build_cards.py)
    GET /card/sat.jpg?lat=&lon=&m= a 1200 x 630 satellite picture around a point (Esri World Imagery), m = metres across */
 
@@ -51,6 +52,11 @@ export async function share(req, env, url, path) {
   if (req.method !== "GET") return null;
   const origin = url.origin, self = url.href;
   try {
+    // the site's page around a record (header, footer, scripts), for tools/cms-seo.js running in the CMS: the site sends no CORS header
+    if (path === "/shell") {
+      const r = await fetch(SITE + "bridge.html", { cf: { cacheTtl: 0 } });
+      return new Response(await r.text(), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "Access-Control-Allow-Origin": "https://cms.tenshisystems.com" } });
+    }
     // ---- pictures
     const cm = path.match(/^\/card\/([a-z-]+)\.jpg$/);
     if (cm && cm[1] !== "sat" && cm[1] !== "w") {

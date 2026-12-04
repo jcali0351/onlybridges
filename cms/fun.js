@@ -56,7 +56,8 @@
     var made = null;
     function place() {
       if (made && document.contains(made)) { if (spot && document.contains(spot) && spot.nextElementSibling !== made) spot.parentNode.insertBefore(made, spot.nextSibling); return true; }
-      if (file === "bridge.html" && q.get("id")) { spot = $(".ob-record h1 + .ob-lead"); url = WALL + "/s/b/" + encodeURIComponent(q.get("id")); }
+      if ($(".ob-record[data-static]")) { spot = $(".ob-record h1 + .ob-lead"); url = location.origin + location.pathname; }
+      else if (file === "bridge.html" && q.get("id")) { spot = $(".ob-record h1 + .ob-lead"); url = WALL + "/s/b/" + encodeURIComponent(q.get("id")); }
       else if (file === "osm-bridge.html" && q.get("id") && q.get("c")) { spot = $(".ob-orecord h1 + .ob-lead"); url = WALL + "/s/o/" + encodeURIComponent(q.get("c").toUpperCase()) + "/" + encodeURIComponent(q.get("id")); }
       else if ($(".tw-entry h1") && /(^|-)bridges?-/.test(file)) { spot = $(".tw-entry h1"); url = location.origin + location.pathname; }
       else return true;
@@ -330,7 +331,7 @@
   // ------------------------------------------------------------------ on U.S. records: the embed code and the satellite slider
   function facts(rec) { var f = {}; [].forEach.call(rec.querySelectorAll(".ob-facts dt"), function (dt) { f[dt.textContent.trim().toLowerCase()] = (dt.nextElementSibling || {}).textContent || ""; }); return f; }
   function onRecord(rec) {
-    var id = new URLSearchParams(location.search).get("id"); if (!id) return;
+    var id = rec.getAttribute("data-id") || new URLSearchParams(location.search).get("id"); if (!id) return;
     var cond = rec.querySelector("#condition"); if (!cond || rec.querySelector(".ob-embed")) return;
     var f = facts(rec), code = '<script src="' + WALL + '/embed.js" data-bridge="' + id + '" async></scr' + 'ipt>';
     var box = el("details", { "class": "ob-embed" }, "<summary>Embed this bridge's condition on your site</summary><p>Paste this where the badge should appear. It always shows the latest inspection rating and links back here.</p>" +
