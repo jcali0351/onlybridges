@@ -812,3 +812,5 @@ ol.ob-more-list li::before { content: counter(obm) "."; font-weight: 800; color:
 .ob-more-list a { font-weight: 700; }
 .ob-more-list small { color: #6B7783; }
 .ob-county .ob-btn { margin: 4px 8px 4px 0; }
+/* the famous-bridge panels (condition review, blueprints) attach to any page named bridges-*.html: not on the state, country and county pages */
+.ob-list-page .ob-cr, .ob-list-page .ob-drawings, .ob-county .ob-cr, .ob-county .ob-drawings { display: none !important; }
