@@ -39,6 +39,8 @@
    Visitors are not identified: the address is only used, salted and hashed (secret SALT), to apply the rate limits and to keep
    one rating and one report per visitor. Moderation: see README.md (hide or delete a tag with wrangler d1 execute). */
 
+import { alerts, digests, logEvent } from "./alerts.js";
+
 const ORIGINS = ["https://onlybridges.tenshisystems.com"];
 const COLORS = ["red", "blue", "yellow", "green", "pink", "white", "orange", "purple"];
 const KEY = /^(Q\d{1,11}|nbi:[A-Z]{2}-[A-Za-z0-9 ._\-]{1,24}|osm:[wrn]\d{1,12})$/;
@@ -80,6 +82,7 @@ async function rating(env, b, who) {
 }
 
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(digests(env)); },
   async fetch(req, env) {
     const url = new URL(req.url), path = url.pathname;
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
@@ -101,6 +104,7 @@ export default {
         const tagged = await env.DB.prepare("SELECT bridge, MAX(label) AS label, MAX(url) AS url, COUNT(*) AS n FROM graffiti WHERE hidden = 0 GROUP BY bridge ORDER BY n DESC LIMIT 20").all();
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
+      if (path.startsWith("/alerts/")) { const r = await alerts(req, env, url, path, json, visitor, same); if (r) return r; }
       // ---- photos: reading
       const pm = path.match(/^\/p\/(\d+)(\/t)?\.jpg$/);
       if (req.method === "GET" && pm) {
@@ -219,6 +223,7 @@ export default {
         if (dup.n >= 3) return json(req, { error: "That exact message is already all over the wall." }, 429);
         const r = await env.DB.prepare("INSERT INTO graffiti (bridge, label, url, msg, name, color, created, who) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
           .bind(b, clean(body.label, 90), relUrl(body.url), msg, name, color, now, who).run();
+        await logEvent(env, b, "tag", "New graffiti: “" + msg + "”" + (name ? " by " + name : ""), clean(body.label, 90), (relUrl(body.url) || "") + "#graffiti");
         return json(req, { ok: true, tag: { id: r.meta.last_row_id, msg, name, color, t: now } });
       }
       if (path === "/rate") {
@@ -269,6 +274,7 @@ export default {
           if (hour[0].results[0].n >= 6) return json(req, { error: "You've started a lot of threads this hour." }, 429);
           const r = await env.DB.prepare("INSERT INTO threads (cat, title, body, uid, bridge, label, url, created, last, who) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
             .bind(cat, title, text, u.id, b, b ? clean(body.label, 90) : "", b ? relUrl(body.url) : "", now, now, who).run();
+          if (b) await logEvent(env, b, "thread", "New forum thread: " + title + " (by " + u.name + ")", clean(body.label, 90), "forum.html?t=" + r.meta.last_row_id);
           return json(req, { ok: true, id: r.meta.last_row_id });
         }
         const id = parseInt(body.id, 10), t = id > 0 ? await env.DB.prepare("SELECT id FROM threads WHERE id = ? AND hidden = 0").bind(id).first() : null;
@@ -298,6 +304,7 @@ export default {
         const pu = await me(req, env);
         const r = await env.DB.prepare("INSERT INTO photos (bridge, label, url, name, caption, w, h, data, thumb, created, who, uid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
           .bind(b, clean(body.label, 90), relUrl(body.url), pu ? pu.name : name, caption, w, h, img, th, now, who, pu ? pu.id : 0).run();
+        await logEvent(env, b, "photo", "New visitor photo" + (caption ? ": " + caption : "") + (pu || name ? " by " + (pu ? pu.name : name) : ""), clean(body.label, 90), (relUrl(body.url) || "") + "#photos");
         return json(req, { ok: true, photo: { id: r.meta.last_row_id, name, caption, w, h, likes: 0, comments: 0, t: now, liked: null, mine: 1 } });
       }
       if (path === "/like") {

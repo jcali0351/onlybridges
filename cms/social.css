@@ -114,3 +114,14 @@
 .ob-botd .ob-btn { background: linear-gradient(135deg, #E8B04A, #E07B39); color: #1A1F27 !important; }
 .ob-botd .ob-btn-alt { background: rgba(255, 255, 255, .12); color: #fff !important; }
 @media (max-width: 800px) { .ob-botd-in { grid-template-columns: 1fr; } }
+
+/* email alerts */
+.ob-follow { padding: 10px 18px; border-radius: 999px; border: 2px solid #2E6F95; background: #fff; color: #2E6F95; font-weight: 800; cursor: pointer; }
+.ob-follow.on { background: #2E6F95; color: #fff; }
+.ob-follow-form { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 16px; border-radius: 14px; background: #F4F6F8; }
+.ob-follow-form input[type=email] { flex: 1 1 240px; padding: 11px 14px; border-radius: 12px; border: 1px solid #CBD3DB; font: inherit; }
+.ob-follow-form p { flex-basis: 100%; margin: 0; }
+.ob-fl-c { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.ob-follow-list { display: grid; gap: 10px; padding-left: 1.2em; }
+.ob-follow-list button { margin-left: 8px; padding: 5px 12px; }
+.ob-alert-ok { padding: 14px 18px; border-radius: 12px; background: #DDF0E3; color: #1E5A36; font-weight: 700; }

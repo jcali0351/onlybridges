@@ -435,6 +435,7 @@
       if (!window.OBS) return;
       var bar = el("div", { "class": "ob-fan-social" }); social.parentNode.insertBefore(bar, social.nextSibling);
       window.OBS.crossButton(bar, o);
+      if (window.OBS.followButton) window.OBS.followButton(bar, o);
       bar.insertAdjacentHTML("beforeend", '<a class="ob-fan-talk" href="forum.html?new=1&amp;cat=spotting&amp;bridge=' + encodeURIComponent(o.key) + "&amp;label=" + encodeURIComponent(o.label || "") + "&amp;url=" + encodeURIComponent(o.url || "") + '">💬 Talk about it on the forum</a>');
       var me = window.OBS.me(); if (me && !form.name.value) form.name.value = me.name;
     }, 0);
@@ -918,7 +919,7 @@
       });
       if (r[C.lat]) links().then(function (LK) { var ni = LK.ni[id]; live($(".ob-live", box), { lat: r[C.lat], lon: r[C.lon], us: true, keys: [id, ni && ni[0]] }); });
       links().then(function (LK) { var q = Object.keys(LK.wd).filter(function (k) { return LK.wd[k][0] === id; })[0];
-        wall($(".ob-wall", box), { key: q || "nbi:" + id, label: f ? f[2] : name, url: f ? f[3] : "bridge.html?id=" + encodeURIComponent(id), lat: r[C.lat], lon: r[C.lon], kind: tg(r[C.type]), year: r[C.year], place: st }); });
+        wall($(".ob-wall", box), { key: q || "nbi:" + id, label: f ? f[2] : name, url: f ? f[3] : "bridge.html?id=" + encodeURIComponent(id), lat: r[C.lat], lon: r[C.lon], kind: tg(r[C.type]), year: r[C.year], place: st, county: /^\d{3}$/.test(r[C.county]) ? st + "-" + r[C.county] : "", countyName: county }); });
       if (r[C.lat]) around($(".ob-around", box), { lat: r[C.lat], lon: r[C.lon], type: tg(r[C.type]), st: st, iso: "US", nbi: id, name: name });
       links().then(function (LK) { var ni = LK.ni[id]; media($(".ob-media", box), { nbi: id, q: ni && ni[0], file: (ni && ni[1]) || (f && f[11]), lat: r[C.lat], lon: r[C.lon], radius: 150, words: (r[C.carries] + " " + r[C.crosses]).split(/\s+/) }); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); } });
       if (r[C.lat]) {

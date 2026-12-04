@@ -320,9 +320,65 @@
     }).catch(function () {});
   }
 
-  window.OBS = { me: function () { return ME; }, api: api, needProfile: needProfile, crossButton: crossButton, thenNow: thenNow, avatar: avatar, who: who };
+  // ------------------------------------------------------------------ email alerts: follow a bridge (and its county), alerts.html
+  var AT = ""; try { AT = localStorage.getItem("ob-alerts-t") || ""; } catch (e) {}
+  function followButton(bar, o) {
+    if (!bar || !o.key) return;
+    var b = el("button", { type: "button", "class": "ob-follow" }, "🔔 Email me updates");
+    bar.appendChild(b);
+    b.addEventListener("click", function () {
+      if (bar.querySelector(".ob-follow-form")) return;
+      var f = el("form", { "class": "ob-follow-form", autocomplete: "on" },
+        (AT ? "" : '<label class="ob-sr" for="ob-fl-e">Your email</label><input id="ob-fl-e" type="email" name="email" placeholder="you@example.com" required autocomplete="email">') +
+        (o.county ? '<label class="ob-fl-c"><input type="checkbox" name="county"> Also every bridge in ' + esc(o.countyName || "its county") + "</label>" : "") +
+        '<input class="ob-hp" name="hp" tabindex="-1" aria-hidden="true"><button type="submit" class="ob-fan-post">Follow</button>' +
+        '<p class="ob-small">One short weekly email when there are new photos, forum threads, graffiti or a new inspection rating. Unsubscribe in one click.</p><p class="ob-fan-msg" role="status"></p>');
+      bar.appendChild(f); var inp = f.querySelector("input"); if (inp) inp.focus();
+      f.addEventListener("submit", function (e) {
+        e.preventDefault(); var msg = $(".ob-fan-msg", f), email = f.email ? f.email.value.trim() : "";
+        var go = function (target, label, url) { return fetch(WALL + "/alerts/follow", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, t: AT, target: target, label: label, url: url, hp: f.hp.value }) }).then(function (r) { return r.json(); }); };
+        go(o.key, o.label || "", o.url || "").then(function (j) {
+          if (!j.ok) { msg.textContent = j.error || "That didn't work."; return; }
+          var more = f.county && f.county.checked ? go("county:" + o.county, (o.countyName || "County") + ": every bridge", "") : Promise.resolve(j);
+          return more.then(function () {
+            if (j.t) { AT = j.t; try { localStorage.setItem("ob-alerts-t", AT); } catch (x) {} }
+            b.textContent = "🔔 Following"; b.classList.add("on");
+            f.innerHTML = j.pending ? "<p><b>Almost done.</b> " + esc(j.note || "Check your inbox and click the link to confirm.") + "</p>" : '<p><b>Done.</b> You\'ll hear about it in your weekly digest. <a href="alerts.html?t=' + esc(AT) + '">Manage your alerts</a></p>';
+          });
+        }).catch(function () { msg.textContent = "Couldn't reach the server. Try again."; });
+      });
+    });
+  }
+  function initAlerts(box) {
+    var q = new URLSearchParams(location.search), t = q.get("t") || AT;
+    if (!t) { box.innerHTML = '<p>Open any bridge and press <b>🔔 Email me updates</b> to follow it. Your confirmation email has a link back to this page, where you can see and change everything you follow.</p>'; return; }
+    function show(note) {
+      fetch(WALL + "/alerts/me?t=" + encodeURIComponent(t)).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) { box.innerHTML = "<p>" + esc(j.error) + "</p>"; try { localStorage.removeItem("ob-alerts-t"); } catch (e) {} return; }
+        box.innerHTML = (note ? '<p class="ob-alert-ok">' + note + "</p>" : "") + "<p>Alerts for <b>" + esc(j.email) + "</b>" + (j.confirmed ? "" : " (not confirmed yet: check your inbox)") + ".</p>" +
+          (j.follows.length ? '<ul class="ob-follow-list">' + j.follows.map(function (f) {
+            return "<li>" + (f.url ? '<a href="' + esc(f.url) + '">' + esc(f.label || f.target) + "</a>" : "<b>" + esc(f.label || f.target) + "</b>") + (f.ok ? "" : " <small>waiting for confirmation</small>") +
+              ' <button type="button" class="ob-fan-cancel" data-u="' + esc(f.target) + '">Unfollow</button></li>'; }).join("") + "</ul>" : "<p>You don't follow anything right now.</p>") +
+          '<p><button type="button" class="ob-fan-cancel ob-unsub-all">Unsubscribe from everything</button></p>';
+      });
+    }
+    box.addEventListener("click", function (e) {
+      var u = e.target.closest("[data-u]");
+      if (u) fetch(WALL + "/alerts/unfollow", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: t, target: u.getAttribute("data-u") }) }).then(function () { show("Unfollowed."); });
+      if (e.target.closest(".ob-unsub-all") && confirm("Stop all emails and delete everything this address follows?"))
+        fetch(WALL + "/alerts/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: t }) }).then(function () {
+          try { localStorage.removeItem("ob-alerts-t"); } catch (x) {} box.innerHTML = "<p><b>You're unsubscribed.</b> No more emails, and everything you followed is deleted.</p>"; });
+    });
+    if (q.get("confirm") === "1") fetch(WALL + "/alerts/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: t }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.ok) { AT = t; try { localStorage.setItem("ob-alerts-t", t); } catch (e) {} history.replaceState(null, "", "alerts.html?t=" + t); show("✓ Confirmed. Your first digest arrives within a week, whenever something happens."); } else box.innerHTML = "<p>" + esc(j.error) + "</p>";
+    });
+    else show("");
+  }
+
+  window.OBS = { followButton: followButton, me: function () { return ME; }, api: api, needProfile: needProfile, crossButton: crossButton, thenNow: thenNow, avatar: avatar, who: who };
   document.querySelectorAll(".ob-forum").forEach(initForum);
   document.querySelectorAll(".ob-profile").forEach(initProfile);
   document.querySelectorAll(".ob-passport").forEach(initPassport);
+  document.querySelectorAll(".ob-alerts").forEach(initAlerts);
   if (/(^|\/)(index\.html)?$/.test(location.pathname)) botd();
 })();

@@ -106,6 +106,8 @@
   await page("profile", "Traveller", "<div class=\"ob-profile\"></div>", "Traveller | Only Bridges", "A traveller's bridges, photos and forum posts on Only Bridges.");
   await page("passport", "Bridge passport", "<h1>Your bridge passport</h1><div class=\"ob-passport\"></div>",
     "Your bridge passport: collect the bridges you cross | Only Bridges", "Keep a passport of every bridge you cross: a map, your list and badges for covered bridges, old bridges, states and countries.");
+  await page("alerts", "Email alerts", "<h1>Your bridge alerts</h1><div class=\"ob-alerts\"></div>",
+    "Email alerts | Only Bridges", "Follow bridges and counties and get one short weekly email when there are new photos, forum threads, graffiti or inspection ratings.");
   const G = await (await raw("data/cms/guides.json")).json();
   for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
   say("forum, profile, passport and " + G.length + " guides");

@@ -25,3 +25,18 @@ from a JSON file written without a byte-order mark (PowerShell's `>` adds one), 
 - Hide one: `... --command "UPDATE graffiti SET hidden = 1 WHERE id = 123"` (show again with `hidden = 0`)
 - Delete one for good: `... --command "DELETE FROM graffiti WHERE id = 123"`
 - Reported tags: `... --command "SELECT id, msg, reports FROM graffiti WHERE reports > 0 ORDER BY reports DESC"`
+
+## Email alerts (alerts.js, alerts.sql)
+
+Visitors follow a bridge (and optionally its county) from the 🔔 button in every bridge's gallery; the first follow waits for a
+click in a confirmation email. A daily cron (wrangler.toml, 15:00 UTC) sends each confirmed address at most one digest a week, and
+`tools/nbi_alerts.py <old commit> --post` adds changed inspection ratings once a year. Emails go through Resend:
+
+1. Create a free account at resend.com (the site owner does this; 3,000 emails a month, 100 a day).
+2. Add the domain `onlybridges.tenshisystems.com` in Resend and copy the DNS records it shows (DKIM and SPF/MX on a `send`
+   subdomain) into the DNS of tenshisystems.com at Hostinger. Wait for Resend to say "Verified".
+3. Create an API key with sending access, then from this folder: `npx wrangler secret put RESEND_KEY` and paste it.
+4. Optional: `MAIL_FROM` (default "Only Bridges <alerts@onlybridges.tenshisystems.com>"). Replies go to the secret `REPLY_TO`
+   (already set to the owner's inbox; it is never written in this repository).
+
+Until RESEND_KEY exists, follows are saved but nothing is sent. The Worker never sends more than 90 emails a day.
