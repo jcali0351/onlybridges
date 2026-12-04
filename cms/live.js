@@ -14,6 +14,8 @@
   function ago(t) { var s = (Date.now() - t) / 1000; return s < 5400 ? Math.max(1, Math.round(s / 60)) + " min ago" : s < 129600 ? Math.round(s / 3600) + " h ago" : s < 2592000 ? Math.round(s / 86400) + " days ago" : new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
   function getJSON(p) { return window.OBX ? window.OBX.getJSON(p) : fetch(p).then(function (r) { return r.json(); }); }
   var KIND = { closure: ["🚧", "Closure"], collapse: ["💥", "Crash or collapse"], opening: ["🎉", "Opening"], demolition: ["🏗️", "Demolition"], repair: ["🔧", "Repairs"] };
+  var ONE = { closure: "closure", collapse: "crash or collapse", opening: "opening", demolition: "demolition", repair: "repair story" };
+  var MANY = { closure: "closures", collapse: "crashes and collapses", opening: "openings", demolition: "demolitions", repair: "repair stories" };
   var RATING = { 9: "excellent", 8: "very good", 7: "good", 6: "satisfactory", 5: "fair", 4: "poor", 3: "serious", 2: "critical", 1: "imminent failure", 0: "failed" };
   function item(n) {
     var k = KIND[n.kind] || ["📰", "News"];
@@ -35,7 +37,7 @@
         if (reset) {
           list.innerHTML = "";
           var m = {}; (j.month || []).forEach(function (x) { m[x.kind] = x.n; });
-          $(".ob-news-sum", box).textContent = "The last 30 days: " + Object.keys(KIND).map(function (k) { return fmt(m[k] || 0) + " " + KIND[k][1].toLowerCase() + (m[k] === 1 || /s$/.test(KIND[k][1]) ? "" : "s"); }).join(", ") + ".";
+          $(".ob-news-sum", box).textContent = "The last 30 days: " + Object.keys(KIND).map(function (k) { return fmt(m[k] || 0) + " " + (m[k] === 1 ? ONE[k] : MANY[k]); }).join(", ") + ".";
         }
         list.insertAdjacentHTML("beforeend", j.news.map(item).join("") || (reset ? '<li class="ob-fan-empty">No stories of this kind yet.</li>' : ""));
         if (j.news.length) oldest = j.news[j.news.length - 1].t;
