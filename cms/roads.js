@@ -383,10 +383,13 @@
   function boats(r) {
     var a = r.ais; if (!a) return "";
     var now = localNow(r.tz), share = a.hours[now.hour] || 0, peak = a.hours.indexOf(Math.max.apply(null, a.hours));
-    var level = share * a.per_day >= 1 ? "busy" : share * a.per_day >= .3 ? "some" : "quiet";
+    // tour boats and small craft usually fit under a closed draw; tugs, cargo ships, tankers and sailboats (masts) usually need it opened
+    var big = Math.min(1, (a.big || 0) + ((a.kinds || {}).Sailboat || 0)), open = a.per_day * big;
+    var level = share * open >= .5 ? "busy" : share * open >= .1 ? "some" : "quiet";
+    var n = function (x) { return x >= 10 ? Math.round(x) : x >= 1 ? Math.round(x * 10) / 10 : x > 0 ? "under 1" : "0"; };
     var bars = a.hours.map(function (x, i) { return '<span title="' + hm(i * 60) + ": " + Math.round(x * 100) + '% of boats" style="height:' + Math.max(4, Math.round(x / Math.max.apply(null, a.hours) * 100)) + "%" + (i === now.hour ? ";background:#E07B39" : "") + '"></span>'; }).join("");
-    return '<div class="ob-li-ais"><span>⛴ About <b>' + (a.per_day >= 1 ? Math.round(a.per_day) : a.per_day) + "</b> boat" + (a.per_day === 1 ? "" : "s") + " a day pass, busiest around " + hm(peak * 60) +
-      ". Right now is usually " + (level === "busy" ? "<b>busy</b>" : level === "some" ? "<b>fairly quiet</b>" : "<b>quiet</b>") + " on the water.</span><span class=\"ob-li-bars\" aria-hidden=\"true\">" + bars + "</span></div>";
+    return '<div class="ob-li-ais"><span>⛴ About <b>' + n(a.per_day) + "</b> boat" + (a.per_day === 1 ? "" : "s") + " a day pass, busiest around " + hm(peak * 60) + "; about <b>" + n(open) + "</b> a day are tugs, cargo ships, tankers or sailboats that usually need it to open. " +
+      "Right now is usually " + (level === "busy" ? "<b>a busy time</b>" : level === "some" ? "<b>a fairly quiet time</b>" : "<b>quiet</b>") + " for openings.</span><span class=\"ob-li-bars\" aria-hidden=\"true\">" + bars + "</span></div>";
   }
   function initLifts(box) {
     box.innerHTML = '<div class="ob-li-bar"><input class="ob-li-q" placeholder="Filter by name, city or state"><button type="button" class="ob-lb-unit ob-li-near">📍 Nearest to me</button></div><ol class="ob-li-list"><li class="ob-small">Loading…</li></ol>' +
