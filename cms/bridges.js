@@ -430,6 +430,14 @@
       '<span class="ob-fan-msg" role="status"></span></div><p class="ob-small">Photos appear at once for everyone. Share only pictures you took. Three reports hide a photo.</p></form>' +
       '<div class="ob-fan-grid"><p class="ob-small">Loading photos…</p></div>';
     var grid = $(".ob-fan-grid", host), form = $(".ob-fan-new", host), input = $(".ob-fan-add input", host), files = [];
+    var social = $(".ob-fan-head", host);
+    setTimeout(function () {
+      if (!window.OBS) return;
+      var bar = el("div", { "class": "ob-fan-social" }); social.parentNode.insertBefore(bar, social.nextSibling);
+      window.OBS.crossButton(bar, o);
+      bar.insertAdjacentHTML("beforeend", '<a class="ob-fan-talk" href="forum.html?new=1&amp;cat=spotting&amp;bridge=' + encodeURIComponent(o.key) + "&amp;label=" + encodeURIComponent(o.label || "") + "&amp;url=" + encodeURIComponent(o.url || "") + '">💬 Talk about it on the forum</a>');
+      var me = window.OBS.me(); if (me && !form.name.value) form.name.value = me.name;
+    }, 0);
     function tile(p, i) {
       return '<button type="button" class="ob-fan-tile" data-i="' + i + '"><img src="' + WALL + "/p/" + p.id + '/t.jpg" alt="' + esc(p.caption || "Photo by " + (p.name || "a visitor")) + '" loading="lazy">' +
         '<span class="ob-fan-meta">' + (p.likes ? "👍 " + p.likes : "") + (p.comments ? " 💬 " + p.comments : "") + "</span></button>";
@@ -440,7 +448,7 @@
       grid.innerHTML = P.length ? P.slice(0, grid.getAttribute("data-all") ? 200 : 9).map(tile).join("") + (P.length > 9 && !grid.getAttribute("data-all") ? '<button type="button" class="ob-fan-more">See all ' + fmt(P.length) + " photos</button>" : "")
         : '<div class="ob-fan-empty"><b>No photos yet.</b> Been to ' + esc(o.label || "this bridge") + "? Be the first to share a picture.</div>";
     }
-    function load() { fetch(WALL + "/photos?b=" + encodeURIComponent(o.key)).then(function (r) { return r.json(); }).then(function (j) { P = j.photos || []; draw(); }).catch(function () { grid.innerHTML = '<p class="ob-small">Photos could not be loaded right now.</p>'; }); }
+    function load() { fetch(WALL + "/photos?b=" + encodeURIComponent(o.key)).then(function (r) { return r.json(); }).then(function (j) { P = j.photos || []; draw(); if (window.OBS) window.OBS.thenNow(host.querySelector(".ob-fan-grid"), o, P); }).catch(function () { grid.innerHTML = '<p class="ob-small">Photos could not be loaded right now.</p>'; }); }
     load();
     grid.addEventListener("click", function (e) {
       if (e.target.closest(".ob-fan-more")) { grid.setAttribute("data-all", "1"); draw(); return; }
@@ -463,7 +471,8 @@
         if (i >= files.length) { btn.disabled = false; form.hidden = true; files = []; input.value = ""; form.caption.value = ""; msg.textContent = ""; draw(); return; }
         msg.textContent = "Posting " + (i + 1) + " of " + files.length + "…";
         Promise.all([resizeJpeg(files[i], 1600, .84), resizeJpeg(files[i], 480, .78)]).then(function (r) {
-          return fetch(WALL + "/photo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ b: o.key, label: o.label || "", url: o.url || "", name: name, caption: cap, img: r[0].data, thumb: r[1].data, w: r[0].w, h: r[0].h, hp: form.hp.value }) });
+          var hd = { "Content-Type": "application/json" }, me = window.OBS && window.OBS.me(); if (me) hd["X-User-Key"] = me.key;
+          return fetch(WALL + "/photo", { method: "POST", headers: hd, body: JSON.stringify({ b: o.key, label: o.label || "", url: o.url || "", name: name, caption: cap, img: r[0].data, thumb: r[1].data, w: r[0].w, h: r[0].h, hp: form.hp.value }) });
         }).then(function (r) { return r.json(); }).then(function (j) {
           if (!j.ok) throw new Error(j.error || "Couldn't post that photo.");
           if (j.photo) P.unshift(j.photo); done++; next(i + 1);
@@ -483,7 +492,7 @@
       i = (n + P.length) % P.length; var p = P[i], myName = ""; try { myName = localStorage.getItem("ob-fan-name") || ""; } catch (e) {}
       ov.innerHTML = '<div class="ob-fan-stage"><img src="' + WALL + "/p/" + p.id + '.jpg" alt="' + esc(p.caption || "Photo by " + (p.name || "a visitor")) + '">' +
         (P.length > 1 ? '<button type="button" class="ob-fan-prevb" aria-label="Previous photo">‹</button><button type="button" class="ob-fan-nextb" aria-label="Next photo">›</button>' : "") + "</div>" +
-        '<aside class="ob-fan-side"><button type="button" class="ob-fan-x" aria-label="Close">×</button><div class="ob-fan-who">' + avatar(p.name) + "<div><b>" + esc(p.name || "Visitor") + "</b><small>" + ago(p.t) + " · " + esc(o.label || "") + "</small></div></div>" +
+        '<aside class="ob-fan-side"><button type="button" class="ob-fan-x" aria-label="Close">×</button><div class="ob-fan-who">' + avatar(p.name) + "<div>" + (p.uid ? '<a class="ob-who" href="profile.html?u=' + p.uid + '">' + esc(p.name || "Traveller") + "</a>" : "<b>" + esc(p.name || "Visitor") + "</b>") + "<small>" + ago(p.t) + " · " + esc(o.label || "") + "</small></div></div>" +
         (p.caption ? '<p class="ob-fan-cap">' + esc(p.caption) + "</p>" : "") +
         '<div class="ob-fan-stats"><span class="ob-fan-likes">' + (p.likes ? "👍 " + fmt(p.likes) : "") + '</span><span class="ob-fan-ccount">' + (p.comments ? fmt(p.comments) + " comment" + (p.comments > 1 ? "s" : "") : "") + "</span></div>" +
         '<div class="ob-fan-acts"><button type="button" class="ob-fan-like' + (p.liked ? " on" : "") + '" aria-pressed="' + !!p.liked + '">👍 Like</button><button type="button" class="ob-fan-cbtn">💬 Comment</button><button type="button" class="ob-fan-share">↗ Share</button></div>' +
@@ -909,7 +918,7 @@
       });
       if (r[C.lat]) links().then(function (LK) { var ni = LK.ni[id]; live($(".ob-live", box), { lat: r[C.lat], lon: r[C.lon], us: true, keys: [id, ni && ni[0]] }); });
       links().then(function (LK) { var q = Object.keys(LK.wd).filter(function (k) { return LK.wd[k][0] === id; })[0];
-        wall($(".ob-wall", box), { key: q || "nbi:" + id, label: f ? f[2] : name, url: f ? f[3] : "bridge.html?id=" + encodeURIComponent(id) }); });
+        wall($(".ob-wall", box), { key: q || "nbi:" + id, label: f ? f[2] : name, url: f ? f[3] : "bridge.html?id=" + encodeURIComponent(id), lat: r[C.lat], lon: r[C.lon], kind: tg(r[C.type]), year: r[C.year], place: st }); });
       if (r[C.lat]) around($(".ob-around", box), { lat: r[C.lat], lon: r[C.lon], type: tg(r[C.type]), st: st, iso: "US", nbi: id, name: name });
       links().then(function (LK) { var ni = LK.ni[id]; media($(".ob-media", box), { nbi: id, q: ni && ni[0], file: (ni && ni[1]) || (f && f[11]), lat: r[C.lat], lon: r[C.lon], radius: 150, words: (r[C.carries] + " " + r[C.crosses]).split(/\s+/) }); if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); } });
       if (r[C.lat]) {
@@ -1301,7 +1310,8 @@
     window.OBX.live(lv, { lat: lat, lon: lon, us: !!f.state, keys: [nbi, q] });
     var wl = document.createElement("div"); wl.className = "ob-wall ob-entry-wall"; g.parentNode.insertBefore(wl, box);
     var ttl = document.querySelector("main h1");   // the page's own title: "name" is only set further down
-    window.OBX.wall(wl, { key: q || (nbi ? "nbi:" + nbi : ""), label: ttl ? ttl.textContent.trim() : "", url: location.pathname.split("/").pop() });
+    var stC = Object.keys(OBSTATES).filter(function (k) { return OBSTATES[k] === f.state; })[0] || "";
+    window.OBX.wall(wl, { key: q || (nbi ? "nbi:" + nbi : ""), label: ttl ? ttl.textContent.trim() : "", url: location.pathname.split("/").pop(), lat: lat, lon: lon, kind: f.type || "", year: parseInt(f["year built"] || f.opened || f.built || "", 10) || 0, place: stC });
     var h1 = document.querySelector("main h1"), name = h1 ? h1.textContent.trim() : "";
     var stCode = Object.keys(OBSTATES).filter(function (k) { return OBSTATES[k] === f.state; })[0] || "";
     if (stCode) return window.OBX.around(box, { lat: lat, lon: lon, type: f.type, st: stCode, iso: "US", nbi: nbi, q: q, name: name });

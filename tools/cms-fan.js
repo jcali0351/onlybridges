@@ -32,10 +32,15 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => m[1] !== "OBHDR").map((m) => m[0]);
-    let own = "";
-    try { const r = await fetch(O.raw + "cms/header." + (path === "style.css" ? "css" : "js"), { cache: "no-store" }); if (r.ok) own = "/* OBHDR-START */\n" + (await r.text()) + "\n/* OBHDR-END */"; } catch (e) {}
-    return [base].concat(blocks, own ? [own] : []).join("\n") + "\n";
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => m[1] !== "OBHDR" && m[1] !== "OBSOC").map((m) => m[0]);
+    const ext = path === "style.css" ? "css" : "js", own = [];
+    // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
+    for (const [tag, file] of [["OBSOC", "social"], ["OBHDR", "header"]]) {
+      const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
+      if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
+      own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");
+    }
+    return [base].concat(blocks, own).join("\n") + "\n";
   };
   await put("style.css", await withBlocks(TPL, "style.css", atlasCss + "\n" + await (await raw("cms/bridges.css")).text()));
   await put("site.js", await withBlocks(TPL, "site.js", atlasJs + "\n" + await (await raw("cms/bridges.js")).text() + "\n" + await (await raw("cms/world.js")).text()));
@@ -96,6 +101,14 @@
   await page("mod", "Moderation", "<h1>Moderation</h1><p>For the site's moderators: hide, restore or delete visitor photos, photo comments and graffiti. The moderator key stays in this browser tab.</p><div class=\"ob-mod\"></div>",
     "Moderation | Only Bridges", "Moderation for Only Bridges.");
   say("near and mod pages");
+  await page("forum", "Forum", "<h1>The bridge forum</h1><p>Talk bridges with people who love them: spotting, engineering, history, photography, road trips and bridges in trouble.</p><div class=\"ob-forum\"></div>",
+    "The bridge forum | Only Bridges", "Talk bridges: spotting, engineering, history, photography, road trips and bridge condition, with travellers from everywhere.");
+  await page("profile", "Traveller", "<div class=\"ob-profile\"></div>", "Traveller | Only Bridges", "A traveller's bridges, photos and forum posts on Only Bridges.");
+  await page("passport", "Bridge passport", "<h1>Your bridge passport</h1><div class=\"ob-passport\"></div>",
+    "Your bridge passport: collect the bridges you cross | Only Bridges", "Keep a passport of every bridge you cross: a map, your list and badges for covered bridges, old bridges, states and countries.");
+  const G = await (await raw("data/cms/guides.json")).json();
+  for (const g of G) await page(g.slug, g.title, g.html, g.seo_title, g.seo_description);
+  say("forum, profile, passport and " + G.length + " guides");
   if (O.pages) {
     const L = await (await raw("data/cms/lists.json")).json();
     let n = 0;
@@ -108,7 +121,9 @@
   // a footer column holds at most 10 links: use the first one with room
   const has = (l) => (ch.footer.columns || []).some((c) => (c.links || []).some((x) => x.link === l));
   const room = () => (ch.footer.columns || []).find((c) => (c.links || []).length < 10);
-  for (const [label, link] of [["Bridges near me", "near"], ["Bridge rankings", "rankings"]]) { const c = room(); if (c && !has(link)) c.links.push({ label, link }); }
+  for (const [label, link] of [["Bridges near me", "near"], ["Bridge rankings", "rankings"], ["Forum", "forum"], ["Bridge passport", "passport"], ["How bridges work", "how-bridges-work"], ["Bridge disasters", "bridge-disasters"], ["Bridge trips", "bridge-trips"], ["Buying a bridge", "buying-a-bridge"]]) {
+    const c = room(); if (has(link)) continue; if (c) c.links.push({ label, link }); else say("no footer room for " + label);
+  }
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
   say("footer set");
 

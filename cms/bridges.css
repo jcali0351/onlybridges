@@ -795,3 +795,4 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 .ob-rank-cards a:hover { transform: translateY(-3px); background: #26364A; }
 .ob-rank-cards b { display: block; font-size: 1.2rem; margin-bottom: 8px; color: #F2C46A; }
 .ob-rank-cards span { color: #D5DDE5; }
+.ob-fan-new[hidden], .ob-nm-map[hidden], [hidden].ob-fan-new { display: none !important; }
