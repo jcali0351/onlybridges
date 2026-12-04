@@ -272,7 +272,7 @@ def main():
     sec.append('<p class="ob-small">Source: the Federal Highway Administration\'s National Bridge Inventory, 2025 submission, and its inventories every other year since 1996 (public domain). '
                "Condition counts cover bridges with ratings on file. Costs are estimates from a simple model, not engineering estimates. Hover a bar or a point for its exact value, or open \"Show the numbers\" under any chart.</p>")
 
-    body = ('<div class="ob-list-page ob-stats"><p class="ob-kicker"><a href="rankings.html">Rankings</a></p><h1>Bridge statistics</h1>' +
+    body = ('<div class="ob-list-page ob-statpage"><p class="ob-kicker"><a href="rankings.html">Rankings</a></p><h1>Bridge statistics</h1>' +
             '<p class="ob-lead">Everything the numbers say about America\'s ' + fmt(N) + " highway bridges: how old they are, what they are made of, how they are holding up, who looks after them and what it would cost to replace the ones in trouble.</p>" +
             '<nav class="ob-st-nav" aria-label="On this page"><a href="#condition">Condition</a><a href="#age">Age</a><a href="#materials">Materials and design</a><a href="#size">Size and traffic</a>' +
             '<a href="#maintenance">Inspections</a><a href="#costs">Costs</a><a href="#states">States</a></nav>' + "".join(sec) + "</div>")

@@ -826,7 +826,7 @@ ol.ob-more-list li::before { content: counter(obm) "."; font-weight: 800; color:
 main:has(.ob-about-pic) h2 { clear: both; }
 @media (max-width: 700px) { .ob-about-pic.side { float: none; width: 100%; margin: 18px 0; } }
 /* the statistics page (tools/build_stats.py) */
-.ob-stats h3 { margin-top: 30px; }
+.ob-statpage h3 { margin-top: 30px; }
 .ob-st-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; }
 .ob-st-nav a { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #E1E6EB; font-weight: 700; font-size: .9rem; text-decoration: none; color: #1F2A36; }
 .ob-st-nav a:hover { border-color: #E8B04A; }
