@@ -192,7 +192,7 @@
         $(".ob-pd-sub", box).textContent = [STYLE_LABEL[st.s], A.label(b.form), b.year ? "opened " + b.year : ""].filter(Boolean).join(" · ");
         $(".ob-pd-price", box).textContent = money2(v[2]);
         $(".ob-pd-styles div", box).innerHTML = A.STYLES.map(function (s) {
-          return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === st.s) + '"><img src="' + uri(designFor(A, b, p.kind === "shirt" ? p : p, s, hex()).svg) + '" alt=""><span>' + STYLE_LABEL[s] + "</span></button>";
+          return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === st.s) + '"><img src="' + uri(designFor(A, b, p, s, hex()).svg) + '" alt="" style="background:' + (p.kind === "shirt" ? hex() : p.dark ? "#141414" : "#fff") + '"><span>' + STYLE_LABEL[s] + "</span></button>";
         }).join("");
         var cf = $(".ob-pd-colors", box); cf.hidden = !p.colors;
         if (p.colors) { $("legend span", cf).textContent = st.c; $("div", cf).innerHTML = p.colors.map(function (c) { return '<button type="button" class="ob-pd-sw" data-c="' + esc(c.name) + '" title="' + esc(c.name) + '" aria-label="' + esc(c.name) + '" aria-pressed="' + (c.name === st.c) + '" style="background:' + c.hex + '"></button>'; }).join(""); }
@@ -275,9 +275,9 @@
     syncCountry();
     function lines() {
       var c = cart(), host = $(".ob-ct-lines", box);
-      if (!c.length) { host.innerHTML = '<h2>Your cart</h2><p class="ob-fan-empty"><b>Your cart is empty.</b> <a href="shop.html">Find your bridge in the shop</a>.</p>'; f.hidden = true; return; }
+      if (!c.length) { host.innerHTML = '<p class="ob-fan-empty"><b>Your cart is empty.</b> <a href="shop.html">Find your bridge in the shop</a>.</p>'; f.hidden = true; return; }
       f.hidden = false;
-      host.innerHTML = "<h2>Your cart</h2><ol class=\"ob-ct-list\">" + c.map(function (x, i) {
+      host.innerHTML = "<ol class=\"ob-ct-list\">" + c.map(function (x, i) {
         return '<li data-i="' + i + '"><div class="ob-ct-pic"></div><div><b>' + esc(x.name) + "</b><small>" + esc(x.pname + " · " + STYLE_LABEL[x.s]) + "</small><small>" + esc(x.label) + '</small><div class="ob-ct-q"><button type="button" data-d="-1" aria-label="One fewer">−</button><span>' + x.q + '</span><button type="button" data-d="1" aria-label="One more">+</button><button type="button" class="ob-ct-rm">Remove</button></div></div><span class="ob-ct-price">' + money2(x.price * x.q) + "</span></li>";
       }).join("") + '</ol><p class="ob-ct-sub">Subtotal <b>' + money2(c.reduce(function (s, x) { return s + x.price * x.q; }, 0)) + "</b></p>";
       data().then(function (D) {

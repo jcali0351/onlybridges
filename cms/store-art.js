@@ -581,7 +581,7 @@ function makeArt(FONT) {
     var name = printable(r[1]); if (!name) return null;
     return { key: key, name: name.slice(0, 60), form: BROAD[r[5]] || "girder", year: +r[4] || 0, len: Math.round(+r[6] || 0), place: "", country: fold(country).slice(0, 40), lat: r[2], lon: r[3] };
   }
-  function title(s) { return fold(String(s || "").split(";")[0]).toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }).replace(/\b(Us|Sr|Cr|Ny|Pa|Ii|Iii|Nb|Sb|Eb|Wb)\b/g, function (x) { return x.toUpperCase(); }).trim(); }
+  function title(s) { return fold(String(s || "").split(";")[0]).toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }).replace(/\b(Us|Sr|Cr|Ny|Pa|Ii|Iii|Iv|Nb|Sb|Eb|Wb|Csx|Rr|Ry|Bnsf|Ns|Cn|Cp|Septa|Lirr|Mta)\b/g, function (x) { return x.toUpperCase(); }).trim(); }
   function fromNbi(r, key, county, stateName) {
     var type = +r[6], mat = +r[5], form = NBI[type] || "girder";
     if (mat === 8 && (type === 11 || type === 19 || type === 1 || type === 2)) form = "stone-arch";

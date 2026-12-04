@@ -80,3 +80,7 @@
 .ob-sa-err { color: #9B1C1C; }
 @media (max-width: 900px) { .ob-pd, .ob-ct, .ob-sh-hero { grid-template-columns: 1fr; } .ob-pd-buy, .ob-ct-form { position: static; } .ob-sh-bar { position: static; } }
 @media (max-width: 560px) { .ob-ct-list li { grid-template-columns: 80px 1fr; } .ob-ct-price { grid-column: 2; } .ob-od-steps { grid-template-columns: 1fr; } .ob-sh-grid { grid-template-columns: 1fr 1fr; gap: 8px; } }
+.ob-ct > *, .ob-pd > * { min-width: 0; }
+.ob-ct-form input, .ob-ct-form select { width: 100%; box-sizing: border-box; min-width: 0; }
+.ob-ct-form [hidden], .ob-pd-buy [hidden] { display: none !important; }
+.ob-ct-opt input { width: auto !important; }
