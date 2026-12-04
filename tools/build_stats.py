@@ -28,7 +28,7 @@ def fmt(n, d=0):
 
 
 def money(v):
-    return "$%.1f billion" % (v / 1e9) if v >= 1e9 else "$%.0f million" % (v / 1e6)
+    return "$%.2f trillion" % (v / 1e12) if v >= 1e12 else "$%.1f billion" % (v / 1e9) if v >= 1e9 else "$%.0f million" % (v / 1e6)
 
 
 MATG = {1: "Concrete", 2: "Concrete", 3: "Steel", 4: "Steel", 5: "Prestressed concrete", 6: "Prestressed concrete", 7: "Timber", 8: "Masonry", 9: "Iron or aluminum", 0: "Other"}
@@ -92,7 +92,7 @@ def stack(rows, label_w=190):
     for lab, g, f, p in rows:
         n = (g + f + p) or 1
         segs = "".join('<span class="ob-st-seg" title="%s: %.0f%% %s (%s bridges)" style="width:%.2f%%;background:%s;color:%s">%s</span>' %
-                       (e(lab), 100 * v / n, name, fmt(v), 100 * v / n, col, ink, ("%.0f%%" % (100 * v / n)) if v / n >= .07 else "")
+                       (e(lab), 100 * v / n, name, fmt(v), 100 * v / n, col, ink, ("%.0f%%" % (100 * v / n)) if v / n >= .05 else "")
                        for v, col, name, ink in ((g, GOOD, "good", "#fff"), (f, FAIR, "fair", INK), (p, POOR, "poor", "#fff")) if v)
         out.append('<div class="ob-st-row"><span class="ob-st-l">' + e(lab) + '</span><span class="ob-st-stack">' + segs + "</span></div>")
     return key + '<div class="ob-st-chart ob-st-h" role="img" aria-label="Condition shares">' + "".join(out) + "</div>"
