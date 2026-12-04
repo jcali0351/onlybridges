@@ -35,6 +35,7 @@ body.ob-scrolled .top .brand img { height: 44px; padding: 8px 0; }
   .obnb-menu a, .obgs-dd-menu a { border-radius: 9px; padding: 10px 14px !important; }
   /* an invisible bridge over the 10px gap, so the menu stays open while the pointer moves down into it */
   .obnb-dd, .obgs-dd { position: relative; }
+  .obgs-dd:hover .obgs-dd-menu, .obgs-dd:focus-within .obgs-dd-menu { display: block; }   /* How To opened on hover only above 1360px */
   .obnb-dd:hover::after, .obgs-dd:hover::after, .obnb-dd.open::after, .obgs-dd.open::after { content: ""; position: absolute; left: -8px; right: -8px; top: 100%; height: 14px; }
   .obnb-menu a:hover, .obgs-dd-menu a:hover, .obnb-menu a:focus-visible, .obgs-dd-menu a:focus-visible { background: rgba(232, 176, 74, .14) !important; color: #fff !important; }
 }
