@@ -15,7 +15,7 @@
    4. adds "How To" to the top menu (before About) and "How To guides" to the footer, if they are missing;
    5. keeps its CSS (cms/guides.css, all classes prefixed .obgs-) and the How To dropdown (cms/guides.js) between
       /* OBGS-START *​/ … /* OBGS-END *​/ markers in the template's style.css and site.js: it reads the template's current files and
-      swaps only that section, so John's guide CSS (.obg …), the logo, essay and world code stay. It stops instead of writing if it
+      swaps only that section, so John's guide CSS (.obg …), the logo, essay and world code stay. A /* GM-START *​/ … /* GM-END *​/ block (guide column / logo aspect, tools/cms-guide-margins.js) is kept and moved to the end of style.css. It stops instead of writing if it
       can't read the current files. Run it again after any installer that rewrites style.css/site.js from scratch
       (e.g. tools/cms-guide.js, which rebuilds them from Atlas + bridges.*);
    6. publishes only when OBGS.deploy is true.
@@ -126,11 +126,17 @@
     if (t.length < 1000) throw new Error("could not read the template's current " + name + " (" + r.status + "); nothing in the template was changed");
     return t;
   }
-  const strip = (t) => t.replace(/\n?\/\* OBGS?-START \*\/[\s\S]*?\/\* OBGS?-END \*\/\n?/g, "");
+  const stripObgs = (t) => t.replace(/\n?\/\* OBGS?-START \*\/[\s\S]*?\/\* OBGS?-END \*\/\n?/g, "");
+  const takeGm = (t) => {
+    const m = t.match(/\/\* GM-START \*\/[\s\S]*?\/\* GM-END \*\//);
+    return m ? m[0] : "";
+  };
+  const stripGm = (t) => t.replace(/\n?\/\* GM-START \*\/[\s\S]*?\/\* GM-END \*\/\n?/g, "");
   const css = await current("style.css"), js = await current("site.js");
+  const gm = takeGm(css);
   if (!/\.obg[\s{.,:]/.test(css)) say("note: the template's style.css has no .obg rules (John's guide installer may not have run yet); they are not touched either way");
-  await put("style.css", strip(css) + "\n/* OBGS-START */\n" + cssNew + "\n/* OBGS-END */\n");
-  await put("site.js", strip(js) + "\n/* OBGS-START */\n" + jsNew + "\n/* OBGS-END */\n");
+  await put("style.css", stripGm(stripObgs(css)) + "\n/* OBGS-START */\n" + cssNew + "\n/* OBGS-END */\n" + (gm ? "\n" + gm + "\n" : ""));
+  await put("site.js", stripObgs(js) + "\n/* OBGS-START */\n" + jsNew + "\n/* OBGS-END */\n");
   say("template updated (How To section only; " + css.length + " → style.css kept, " + js.length + " → site.js kept)");
 
   // 6. publish only on request

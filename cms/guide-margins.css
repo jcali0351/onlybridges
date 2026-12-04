@@ -1,0 +1,160 @@
+/* GM-START */
+/* Only Bridges · guide article column + header logo aspect (tools/cms-guide-margins.js).
+   Safe to replace this whole block. Does not change colours, the How To menu, or nav. */
+
+/* Header logo: the live file media/bridge-logo-770d3a-320.webp is 320×107.
+   The img still has the old logo's width=132 height=44, which forces a 3:1 used-size
+   and squishes the wordmark. Size from height; keep the file's own aspect. */
+.top .brand img,
+.brand img {
+  height: 48px;
+  width: auto !important;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+  aspect-ratio: 320 / 107;
+  display: block;
+  padding: 15px 0;
+  box-sizing: content-box;
+  flex-shrink: 0;
+}
+@media (max-width: 420px) {
+  .top .brand img,
+  .brand img {
+    height: 40px;
+    max-width: calc(100vw - 150px);
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+
+/* Guide pages (the 8 How To guides, the How To index, and John's /how-to-build-a-bridge):
+   one centered column on the same measure as .wrap and the header:
+   width: min(1160px, 100% - 40px), margin-inline: auto.
+   Photos, SVG drawings, figures, heading/step bars and tables stay inside that column.
+   No 100vw or negative-margin breakouts, no left-hug, no horizontal scroll. */
+main:has(.obgs-head) .band,
+main:has(.obg) .band {
+  overflow-x: clip;
+  background: none;
+}
+main:has(.obgs-head) .band:first-child { padding-top: 36px; }
+main:has(.obg) .band { padding-left: 0; padding-right: 0; }
+
+/* Every direct child of a band (the .wrap, a figure.wrap, or a stray heading/step bar)
+   is the same centered column as the header. This is what pulled images and the dark
+   "step N" bars to the viewport's left edge: figure.wrap had its auto margins zeroed. */
+main:has(.obgs-head) .band > *,
+main:has(.obg) .band > * {
+  width: min(1160px, calc(100% - 40px)) !important;
+  max-width: calc(100% - 40px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Text, TOC, facts and "more guides" fill that column, so they share edges with pictures. */
+.obgs-head,
+.obgs-body,
+.obgs-more {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+.obgs-index { max-width: none; }
+.obgs-body p,
+.obgs-body li,
+.obgs-body h1,
+.obgs-body h2,
+.obgs-body h3,
+.obgs-body h4 {
+  max-width: none;
+}
+
+/* John's guide text also fills the same column; pictures were a different width. */
+main:has(.obg) .obg.ob-essay {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Pictures, figures and SVGs: stay in the column, never edge-bleed, keep vertical rhythm. */
+main:has(.obgs-head) .image-block figure,
+main:has(.obg) .image-block figure {
+  width: min(1160px, calc(100% - 40px)) !important;
+  max-width: calc(100% - 40px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+main:has(.obgs-head) .image-block img,
+main:has(.obgs-head) .image-block svg,
+main:has(.obgs-head) .obgs-body img,
+main:has(.obgs-head) .obgs-body svg,
+main:has(.obg) .image-block img,
+main:has(.obg) .image-block svg,
+main:has(.obg) img,
+main:has(.obg) svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Dark step/stage heading bars: same left and right edge as the text, never 100vw. */
+main:has(.obgs-head) .obgs-body h2,
+main:has(.obgs-head) .obgs-body h3,
+main:has(.obg) .obg-h,
+main:has(.obg) .obg-num,
+main:has(.obgs-head) [class*="step"],
+main:has(.obg) [class*="step"],
+main:has(.obgs-head) [class*="stage"],
+main:has(.obg) [class*="stage"] {
+  max-width: 100%;
+  box-sizing: border-box;
+  left: auto;
+  right: auto;
+}
+main:has(.obgs-head) .band [style*="100vw"],
+main:has(.obg) .band [style*="100vw"],
+main:has(.obgs-head) .band [style*="100VW"],
+main:has(.obg) .band [style*="100VW"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* Tables scroll inside the column instead of blowing the page out. */
+main:has(.obgs-head) .obgs-table-wrap,
+main:has(.obg) .obgs-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+main:has(.obgs-head) table,
+main:has(.obg) table {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Long links and any leftover wide descendants. */
+main:has(.obgs-head) a,
+main:has(.obg) a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+main:has(.obgs-head) .band *,
+main:has(.obg) .band * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+/* Keep the column itself at the wrap width (the * rule above would otherwise cap it). */
+main:has(.obgs-head) .band > *,
+main:has(.obg) .band > * {
+  max-width: calc(100% - 40px) !important;
+}
+/* GM-END */

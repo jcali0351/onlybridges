@@ -20,7 +20,7 @@ a { color: #1F5F84; }
 body .style-bold .top, body .top.tc-header { background-color: var(--ob-header); border-bottom: 3px solid var(--ob-rust); box-shadow: 0 8px 24px -16px rgba(0,0,0,.8); }
 .top-in { min-height: 72px; }
 .top .brand, .top .brand span, .top .brand b { color: #fff !important; font-weight: 800; letter-spacing: .03em; }
-.top .brand img { height: 48px; width: auto; display: block; padding: 15px 0; box-sizing: content-box; }   /* 15px above and below the logo */
+.top .brand img { height: 48px; width: auto !important; max-width: none; object-fit: contain; object-position: left center; aspect-ratio: 320 / 107; display: block; padding: 15px 0; box-sizing: content-box; flex-shrink: 0; }   /* 15px above and below; 320×107 is the live logo file */
 @media (max-width: 420px) { .top .brand img { height: 40px; max-width: calc(100vw - 150px); object-fit: contain; object-position: left center; } }
 .top .brand:has(img)::before { display: none; content: none; }
 .top .brand::before { content: ""; display: inline-block; width: 34px; height: 22px; margin-right: 10px; vertical-align: -4px;
@@ -670,3 +670,23 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 /* text the same width as the pictures: features and text blocks run the full content width */
 .ob-essay > p, .ob-essay > h3, .ob-essay > .obe-quote, .ob-essay > .obe-kicker, .ob-essay > .obe-title, .ob-essay > .obe-lead, .ob-essay > .obe-ways { max-width: none; }
 .text-block .narrow > * { max-width: none; }
+
+/* ---------- How To guide pages: one centered column, same measure as .wrap / the header.
+   Pictures, figures, SVGs and heading/step bars stay inside it. tools/cms-guide-margins.js
+   also writes this into the live style.css between GM-START / GM-END markers. ---------- */
+main:has(.obg) .band > *,
+main:has(.obg) .image-block figure {
+  width: min(1160px, calc(100% - 40px));
+  max-width: calc(100% - 40px);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+main:has(.obg) .image-block img,
+main:has(.obg) .image-block svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+main:has(.obg) .obg.ob-essay { max-width: none; width: 100%; }
+main:has(.obg) a { overflow-wrap: anywhere; word-break: break-word; }
