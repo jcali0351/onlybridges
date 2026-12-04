@@ -83,3 +83,20 @@ body.ob-scrolled .top .brand img { height: 44px; padding: 8px 0; }
   body .top .menu > a, body .top .menu .obnb-dd > a, body .top .menu .obgs-dd > a { padding: 8px 9px !important; font-size: .9rem; }
   .obh-search input { width: 120px; } .obh-search input:focus { width: 180px; }
 }
+
+/* when the bar runs out of room (header.js measures it), it tightens one step at a time:
+   1 "Games & Extras" says "Games", 2 the search field folds into its icon, 3 Near me and the profile chip lose their words, 4 tighter menu items, 5 a smaller logo */
+@media (min-width: 801px) {
+  body.obh-c1 .obh-ext { display: none; }
+  body.obh-c2 .obh-search { display: none; }
+  body.obh-c2 .obh-search-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .06); cursor: pointer; }
+  body.obh-c2 .obh-search-btn svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2.2; }
+  body.obh-c2.obh-searching .obh-search { display: flex; position: absolute; right: 16px; top: calc(100% + 8px); width: 340px; }
+  body.obh-c2.obh-searching .obh-search input, body.obh-c2.obh-searching .obh-search input:focus { width: 100%; height: 46px; background: #141B24; border-color: #E8B04A; }
+  body.obh-c3 .obh-near span, body.obh-c3 .obh-me-n { display: none; } body.obh-c3 .obh-near { padding: 0 12px; }
+  body.obh-c4 .top .menu > a, body.obh-c4 .top .menu .obnb-dd > a, body.obh-c4 .top .menu .obgs-dd > a { padding: 8px 5px !important; font-size: .86rem; }
+  body.obh-c4 .obh-tools { margin-left: 8px; }
+  body.obh-c5 .top .brand img { height: 40px; }
+  body.obh-c5 .obh-tools { gap: 6px; } body.obh-c5 .top .top-in { gap: 12px; }
+  body.obh-fitting .top .brand img { transition: none !important; }
+}
