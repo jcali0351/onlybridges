@@ -29,15 +29,15 @@ def money(p):
     except Exception: return None
 
 def parts_table(rows, heading, note=None):
-    h = [f'<div class="obg-parts"><h3>{e(heading)}</h3><div class="obg-table-wrap"><table class="obg-table"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody>']
+    h = [f'<div class="obgs-parts"><h3>{e(heading)}</h3><div class="obgs-table-wrap"><table class="obgs-table"><thead><tr><th>Item</th><th>Store</th><th>Price</th><th>Qty</th><th>Used for</th></tr></thead><tbody>']
     for key, qty, use in rows:
         p = PRODUCTS[key]
         name = f'<a href="{e(p["url"])}" target="_blank" rel="nofollow noopener">{e(p["name"])}</a>' if p.get("url") else e(p["name"])
-        price = e(p["price"]) if p.get("price") else '<span class="obg-muted">check in store</span>'
-        alt = ' class="obg-alt"' if qty.startswith("or") or qty.startswith("optional") else ""
+        price = e(p["price"]) if p.get("price") else '<span class="obgs-muted">check in store</span>'
+        alt = ' class="obgs-alt"' if qty.startswith("or") or qty.startswith("optional") else ""
         h.append(f'<tr{alt}><td data-l="Item">{name}</td><td data-l="Store">{e(p["store"])}</td><td data-l="Price">{price}</td><td data-l="Qty">{e(qty)}</td><td data-l="Used for">{e(use)}</td></tr>')
     h.append("</tbody></table></div>")
-    if note: h.append(f'<p class="obg-small">{note}</p>')
+    if note: h.append(f'<p class="obgs-small">{note}</p>')
     h.append("</div>")
     return "".join(h)
 
@@ -85,7 +85,7 @@ def build(slug, g):
     parts_html = (parts_table(g["parts"], "Materials (store products)") +
                   (parts_table(g["tools"], "Tools") if g.get("tools") else "") +
                   (parts_table(g["test"], "For the load test") if g.get("test") else "") +
-                  f'<p class="obg-small">Prices are as shown on each store\'s product page or listing, checked {CHECKED}; they change often, and links open the store\'s own page. '
+                  f'<p class="obgs-small">Prices are as shown on each store\'s product page or listing, checked {CHECKED}; they change often, and links open the store\'s own page. '
                   'Items without a link are common things to pick up anywhere (we could not verify a single product page for them). Rows in italics are alternatives or optional.</p>')
     blocks, chunk, n_img, toc, section = [], [], 0, [], None
     def flush():
@@ -100,7 +100,7 @@ def build(slug, g):
             if m.group(1) == "2": toc.append((i, t))
             return f'<h{m.group(1)} id="{i}">{m.group(2)}</h{m.group(1)}>'
         h = re.sub(r"<h([23])>(.*?)</h\1>", hid, h)
-        blocks.append({"type": "html", "html": f'<div class="obg-body">{h}</div>'})
+        blocks.append({"type": "html", "html": f'<div class="obgs-body">{h}</div>'})
     def image_block(im):
         r = reg(im)
         blocks.append({"type": "image", "key": r["key"], "caption": r["caption"][:480], "width": "wide"})
@@ -110,7 +110,7 @@ def build(slug, g):
         if l.startswith("## "):
             if section == g.get("extras_after") and g.get("extras"):
                 flush()
-                blocks.append({"type": "html", "html": '<div class="obg-body"><h3 class="obg-gallery-h">' + e(g.get("gallery_title", "Photo gallery: real bridges and models")) + '</h3></div>'})
+                blocks.append({"type": "html", "html": '<div class="obgs-body"><h3 class="obgs-gallery-h">' + e(g.get("gallery_title", "Photo gallery: real bridges and models")) + '</h3></div>'})
                 for im in g["extras"]: image_block(im)
             section = l[3:].strip()
         chunk.append(l)
@@ -121,12 +121,12 @@ def build(slug, g):
     # header + TOC go first
     facts = [("Difficulty", g["difficulty"]), ("Time", g["time"]), ("Parts cost", f"about ${cost:,.0f} at checked prices" if cost else "low"), ("Bridge type", g["type"]),
              ("Pictures", str(n_images)), ("Reading time", f"{math.ceil(words / 230)} min")]
-    head = (f'<div class="obg-head"><p class="obg-kicker"><a href="how-to.html">How To</a> · Guide {g["num"]} of 8</p><h1>{e(title)}</h1>'
-            f'<p class="obg-lead">{e(g["blurb"])}</p><dl class="obg-facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in facts) + "</dl>"
-            '<nav class="obg-toc" aria-label="On this page"><b>On this page</b><ol>' + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + "</ol></nav></div>")
+    head = (f'<div class="obgs-head"><p class="obgs-kicker"><a href="how-to.html">How To</a> · Guide {g["num"]} of 8</p><h1>{e(title)}</h1>'
+            f'<p class="obgs-lead">{e(g["blurb"])}</p><dl class="obgs-facts">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in facts) + "</dl>"
+            '<nav class="obgs-toc" aria-label="On this page"><b>On this page</b><ol>' + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + "</ol></nav></div>")
     blocks.insert(0, {"type": "html", "html": head})
     # credits + more guides
-    cred = ['<div class="obg-body obg-credits"><h2 id="photo-credits">Photo credits</h2><p>Photographs from Wikimedia Commons, used under their licences. Drawings marked “Illustration” were made for Only Bridges.</p><ul>']
+    cred = ['<div class="obgs-body obgs-credits"><h2 id="photo-credits">Photo credits</h2><p>Photographs from Wikimedia Commons, used under their licences. Drawings marked “Illustration” were made for Only Bridges.</p><ul>']
     for k, im in images.items():
         if im["kind"] != "photo": continue
         m = im["credit"]
@@ -148,28 +148,28 @@ def more_guides(current):
     for s, g in done_guides():
         if s == current: continue
         items.append(f'<li><a href="{page_slug(s)}.html">{e(g["title"])}</a> <span>{e(g["difficulty"])}</span></li>')
-    return f'<div class="obg-more"><h2>More how-to guides</h2><ul>{"".join(items)}</ul><p><a class="obg-btn" href="how-to.html">All How To guides</a></p></div>'
+    return f'<div class="obgs-more"><h2>More how-to guides</h2><ul>{"".join(items)}</ul><p><a class="obgs-btn" href="how-to.html">All How To guides</a></p></div>'
 
 def index(built):
-    cards = [f'<a class="obg-card obg-card-john" href="{JOHN["slug"]}.html"><span class="obg-card-art" aria-hidden="true"></span><span class="obg-card-body"><span class="obg-tag">{e(JOHN["tag"])}</span><b>{e(JOHN["title"])}</b><span>{e(JOHN["blurb"])}</span></span></a>']
+    cards = [f'<a class="obgs-card obgs-card-john" href="{JOHN["slug"]}.html"><span class="obgs-card-art" aria-hidden="true"></span><span class="obgs-card-body"><span class="obgs-tag">{e(JOHN["tag"])}</span><b>{e(JOHN["title"])}</b><span>{e(JOHN["blurb"])}</span></span></a>']
     for s, d in built:
         g = GUIDES[s]
-        cards.append(f'<a class="obg-card" href="{d["slug"]}.html"><img src="{{{{media:{s}/{d["hero"]}}}}}" alt="" loading="lazy"><span class="obg-card-body"><span class="obg-tag">Guide {g["num"]} · {e(g["difficulty"])} · {e(g["type"])}</span>'
-                     f'<b>{e(g["title"])}</b><span>{e(g["blurb"])}</span><span class="obg-meta">{d["image_count"]} pictures · {math.ceil(d["words"] / 230)} min read</span></span></a>')
+        cards.append(f'<a class="obgs-card" href="{d["slug"]}.html"><img src="{{{{media:{s}/{d["hero"]}}}}}" alt="" loading="lazy"><span class="obgs-card-body"><span class="obgs-tag">Guide {g["num"]} · {e(g["difficulty"])} · {e(g["type"])}</span>'
+                     f'<b>{e(g["title"])}</b><span>{e(g["blurb"])}</span><span class="obgs-meta">{d["image_count"]} pictures · {math.ceil(d["words"] / 230)} min read</span></span></a>')
     for s, g in sorted(GUIDES.items(), key=lambda x: x[1]["num"]):
-        if s not in dict(built): cards.append(f'<div class="obg-card obg-soon"><span class="obg-card-body"><span class="obg-tag">Guide {g["num"]} · coming soon</span><b>{e(g["title"])}</b><span>{e(g["blurb"])}</span></span></div>')
-    h = ('<div class="obg-index"><div class="obg-head obg-head-index"><p class="obg-kicker">How To</p><h1>Build a bridge at home</h1>'
-         '<p class="obg-lead">Eight model and backyard bridges you can build yourself, from a craft-stick truss on the kitchen table to a timber footbridge across a garden ditch. '
+        if s not in dict(built): cards.append(f'<div class="obgs-card obgs-soon"><span class="obgs-card-body"><span class="obgs-tag">Guide {g["num"]} · coming soon</span><b>{e(g["title"])}</b><span>{e(g["blurb"])}</span></span></div>')
+    h = ('<div class="obgs-index"><div class="obgs-head obgs-head-index"><p class="obgs-kicker">How To</p><h1>Build a bridge at home</h1>'
+         '<p class="obgs-lead">Eight model and backyard bridges you can build yourself, from a craft-stick truss on the kitchen table to a timber footbridge across a garden ditch. '
          'Each guide explains how that kind of bridge works and the real bridges it is modelled on, then gives a store parts list, numbered steps with pictures, safety notes and a load test.</p></div>'
-         f'<div class="obg-cards">{"".join(cards)}</div>'
-         '<p class="obg-small">Store prices in the parts lists were checked on ' + CHECKED + ' and change often. Photographs are from Wikimedia Commons, credited on each guide.</p></div>')
+         f'<div class="obgs-cards">{"".join(cards)}</div>'
+         '<p class="obgs-small">Store prices in the parts lists were checked on ' + CHECKED + ' and change often. Photographs are from Wikimedia Commons, credited on each guide.</p></div>')
     data = {"slug": "how-to", "title": "How To", "seo_title": "How to build a bridge at home: 8 step-by-step guides | Only Bridges",
             "seo_description": "Step-by-step guides to building model and backyard bridges: craft-stick and balsa trusses, spaghetti, cardboard, string suspension, LEGO arch, Leonardo's stick bridge and a garden footbridge.",
             "blocks": [{"type": "html", "html": h}]}
     (OUT / "how-to.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
     menu = [{"label": JOHN["title"], "link": JOHN["slug"]}] + [{"label": GUIDES[s]["title"], "link": d["slug"]} for s, d in built]
     (OUT / "index.json").write_text(json.dumps({"pages": ["how-to"] + [d["slug"] for s, d in built], "menu": menu,
-        "john": JOHN["slug"], "stubs": {GUIDES[s] and s: d["slug"] for s, d in built}}, indent=1))
+        "john": JOHN["slug"]}, indent=1))
     return data
 
 if __name__ == "__main__":

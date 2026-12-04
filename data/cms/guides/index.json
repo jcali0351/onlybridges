@@ -28,11 +28,5 @@
    "link": "how-to-backyard-garden-footbridge"
   }
  ],
- "john": "how-to-build-a-bridge",
- "stubs": {
-  "popsicle-stick-truss-bridge": "how-to-popsicle-stick-truss-bridge",
-  "spaghetti-bridge": "how-to-spaghetti-bridge",
-  "paper-cardboard-beam-bridge": "how-to-paper-cardboard-beam-bridge",
-  "backyard-garden-footbridge": "how-to-backyard-garden-footbridge"
- }
+ "john": "how-to-build-a-bridge"
 }

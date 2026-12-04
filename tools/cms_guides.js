@@ -13,12 +13,14 @@
    2. uploads each guide's pictures once (Media Center titles "guide-<slug>-<key>", reused on later runs);
    3. creates or rewrites the pages listed in data/cms/guides/index.json (how-to + how-to-<guide>), leaving every other page alone;
    4. adds "How To" to the top menu (before About) and "How To guides" to the footer, if they are missing;
-   5. keeps its CSS (cms/guides.css) and the How To dropdown (cms/guides.js) between /* OBG-START *​/ … /* OBG-END *​/ markers in the
-      template's style.css and site.js: it reads the template's current files and swaps only that section, so it does not undo the
-      logo, essay or other installers. Run it again after any installer that rewrites style.css/site.js from scratch;
-   6. writes small redirect files how-to/<guide>.html and how-to/index.html into the template, so /how-to/<guide> also works
-      (the CMS gives pages flat addresses only: /how-to-<guide>.html);
-   7. publishes only when OBGS.deploy is true.
+   5. keeps its CSS (cms/guides.css, all classes prefixed .obgs-) and the How To dropdown (cms/guides.js) between
+      /* OBGS-START *​/ … /* OBGS-END *​/ markers in the template's style.css and site.js: it reads the template's current files and
+      swaps only that section, so John's guide CSS (.obg …), the logo, essay and world code stay. It stops instead of writing if it
+      can't read the current files. Run it again after any installer that rewrites style.css/site.js from scratch
+      (e.g. tools/cms-guide.js, which rebuilds them from Atlas + bridges.*);
+   6. publishes only when OBGS.deploy is true.
+   Pages have flat addresses: /how-to.html and /how-to-<guide>.html. John's guide (/how-to-build-a-bridge.html, made by
+   tools/cms-guide.js) is listed first in the dropdown and on the index, and is never edited by this script.
    Progress: window.GUIDES_LOG; window.GUIDES_DONE turns true at the end (check GUIDES_LOG for a "STOPPED:" line). */
 (async () => {
   const O = Object.assign({ deploy: false }, window.OBGS || {});
@@ -95,9 +97,10 @@
     say("page " + slug + " (" + blocks.length + " blocks)");
   }
 
-  // 4. menu and footer (only add what is missing)
+  // 4. menu and footer (only add what is missing; John's footer link and every other link are kept)
   const ch = await api("GET", "/api/sites/" + sid + "/chrome");
   ch.header = ch.header || {}; const links = ch.header.links || [];
+  if (ch.header.menu && ch.header.menu !== "custom") say("note: header menu mode is '" + ch.header.menu + "', not 'custom'; the How To link may not show until it is custom (tools/cms-world-first.js sets it)");
   if (!links.some((l) => l.link === "how-to")) {
     const at = links.findIndex((l) => l.link === "about");
     links.splice(at < 0 ? links.length : at, 0, { label: "How To", link: "how-to" }); ch.header.links = links;
@@ -107,33 +110,30 @@
     const col = cols.find((c) => c.heading === "The world") || cols[0]; col.links = col.links || []; col.links.push({ label: "How To guides", link: "how-to" });
   }
   await api("PUT", "/api/sites/" + sid + "/chrome", ch);
-  say("menu and footer set");
+  say("menu and footer set" + (cols.some((c) => (c.links || []).some((l) => l.link === "how-to-build-a-bridge")) ? " (John's footer link kept)" : ""));
 
-  // 5. template: swap only the OBG section of style.css and site.js
+  // 5. template: swap only the How To section of style.css and site.js.
+  //    Same endpoints as tools/cms-guide.js (GET /t/<template>/<file>, PUT /api/templates/<template>/file), but instead of
+  //    rebuilding the files from Atlas + bridges.* it edits the template's CURRENT files, so John's guide CSS (.obg …),
+  //    the logo/essay/world code and anything else already there are kept. If a current file can't be read it stops
+  //    rather than overwrite it.
   const put = (path, text) => api("PUT", "/api/templates/" + tpl + "/file", { path, text });
   const cssNew = await (await raw("cms/guides.css")).text();
   const jsNew = (await (await raw("cms/guides.js")).text()).replace("/*OBG_MENU*/[]", JSON.stringify(idx.menu));
-  async function current(name, fallback) {
-    const r = await fetch("/t/" + tpl + "/" + name, { cache: "no-store" });
-    if (r.ok) { const t = await r.text(); if (t.length > 1000) return t; }
-    const a = await (await fetch("/t/atlas/" + name)).text(); return a + "\n" + (await fallback());
+  async function current(name) {
+    const r = await fetch("/t/" + tpl + "/" + name, { cache: "no-store", credentials: "same-origin" });
+    const t = r.ok ? await r.text() : "";
+    if (t.length < 1000) throw new Error("could not read the template's current " + name + " (" + r.status + "); nothing in the template was changed");
+    return t;
   }
-  const strip = (t) => t.replace(/\n?\/\* OBG-START \*\/[\s\S]*?\/\* OBG-END \*\/\n?/g, "");
-  const css = await current("style.css", async () => (await (await raw("cms/bridges.css")).text()));
-  const js = await current("site.js", async () => (await (await raw("cms/bridges.js")).text()) + "\n" + (await (await raw("cms/world.js")).text()));
-  await put("style.css", strip(css) + "\n/* OBG-START */\n" + cssNew + "\n/* OBG-END */\n");
-  await put("site.js", strip(js) + "\n/* OBG-START */\n" + jsNew + "\n/* OBG-END */\n");
-  say("template style.css and site.js: How To section updated");
+  const strip = (t) => t.replace(/\n?\/\* OBGS?-START \*\/[\s\S]*?\/\* OBGS?-END \*\/\n?/g, "");
+  const css = await current("style.css"), js = await current("site.js");
+  if (!/\.obg[\s{.,:]/.test(css)) say("note: the template's style.css has no .obg rules (John's guide installer may not have run yet); they are not touched either way");
+  await put("style.css", strip(css) + "\n/* OBGS-START */\n" + cssNew + "\n/* OBGS-END */\n");
+  await put("site.js", strip(js) + "\n/* OBGS-START */\n" + jsNew + "\n/* OBGS-END */\n");
+  say("template updated (How To section only; " + css.length + " → style.css kept, " + js.length + " → site.js kept)");
 
-  // 6. /how-to/<guide> redirect files
-  const stub = (to) => '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Only Bridges · How To</title><meta name="robots" content="noindex">' +
-    '<link rel="canonical" href="https://onlybridges.tenshisystems.com/' + to + '"><meta http-equiv="refresh" content="0; url=../' + to + '">' +
-    '<script>location.replace("../' + to + '" + location.hash)</script></head><body><p><a href="../' + to + '">Continue to the guide</a></p></body></html>';
-  for (const [g, page] of Object.entries(idx.stubs || {})) await put("how-to/" + g + ".html", stub(page + ".html"));
-  await put("how-to/index.html", stub("how-to.html"));
-  say("redirects for /how-to/<guide> written (" + Object.keys(idx.stubs || {}).length + ")");
-
-  // 7. publish only on request
+  // 6. publish only on request
   if (O.deploy) { const d = await api("POST", "/api/sites/" + sid + "/deploy", { note: "Only Bridges: How To guides" }); say("deployed: " + JSON.stringify(d.build && d.build.status) + " " + (d.url || "")); }
   else say("not published (OBGS.deploy is not true). Run again with deploy: true to make it live.");
   window.GUIDES_DONE = true;

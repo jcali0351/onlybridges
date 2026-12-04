@@ -68,6 +68,7 @@ how-to-build-a-bridge.html, is listed first; it is installed separately).
   `data/guides/photos/<slug>.json`) and SVG illustrations from `tools/guides/svg.py`.
 - Build: `python tools/build_guides.py` → `data/cms/guides/*.json`. Preview: `python tools/guides/preview.py <dir>`.
 - Install: `window.OBGS = { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/<commit>/", deploy: true }; eval(await (await fetch(OBGS.raw + "tools/cms_guides.js")).text())`
-  Pages: how-to.html and how-to-<guide>.html (the CMS only makes flat addresses); /how-to/<guide> redirects there. The CSS and
-  dropdown live between `/* OBG-START */` markers in the template's style.css and site.js; rerun cms_guides.js after any
-  installer that rewrites those files from scratch. Progress: `GUIDES_LOG`, `GUIDES_DONE`.
+  Pages: how-to.html and how-to-<guide>.html (flat addresses). John's guide (how-to-build-a-bridge.html, from tools/cms-guide.js)
+  is first in the How To dropdown and on the index and is never edited here. The CSS (classes `.obgs-*`) and dropdown live between
+  `/* OBGS-START */` markers in the template's current style.css and site.js, so John's `.obg` CSS and footer link are kept;
+  run cms_guides.js after tools/cms-guide.js (which rebuilds those files from Atlas + bridges.*). Progress: `GUIDES_LOG`, `GUIDES_DONE`.

@@ -2,13 +2,13 @@
 (function () {
   var MENU = /*OBG_MENU*/[];
   function build() {
-    var nav = document.getElementById("menu"); if (!nav || nav.querySelector(".obg-dd")) return;
+    var nav = document.getElementById("menu"); if (!nav || nav.querySelector(".obgs-dd")) return;
     var link = nav.querySelector('a[href="how-to.html"], a[href$="/how-to.html"], a[href="how-to"], a[href$="/how-to"]'); if (!link || !MENU.length) return;
-    var wrap = document.createElement("div"); wrap.className = "obg-dd";
+    var wrap = document.createElement("div"); wrap.className = "obgs-dd";
     link.parentNode.insertBefore(wrap, link); wrap.appendChild(link);
-    var btn = document.createElement("button"); btn.type = "button"; btn.className = "obg-dd-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Show the How To guides");
-    var id = "obg-dd-menu"; btn.setAttribute("aria-controls", id); wrap.appendChild(btn);
-    var box = document.createElement("div"); box.className = "obg-dd-menu"; box.id = id;
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "obgs-dd-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Show the How To guides");
+    var id = "obgs-dd-menu"; btn.setAttribute("aria-controls", id); wrap.appendChild(btn);
+    var box = document.createElement("div"); box.className = "obgs-dd-menu"; box.id = id;
     var here = location.pathname.split("/").pop().replace(/\.html$/, "");
     MENU.forEach(function (m) { var a = document.createElement("a"); a.href = m.link + ".html"; a.textContent = m.label; if (m.link === here) a.setAttribute("aria-current", "page"); box.appendChild(a); });
     var all = document.createElement("a"); all.href = "how-to.html"; all.textContent = "All How To guides"; box.appendChild(all);
