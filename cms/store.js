@@ -159,7 +159,7 @@
         var start = grid.children.length;
         $(".ob-sh-n", box).textContent = rows.length.toLocaleString("en-US") + " bridges · " + KIND_LABEL[st.p] + " from " + money(fromPrice(p));
         rows.slice(start, st.n).forEach(function (c, i) {
-          var style = st.s || ["badge", "blueprint", "line"][(start + i) % 3], col = p.colors ? p.colors[(start + i) % 3 === 2 ? 8 : (start + i) % 3 === 1 ? 1 : 0] : null;
+          var allowed = p.styles || ["badge", "blueprint", "line"], style = st.s && allowed.indexOf(st.s) >= 0 ? st.s : allowed[(start + i) % allowed.length], col = p.colors ? p.colors[[0, 1, p.colors.length - 2][(start + i) % 3]] : null;
           var href = "product.html?b=" + encodeURIComponent(c[0]) + "&p=" + p.id + "&s=" + style + (col ? "&c=" + encodeURIComponent(col.name) : "");
           var a = el("a", { "class": "ob-sh-card", href: href }, '<div class="ob-sh-pic"></div><b>' + esc(c[1]) + "</b><small>" + esc([c[5], c[6]].filter(Boolean).join(", ")) + "</small><span>" + money(fromPrice(p)) + "</span>");
           grid.appendChild(a);
@@ -225,14 +225,16 @@
       function cur() { var vs = variants(); return vs.filter(function (v) { return v[0] === st.v; })[0] || vs.filter(function (v) { return v[1] === "M"; })[0] || vs[0]; }
       function hex() { var p = P(); return p.colors ? (p.colors.filter(function (x) { return x.name === st.c; })[0] || p.colors[0]).hex : null; }
       function frameOf(v) { var m = /(Black|White|Red oak) frame/.exec(v[1]); return m ? m[1] : "Black"; }
+      function styles() { var p = P(); return p.styles || A.STYLES; }
       function paint() {
         var p = P(), v = cur(); st.v = v[0];
+        if (styles().indexOf(st.s) < 0) st.s = styles()[0];
         [].forEach.call(box.querySelectorAll(".ob-pd-tabs button"), function (t) { t.setAttribute("aria-selected", t.getAttribute("data-p") === st.p); });
         $(".ob-pd-kind", box).textContent = p.name;
         $(".ob-pd-h", box).textContent = b.name;
         $(".ob-pd-sub", box).textContent = [STYLE_LABEL[st.s], A.label(b.form), b.year ? "opened " + b.year : ""].filter(Boolean).join(" · ");
         $(".ob-pd-price", box).textContent = money2(v[2]);
-        $(".ob-pd-styles div", box).innerHTML = A.STYLES.map(function (s) {
+        $(".ob-pd-styles div", box).innerHTML = styles().map(function (s) {
           return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === st.s) + '"><img src="' + uri(designFor(A, b, p, s, hex()).svg) + '" alt="" style="background:' + (p.kind === "shirt" ? hex() : p.dark ? "#141414" : "#fff") + '"><span>' + STYLE_LABEL[s] + "</span></button>";
         }).join("");
         var cf = $(".ob-pd-colors", box); cf.hidden = !p.colors;

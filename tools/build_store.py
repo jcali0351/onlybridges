@@ -52,7 +52,7 @@ PRODUCTS = [
      "variants": [[1350, "12″ × 16″ · Black frame", 6900], [10751, "12″ × 16″ · White frame", 6900], [15025, "12″ × 16″ · Red oak frame", 6900],
                   [3, "18″ × 24″ · Black frame", 9900], [10749, "18″ × 24″ · White frame", 9900], [15031, "18″ × 24″ · Red oak frame", 9900]]},
     {"id": "hoodie", "name": "Hoodie", "pf": 294, "kind": "hoodie", "art": "shirt", "blurb": "Bella + Canvas 3719: a soft, warm fleece pullover hoodie (cotton and polyester) with a front pouch pocket, unisex fit, printed to order.", "file": "default"},
-    {"id": "ornament", "name": "Ornament", "pf": 881, "kind": "ornament", "art": "magnet", "blurb": "A glossy ceramic circle ornament, printed on the front, with a gold ribbon for the tree. About 3 inches across.", "file": "default",
+    {"id": "ornament", "name": "Ornament", "pf": 881, "kind": "ornament", "art": "magnet", "styles": ["badge", "line"], "blurb": "A glossy ceramic circle ornament, printed on the front, with a gold ribbon for the tree. About 3 inches across.", "file": "default",
      "variants": [[22782, "Ceramic circle", 1600]]},
     {"id": "sticker", "name": "Sticker", "pf": 358, "kind": "sticker", "art": "magnet", "blurb": "A durable vinyl kiss-cut sticker, waterproof and scratch-resistant: laptops, water bottles, car windows.", "file": "default",
      "variants": [[10163, "3″ × 3″", 600], [10164, "4″ × 4″", 700], [10165, "5.5″ × 5.5″", 800]]},

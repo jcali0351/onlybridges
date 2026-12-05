@@ -142,7 +142,7 @@ async function lines(items) {
   if (!Array.isArray(items) || !items.length || items.length > 20) throw new Error("Your cart is empty.");
   const out = [];
   for (const it of items) {
-    const p = product(String(it.p)), v = p && variant(p, +it.v), style = ART.STYLES.includes(it.s) ? it.s : null, q = Math.max(1, Math.min(25, parseInt(it.q, 10) || 1));
+    const p = product(String(it.p)), v = p && variant(p, +it.v), style = ART.STYLES.includes(it.s) && (!p || !p.styles || p.styles.includes(it.s)) ? it.s : null, q = Math.max(1, Math.min(25, parseInt(it.q, 10) || 1));
     if (!p || !v || !style) throw new Error("Something in your cart isn't sold any more. Remove it and try again.");
     const b = await bridge(String(it.b || ""));
     if (!b) throw new Error("A bridge in your cart couldn't be found.");
