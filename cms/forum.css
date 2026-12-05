@@ -51,3 +51,5 @@
   .ob-f-threads li { grid-template-columns: 34px minmax(0, 1fr); } .ob-f-n { grid-column: 2; justify-content: flex-start; text-align: left; }
   .ob-f-newt-row { grid-template-columns: 1fr; } .ob-cmp-hint { display: none; } .ob-reply { grid-template-columns: 1fr; } .ob-reply > .ob-fan-av { display: none; }
 }
+.ob-f-stats:empty { display: none; }
+.ob-f-sorts { scrollbar-width: none; } .ob-f-sorts::-webkit-scrollbar { display: none; }
