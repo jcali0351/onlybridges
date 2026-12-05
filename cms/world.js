@@ -35,6 +35,17 @@
   }
   var X = window.OBX || { grade: function () { return ""; }, links: function () { return Promise.resolve({ wd: {}, bp: {}, ni: {} }); }, media: function () {} };
   // condition: U.S. bridges matched to the National Bridge Inventory carry its rating; elsewhere there is no public rating on file
+  // a bridge as a card: the photo with its condition, heritage and year on it, then the name, what it is, its numbers and its pages
+  var TYPE_ICON = { "Beam or girder": "▭", Truss: "⟁", Arch: "⌒", Suspension: "🌉", "Cable-stayed": "⟋", Movable: "⇅", Covered: "⌂", Culvert: "◠", Other: "🌉" };
+  function wcard(r, href, grade, pg, bp) {
+    var type = TYPES[r[W.type]], crosses = String(r[W.crosses] || "").split("|")[0], place = String(r[W.place] || "").split("|")[0], len = +r[W.len] || 0;
+    var her = r[W.h] === 0 ? '<span class="ob-wc-her unesco">UNESCO</span>' : r[W.h] === 1 ? '<span class="ob-wc-her">🏛 Heritage</span>' : "";
+    return '<a class="ob-wc" href="' + esc(href) + '"><span class="ob-wc-pic">' + (r[W.img] ? '<img src="' + esc(thumb(r, 480)) + '" alt="" loading="lazy">' : '<span class="ob-wc-noimg" aria-hidden="true">' + (TYPE_ICON[type] || "🌉") + "</span>") +
+      '<span class="ob-wc-top">' + (/ob-grade-x/.test(grade) ? "" : grade) + her + "</span>" + (r[W.year] ? '<span class="ob-wc-year">' + r[W.year] + "</span>" : "") + "</span>" +
+      '<span class="ob-wc-body"><b class="ob-wc-name">' + esc(r[W.name]) + '</b><span class="ob-wc-meta">' + esc([type === "Other" ? "Bridge" : type, place].filter(Boolean).join(" · ")) + "</span>" +
+      '<span class="ob-wc-stats">' + (len ? "<span><i aria-hidden=\"true\">📏</i>" + fmt(Math.round(len)) + " m</span>" : "") + (crosses ? "<span><i aria-hidden=\"true\">〰</i>" + esc(crosses) + "</span>" : "") + "</span>" +
+      '<span class="ob-wc-foot">' + (pg ? '<em class="ob-wc-chip gold">★ Full story</em>' : "") + (bp ? '<em class="ob-wc-chip">📐 Blueprints</em>' : "") + '<span class="ob-wc-go" aria-hidden="true">→</span></span></span></a>';
+  }
   function gradeOf(LK, q, big) { var w = LK.wd[q]; return X.grade(w ? w[1] : "", w ? w[2] : -1, big); }
   // thumbnails for a page of search results, from Wikidata's picture of each bridge (one request for the page)
   function fillThumbs(host) {
@@ -195,11 +206,9 @@
           else if (F.sort === "worst") list.sort(function (a, b) { return cond(LK, a[W.q]) - cond(LK, b[W.q]); });
           else list.sort(function (a, b) { return b[W.links] - a[W.links] || (b[W.img] ? 1 : 0) - (a[W.img] ? 1 : 0); });
           out.innerHTML = '<p class="ob-count"><b>' + fmt(list.length) + "</b> of " + fmt(d.rows.length) + " bridges in " + esc(d.country) + ".</p>" + pager(list.length) +
-            '<div class="ob-wcards">' + list.slice(page * PER, page * PER + PER).map(function (r) {
+            '<div class="ob-wcards ob-wc-grid">' + list.slice(page * PER, page * PER + PER).map(function (r) {
               var pg = PG[r[W.q]];
-              return '<a class="ob-wcard" href="' + esc(pg || recUrl(d.iso, r[W.q])) + '">' + (r[W.img] ? '<img src="' + esc(thumb(r, 330)) + '" alt="" loading="lazy">' : '<span class="ob-noimg" aria-hidden="true"></span>') +
-                gradeOf(LK, r[W.q]) + "<b>" + esc(r[W.name]) + "</b><span>" + esc([r[W.year] || "", TYPES[r[W.type]] === "Other" ? "" : TYPES[r[W.type]], r[W.place].split("|")[0]].filter(Boolean).join(" · ")) + "</span>" +
-                (r[W.h] < 2 ? '<em class="ob-tag ob-tag-' + (r[W.h] ? 1 : 0) + '">' + esc(HER[r[W.h]]) + "</em>" : "") + (pg ? '<em class="ob-tag ob-tag-page">★ Own page</em>' : "") + (LK.bp[r[W.q]] ? '<em class="ob-tag ob-tag-bp">📐 Blueprints</em>' : "") + "</a>";
+              return wcard(r, pg || recUrl(d.iso, r[W.q]), gradeOf(LK, r[W.q]), pg, LK.bp[r[W.q]]);
             }).join("") + "</div>" + pager(list.length) + '<p class="ob-small">Condition ratings come from the U.S. National Bridge Inventory; other countries\' bridges have no public rating on file here. Photos from Wikimedia Commons; the credit for each is on its record. Data: Wikidata (CC0).</p><div class="ob-osm-list"></div>';
           if (!F.pages && !F.h) osmList($(".ob-osm-list", out), d.iso, d.country, F, words);
         }).catch(function (e) { out.innerHTML = "<p>The list could not be loaded (" + esc(e.message) + ").</p>"; });

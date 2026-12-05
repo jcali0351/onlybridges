@@ -866,3 +866,41 @@ main:has(.ob-about-pic) h2 { clear: both; }
 .ob-st-key span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 6px; vertical-align: -1px; }
 /* "More bridges in this county" on the bridges' own pages shares its name with the site's Load more buttons (.ob-more): undo the button look */
 section.ob-more, section.ob-more:hover, section.ob-more:focus-visible { display: block; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font-weight: inherit; letter-spacing: normal; cursor: auto; margin: 26px 0; transition: none; }
+
+/* ===================== the bridge cards (world directory and country lists): photo first, then the facts ===================== */
+.ob-wc-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; gap: 18px !important; }
+.ob-wc { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #E3E6EA; border-radius: 16px; overflow: hidden; text-decoration: none !important; color: #1F2A36 !important;
+  box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s; }
+.ob-wc:hover, .ob-wc:focus-visible { transform: translateY(-4px); box-shadow: 0 22px 40px -22px rgba(16,24,40,.45); border-color: #E8B04A; }
+.ob-wc:focus-visible { outline: 3px solid #2a78d6; outline-offset: 2px; }
+.ob-wc-pic { position: relative; display: block; aspect-ratio: 16 / 11; overflow: hidden; background: #1F2A36; }
+.ob-wc-pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1), filter .3s; }
+.ob-wc:hover .ob-wc-pic img { transform: scale(1.06); }
+.ob-wc-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,20,.45) 0%, rgba(10,14,20,0) 32%, rgba(10,14,20,0) 62%, rgba(10,14,20,.55) 100%); pointer-events: none; }
+.ob-wc-noimg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; color: rgba(255,255,255,.55);
+  background: radial-gradient(circle at 30% 20%, #34495E, #1F2A36 70%), #1F2A36; }
+.ob-wc-top { position: absolute; z-index: 1; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.ob-wc-top .ob-grade { margin: 0 !important; position: static !important; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px;
+  background: rgba(15,20,27,.62) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff !important; box-shadow: none !important; font-size: .74rem; line-height: 1.2; }
+.ob-wc-top .ob-grade::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #9AA5B1; box-shadow: 0 0 0 3px rgba(255,255,255,.15); }
+.ob-wc-top .ob-grade-G::before { background: #3BC46A; } .ob-wc-top .ob-grade-F::before { background: #F2B53A; } .ob-wc-top .ob-grade-P::before { background: #F0533F; }
+.ob-wc-top .ob-grade b { font-size: .78rem; color: #fff; } .ob-wc-top .ob-grade small { color: rgba(255,255,255,.75); font-size: .7rem; }
+.ob-wc-her { margin-left: auto; padding: 5px 10px; border-radius: 999px; background: rgba(255,248,232,.92); color: #7A4A0E; font-size: .7rem; font-weight: 800; letter-spacing: .02em; }
+.ob-wc-her.unesco { background: #1F5F84; color: #fff; }
+.ob-wc-year { position: absolute; z-index: 1; left: 12px; bottom: 10px; color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .04em; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.ob-wc-year::before { content: "Built "; font-weight: 500; font-size: .75rem; opacity: .85; }
+.ob-wc-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 14px; flex: 1; }
+.ob-wc-name { font-size: 1.08rem; line-height: 1.3; color: #14202C; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ob-wc:hover .ob-wc-name { color: #1b5fae; }
+.ob-wc-meta { font-size: .85rem; color: #5B6570; }
+.ob-wc-stats { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .8rem; color: #3A444F; }
+.ob-wc-stats:empty { display: none; }
+.ob-wc-stats span { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-wc-stats i { font-style: normal; opacity: .7; }
+.ob-wc-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; border-top: 1px solid #EEF0F3; min-height: 30px; }
+.ob-wc-chip { font-style: normal; font-size: .72rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid #DDE2E7; color: #3A444F; background: #F7F8FA; }
+.ob-wc-chip.gold { border-color: #F2D28A; background: #FFF8E8; color: #7A5200; }
+.ob-wc-go { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #F1F3F5; color: #1F2A36; font-weight: 800; transition: transform .25s, background .25s, color .25s; }
+.ob-wc:hover .ob-wc-go { transform: translateX(3px); background: #E8B04A; color: #1A1F27; }
+@media (prefers-reduced-motion: reduce) { .ob-wc, .ob-wc-pic img, .ob-wc-go { transition: none; } .ob-wc:hover { transform: none; } .ob-wc:hover .ob-wc-pic img { transform: none; } }
+@media (max-width: 560px) { .ob-wc-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; } .ob-wc-body { padding: 10px 12px; } .ob-wc-name { font-size: .95rem; } .ob-wc-stats span + span { display: none; } .ob-wc-top .ob-grade small { display: none; } }
