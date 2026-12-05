@@ -611,7 +611,7 @@ span.ob-grade.ob-grade-big small { font-size: .9rem !important; }
 .ob-ar-t { flex: 1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .ob-ar-t a { flex-basis: 100%; font-size: 1.04rem; font-weight: 700; line-height: 1.3; text-decoration: none; color: #1F5F84; }
 .ob-ar-t a:hover, .ob-ar-t a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.ob-ar-t .ob-tag { flex: none; align-self: auto; width: auto; margin: 0; padding: 3px 10px; border-radius: 999px; font-size: .7rem; letter-spacing: .03em; line-height: 1.5; }
+.ob-ar-t .ob-tag { flex: none; align-self: auto; width: auto; margin: 0; padding: 5px 10px; border-radius: 999px; font-size: .7rem; letter-spacing: .03em; line-height: 1.5; }
 .ob-ar-t small { flex-basis: 100%; font-size: .82rem; color: #6B7178; line-height: 1.45; }
 .ob-around-list .ob-grade { flex: none; min-width: 88px; padding: 6px 10px; border-radius: 8px; }
 .ob-around-list li:has(.ob-grade-P) { border-left-color: #B3261E; } .ob-around-list li:has(.ob-grade-F) { border-left-color: #B26A00; } .ob-around-list li:has(.ob-grade-G) { border-left-color: #2E7D32; }
