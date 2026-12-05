@@ -31,7 +31,7 @@
   var LEVELS = [[0, "Watcher", "🌱"], [30, "Keeper", "🔦"], [100, "Guardian", "🛡"], [300, "Steward", "🏅"], [800, "Bridge Legend", "👑"]];
   function level(p) { var i = 0; while (i < LEVELS.length - 1 && p >= LEVELS[i + 1][0]) i++; return { i: i, name: LEVELS[i][1], icon: LEVELS[i][2], next: LEVELS[i + 1] || null, from: LEVELS[i][0] }; }
   function levelChip(p) { var l = level(p || 0); return '<span class="ob-ad-lvl ob-ad-lvl' + l.i + '">' + l.icon + " " + l.name + "</span>"; }
-  var KINDS = { visit: ["👣", "Visit", "I visited it", 5], check: ["🔍", "Condition check", "I checked how it looks", 10], cleanup: ["🧹", "Clean-up", "I cleaned up around it", 15], story: ["📖", "Story", "A story or memory", 5] };
+  var KINDS = { visit: ["👣", "Visit", "I visited it", 5], check: ["🔍", "Condition check", "I checked how it looks", 10], cleanup: ["🧹", "Clean-up", "I cleaned up around it", 15], story: ["📖", "Story", "A story or memory", 5] , photo: ["📷", "Photos", "Photos of the bridge", 5] };
   var STATUS = { good: ["✅", "Looks good"], worn: ["🟡", "Some wear"], attention: ["🟠", "Needs attention"], danger: ["🔴", "Looks dangerous"] };
   var BADGES = [
     ["first", "🤝", "First adoption", "Adopt your first bridge", function (d) { return d.adoptions.length >= 1; }],
@@ -112,29 +112,46 @@
       });
     });
   }
-  function logDialog(o) {
+  function logDialog(o, photosOnly) {
     return new Promise(function (done) {
-      var m = modal("<h2>Write in the logbook</h2><fieldset class=\"ob-ad-kinds\"><legend>What did you do?</legend>" +
-        Object.keys(KINDS).map(function (k, i) { return '<label><input type="radio" name="kind" value="' + k + '"' + (i ? "" : " checked") + '><span>' + KINDS[k][0] + " " + esc(KINDS[k][2]) + "<small>+" + KINDS[k][3] + " points</small></span></label>"; }).join("") + "</fieldset>" +
+      var kinds = photosOnly ? ["photo"] : Object.keys(KINDS);
+      var m = modal("<h2>" + (photosOnly ? "Add photos of " + esc(o.label || "this bridge") : "Write in the logbook") + "</h2>" +
+        (photosOnly ? '<p class="ob-small">Share photos you took of this bridge: they go in its logbook for everyone to see. +5 points.</p><input type="hidden" name="kind" value="photo">'
+          : "<fieldset class=\"ob-ad-kinds\"><legend>What did you do?</legend>" + kinds.map(function (k, i) { return '<label><input type="radio" name="kind" value="' + k + '"' + (i ? "" : " checked") + '><span>' + KINDS[k][0] + " " + esc(KINDS[k][2]) + "<small>+" + KINDS[k][3] + " points</small></span></label>"; }).join("") + "</fieldset>") +
         '<fieldset class="ob-ad-status" hidden><legend>How does it look?</legend>' + Object.keys(STATUS).map(function (k) { return '<label><input type="radio" name="status" value="' + k + '"><span>' + STATUS[k][0] + " " + STATUS[k][1] + "</span></label>"; }).join("") +
         '<p class="ob-small">"Needs attention" and "Looks dangerous" also go to everyone who follows this bridge by email. If it\'s an emergency, call 911 or the road\'s owner first.</p></fieldset>' +
-        '<label>Notes<textarea name="note" maxlength="1000" rows="4" placeholder="What did you see?"></textarea></label>' +
-        '<label class="ob-lb-unit ob-ad-pic">📷 Add a photo<input type="file" accept="image/*" hidden></label><span class="ob-ad-picp"></span>' +
-        '<p class="ob-dlg-msg" role="status"></p><div class="ob-fan-row"><button type="submit" class="ob-fan-post">Add to the logbook</button><button type="button" class="ob-fan-cancel ob-ad-cancel">Cancel</button></div>');
-      var f = m.form, msg = $(".ob-dlg-msg", m.el), pic = 0, busy = false;
+        '<div class="ob-ad-drop"><label class="ob-fan-post ob-ad-pic">📷 Choose photos<input type="file" accept="image/*" multiple hidden></label><span class="ob-small">Up to 6, ones you took yourself. You can also drop them here.</span><div class="ob-ad-picp"></div></div>' +
+        '<label>' + (photosOnly ? "Caption <small>(optional)</small>" : "Notes") + '<textarea name="note" maxlength="1000" rows="3" placeholder="' + (photosOnly ? "Where you stood, the light, the moment…" : "What did you see?") + '"></textarea></label>' +
+        '<p class="ob-dlg-msg" role="status"></p><div class="ob-fan-row"><button type="submit" class="ob-fan-post">' + (photosOnly ? "Add to the logbook" : "Add to the logbook") + '</button><button type="button" class="ob-fan-cancel ob-ad-cancel">Cancel</button></div>');
+      var f = m.form, msg = $(".ob-dlg-msg", m.el), pics = [], busy = 0, strip = $(".ob-ad-picp", f);
+      function paint() {
+        strip.innerHTML = pics.map(function (id, i) { return '<span class="ob-ad-pt"><img src="' + WALL + "/fp/" + id + '/t.jpg" alt="Your photo ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="Remove photo ' + (i + 1) + '">×</button></span>'; }).join("") +
+          (busy ? '<span class="ob-ad-pt wait">Uploading ' + busy + "…</span>" : "");
+      }
+      function add(files) {
+        if (!S() || !S().uploadPic) { msg.textContent = "Photos can't be added here."; return; }
+        [].slice.call(files || []).filter(function (x) { return /^image\//.test(x.type); }).slice(0, Math.max(0, 6 - pics.length - busy)).reduce(function (chain, file) {
+          busy++; paint();
+          return chain.then(function () {
+            return S().uploadPic(file).then(function (j) { if (!j.ok) throw new Error(j.error); pics.push(j.id); }).catch(function (er) { msg.textContent = er.message || "A photo didn't upload."; }).then(function () { busy--; paint(); });
+          });
+        }, Promise.resolve());
+      }
       f.addEventListener("change", function (e) {
         if (e.target.name === "kind") $(".ob-ad-status", f).hidden = e.target.value !== "check";
-        if (e.target.type === "file" && e.target.files[0]) {
-          if (!S() || !S().uploadPic) { msg.textContent = "Photos can't be added here."; return; }
-          busy = true; $(".ob-ad-picp", f).textContent = "Uploading…";
-          S().uploadPic(e.target.files[0]).then(function (j) { busy = false; if (!j.ok) throw new Error(j.error); pic = j.id; $(".ob-ad-picp", f).innerHTML = '<img src="' + WALL + "/fp/" + j.id + '/t.jpg" alt="Your photo">'; })
-            .catch(function (er) { busy = false; $(".ob-ad-picp", f).textContent = er.message || "The photo didn't upload."; });
-        }
+        if (e.target.type === "file") { add(e.target.files); e.target.value = ""; }
       });
+      strip.addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (b) { pics.splice(+b.getAttribute("data-rm"), 1); paint(); } });
+      var drop = $(".ob-ad-drop", f);
+      drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
+      drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+      drop.addEventListener("drop", function (e) { e.preventDefault(); drop.classList.remove("over"); add(e.dataTransfer.files); });
       f.addEventListener("submit", function (e) {
-        e.preventDefault(); if (busy) { msg.textContent = "Wait for the photo to finish uploading."; return; }
+        e.preventDefault(); if (busy) { msg.textContent = "Wait for the photos to finish uploading."; return; }
+        var kind = f.kind.value || (f.kind.length ? "" : "photo");
+        if (kind === "photo" && !pics.length) { msg.textContent = "Choose at least one photo."; return; }
         msg.textContent = "Saving…";
-        api("/adopt/log", { bridge: o.key, kind: f.kind.value, status: f.status ? f.status.value : "", note: f.note.value, pic: pic })
+        api("/adopt/log", { bridge: o.key, kind: kind, status: f.status ? f.status.value : "", note: f.note.value, pics: pics, label: o.label || "", url: o.url || location.pathname.split("/").pop() + location.search })
           .then(function (j) { if (!j.ok) { msg.textContent = j.error; return; } m.close(); done(j); }).catch(function () { msg.textContent = "Couldn't reach the server. Try again."; });
       });
     });
@@ -142,11 +159,16 @@
   function toast(t) { var d = el("div", { "class": "ob-ad-toast", role: "status" }, t); document.body.appendChild(d); setTimeout(function () { d.classList.add("out"); }, 3200); setTimeout(function () { d.remove(); }, 3800); }
 
   // ------------------------------------------------------------------ logbook entries
+  function photos(x) {
+    var ids = String(x.pics || "").split(",").map(Number).filter(Boolean); if (!ids.length && x.pic) ids = [x.pic];
+    if (!ids.length) return "";
+    return '<div class="ob-ad-photos n' + Math.min(ids.length, 4) + '">' + ids.map(function (id) { return '<a href="' + WALL + "/fp/" + id + '.jpg" target="_blank" rel="noopener"><img src="' + WALL + "/fp/" + id + '/t.jpg" alt="Photo of ' + esc(x.label || "the bridge") + " by " + esc(x.name) + '" loading="lazy"></a>'; }).join("") + "</div>";
+  }
   function entry(x, withBridge) {
     var k = KINDS[x.kind] || ["•", x.kind], s = STATUS[x.status];
     return '<li class="ob-ad-e" data-id="' + x.id + '">' + av(x.name, false, x.av) + '<div><p class="ob-ad-eh">' + who(x.uid, x.name) + " <span>" + k[0] + " " + esc(k[1]) + "</span>" + (s ? ' <span class="ob-ad-st ob-ad-st-' + x.status + '">' + s[0] + " " + s[1] + "</span>" : "") +
       (withBridge ? ' · <a href="' + esc(x.url || "#") + '">' + esc(x.label) + "</a>" : "") + ' <small>' + ago(x.t) + "</small></p>" +
-      (x.note ? '<p class="ob-ad-note">' + esc(x.note) + "</p>" : "") + (x.pic ? '<a class="ob-ad-photo" href="' + WALL + "/fp/" + x.pic + '.jpg" target="_blank" rel="noopener"><img src="' + WALL + "/fp/" + x.pic + '/t.jpg" alt="Photo from the logbook" loading="lazy"></a>' : "") +
+      (x.note ? '<p class="ob-ad-note">' + esc(x.note) + "</p>" : "") + photos(x) +
       '<p class="ob-ad-acts"><button type="button" class="ob-ad-thx' + (x.thanked ? " on" : "") + '"' + (x.thanked ? " disabled" : "") + ">🙏 Thanks" + (x.thanks ? " · " + x.thanks : "") + '</button><button type="button" class="ob-ad-flag">Report</button></p></div></li>';
   }
   function entryActions(box) {
@@ -179,8 +201,8 @@
             "<small>Since " + day(x.t) + (x.nickname ? " · calls it “" + esc(x.nickname) + "”" : "") + "</small>" + (x.pledge ? '<blockquote>' + esc(x.pledge) + "</blockquote>" : "") + "</div></li>";
         }).join("") + "</ul>" : "") +
         '<div class="ob-fan-row ob-ad-btns">' + (mine ? '<button type="button" class="ob-fan-post ob-ad-log">✍ Write in the logbook</button><button type="button" class="ob-lb-unit ob-ad-cert">📜 My certificate</button><button type="button" class="ob-lb-unit ob-ad-edit">Edit my pledge</button><button type="button" class="ob-lb-unit ob-ad-leave">Let it go</button>'
-          : '<button type="button" class="ob-fan-post ob-ad-go">🛡 ' + (g.length ? "Become a guardian too" : "Adopt this bridge") + "</button>") + '<a class="ob-lb-unit" href="adopt.html">How it works</a></div>' +
-        '<h3>The logbook</h3>' + (data.log.length ? '<ol class="ob-ad-log-l">' + data.log.map(function (x) { return entry(x); }).join("") + "</ol>" : '<p class="ob-small">' + (g.length ? "No entries yet. Guardians: tell everyone how it's doing." : "Its guardians' visits, condition checks, clean-ups and stories will appear here.") + "</p>");
+          : '<button type="button" class="ob-fan-post ob-ad-go">🛡 ' + (g.length ? "Become a guardian too" : "Adopt this bridge") + "</button>") + '<button type="button" class="ob-lb-unit ob-ad-photo-btn">📷 Add photos</button>' + '<a class="ob-lb-unit" href="adopt.html">How it works</a></div>' +
+        '<h3>The logbook</h3>' + (data.log.length ? '<ol class="ob-ad-log-l">' + data.log.map(function (x) { return entry(x); }).join("") + "</ol>" : '<p class="ob-small">' + (g.length ? "No entries yet. Guardians: tell everyone how it's doing. Everyone: add your photos." : "Its guardians' visits, condition checks, clean-ups and stories will appear here, and anyone can add photos.") + "</p>");
     }
     box.addEventListener("click", function (e) {
       var me = S() && S().me(), mine = me && data && data.guardians.filter(function (x) { return x.uid === me.id; })[0];
@@ -192,6 +214,7 @@
       }
       if (e.target.closest(".ob-ad-edit") && mine) adoptDialog(o, mine).then(function () { load(); });
       if (e.target.closest(".ob-ad-log")) logDialog(o).then(function (j) { toast("✍ Logged. +" + j.points + " points"); load(); });
+      if (e.target.closest(".ob-ad-photo-btn") && S()) S().needProfile().then(function () { return logDialog(o, true); }).then(function (j) { toast("📷 Thanks! Your photos are in the logbook. +" + j.points + " points"); load(); }).catch(function () {});
       if (e.target.closest(".ob-ad-cert") && mine) certificate({ name: me.name, label: o.label, nickname: mine.nickname, pledge: mine.pledge, t: mine.t, head: data.guardians[0].uid === me.id });
       if (e.target.closest(".ob-ad-leave") && confirm("Stop being a guardian of this bridge? Your logbook entries stay.")) api("/adopt", { bridge: o.key, on: false }).then(function () { load(); });
     });

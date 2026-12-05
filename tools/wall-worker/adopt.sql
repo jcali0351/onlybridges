@@ -45,3 +45,5 @@ CREATE TABLE IF NOT EXISTS adopt_thanks (
   who TEXT NOT NULL,                 -- the visitor's hashed address
   PRIMARY KEY (log, who)
 );
+-- several photos per logbook entry (applied 2026-12-05)
+ALTER TABLE adopt_log ADD COLUMN pics TEXT NOT NULL DEFAULT '';   -- comma-separated forum picture ids

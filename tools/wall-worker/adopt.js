@@ -4,7 +4,8 @@
    GET  /adopt?b=<key>        the bridge's guardians (with points), its logbook (newest 40) and whether you guard it
    POST /adopt                { bridge, label, url, lat, lon, place, kind, year, cond, nickname, pledge, on }  adopt (on) or let go
                               (profile needed; 25 bridges at most; on: true again updates the nickname and pledge)
-   POST /adopt/log            { bridge, kind: visit|check|cleanup|story, status (check: good|worn|attention|danger), note, pic }
+   POST /adopt/log            { bridge, kind: visit|check|cleanup|story|photo, status (check: good|worn|attention|danger), note, pics: [forum picture ids, up to 6], label, url }
+                              visits, checks, clean-ups and stories are for the bridge's guardians; anyone with a profile can add photos
                               guardians only; one visit a day per bridge, 20 entries a day; a check marked "attention" or
                               "danger" also goes to the bridge's email followers (alerts.js events)
    POST /adopt/thanks         { id }   thank a guardian for a logbook entry (once per visitor)
@@ -16,7 +17,7 @@
    Points: 10 per adopted bridge, 5 per visit or story, 10 per condition check, 15 per clean-up, 2 per thanks received.
    /mod takes kinds "adoption" and "adoptlog". */
 
-const KINDS = { visit: 5, check: 10, cleanup: 15, story: 5 };
+const KINDS = { visit: 5, check: 10, cleanup: 15, story: 5, photo: 5 };
 const STATUS = ["good", "worn", "attention", "danger"];
 const STATUS_TEXT = { good: "looks good", worn: "shows some wear", attention: "needs attention", danger: "looks dangerous" };
 const POINTS = "(10 * (SELECT COUNT(*) FROM adoptions a2 WHERE a2.uid = %u AND a2.hidden = 0) + COALESCE((SELECT SUM(CASE l.kind WHEN 'cleanup' THEN 15 WHEN 'check' THEN 10 ELSE 5 END) + 2 * SUM(l.thanks) FROM adopt_log l WHERE l.uid = %u AND l.hidden = 0), 0))";
@@ -26,7 +27,7 @@ const DAY = 86400e3;
 export async function adopt(req, env, url, path, H) {
   const { json, me, AV, clean, relUrl, URLISH, KEY, visitor, logEvent } = H;
   const now = Date.now();
-  const LOGSEL = "SELECT l.id, l.bridge, l.uid, u.name, " + AV("u") + " AS av, l.kind, l.status, l.note, l.pic, l.label, l.url, l.thanks, l.created AS t FROM adopt_log l JOIN users u ON u.id = l.uid ";
+  const LOGSEL = "SELECT l.id, l.bridge, l.uid, u.name, " + AV("u") + " AS av, l.kind, l.status, l.note, l.pic, l.pics, l.label, l.url, l.thanks, l.created AS t FROM adopt_log l JOIN users u ON u.id = l.uid ";
 
   if (req.method === "GET" && path === "/adopt") {
     const b = url.searchParams.get("b") || "";
@@ -125,23 +126,27 @@ export async function adopt(req, env, url, path, H) {
   }
 
   if (path === "/adopt/log") {
-    const a = await env.DB.prepare("SELECT label, url FROM adoptions WHERE bridge = ? AND uid = ? AND hidden = 0").bind(b, u.id).first();
-    if (!a) return json(req, { error: "Only this bridge's guardians keep its logbook. Adopt it first!" }, 403);
     const kind = KINDS[body.kind] ? body.kind : "", status = kind === "check" && STATUS.includes(body.status) ? body.status : "";
+    let a = await env.DB.prepare("SELECT label, url FROM adoptions WHERE bridge = ? AND uid = ? AND hidden = 0").bind(b, u.id).first();
+    if (!a && kind !== "photo") return json(req, { error: "Visits, checks, clean-ups and stories are for this bridge's guardians. Adopt it, or add photos." }, 403);
+    if (!a) a = { label: clean(body.label, 120), url: relUrl(body.url) };
     if (!kind) return json(req, { error: "Pick what you did." }, 400);
     if (kind === "check" && !status) return json(req, { error: "How does the bridge look?" }, 400);
     const note = clean(body.note, 1000);
     if (URLISH.test(note)) return json(req, { error: "Links aren't allowed." }, 400);
     if ((kind === "story" || kind === "cleanup") && note.length < 10) return json(req, { error: "Say a few words about it." }, 400);
-    let pic = parseInt(body.pic, 10) || 0;
-    if (pic && !(await env.DB.prepare("SELECT id FROM forum_pics WHERE id = ? AND uid = ? AND hidden = 0").bind(pic, u.id).first())) pic = 0;
+    // photos: the visitor's own uploaded pictures (POST /forum/pic), up to six
+    const want = [...new Set((Array.isArray(body.pics) ? body.pics : [body.pic]).map((x) => parseInt(x, 10)).filter((x) => x > 0))].slice(0, 6);
+    const own = want.length ? (await env.DB.prepare("SELECT id FROM forum_pics WHERE uid = ? AND hidden = 0 AND id IN (" + want.map(() => "?").join(",") + ")").bind(u.id, ...want).all()).results.map((x) => x.id) : [];
+    const pics = want.filter((x) => own.includes(x)), pic = pics[0] || 0;
+    if (kind === "photo" && !pics.length) return json(req, { error: "Add at least one photo." }, 400);
     const [day, visit] = await env.DB.batch([
       env.DB.prepare("SELECT COUNT(*) AS n FROM adopt_log WHERE uid = ? AND created > ?").bind(u.id, now - DAY),
       env.DB.prepare("SELECT COUNT(*) AS n FROM adopt_log WHERE uid = ? AND bridge = ? AND kind = 'visit' AND created > ?").bind(u.id, b, now - 20 * 3600e3)]);
     if (day.results[0].n >= 20) return json(req, { error: "That's 20 logbook entries today. Thank you! More tomorrow." }, 429);
     if (kind === "visit" && visit.results[0].n) return json(req, { error: "You already logged a visit today. Come back tomorrow!" }, 429);
-    const r = await env.DB.prepare("INSERT INTO adopt_log (bridge, uid, kind, status, note, pic, label, url, created, who) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(b, u.id, kind, status, note, pic, a.label, a.url, now, await visitor(req, env)).run();
+    const r = await env.DB.prepare("INSERT INTO adopt_log (bridge, uid, kind, status, note, pic, pics, label, url, created, who) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(b, u.id, kind, status, note, pic, pics.join(","), a.label, a.url, now, await visitor(req, env)).run();
     if (status === "attention" || status === "danger") await logEvent(env, b, "guardian", "Guardian " + u.name + " reports the bridge " + STATUS_TEXT[status] + (note ? ": " + note : "."), a.label, a.url);
     return json(req, { ok: true, id: r.meta.last_row_id, points: KINDS[kind] });
   }

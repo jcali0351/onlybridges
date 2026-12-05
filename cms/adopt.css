@@ -66,3 +66,16 @@
 .ob-ad-steps { display: grid; gap: 8px; } .ob-ad-levels { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; } .ob-ad-levels small { display: block; color: #52514e; font-size: .78rem; text-align: center; }
 .ob-ad-prof { margin: 18px 0; padding: 16px 18px; border-radius: 14px; background: #F4F1FF; border: 1px solid #DCD6F7; }
 @media (max-width: 760px) { .ob-ad-stats { grid-template-columns: 1fr 1fr; } .ob-ad-cols { grid-template-columns: 1fr; } .ob-ad-kinds, .ob-ad-status { grid-template-columns: 1fr; } .ob-ad-need li { flex-wrap: wrap; } .ob-adopt { padding: 16px; } }
+/* photos in the logbook */
+.ob-ad-photos { display: grid; gap: 4px; margin: 8px 0; max-width: 520px; border-radius: 12px; overflow: hidden; }
+.ob-ad-photos.n1 { grid-template-columns: 1fr; } .ob-ad-photos.n2 { grid-template-columns: 1fr 1fr; } .ob-ad-photos.n3, .ob-ad-photos.n4 { grid-template-columns: 1fr 1fr 1fr; }
+.ob-ad-photos a { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EEF1F4; }
+.ob-ad-photos.n1 a { aspect-ratio: 16 / 10; }
+.ob-ad-photos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; } .ob-ad-photos a:hover img { transform: scale(1.04); }
+.ob-ad-drop { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px; margin: 10px 0; border: 2px dashed #C9CFD6; border-radius: 12px; }
+.ob-ad-drop.over { border-color: #6250d6; background: #F4F1FF; }
+.ob-ad-drop .ob-ad-pic { cursor: pointer; margin: 0; }
+.ob-ad-picp { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; } .ob-ad-picp:empty { display: none; }
+.ob-ad-pt { position: relative; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; background: #EEF1F4; display: flex; align-items: center; justify-content: center; font-size: .72rem; color: #6B7783; text-align: center; }
+.ob-ad-pt img { width: 100%; height: 100%; object-fit: cover; }
+.ob-ad-pt button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; line-height: 1; }
