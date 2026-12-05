@@ -17,7 +17,7 @@ Printful prints and ships each order, Stripe takes the payment, and the profit i
 1. Dashboard → Developers → **API keys** → copy the **Secret key** (`sk_live_…`; or `sk_test_…` to try it first with test cards).
 2. Developers → **Webhooks** → **Add endpoint**:
    - URL: `https://onlybridges-wall.jcali0351.workers.dev/store/stripe`
-   - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`
+   - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`
    - Copy the endpoint's **Signing secret** (`whsec_…`).
 
 ## 3. Put the four secrets on the Worker
@@ -55,8 +55,12 @@ STORE_CONFIRM = "auto"
   Change them, run `python tools/build_store.py`, deploy the Worker and run the installer.
 - **Margins today** (before shipping, which customers pay at cost): T-shirt $29 vs $11.92, mug $19 vs $6.07,
   magnet 3″ $9 vs $3.39, poster 18×24 $39 vs $13.15, framed 18×24 $99 vs $46.30. Stripe takes about 2.9% + 30¢.
-- **Sales tax**: off by default. To have Stripe Tax add it at checkout, turn on Stripe Tax in Stripe and add
-  `STRIPE_TAX = "1"` under `[vars]`.
+- **Sales tax (Stripe Tax)**: the shop asks Stripe to calculate tax on every order, on the shipping address, with the right
+  category for each item (shirts as clothing, mugs, magnets and posters as general goods, and shipping). To switch it on in
+  Stripe: Dashboard → **Tax** → **Settings**: add your business address (the origin) and turn on Stripe Tax; then **Tax →
+  Registrations**: add each state or country where you're registered to collect tax. Stripe only charges tax where you've
+  added a registration (it shows where you're getting close to needing one). Until Tax is set up, orders go through
+  without tax. To turn tax off on purpose, add `STRIPE_TAX = "0"` under `[vars]`.
 - **Refunds and reprints**: refund in Stripe; ask Printful for a reprint of damaged or misprinted items (they cover
   their own mistakes).
 - **Emails** (order confirmed, shipped) go through the same Resend account as the bridge alerts.

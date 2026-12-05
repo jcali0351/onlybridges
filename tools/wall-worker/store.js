@@ -7,7 +7,9 @@
                                             the National Bridge Inventory files on the site. Printful fetches these to print.
    POST /store/quote     { items, to }      the subtotal (our prices, never the browser's) and Printful's shipping options
    POST /store/checkout  { items, to, email, ship }   saves the order and returns a Stripe Checkout address
-   POST /store/stripe                       Stripe's webhook (checkout.session.completed, signed with STRIPE_WEBHOOK_SECRET):
+   POST /store/stripe                       Stripe's webhook (checkout.session.completed / async_payment_succeeded / async_payment_failed /
+                                            expired, signed with STRIPE_WEBHOOK_SECRET). fulfil() runs here and from the order page,
+                                            claims the order once, then
                                             marks the order paid, sends it to Printful and emails the customer
    POST /store/printful/<PRINTFUL_HOOK>     Printful's webhook: shipped (tracking, emailed), failed, canceled, on hold
    GET  /store/order?o=<id>&t=<token>       an order's status, refreshed from Printful
@@ -89,9 +91,13 @@ function form(obj, pre, out) {
   return out.join("&");
 }
 async function stripe(env, path, params) {
-  const r = await fetch("https://api.stripe.com/v1" + path, { method: "POST", headers: { Authorization: "Bearer " + env.STRIPE_KEY, "Content-Type": "application/x-www-form-urlencoded" }, body: form(params) });
-  const j = await r.json(); if (!r.ok) throw new Error("Stripe: " + ((j.error && j.error.message) || r.status)); return j;
+  const r = await fetch("https://api.stripe.com/v1" + path, params ? { method: "POST", headers: { Authorization: "Bearer " + env.STRIPE_KEY, "Content-Type": "application/x-www-form-urlencoded" }, body: form(params) }
+    : { headers: { Authorization: "Bearer " + env.STRIPE_KEY } });
+  const j = await r.json(); if (!r.ok) { const e = new Error("Stripe: " + ((j.error && j.error.message) || r.status)); e.stripe = j.error || {}; throw e; } return j;
 }
+// Stripe Tax product tax codes: shirts are clothing; mugs, magnets and posters are general tangible goods; shipping is shipping
+const TAX_CODE = { shirt: "txcd_30011000", mug: "txcd_99999999", magnet: "txcd_99999999", poster: "txcd_99999999" };
+const SHIPPING_TAX_CODE = "txcd_92010001";
 async function verifyStripe(env, raw, header) {
   if (!env.STRIPE_WEBHOOK_SECRET || !header) return false;
   const parts = {}; header.split(",").forEach((p) => { const i = p.indexOf("="); const k = p.slice(0, i); (parts[k] = parts[k] || []).push(p.slice(i + 1)); });
@@ -126,6 +132,24 @@ async function lines(items) {
 async function rates(env, to, items) {
   const r = await pf(env, "POST", "/shipping/rates", { recipient: { address1: to.address1, city: to.city, country_code: to.country_code, state_code: to.state_code || undefined, zip: to.zip }, items: items.map((i) => ({ variant_id: i.v, quantity: i.q })), currency: "USD", locale: "en_US" });
   return r.map((x) => ({ id: x.id, name: x.name, rate: Math.round(parseFloat(x.rate) * 100), min: x.minDeliveryDays, max: x.maxDeliveryDays }));
+}
+
+// ---- fulfilment: called by the webhook and by the order page (Stripe: fulfil from both, exactly once).
+// The order row is claimed with one conditional UPDATE, so only one caller ever goes on to Printful and the email.
+async function fulfil(env, sessionId) {
+  const s = await stripe(env, "/checkout/sessions/" + encodeURIComponent(sessionId));
+  if (s.payment_status === "unpaid") return { done: false, status: "pending" };
+  const id = (s.metadata || {}).order || s.client_reference_id;
+  const o = await env.DB.prepare("SELECT * FROM store_orders WHERE id = ? AND stripe_session = ?").bind(id || "", s.id).first();
+  if (!o) return { done: false, status: "unknown" };
+  const tax = (s.total_details && s.total_details.amount_tax) || 0, total = s.amount_total || o.total, now = Date.now();
+  const claim = await env.DB.prepare("UPDATE store_orders SET status = 'paid', stripe_pi = ?, tax = ?, total = ?, updated = ? WHERE id = ? AND status = 'pending'").bind(String(s.payment_intent || ""), tax, total, now, o.id).run();
+  if (!claim.meta.changes) return { done: false, status: "already" };
+  o.tax = tax; o.total = total;
+  await submit(env, o);
+  const m = mail(o, "Thank you! Your order is in.", "We've got your order. Each piece is printed just for you, usually within 2 to 7 working days, and we'll email you the tracking number the moment it ships.");
+  await send(env, o.email, "Your Only Bridges order " + o.id, m.html, m.text).catch(() => {});
+  return { done: true, status: "paid" };
 }
 
 // ---- sending an order to Printful, and the emails
@@ -176,6 +200,9 @@ export async function store(req, env, url, path, h) {
   if (req.method === "GET" && path === "/store/order") {
     const o = await env.DB.prepare("SELECT * FROM store_orders WHERE id = ?").bind(url.searchParams.get("o") || "").first();
     if (!o || o.token !== url.searchParams.get("t")) return json(req, { error: "That order couldn't be found." }, 404);
+    if (open && o.status === "pending" && o.stripe_session) {
+      try { const f = await fulfil(env, o.stripe_session); if (f.done || f.status === "already") Object.assign(o, await env.DB.prepare("SELECT * FROM store_orders WHERE id = ?").bind(o.id).first()); } catch (e) {}
+    }
     if (open && o.printful_id && !["shipped", "canceled"].includes(o.status) && now - o.updated > 600e3) {
       try {
         const r = await pf(env, "GET", "/orders/@" + o.id);
@@ -220,18 +247,10 @@ export async function store(req, env, url, path, h) {
     const raw = await req.text();
     if (!(await verifyStripe(env, raw, req.headers.get("Stripe-Signature")))) return new Response("Bad signature", { status: 400 });
     const ev = JSON.parse(raw), s = ev.data && ev.data.object;
-    if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && s && s.payment_status === "paid") {
-      const id = (s.metadata || {}).order || s.client_reference_id;
-      const o = await env.DB.prepare("SELECT * FROM store_orders WHERE id = ?").bind(id || "").first();
-      if (o && o.status === "pending" && o.stripe_session === s.id) {
-        const tax = (s.total_details && s.total_details.amount_tax) || 0;
-        await env.DB.prepare("UPDATE store_orders SET status = 'paid', stripe_pi = ?, tax = ?, total = ?, updated = ? WHERE id = ? AND status = 'pending'").bind(String(s.payment_intent || ""), tax, s.amount_total || o.total, now, o.id).run();
-        o.tax = tax; o.total = s.amount_total || o.total;
-        await submit(env, o);
-        const m = mail(o, "Thank you! Your order is in.", "We've got your order. Each piece is printed just for you, usually within 2 to 7 working days, and we'll email you the tracking number the moment it ships.");
-        await send(env, o.email, "Your Only Bridges order " + o.id, m.html, m.text).catch(() => {});
-      }
+    if ((ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") && s && s.id) {
+      try { await fulfil(env, s.id); } catch (e) { return new Response("Try again", { status: 500 }); }   // Stripe retries on errors
     }
+    if (ev.type === "checkout.session.async_payment_failed" && s) await env.DB.prepare("UPDATE store_orders SET status = 'failed', error = 'The payment did not go through.', updated = ? WHERE stripe_session = ? AND status = 'pending'").bind(now, s.id).run();
     if (ev.type === "checkout.session.expired" && s) await env.DB.prepare("UPDATE store_orders SET status = 'expired', updated = ? WHERE stripe_session = ? AND status = 'pending'").bind(now, s.id).run();
     return json(req, { received: true });
   }
@@ -277,14 +296,23 @@ export async function store(req, env, url, path, h) {
       .bind(id, token, now, now, email, to.name, JSON.stringify(to), JSON.stringify(items), subtotal, ship.rate, total, ship.id, ship.name + (ship.min ? " (" + ship.min + "-" + ship.max + " days)" : ""), who).run();
     let s;
     try {
-      const li = {}; items.forEach((i, k) => { li[k] = { quantity: i.q, price_data: { currency: "usd", unit_amount: i.price, product_data: { name: i.title.slice(0, 250), description: i.label } } }; });
-      s = await stripe(env, "/checkout/sessions", {
-        mode: "payment", customer_email: email, client_reference_id: id, line_items: li,
-        success_url: SITE + "order.html?o=" + id + "&t=" + token, cancel_url: SITE + "cart.html?cancelled=1",
-        shipping_options: { 0: { shipping_rate_data: { type: "fixed_amount", display_name: ship.name.slice(0, 100), fixed_amount: { amount: ship.rate, currency: "usd" } } } },
-        metadata: { order: id }, payment_intent_data: { metadata: { order: id }, description: "Only Bridges order " + id },
-        automatic_tax: env.STRIPE_TAX === "1" ? { enabled: "true" } : undefined,
-      });
+      const taxOn = env.STRIPE_TAX !== "0";
+      const addr = { line1: to.address1, line2: to.address2 || undefined, city: to.city, state: to.state_code || undefined, postal_code: to.zip || undefined, country: to.country_code };
+      const cus = await stripe(env, "/customers", { email, name: to.name, phone: to.phone || undefined, address: addr, shipping: { name: to.name, phone: to.phone || undefined, address: addr }, metadata: { order: id } });
+      const session = (tax) => {
+        const li = {}; items.forEach((i, k) => { li[k] = { quantity: i.q, price_data: { currency: "usd", unit_amount: i.price, tax_behavior: tax ? "exclusive" : undefined,
+          product_data: { name: i.title.slice(0, 250), description: i.label, tax_code: tax ? TAX_CODE[(product(i.p) || {}).kind] || "txcd_99999999" : undefined } } }; });
+        return stripe(env, "/checkout/sessions", {
+          mode: "payment", customer: cus.id, client_reference_id: id, line_items: li,
+          success_url: SITE + "order.html?o=" + id + "&t=" + token, cancel_url: SITE + "cart.html?cancelled=1",
+          shipping_options: { 0: { shipping_rate_data: { type: "fixed_amount", display_name: ship.name.slice(0, 100), fixed_amount: { amount: ship.rate, currency: "usd" },
+            tax_behavior: tax ? "exclusive" : undefined, tax_code: tax ? SHIPPING_TAX_CODE : undefined } } },
+          metadata: { order: id }, payment_intent_data: { metadata: { order: id }, description: "Only Bridges order " + id },
+          automatic_tax: tax ? { enabled: "true" } : undefined,
+        });
+      };
+      // Stripe Tax is on unless STRIPE_TAX = "0"; if Tax isn't set up in the Stripe account yet, the order still goes through without it
+      try { s = await session(taxOn); } catch (e) { if (taxOn && /tax/i.test(e.message)) s = await session(false); else throw e; }
     } catch (e) {
       await env.DB.prepare("UPDATE store_orders SET status = 'expired', error = ? WHERE id = ?").bind(String(e.message).slice(0, 300), id).run();
       return json(req, { error: "Payment couldn't be started. Try again in a minute." }, 502);
