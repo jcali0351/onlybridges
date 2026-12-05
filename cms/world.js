@@ -40,7 +40,7 @@
   function wcard(r, href, grade, pg, bp) {
     var type = TYPES[r[W.type]], crosses = String(r[W.crosses] || "").split("|")[0], place = String(r[W.place] || "").split("|")[0], len = +r[W.len] || 0;
     var her = r[W.h] === 0 ? '<span class="ob-wc-her unesco">UNESCO</span>' : r[W.h] === 1 ? '<span class="ob-wc-her">🏛 Heritage</span>' : "";
-    return '<a class="ob-wc" href="' + esc(href) + '"><span class="ob-wc-pic">' + (r[W.img] ? '<img src="' + esc(thumb(r, 480)) + '" alt="" loading="lazy">' : '<span class="ob-wc-noimg" aria-hidden="true">' + (TYPE_ICON[type] || "🌉") + "</span>") +
+    return '<a class="ob-wc" href="' + esc(href) + '"><span class="ob-wc-pic">' + (r[W.img] ? '<img src="' + esc(thumb(r, 500)) + '" alt="" loading="lazy">' : '<span class="ob-wc-noimg" aria-hidden="true">' + (TYPE_ICON[type] || "🌉") + "</span>") +
       '<span class="ob-wc-top">' + (/ob-grade-x/.test(grade) ? "" : grade) + her + "</span>" + (r[W.year] ? '<span class="ob-wc-year">' + r[W.year] + "</span>" : "") + "</span>" +
       '<span class="ob-wc-body"><b class="ob-wc-name">' + esc(r[W.name]) + '</b><span class="ob-wc-meta">' + esc([type === "Other" ? "Bridge" : type, place].filter(Boolean).join(" · ")) + "</span>" +
       '<span class="ob-wc-stats">' + (len ? "<span><i aria-hidden=\"true\">📏</i>" + fmt(Math.round(len)) + " m</span>" : "") + (crosses ? "<span><i aria-hidden=\"true\">〰</i>" + esc(crosses) + "</span>" : "") + "</span>" +

@@ -904,3 +904,6 @@ section.ob-more, section.ob-more:hover, section.ob-more:focus-visible { display:
 .ob-wc:hover .ob-wc-go { transform: translateX(3px); background: #E8B04A; color: #1A1F27; }
 @media (prefers-reduced-motion: reduce) { .ob-wc, .ob-wc-pic img, .ob-wc-go { transition: none; } .ob-wc:hover { transform: none; } .ob-wc:hover .ob-wc-pic img { transform: none; } }
 @media (max-width: 560px) { .ob-wc-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; } .ob-wc-body { padding: 10px 12px; } .ob-wc-name { font-size: .95rem; } .ob-wc-stats span + span { display: none; } .ob-wc-top .ob-grade small { display: none; } }
+.ob-wc-top .ob-grade { flex-direction: row !important; flex-wrap: nowrap; width: auto !important; min-width: 0 !important; height: auto !important; text-align: left !important; }
+.ob-wc-top .ob-grade b, .ob-wc-top .ob-grade small { display: inline !important; margin: 0 !important; white-space: nowrap; }
+.ob-wc-top .ob-grade small::before { content: "· "; }
