@@ -35,10 +35,10 @@
   const atlasCss = await (await fetch("/t/atlas/style.css")).text(), atlasJs = await (await fetch("/t/atlas/site.js")).text();
   const withBlocks = async (tplName, path, base) => {
     const live = await (await fetch("/t/" + tplName + "/" + path, { cache: "no-store" })).text();
-    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD", "OBWOW", "OBADP", "OBSTO"].includes(m[1])).map((m) => m[0]);
+    const blocks = [...live.matchAll(/\/\* ([A-Z]{2,8})-START \*\/[\s\S]*?\/\* \1-END \*\//g)].filter((m) => !["OBHDR", "OBSOC", "OBFUN", "OBLIVE", "OBEXP", "OBRD", "OBWOW", "OBADP", "OBSTO", "OBFOR"].includes(m[1])).map((m) => m[0]);
     const ext = path === "style.css" ? "css" : "js", own = [];
     // our community code (cms/social.*) and our header (cms/header.*), each as a labelled block the other installers keep
-    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBWOW", "wow"], ["OBADP", "adopt"], ["OBSTO", "store"], ["OBHDR", "header"]]) {
+    for (const [tag, file] of [["OBSOC", "social"], ["OBFUN", "fun"], ["OBLIVE", "live"], ["OBEXP", "explore"], ["OBRD", "roads"], ["OBWOW", "wow"], ["OBADP", "adopt"], ["OBSTO", "store"], ["OBFOR", "forum"], ["OBHDR", "header"]]) {
       const r = await fetch(O.raw + "cms/" + file + "." + ext, { cache: "no-store" });
       if (!r.ok) throw new Error("cms/" + file + "." + ext + " " + r.status);
       own.push("/* " + tag + "-START */\n" + (await r.text()) + "\n/* " + tag + "-END */");

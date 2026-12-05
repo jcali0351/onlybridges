@@ -125,7 +125,7 @@ export default {
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
       if (path === "/sounds" || path === "/bornot" || /^\/snd\/\d+$/.test(path)) { const r = await wow(req, env, url, path, json, visitor, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
-      if (path === "/forum/like" || path === "/forum/edit" || path === "/forum/delete" || path === "/forum/inbox") { const r = await forum2(req, env, url, path, { json, me }); if (r) return r; }
+      if (path === "/forum" || path === "/forum/t" || path === "/forum/newer" || path === "/forum/like" || path === "/forum/edit" || path === "/forum/delete" || path === "/forum/solve" || path === "/forum/pin" || path === "/forum/inbox") { const r = await forum2(req, env, url, path, { json, me, AV, isMod: (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY) }); if (r) return r; }
       if (path.startsWith("/store/")) { const r = await store(req, env, url, path, { json, visitor, isMod: (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY) }); if (r) return r; }
       if (path === "/adopt" || path.startsWith("/adopt/")) { const r = await adopt(req, env, url, path, { json, me, AV, clean, relUrl, URLISH, KEY, visitor, logEvent }); if (r) return r; }
       if (path === "/strikes" || path === "/lifts") { const r = await roads(req, env, url, path, json, visitor); if (r) return r; }

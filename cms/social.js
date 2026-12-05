@@ -523,8 +523,9 @@
     else show("");
   }
 
-  window.OBS = { uploadPic: uploadPic, followButton: followButton, me: function () { return ME; }, api: api, needProfile: needProfile, crossButton: crossButton, thenNow: thenNow, avatar: avatar, who: who };
-  document.querySelectorAll(".ob-forum").forEach(initForum);
+  window.OBS = { rich: rich, plain: plain, picButton: picButton, ago: ago, fmt: fmt, dialog: dialog, uploadPic: uploadPic, followButton: followButton, me: function () { return ME; }, api: api, needProfile: needProfile, crossButton: crossButton, thenNow: thenNow, avatar: avatar, who: who };
+  // the forum itself lives in cms/forum.js (OBFOR), which takes .ob-forum; initForum stays as its fallback
+  if (!document.querySelector("script[data-no-forum2]")) window.OBS.initForum = initForum;
   document.querySelectorAll(".ob-profile").forEach(initProfile);
   document.querySelectorAll(".ob-passport").forEach(initPassport);
   document.querySelectorAll(".ob-alerts").forEach(initAlerts);

@@ -10,3 +10,6 @@ CREATE TABLE IF NOT EXISTS forum_likes (
   created INTEGER NOT NULL,
   PRIMARY KEY (kind, id, uid)
 );
+-- the answer and pins (applied 2026-12-04)
+ALTER TABLE threads ADD COLUMN solved INTEGER NOT NULL DEFAULT 0;   -- the post id chosen as the answer
+ALTER TABLE threads ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0;
