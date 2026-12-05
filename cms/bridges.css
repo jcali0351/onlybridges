@@ -100,7 +100,7 @@ footer h3, footer h4, .site-footer h3, .site-footer h4 { color: var(--ob-amber);
 .ob-table tbody th small { display: block; color: #777; font-weight: 400; font-size: .78rem; }
 .ob-table tbody tr:hover { background: #FAF8F3; }
 .ob-star-link { display: inline-block; font-size: .8rem; color: #8A5A00; text-decoration: none; }
-.ob-tag { display: inline-block; font-style: normal; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; color: #fff; background: var(--ob-rust); white-space: nowrap; }
+.ob-tag { display: inline-block; font-style: normal; font-size: .75rem; font-weight: 700; padding: 5px 10px; line-height: 1.2; border-radius: 3px; color: #fff; background: var(--ob-rust); white-space: nowrap; }
 .ob-tag-0 { background: #7A1E0E; } .ob-tag-2 { background: var(--ob-ember); } .ob-tag-3 { background: var(--ob-amber); color: #2b2100; }
 .ob-cond { font-weight: 700; font-size: .85rem; }
 .ob-cond-G { color: #2E7D32; } .ob-cond-F { color: #9A6700; } .ob-cond-P { color: #B3261E; }
