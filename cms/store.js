@@ -204,7 +204,7 @@
         $(".ob-pd-facts", box).innerHTML = [["Type", A.label(b.form)], ["Opened", b.year || ""], ["Length", b.len ? b.len.toLocaleString("en-US") + " m (" + Math.round(b.len * 3.28084).toLocaleString("en-US") + " ft)" : ""], ["Where", [b.place, b.country].filter(Boolean).join(", ")]]
           .filter(function (f) { return f[1]; }).map(function (f) { return "<li><b>" + f[0] + "</b> " + esc(f[1]) + "</li>"; }).join("");
         var kindArt = p.kind === "mug" && p.dark ? "mugdark" : p.kind;
-        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (p.kind === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg";
+        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (p.kind === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=3";
         var views = [mockup(A, b, p, st.s, { hex: hex(), frame: p.framed ? frameOf(v) : null })];
         if (p.kind === "mug") views.push(mockup(A, b, p, st.s, { back: true }));
         var d = designFor(A, b, p, st.s, hex());

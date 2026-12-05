@@ -28,6 +28,7 @@ const KINDS = { shirt: 1, mug: 1, mugdark: 1, magnet: 1, poster: 1 };
 const STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", PR: "Puerto Rico", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
 const H = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const ART_V = "3";   // bump when the artwork changes, so the year-long cache of print files starts afresh
 const money = (c) => "$" + (c / 100).toFixed(2);
 
 let CAT = null;
@@ -39,7 +40,7 @@ function variant(p, v) {
 }
 function artUrl(p, v, style, key) {
   const k = p.kind === "mug" && p.dark ? "mugdark" : p.kind;
-  return WALL + "/store/art/" + k + "-" + style + (p.kind === "shirt" ? "-" + v.hex.replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(key) + ".svg";
+  return WALL + "/store/art/" + k + "-" + style + (p.kind === "shirt" ? "-" + v.hex.replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(key) + ".svg?v=" + ART_V;
 }
 
 // ---- a bridge's details, from our own data only
