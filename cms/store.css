@@ -84,3 +84,8 @@
 .ob-ct-form input, .ob-ct-form select { width: 100%; box-sizing: border-box; min-width: 0; }
 .ob-ct-form [hidden], .ob-pd-buy [hidden] { display: none !important; }
 .ob-ct-opt input { width: auto !important; }
+/* the calendar's twelve months on its product page */
+.ob-pd-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; background: #fff; }
+.ob-pd-months figure { margin: 0; } .ob-pd-months img { width: 100%; display: block; border-radius: 4px; }
+.ob-pd-months figcaption { font-size: .68rem; color: #52514e; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ob-pd-thumbs .ob-pd-months { padding: 2px; gap: 2px; } .ob-pd-thumbs .ob-pd-months figcaption { display: none; }

@@ -29,7 +29,7 @@
   var cfgP = null;
   function config() { if (!cfgP) cfgP = fetch(WALL + "/store/config").then(function (r) { return r.json(); }).catch(function () { return { open: false }; }); return cfgP; }
 
-  var KIND_LABEL = { tee: "T-shirts", mug: "Mugs", "mug-black": "Black mugs", magnet: "Magnets", poster: "Posters", framed: "Framed posters" };
+  var KIND_LABEL = { tee: "T-shirts", hoodie: "Hoodies", mug: "Mugs", "mug-black": "Black mugs", ornament: "Ornaments", sticker: "Stickers", magnet: "Magnets", poster: "Posters", framed: "Framed posters", canvas: "Canvas prints", puzzle: "Puzzles", calendar: "2027 calendar" };
   var STYLE_LABEL = { blueprint: "Blueprint", line: "Line drawing", badge: "Badge" };
   var FORM_GROUPS = [["", "Every type"], ["suspension", "Suspension"], ["stayed", "Cable-stayed"], ["arch", "Arch"], ["truss", "Truss & cantilever"], ["movable", "Drawbridges"], ["stone-arch", "Stone"], ["girder", "Girder & viaduct"], ["covered", "Covered"]];
   function inGroup(form, g) { return !g || form === g || (g === "arch" && /arch/.test(form) && form !== "stone-arch") || (g === "truss" && /truss|cantilever/.test(form)) || (g === "movable" && /bascule|lift|swing/.test(form)) || (g === "girder" && /girder|viaduct/.test(form)); }
@@ -39,12 +39,13 @@
 
   // ------------------------------------------------------------------ the artwork and the mockups
   function uri(svg) { return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg))); }
-  function designFor(A, b, p, style, hex) { return A.design({ b: b, kind: p.kind, style: style, bg: hex, dark: !!p.dark }); }
+  function shapeOf(p) { return p.art || p.kind; }
+  function designFor(A, b, p, style, hex, shape) { return A.design({ b: b, kind: shape || shapeOf(p), style: style, bg: hex, dark: !!p.dark }); }
   function shade(hex, k) { var v = parseInt(hex.slice(1), 16), f = function (x) { return Math.max(0, Math.min(255, Math.round(x * k))); }; return "rgb(" + f(v >> 16) + "," + f((v >> 8) & 255) + "," + f(v & 255) + ")"; }
   var FRAME = { Black: "#16181b", White: "#f3f3f1", "Red oak": "#9a5f34" };
   function mockup(A, b, p, style, opt) {
     opt = opt || {};
-    var hex = opt.hex || (p.colors ? p.colors[0].hex : null), d = designFor(A, b, p, style, hex), img = uri(d.svg), id = "m" + Math.random().toString(36).slice(2, 8);
+    var hex = opt.hex || (p.colors ? p.colors[0].hex : null), d = designFor(A, b, p, style, hex, p.kind === "calendar" ? "cover" : null), img = uri(d.svg), id = "m" + Math.random().toString(36).slice(2, 8);
     if (p.kind === "shirt") {
       return '<svg viewBox="0 0 1000 1080" class="ob-mk" role="img" aria-label="T-shirt mockup"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>' +
         '<path d="M330 50 Q500 120 670 50 L900 160 Q950 190 955 240 L900 420 L790 380 L790 1040 Q500 1065 210 1040 L210 380 L100 420 L45 240 Q50 190 100 160 Z" fill="' + hex + '" stroke="' + shade(hex, .8) + '" stroke-width="4"/>' +
@@ -62,6 +63,46 @@
     if (p.kind === "magnet") {
       return '<svg viewBox="0 0 1000 1000" class="ob-mk" role="img" aria-label="Magnet mockup"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F8FA"/><stop offset="1" stop-color="#DCE1E7"/></linearGradient><filter id="' + id + 'f"><feDropShadow dx="10" dy="16" stdDeviation="14" flood-opacity=".28"/></filter></defs>' +
         '<rect width="1000" height="1000" fill="url(#' + id + ')"/><rect x="40" y="0" width="14" height="1000" fill="#C9CFD6"/><image href="' + img + '" x="170" y="170" width="660" height="660" filter="url(#' + id + 'f)"/></svg>';
+    }
+    if (p.kind === "hoodie") {
+      var hp = "M300 70 Q330 20 500 20 Q670 20 700 70 L920 180 Q960 205 965 250 L915 640 L815 615 L805 1050 Q500 1075 195 1050 L185 615 L85 640 L35 250 Q40 205 80 180 Z";
+      return '<svg viewBox="0 0 1000 1090" class="ob-mk" role="img" aria-label="Hoodie mockup"><defs><linearGradient id="' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>' +
+        '<path d="' + hp + '" fill="' + hex + '" stroke="' + shade(hex, .8) + '" stroke-width="4"/><path d="' + hp + '" fill="url(#' + id + ')"/>' +
+        '<path d="M330 75 Q340 200 500 225 Q660 200 670 75 Q640 40 500 40 Q360 40 330 75 Z" fill="' + shade(hex, .82) + '"/><path d="M430 215 L430 330 M570 215 L570 330" stroke="' + shade(hex, 1.6) + '" stroke-width="5" opacity=".7"/>' +
+        '<path d="M330 800 L670 800 L700 960 L300 960 Z" fill="none" stroke="' + shade(hex, .75) + '" stroke-width="5"/>' +
+        '<image href="' + img + '" x="345" y="300" width="310" height="413"/></svg>';
+    }
+    if (p.kind === "ornament") {
+      return '<svg viewBox="0 0 1000 1000" class="ob-mk" role="img" aria-label="Ornament mockup"><defs><radialGradient id="' + id + '" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#2A4A3A"/><stop offset="1" stop-color="#0F2219"/></radialGradient><radialGradient id="' + id + 'g" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="' + id + 'f"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-opacity=".45"/></filter></defs>' +
+        '<rect width="1000" height="1000" fill="url(#' + id + ')"/>' + [[130, 160, 14], [860, 230, 10], [780, 820, 16], [190, 790, 11], [900, 560, 8], [90, 480, 9]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] * 3 + '" fill="#F2C46A" opacity=".18"/>'; }).join("") +
+        '<path d="M500 40 L500 175" stroke="#D9A21B" stroke-width="8"/><path d="M470 95 Q500 60 530 95 Q500 130 470 95 Z" fill="none" stroke="#D9A21B" stroke-width="7"/>' +
+        '<rect x="462" y="170" width="76" height="40" rx="8" fill="#C9A24A"/><circle cx="500" cy="530" r="330" fill="#fff" filter="url(#' + id + 'f)"/>' +
+        '<image href="' + img + '" x="185" y="215" width="630" height="630"/><circle cx="500" cy="530" r="330" fill="url(#' + id + 'g)"/></svg>';
+    }
+    if (p.kind === "sticker") {
+      return '<svg viewBox="0 0 1000 1000" class="ob-mk" role="img" aria-label="Sticker mockup"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A5563"/><stop offset="1" stop-color="#2B323C"/></linearGradient><filter id="' + id + 'f"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity=".4"/></filter></defs>' +
+        '<rect width="1000" height="1000" fill="url(#' + id + ')"/><rect x="60" y="60" width="880" height="880" rx="60" fill="none" stroke="#5A6573" stroke-width="3"/>' +
+        '<g transform="rotate(-6 500 500)"><circle cx="500" cy="500" r="355" fill="#fff" filter="url(#' + id + 'f)"/><image href="' + img + '" x="160" y="160" width="680" height="680"/></g></svg>';
+    }
+    if (p.kind === "canvas") {
+      return '<svg viewBox="0 0 1000 1100" class="ob-mk" role="img" aria-label="Canvas mockup"><defs><filter id="' + id + 'f"><feDropShadow dx="14" dy="20" stdDeviation="16" flood-opacity=".35"/></filter></defs><rect width="1000" height="1100" fill="#ECE8E1"/><rect y="985" width="1000" height="115" fill="#C9B89F"/>' +
+        '<rect x="200" y="105" width="600" height="800" fill="#ddd" filter="url(#' + id + 'f)"/><image href="' + img + '" x="200" y="105" width="600" height="800" preserveAspectRatio="xMidYMid slice"/>' +
+        '<path d="M800 105 L826 118 L826 918 L800 905 Z" fill="#000" opacity=".22"/><path d="M200 905 L800 905 L826 918 L226 918 Z" fill="#000" opacity=".3"/></svg>';
+    }
+    if (p.kind === "puzzle") {
+      var pz = ""; for (var px = 1; px < 6; px++) pz += "M" + (110 + px * 130) + " 170 v" + (520 / 4) + " q 22 10 0 24 v 106 q -22 12 0 24 v 106 q 22 10 0 24 v 106";
+      for (var py = 1; py < 4; py++) pz += "M110 " + (170 + py * 140) + " h 130 q 10 -22 24 0 h 106 q 12 22 24 0 h 106 q 10 -22 24 0 h 106 q 12 22 24 0 h 106 q 10 -22 24 0 h 106";
+      return '<svg viewBox="0 0 1000 900" class="ob-mk" role="img" aria-label="Jigsaw puzzle mockup"><defs><filter id="' + id + 'f"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-opacity=".3"/></filter></defs><rect width="1000" height="900" fill="#B7926A"/><rect width="1000" height="900" fill="#000" opacity=".06"/>' +
+        '<rect x="110" y="170" width="780" height="607" fill="#fff" filter="url(#' + id + 'f)"/><image href="' + img + '" x="110" y="170" width="780" height="607" preserveAspectRatio="xMidYMid slice"/>' +
+        '<path d="' + pz + '" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2.5"/><g transform="translate(760 70) rotate(18)"><path d="M0 0 h50 q8 -18 20 0 h50 v50 q18 8 0 20 v50 h-120 z" fill="#fff" opacity=".92"/></g></svg>';
+    }
+    if (p.kind === "calendar") {
+      var cells = ""; for (var r = 0; r < 5; r++) for (var c = 0; c < 7; c++) cells += '<rect x="' + (225 + c * 79) + '" y="' + (600 + r * 52) + '" width="73" height="46" rx="4" fill="#F3F4F6"/><text x="' + (232 + c * 79) + '" y="' + (618 + r * 52) + '" font-size="14" fill="#6B7783" font-family="sans-serif">' + ((r * 7 + c) % 31 + 1) + "</text>";
+      return '<svg viewBox="0 0 1000 1000" class="ob-mk" role="img" aria-label="Calendar mockup"><defs><filter id="' + id + 'f"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-opacity=".3"/></filter></defs><rect width="1000" height="1000" fill="#E9E6E0"/>' +
+        '<circle cx="500" cy="60" r="10" fill="#555"/><path d="M500 60 L330 135 M500 60 L670 135" stroke="#555" stroke-width="3"/>' +
+        '<rect x="200" y="130" width="600" height="760" fill="#fff" filter="url(#' + id + 'f)"/><image href="' + img + '" x="215" y="150" width="570" height="443" preserveAspectRatio="xMidYMid slice"/>' +
+        [260, 330, 400, 470, 540, 610, 680, 740].map(function (x) { return '<circle cx="' + x + '" cy="138" r="5" fill="#888"/>'; }).join("") +
+        '<text x="225" y="586" font-size="0">.</text>' + cells + "</svg>";
     }
     var fr = opt.frame ? FRAME[opt.frame] || FRAME.Black : null;
     return '<svg viewBox="0 0 1000 1100" class="ob-mk" role="img" aria-label="Poster mockup"><defs><filter id="' + id + 'f"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-opacity=".3"/></filter></defs><rect width="1000" height="1100" fill="#E9E4DA"/><rect y="980" width="1000" height="120" fill="#D8D1C4"/>' +
@@ -199,16 +240,20 @@
         var sel = $(".ob-pd-var select", box);
         $(".ob-pd-var span", box).textContent = p.kind === "shirt" ? "Size" : p.framed ? "Size and frame" : p.kind === "magnet" || p.kind === "poster" ? "Size" : "Size";
         sel.innerHTML = variants().map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === st.v ? " selected" : "") + ">" + esc(x[1]) + " · " + money2(x[2]) + "</option>"; }).join("");
-        $(".ob-pd-sizes", box).innerHTML = p.kind === "shirt" ? "Unisex fit, true to size. Chest width (flat): S 18″, M 20″, L 22″, XL 24″, 2XL 26″, 3XL 28″, 4XL 30″." : "";
+        $(".ob-pd-sizes", box).innerHTML = p.kind === "shirt" ? "Unisex fit, true to size. Chest width (flat): S 18″, M 20″, L 22″, XL 24″, 2XL 26″, 3XL 28″, 4XL 30″." : p.kind === "hoodie" ? "Unisex fit, roomy. Chest width (flat): S 20″, M 21″, L 23″, XL 25″, 2XL 27″." : "";
         $(".ob-pd-blurb", box).innerHTML = "<p>" + esc(p.blurb) + "</p>";
         $(".ob-pd-facts", box).innerHTML = [["Type", A.label(b.form)], ["Opened", b.year || ""], ["Length", b.len ? b.len.toLocaleString("en-US") + " m (" + Math.round(b.len * 3.28084).toLocaleString("en-US") + " ft)" : ""], ["Where", [b.place, b.country].filter(Boolean).join(", ")]]
           .filter(function (f) { return f[1]; }).map(function (f) { return "<li><b>" + f[0] + "</b> " + esc(f[1]) + "</li>"; }).join("");
-        var kindArt = p.kind === "mug" && p.dark ? "mugdark" : p.kind;
-        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (p.kind === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=3";
+        var kindArt = p.kind === "mug" && p.dark ? "mugdark" : p.kind === "calendar" ? "cover" : shapeOf(p);
+        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=4";
         var views = [mockup(A, b, p, st.s, { hex: hex(), frame: p.framed ? frameOf(v) : null })];
         if (p.kind === "mug") views.push(mockup(A, b, p, st.s, { back: true }));
-        var d = designFor(A, b, p, st.s, hex());
-        views.push('<div class="ob-pd-flat" style="background:' + (p.kind === "shirt" ? hex() : p.dark ? "#141414" : "#fff") + '"><img src="' + uri(d.svg) + '" alt="The design"></div>');
+        var d = designFor(A, b, p, st.s, hex(), p.kind === "calendar" ? "cover" : null);
+        if (p.kind === "calendar") {
+          views[0] = mockup(A, b, Object.assign({}, p, { art: "cover" }), st.s, {});
+          views.push('<div class="ob-pd-months">' + p.calendar.map(function (q, i) { var c = D.by[q]; return c ? '<figure><img src="' + uri(designFor(A, bridgeOf(c), p, st.s, null, "wide").svg) + '" alt="' + esc(c[1]) + '"><figcaption>' + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][i] + " · " + esc(c[1]) + "</figcaption></figure>" : ""; }).join("") + "</div>");
+        }
+        views.push('<div class="ob-pd-flat" style="background:' + (shapeOf(p) === "shirt" ? hex() : p.dark ? "#141414" : "#fff") + '"><img src="' + uri(d.svg) + '" alt="The design"></div>');
         if (st.view >= views.length) st.view = 0;
         $(".ob-pd-main", box).innerHTML = views[st.view];
         $(".ob-pd-thumbs", box).innerHTML = views.map(function (vw, i) { return '<button type="button" data-view="' + i + '" aria-pressed="' + (i === st.view) + '" aria-label="View ' + (i + 1) + '">' + vw + "</button>"; }).join("");

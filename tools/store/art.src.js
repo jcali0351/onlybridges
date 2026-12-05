@@ -8,7 +8,7 @@
    ART.FORMS: the bridge forms; ART.STYLES; ART.label(form) */
 function makeArt(FONT) {
   var CAP = 662, PI = Math.PI;
-  var SIZE = { shirt: [1800, 2400, "12in", "16in"], mug: [2700, 1050, "9in", "3.5in"], magnet: [1800, 1800, "6in", "6in"], poster: [3600, 4800, "24in", "32in"] };
+  var SIZE = { shirt: [1800, 2400, "12in", "16in"], mug: [2700, 1050, "9in", "3.5in"], magnet: [1800, 1800, "6in", "6in"], poster: [3600, 4800, "24in", "32in"], wide: [3240, 2520, "10.8in", "8.4in"], cover: [3240, 2520, "10.8in", "8.4in"] };
   var LABEL = { suspension: "Suspension bridge", stayed: "Cable-stayed bridge", "deck-arch": "Arch bridge", "through-arch": "Through arch bridge", "stone-arch": "Stone arch bridge",
     truss: "Truss bridge", cantilever: "Cantilever bridge", covered: "Covered bridge", girder: "Girder bridge", viaduct: "Viaduct", bascule: "Bascule bridge", lift: "Lift bridge", swing: "Swing bridge" };
   var C = { ink: "#14202C", cream: "#F4EFE6", amber: "#E8B04A", rust: "#C2552B", navy: "#0E3A6E", navyGrid: "#24548A", paleBlue: "#DCEBFA", green: "#1E3B30" };
@@ -431,6 +431,66 @@ function makeArt(FONT) {
     var dark = kind === "shirt" ? lum(spec.bg) < 0.5 : !!spec.dark;
     var ink = dark ? C.cream : C.ink, accent = dark ? C.amber : C.rust, seed = hash(b.name) % 9973, name = b.name.toUpperCase(), label = (LABEL[b.form] || "Bridge").toUpperCase();
     var specs = [b.year ? "BUILT " + b.year : "", label, b.len ? fmt(b.len) + " M" : ""].filter(Boolean).join("  ·  ");
+
+    // landscape (puzzles, calendar months) and the calendar cover: 10.8 x 8.4 in
+    if (kind === "wide" || kind === "cover") {
+      var cover = kind === "cover", yr = spec.year || 2027;
+      if (style === "blueprint") {
+        bg = C.navy;
+        var wg = ""; for (var wx = 90; wx < W; wx += 90) wg += "M" + wx + " 90V" + (H - 90); for (var wy = 90; wy < H; wy += 90) wg += "M90 " + wy + "H" + (W - 90);
+        pen.path(wg, 2, C.navyGrid); pen.rect(80, 80, W - 160, H - 160, 9, C.paleBlue); pen.rect(115, 115, W - 230, H - 230, 3, C.paleBlue);
+        if (cover) {
+          pen.text(String(yr), W / 2, 640, 400, { anchor: "middle", track: 0.08, c: "#FFFFFF", w: 32 });
+          pen.text("BRIDGES OF THE WORLD", W / 2, 820, 100, { anchor: "middle", track: 0.3, c: C.paleBlue, max: 2700 });
+          var gc = drawBridge(pen, b.form, { x: 420, y: 950, w: 2400, h: 1040 }, { c: C.paleBlue, w: 9, spans: b.spans, len: b.len, detail: 2, seed: seed });
+          pen.text(name, W / 2, 2200, 90, { anchor: "middle", track: 0.15, c: "#FFFFFF", max: 2600, w: 9 });
+          pen.text("ONLY BRIDGES  ·  TWELVE BRIDGES, TWELVE MONTHS", W / 2, 2330, 46, { anchor: "middle", track: 0.25, c: C.paleBlue, max: 2600 });
+        } else {
+          pen.text("ELEVATION", 220, 290, 56, { track: 0.3, c: C.paleBlue });
+          pen.text(drawingNo(b), W - 220, 290, 56, { anchor: "end", track: 0.2, c: C.paleBlue });
+          var gw = drawBridge(pen, b.form, { x: 240, y: 380, w: 2760, h: 1300 }, { c: C.paleBlue, w: 9, spans: b.spans, len: b.len, detail: 3, seed: seed });
+          corners(pen, 200, 340, 2840, 1380, 70, C.paleBlue, 4);
+          dimension(pen, gw.from, gw.to, 1860, 56, C.paleBlue, 7, b.len ? "TOTAL LENGTH " + fmt(b.len) + " M" : "");
+          pen.text(name, W / 2, 2120, 160, { anchor: "middle", track: 0.1, c: "#FFFFFF", max: 2800, w: 16 });
+          pen.text(placeText(b), W / 2, 2250, 60, { anchor: "middle", track: 0.25, c: C.paleBlue, max: 2700 });
+          pen.text(specs, W / 2, 2350, 48, { anchor: "middle", track: 0.2, c: C.paleBlue, max: 2700 });
+        }
+      } else if (style === "line") {
+        bg = C.cream;
+        if (cover) {
+          pen.text(String(yr), W / 2, 540, 360, { anchor: "middle", track: 0.12, c: C.ink, font: "serif", w: 20 });
+          pen.line(W / 2 - 200, 625, W / 2 + 200, 625, 8, C.rust);
+          pen.text("BRIDGES OF THE WORLD", W / 2, 790, 90, { anchor: "middle", track: 0.35, c: C.ink, font: "serif", max: 2700 });
+          drawBridge(pen, b.form, { x: 440, y: 920, w: 2360, h: 1100 }, { c: C.ink, w: 6, spans: b.spans, len: b.len, detail: 2, seed: seed });
+          pen.text(name, W / 2, 2230, 80, { anchor: "middle", track: 0.2, c: C.ink, font: "serif", max: 2600 });
+          pen.text("ONLY BRIDGES", W / 2, 2370, 40, { anchor: "middle", track: 0.5, c: "#9AA5B1" });
+        } else {
+          drawBridge(pen, b.form, { x: 280, y: 300, w: 2680, h: 1450 }, { c: C.ink, w: 6, spans: b.spans, len: b.len, detail: 2, seed: seed });
+          pen.circle(2700, 330, 100, 5, C.rust);
+          pen.text(name, W / 2, 2050, 140, { anchor: "middle", track: 0.18, c: C.ink, font: "serif", max: 2800, w: 10 });
+          pen.line(W / 2 - 180, 2140, W / 2 + 180, 2140, 7, C.rust);
+          pen.text(placeText(b), W / 2, 2260, 62, { anchor: "middle", track: 0.3, c: C.ink, font: "serif", max: 2700 });
+          pen.text(coords(b) + (b.year ? "   ·   EST. " + b.year : ""), W / 2, 2370, 46, { anchor: "middle", track: 0.25, c: "#52514e", max: 2700 });
+        }
+      } else {
+        bg = C.green;
+        if (cover) {
+          badge(pen, 900, H / 2, 860, b, { ink: C.cream, knock: C.green, accent: C.amber });
+          pen.text(String(yr), 2420, 1150, 400, { anchor: "middle", track: 0.06, c: C.cream, w: 32, max: 1300 });
+          pen.text("BRIDGES OF", 2420, 1400, 110, { anchor: "middle", track: 0.3, c: C.amber, max: 1300 });
+          pen.text("THE WORLD", 2420, 1560, 110, { anchor: "middle", track: 0.3, c: C.amber, max: 1300 });
+          pen.text("ONLY BRIDGES", 2420, 1800, 46, { anchor: "middle", track: 0.5, c: C.cream });
+        } else {
+          badge(pen, 900, H / 2, 860, b, { ink: C.cream, knock: C.green, accent: C.amber });
+          var wl = wrap(name, 14), wy0 = 1160 - (wl.length - 1) * 95;
+          wl.forEach(function (ln, i) { pen.text(ln, 2420, wy0 + i * 190, 150, { anchor: "middle", track: 0.08, c: C.cream, max: 1300, w: 15 }); });
+          pen.text(label, 2420, wy0 + wl.length * 190 + 20, 60, { anchor: "middle", track: 0.3, c: C.amber, max: 1300 });
+          pen.text(coords(b), 2420, wy0 + wl.length * 190 + 140, 46, { anchor: "middle", track: 0.22, c: C.cream, max: 1300 });
+          pen.star(2420 - 260, wy0 + wl.length * 190 + 260, 26, C.amber); pen.star(2420, wy0 + wl.length * 190 + 260, 26, C.amber); pen.star(2420 + 260, wy0 + wl.length * 190 + 260, 26, C.amber);
+        }
+      }
+      return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
+    }
 
     if (style === "blueprint") {
       var paper = !dark && kind !== "shirt";   // paper and white mugs: a blueprint field; shirts and black mugs: lines only

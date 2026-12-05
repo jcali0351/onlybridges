@@ -34,6 +34,10 @@ BROAD = {"Suspension": "suspension", "Cable-stayed": "stayed", "Arch": "deck-arc
 SHIRT_COLORS = ["Black", "Navy", "Heather Midnight Navy", "Dark Grey Heather", "Forest", "Maroon", "Steel Blue", "Athletic Heather", "Natural", "White"]
 SHIRT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"]
 SHIRT_PRICE = {"XS": 2900, "S": 2900, "M": 2900, "L": 2900, "XL": 2900, "2XL": 3100, "3XL": 3300, "4XL": 3500}
+HOODIE_COLORS = ["Black", "Heather Navy", "Forest", "Maroon", "Athletic Heather", "White"]
+HOODIE_PRICE = {"S": 4900, "M": 4900, "L": 4900, "XL": 4900, "2XL": 5100}
+# the 2027 calendar: the customer's bridge on the cover, then twelve famous bridges of different kinds, one a month
+CALENDAR = ["Q44440", "Q204871", "Q83125", "Q99236", "Q54495", "Q208633", "Q28224593", "Q275", "Q184213", "Q4919293", "Q188528", "Q297871"]
 PRODUCTS = [
     {"id": "tee", "name": "T-shirt", "pf": 71, "kind": "shirt", "blurb": "Bella + Canvas 3001: soft, lightweight 100% ring-spun cotton (heathers are blended), unisex fit, printed to order.", "file": "default"},
     {"id": "mug", "name": "Coffee mug", "pf": 19, "kind": "mug", "blurb": "White glossy ceramic, printed all the way around. Dishwasher and microwave safe.", "file": "default",
@@ -47,6 +51,17 @@ PRODUCTS = [
     {"id": "framed", "name": "Framed poster", "pf": 2, "kind": "poster", "framed": True, "blurb": "The enhanced matte poster in a hardwood frame with shatterproof acrylic glass, ready to hang.", "file": "default",
      "variants": [[1350, "12″ × 16″ · Black frame", 6900], [10751, "12″ × 16″ · White frame", 6900], [15025, "12″ × 16″ · Red oak frame", 6900],
                   [3, "18″ × 24″ · Black frame", 9900], [10749, "18″ × 24″ · White frame", 9900], [15031, "18″ × 24″ · Red oak frame", 9900]]},
+    {"id": "hoodie", "name": "Hoodie", "pf": 294, "kind": "hoodie", "art": "shirt", "blurb": "Bella + Canvas 3719: a soft, warm fleece pullover hoodie (cotton and polyester) with a front pouch pocket, unisex fit, printed to order.", "file": "default"},
+    {"id": "ornament", "name": "Ornament", "pf": 881, "kind": "ornament", "art": "magnet", "blurb": "A glossy ceramic circle ornament, printed on the front, with a gold ribbon for the tree. About 3 inches across.", "file": "default",
+     "variants": [[22782, "Ceramic circle", 1600]]},
+    {"id": "sticker", "name": "Sticker", "pf": 358, "kind": "sticker", "art": "magnet", "blurb": "A durable vinyl kiss-cut sticker, waterproof and scratch-resistant: laptops, water bottles, car windows.", "file": "default",
+     "variants": [[10163, "3″ × 3″", 600], [10164, "4″ × 4″", 700], [10165, "5.5″ × 5.5″", 800]]},
+    {"id": "canvas", "name": "Canvas print", "pf": 3, "kind": "canvas", "art": "poster", "blurb": "Gallery-wrapped canvas on a solid wood frame, about 1.25″ deep, ready to hang. Fade-resistant inks.", "file": "default",
+     "variants": [[5, "12″ × 16″", 4900], [7, "18″ × 24″", 6900], [19316, "24″ × 32″", 9900]]},
+    {"id": "puzzle", "name": "Jigsaw puzzle", "pf": 534, "kind": "puzzle", "art": "wide", "blurb": "A glossy cardboard jigsaw puzzle that comes in a white box: a rainy-day bridge project for the whole family.", "file": "default",
+     "variants": [[13431, "252 pieces", 3200], [13432, "520 pieces", 4200]]},
+    {"id": "calendar", "name": "2027 calendar", "pf": 1656, "kind": "calendar", "art": "wide", "calendar": CALENDAR, "blurb": "Bridges of the World 2027: your bridge on the cover, then twelve of the world's great bridges, one a month. 10.8″ × 8.4″, semi-gloss, wire-bound to hang.", "file": "cover",
+     "variants": [[52390, "10.8″ × 8.4″ wall calendar", 2500]]},
 ]
 
 
@@ -113,23 +128,24 @@ def products():
         d = get("https://api.printful.com/products/%d" % p["pf"])["result"]
         cost = {v["id"]: float(v["price"]) for v in d["variants"]}
         q = {k: p[k] for k in p if k != "variants"}
-        if p["id"] == "tee":
+        if p["id"] in ("tee", "hoodie"):
+            names, prices = (SHIRT_COLORS, SHIRT_PRICE) if p["id"] == "tee" else (HOODIE_COLORS, HOODIE_PRICE)
             colors = []
-            for c in SHIRT_COLORS:
-                vs = [v for v in d["variants"] if v["color"] == c and v["size"] in SHIRT_SIZES and v.get("in_stock", True)]
+            for c in names:
+                vs = [v for v in d["variants"] if v["color"] == c and v["size"] in prices and v.get("in_stock", True)]
                 if not vs: continue
                 vs.sort(key=lambda v: SHIRT_SIZES.index(v["size"]))
-                colors.append({"name": c, "hex": vs[0]["color_code"], "sizes": [[v["id"], v["size"], SHIRT_PRICE[v["size"]], float(v["price"])] for v in vs]})
+                colors.append({"name": c, "hex": vs[0]["color_code"], "sizes": [[v["id"], v["size"], prices[v["size"]], float(v["price"])] for v in vs]})
             q["colors"] = colors
         else:
             q["variants"] = [[vid, label, price, cost.get(vid, 0)] for vid, label, price in p["variants"]]
             missing = [vid for vid, _, _ in p["variants"] if vid not in cost]
             if missing: print("missing Printful variants for", p["id"], missing, file=sys.stderr)
         out.append(q)
-    for q in out:   # never sell below cost: at least $5 over Printful's price before shipping
+    for q in out:   # never sell below cost: at least $5 over Printful's price before shipping ($3 for items costing under $3)
         rows = [s for c in q.get("colors", []) for s in c["sizes"]] + q.get("variants", [])
         for r in rows:
-            if r[2] < r[3] * 100 + 500: raise SystemExit("price too low: %s %s" % (q["id"], r))
+            if r[2] < r[3] * 100 + (300 if r[3] < 3 else 500): raise SystemExit("price too low: %s %s" % (q["id"], r))
     return out
 
 

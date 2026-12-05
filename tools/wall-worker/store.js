@@ -26,11 +26,11 @@ import { send } from "./alerts.js";
 
 const SITE = "https://onlybridges.tenshisystems.com/";
 const WALL = "https://onlybridges-wall.jcali0351.workers.dev";
-const KINDS = { shirt: 1, mug: 1, mugdark: 1, magnet: 1, poster: 1 };
+const KINDS = { shirt: 1, mug: 1, mugdark: 1, magnet: 1, poster: 1, wide: 1, cover: 1 };
 const STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", PR: "Puerto Rico", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
 const H = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
-const ART_V = "3";   // bump when the artwork changes, so the year-long cache of print files starts afresh
+const ART_V = "4";   // bump when the artwork changes, so the year-long cache of print files starts afresh
 const money = (c) => "$" + (c / 100).toFixed(2);
 
 let CAT = null;
@@ -40,9 +40,16 @@ function variant(p, v) {
   if (p.colors) { for (const c of p.colors) { const s = c.sizes.find((x) => x[0] === v); if (s) return { id: v, label: c.name + " · " + s[1], price: s[2], hex: c.hex }; } return null; }
   const r = (p.variants || []).find((x) => x[0] === v); return r ? { id: v, label: r[1], price: r[2] } : null;
 }
-function artUrl(p, v, style, key) {
-  const k = p.kind === "mug" && p.dark ? "mugdark" : p.kind;
-  return WALL + "/store/art/" + k + "-" + style + (p.kind === "shirt" ? "-" + v.hex.replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(key) + ".svg?v=" + ART_V;
+// a product's artwork: p.art is the design shape (hoodies use the shirt's, stickers and ornaments the magnet's, canvas the
+// poster's, puzzles and calendar pages the landscape one); shirts and hoodies carry their colour so the ink suits the fabric
+function artUrl(p, v, style, key, shape) {
+  const art = shape || p.art || p.kind, k = art === "mug" && p.dark ? "mugdark" : art;
+  return WALL + "/store/art/" + k + "-" + style + (art === "shirt" ? "-" + v.hex.replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(key) + ".svg?v=" + ART_V;
+}
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function printFiles(p, v, style, key) {
+  if (!p.calendar) return [{ type: p.file || "default", url: artUrl(p, v, style, key) }];
+  return [{ type: "cover", url: artUrl(p, v, style, key, "cover") }].concat(p.calendar.map((q, i) => ({ type: MONTHS[i], url: artUrl(p, v, style, q, "wide") })));
 }
 
 // ---- a bridge's details, from our own data only
@@ -110,7 +117,7 @@ async function stripe(env, path, params) {
   const j = await r.json(); if (!r.ok) { const e = new Error("Stripe: " + ((j.error && j.error.message) || r.status)); e.stripe = j.error || {}; throw e; } return j;
 }
 // Stripe Tax product tax codes: shirts are clothing; mugs, magnets and posters are general tangible goods; shipping is shipping
-const TAX_CODE = { shirt: "txcd_30011000", mug: "txcd_99999999", magnet: "txcd_99999999", poster: "txcd_99999999" };
+const TAX_CODE = { shirt: "txcd_30011000", hoodie: "txcd_30011000" };   // everything else is general tangible goods (txcd_99999999)
 const SHIPPING_TAX_CODE = "txcd_92010001";
 async function verifyStripe(env, raw, header) {
   if (!env.STRIPE_WEBHOOK_SECRET || !header) return false;
@@ -139,7 +146,7 @@ async function lines(items) {
     if (!p || !v || !style) throw new Error("Something in your cart isn't sold any more. Remove it and try again.");
     const b = await bridge(String(it.b || ""));
     if (!b) throw new Error("A bridge in your cart couldn't be found.");
-    out.push({ p: p.id, v: v.id, s: style, q, b: b.key, price: v.price, title: b.name + " · " + p.name + " (" + style + ")", label: v.label, art: artUrl(p, v, style, b.key) });
+    out.push({ p: p.id, v: v.id, s: style, q, b: b.key, price: v.price, title: b.name + " · " + p.name + " (" + style + ")", label: v.label, art: artUrl(p, v, style, b.key), files: printFiles(p, v, style, b.key) });
   }
   return out;
 }
@@ -170,7 +177,7 @@ async function fulfil(env, sessionId) {
 async function submit(env, o) {
   const items = JSON.parse(o.items), to = JSON.parse(o.addr);
   const body = { external_id: o.id, shipping: o.ship_id, recipient: Object.assign({}, to, { email: o.email }),
-    items: items.map((i) => ({ variant_id: i.v, quantity: i.q, retail_price: (i.price / 100).toFixed(2), name: i.title.slice(0, 120), files: [{ type: "default", url: i.art }] })),
+    items: items.map((i) => ({ variant_id: i.v, quantity: i.q, retail_price: (i.price / 100).toFixed(2), name: i.title.slice(0, 120), files: i.files || [{ type: "default", url: i.art }] })),
     retail_costs: { currency: "USD", subtotal: (o.subtotal / 100).toFixed(2), shipping: (o.shipping / 100).toFixed(2), tax: (o.tax / 100).toFixed(2) },
     packing_slip: { message: "Thank you for supporting Only Bridges. Go cross something beautiful." } };
   try {
