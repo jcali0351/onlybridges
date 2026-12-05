@@ -76,7 +76,7 @@
     }).catch(function () { box.innerHTML = "<p>The challenge isn't answering right now.</p>"; });
   }
 
-  // ------------------------------------------------------------------ the homepage: Live
+  // ------------------------------------------------------------------ the homepage: Live (at the bottom of the page)
   function home() {
     var main = $("main"); if (!main) return;
     var first = main.querySelector("section"); if (!first || $(".ob-live-home")) return;
@@ -84,7 +84,7 @@
       '<div class="ob-live-card ob-lc-news"><h3>🚧 In the news</h3><ol class="ob-news-list"><li class="ob-small">Loading…</li></ol><p><a href="news.html">All bridge news →</a></p></div>' +
       '<div class="ob-live-card ob-lc-changes"><h3>📉 Latest inspections</h3><p class="ob-small">Loading…</p></div>' +
       '<div class="ob-live-card ob-lc-ch"><h3>🏁 Spotter challenge</h3><p class="ob-small">Loading…</p></div></div></div>');
-    first.parentNode.insertBefore(sec, first.nextSibling);
+    main.appendChild(sec);   // at the bottom of the page
     fetch(WALL + "/news?limit=5").then(function (r) { return r.json(); }).then(function (j) { $(".ob-lc-news ol", sec).innerHTML = j.news.map(item).join("") || '<li class="ob-small">No stories yet.</li>'; }).catch(function () {});
     getJSON("live/changes.json").then(function (c) {
       $(".ob-lc-changes", sec).innerHTML = "<h3>📉 Latest inspections</h3><p>In the newest federal inventory, <b>" + fmt(c.worse) + "</b> bridges got a lower rating and <b>" + fmt(c.newpoor) + "</b> fell to poor; <b>" + fmt(c.better) + "</b> improved.</p>" +
