@@ -113,3 +113,8 @@ body.obh-fitting .top .brand img { transition: none !important; }
   body.obh-c6 .obh-tools { gap: 5px; } body.obh-c6 .top .top-in { gap: 10px; }
   body.obh-c6 .obh-search-btn, body.obh-c6 .obh-near { width: 36px; height: 36px; padding: 0; justify-content: center; }
 }
+
+/* the logo (brand/logo.svg, white and orange): sized by its height so its full width shows */
+header.tc-header .tc-brand img { height: 44px !important; width: auto !important; max-width: none !important; display: block; }
+@media (max-width: 860px) { header.tc-header .tc-brand img { height: 36px !important; } }
+@media (max-width: 420px) { header.tc-header .tc-brand img { height: 30px !important; } }
