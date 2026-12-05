@@ -73,9 +73,23 @@ async function bridge(key) {
 }
 
 // ---- Printful and Stripe
+// An account-level Printful token needs a store id on every call: PRINTFUL_STORE if set, otherwise the store the
+// token can see that is named "Only Bridges" (or its only API store), looked up once and remembered.
+let PF_STORE = null;
+async function pfStore(env) {
+  if (env.PRINTFUL_STORE) return env.PRINTFUL_STORE;
+  if (PF_STORE) return PF_STORE;
+  const r = await fetch("https://api.printful.com/stores", { headers: { Authorization: "Bearer " + env.PRINTFUL_KEY } });
+  const j = await r.json().catch(() => ({}));
+  const stores = Array.isArray(j.result) ? j.result : [];
+  const pick = stores.find((s) => /only\s*bridges/i.test(s.name || "")) || stores.find((s) => /api|manual|native/i.test(s.type || "")) || (stores.length === 1 ? stores[0] : null);
+  if (pick) PF_STORE = String(pick.id);
+  return PF_STORE;
+}
 async function pf(env, method, path, body) {
   const h = { Authorization: "Bearer " + env.PRINTFUL_KEY, "Content-Type": "application/json" };
-  if (env.PRINTFUL_STORE) h["X-PF-Store-Id"] = env.PRINTFUL_STORE;
+  const sid = await pfStore(env).catch(() => null);
+  if (sid) h["X-PF-Store-Id"] = sid;
   const r = await fetch("https://api.printful.com" + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.code >= 400) throw new Error("Printful: " + ((j.error && j.error.message) || j.result || r.status));
@@ -234,6 +248,11 @@ export async function store(req, env, url, path, h) {
       const r = await pf(env, "POST", "/orders/" + o.printful_id + "/confirm");
       await env.DB.prepare("UPDATE store_orders SET status = 'production', printful_status = ?, updated = ? WHERE id = ?").bind(r.status, now, o.id).run();
       return json(req, { ok: true, status: r.status });
+    }
+    if (path === "/store/admin/printful") {   // what the Printful token can see (names and ids only)
+      const r = await fetch("https://api.printful.com/stores", { headers: { Authorization: "Bearer " + env.PRINTFUL_KEY } });
+      const j = await r.json().catch(() => ({}));
+      return json(req, { http: r.status, stores: Array.isArray(j.result) ? j.result.map((s) => ({ id: s.id, name: s.name, type: s.type })) : [], error: j.error ? j.error.message || j.error.reason : (Array.isArray(j.result) ? "" : String(j.result || "")).slice(0, 200), picked: await pfStore(env).catch(() => null) });
     }
     if (path === "/store/admin/hook") {
       if (!env.PRINTFUL_HOOK) return json(req, { error: "Set the PRINTFUL_HOOK secret first." }, 400);
