@@ -14,6 +14,7 @@
   // forum text: plain text with paragraphs, line breaks and bare links made clickable
   function rich(t, mine) {
     return String(t || "").split(/\n{2,}/).map(function (p) {
+      if (/^> /.test(p)) return '<blockquote class="ob-pquote">' + esc(p.replace(/^> ?/gm, "")).replace(/^@([^:\n]{1,40}):/, "<b>$1</b>").replace(/\n/g, "<br>") + "</blockquote>";
       return "<p>" + esc(p).replace(/\n/g, "<br>").replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" rel="nofollow ugc noopener" target="_blank">$1</a>')
         .replace(/\[img:(\d{1,9})\]/g, function (_, id) {
           return '<span class="ob-fimg"><a href="' + WALL + "/fp/" + id + '.jpg" target="_blank" rel="noopener"><img src="' + WALL + "/fp/" + id + '.jpg" alt="Picture shared in the forum" loading="lazy"></a>' +
@@ -267,7 +268,7 @@
     box.innerHTML = '<div class="ob-forum-cols"><div class="ob-forum-main"><p class="ob-small">Loading the forum…</p></div><aside class="ob-forum-side"></aside></div>';
     var main = $(".ob-forum-main", box), side = $(".ob-forum-side", box);
     leaders(side);
-    if (tid) return thread(main, tid);
+    if (tid) { if (box.parentElement) box.parentElement.classList.add("ob-forum-in-thread"); window.scrollTo(0, 0); return thread(main, tid); }
     var page = Math.max(0, parseInt(q.get("page"), 10) || 0);
     api("/forum?cat=" + encodeURIComponent(cat) + "&page=" + page).then(function (j) {
       var counts = {}; (j.cats || []).forEach(function (c) { counts[c.cat] = c; });
@@ -303,9 +304,16 @@
     api("/forum/t?id=" + id).then(function (j) {
       if (j.error) { main.innerHTML = "<p>" + esc(j.error) + ' <a href="forum.html">Back to the forum</a>.</p>'; return; }
       var t = j.thread; document.title = t.title + " | Only Bridges forum";
+      var LK = {}, BODY = {}; (j.liked || []).forEach(function (k) { LK[k] = 1; });
       var post = function (p, first) {
-        return '<article class="ob-post' + (first ? " ob-post-op" : "") + '" id="p' + (first ? "0" : p.id) + '">' + avatar(p.name, false, p.av) + '<div><header>' + who(p.uid, p.name) + " <small>" + ago(p.t) + "</small></header>" + rich(p.body, ME && ME.id === p.uid) +
-          '<footer><button type="button" class="ob-fan-flag" data-k="' + (first ? "thread" : "post") + '" data-id="' + (first ? t.id : p.id) + '">Report</button></footer></div></article>';
+        var k = first ? "thread" : "post", id = first ? t.id : p.id, mine = ME && ME.id === p.uid, on = LK[k[0] + id], n = p.likes || 0;
+        BODY[k + id] = { body: p.body, name: p.name, title: first ? t.title : "" };
+        return '<article class="ob-post' + (first ? " ob-post-op" : "") + '" id="p' + (first ? "0" : p.id) + '" data-k="' + k + '" data-id="' + id + '">' + avatar(p.name, false, p.av) + '<div><header>' + who(p.uid, p.name) +
+          ' <small><a class="ob-plink" href="#p' + (first ? "0" : p.id) + '">' + ago(p.t) + "</a>" + (p.edited ? " · edited" : "") + '</small></header><div class="ob-pbody">' + rich(p.body, mine) + "</div>" +
+          '<div class="ob-pacts"><button type="button" class="ob-like' + (on ? " on" : "") + '" aria-pressed="' + !!on + '">👍 <span>' + (n ? n : "Like") + "</span></button>" +
+          '<button type="button" class="ob-quote">↩ Reply</button><button type="button" class="ob-copy">🔗 Link</button>' +
+          (mine ? '<button type="button" class="ob-edit">✏️ Edit</button><button type="button" class="ob-del">🗑 Delete</button>' : "") +
+          '<button type="button" class="ob-fan-flag" data-k="' + k + '" data-id="' + id + '">Report</button></div></div></article>';
       };
       main.innerHTML = '<p class="ob-back"><a href="forum.html?cat=' + esc(t.cat) + '">← ' + esc((CAT[t.cat] || ["", "General"])[1]) + "</a></p><h2 class=\"ob-thread-h\">" + esc(t.title) + "</h2>" +
         (t.label ? '<p class="ob-small">About <a href="' + esc(t.url || "#") + '">' + esc(t.label) + "</a></p>" : "") +
@@ -313,16 +321,61 @@
         '<form class="ob-reply">' + avatar(ME ? ME.name : "", false, ME && ME.av) + '<div><label class="ob-sr" for="ob-reply-b">Your reply</label><textarea id="ob-reply-b" name="body" rows="4" maxlength="8000" placeholder="Write a reply…" required></textarea>' +
         '<div class="ob-fan-row"><button type="submit" class="ob-fan-post">Reply</button><span class="ob-fan-msg" role="status"></span></div></div></form>';
       picButton($(".ob-reply textarea", main), $(".ob-reply .ob-fan-row", main));
+      var target = /^#p\d+$/.test(location.hash) && $(location.hash, main); if (target) { target.classList.add("ob-post-new"); setTimeout(function () { target.scrollIntoView({ block: "center" }); }, 50); }
       $(".ob-reply", main).addEventListener("submit", function (e) {
         e.preventDefault(); var f = e.target;
         needProfile().then(function () {
           return api("/forum/reply", { id: t.id, body: f.body.value }).then(function (r) {
             if (!r.ok) { $(".ob-fan-msg", f).textContent = r.error; return; }
-            f.insertAdjacentHTML("beforebegin", post(r.post)); f.body.value = ""; f.body.setAttribute("required", ""); var sp = $(".ob-pic-strip", f); if (sp) sp.innerHTML = "";
+            f.insertAdjacentHTML("beforebegin", post(r.post)); f.body.value = ""; var np = $("#p" + r.post.id, main); if (np) { np.classList.add("ob-post-new"); np.scrollIntoView({ block: "center" }); } f.body.setAttribute("required", ""); var sp = $(".ob-pic-strip", f); if (sp) sp.innerHTML = "";
           });
         }).catch(function () {});
       });
       main.addEventListener("click", function (e) {
+        var art = e.target.closest(".ob-post"), k = art && art.getAttribute("data-k"), pid = art && +art.getAttribute("data-id"), B = art && BODY[k + pid];
+        var lb = e.target.closest(".ob-like");
+        if (lb && art) {
+          needProfile().then(function () { return api("/forum/like", { kind: k, id: pid }); }).then(function (r) {
+            if (!r || !r.ok) { if (r) alert(r.error); return; }
+            lb.classList.toggle("on", r.on); lb.setAttribute("aria-pressed", r.on); $("span", lb).textContent = r.n ? r.n : "Like";
+          }).catch(function () {});
+          return;
+        }
+        if (e.target.closest(".ob-quote") && B) {
+          var ta = $(".ob-reply textarea", main), q = plain(B.body.replace(/^> .*$/gm, "")).slice(0, 220);
+          ta.value = "> @" + B.name + ": " + q + (q.length >= 220 ? "…" : "") + "\n\n" + ta.value.replace(/^> [^\n]*\n\n/, "");
+          ta.scrollIntoView({ block: "center", behavior: "smooth" }); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+          return;
+        }
+        var cp = e.target.closest(".ob-copy");
+        if (cp && art) {
+          var link = location.origin + location.pathname + "?t=" + t.id + "#" + art.id;
+          if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { cp.textContent = "✓ Copied"; setTimeout(function () { cp.textContent = "🔗 Link"; }, 2000); }); else prompt("Copy this link:", link);
+          return;
+        }
+        if (e.target.closest(".ob-edit") && B) {
+          var pb = $(".ob-pbody", art);
+          pb.innerHTML = '<form class="ob-pedit">' + (k === "thread" ? '<input name="title" maxlength="140" value="' + esc(B.title) + '" aria-label="Title">' : "") + '<textarea name="body" rows="6" maxlength="8000" aria-label="Your post">' + esc(B.body) + '</textarea><div class="ob-fan-row"><button type="submit" class="ob-fan-post">Save</button><button type="button" class="ob-fan-cancel ob-pedit-x">Cancel</button><span class="ob-fan-msg" role="status"></span></div></form>';
+          var ef = $("form", pb); ef.body.focus();
+          ef.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            api("/forum/edit", { kind: k, id: pid, body: ef.body.value, title: ef.title ? ef.title.value : "" }).then(function (r) {
+              if (!r.ok) { $(".ob-fan-msg", ef).textContent = r.error; return; }
+              B.body = r.body; if (ef.title) { B.title = ef.title.value; $(".ob-thread-h", main).textContent = B.title; }
+              pb.innerHTML = rich(r.body, true); var sm = $("header small", art); if (sm && !/edited/.test(sm.textContent)) sm.insertAdjacentHTML("beforeend", " · edited");
+            });
+          });
+          $(".ob-pedit-x", ef).addEventListener("click", function () { pb.innerHTML = rich(B.body, true); });
+          return;
+        }
+        if (e.target.closest(".ob-del") && art) {
+          if (!confirm(k === "thread" ? "Delete your whole thread, with its replies?" : "Delete your post?")) return;
+          api("/forum/delete", { kind: k, id: pid }).then(function (r) {
+            if (!r.ok) { alert(r.error); return; }
+            if (k === "thread") location.href = "forum.html?cat=" + encodeURIComponent(t.cat); else art.remove();
+          });
+          return;
+        }
         var ub = e.target.closest(".ob-fimg-av");
         if (ub && ME) {
           api("/me", { name: ME.name, bio: ME.bio || "", home: ME.home || "", avatar: +ub.getAttribute("data-av") }).then(function (j) {
@@ -341,6 +394,18 @@
       '<div class="ob-side-card"><h3>Top photographers</h3><ol class="ob-lead-list ob-l2"></ol></div><div class="ob-side-card"><h3>Most posts</h3><ol class="ob-lead-list ob-l3"></ol></div>';
     $(".ob-side-me", side).innerHTML = ME ? avatar(ME.name, false, ME.av) + ' <a href="profile.html?u=' + ME.id + '">' + esc(ME.name) + '</a><p class="ob-small"><a href="passport.html">Your bridge passport</a></p>'
       : "<h3>Join the crossing</h3><p class=\"ob-small\">Pick a name to post, share photos and keep a passport of the bridges you've crossed. No password, no email.</p><button type=\"button\" class=\"ob-fan-post ob-join-btn\">Join</button>";
+    if (ME) {
+      var inbox = el("div", { "class": "ob-side-card ob-inbox" }, "<h3>🔔 Replies for you</h3><ol class=\"ob-inbox-l\"><li class=\"ob-small\">…</li></ol>");
+      side.insertBefore(inbox, side.children[1] || null);
+      var seen = 0; try { seen = +localStorage.getItem("ob-inbox-seen") || 0; } catch (e) {}
+      api("/forum/inbox").then(function (j) {
+        var rows = (j.replies || []).slice(0, 8), fresh = rows.filter(function (r) { return r.t > seen; }).length;
+        $("h3", inbox).innerHTML = "🔔 Replies for you" + (fresh ? ' <span class="ob-inbox-n">' + fresh + " new</span>" : "");
+        $(".ob-inbox-l", inbox).innerHTML = rows.length ? rows.map(function (r) { return '<li class="' + (r.t > seen ? "new" : "") + '"><a href="forum.html?t=' + r.thread + "#p" + r.id + '"><b>' + esc(r.name) + "</b> in " + esc(r.title) + "</a><small>" + esc(plain(r.body).slice(0, 80)) + " · " + ago(r.t) + "</small></li>"; }).join("")
+          : '<li class="ob-small">When someone replies to your threads, or to a thread you posted in, it shows up here.</li>';
+        if (rows.length) try { localStorage.setItem("ob-inbox-seen", String(rows[0].t)); } catch (e) {}
+      }).catch(function () { inbox.remove(); });
+    }
     api("/leaders").then(function (j) {
       var li = function (rows, f) { return rows.length ? rows.map(function (r) { return "<li>" + avatar(r.name, false, r.av) + " " + who(r.id, r.name) + "<span>" + f(r) + "</span></li>"; }).join("") : '<li class="ob-small">Nobody yet. Be the first.</li>'; };
       $(".ob-l1", side).innerHTML = li(j.travellers || [], function (r) { return fmt(r.n) + " bridges"; });

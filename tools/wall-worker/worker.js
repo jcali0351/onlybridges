@@ -33,6 +33,7 @@
    POST /cross               { bridge, label, url, lat, lon, kind, year, place, on }  add (on) or remove a bridge from your passport
    GET  /cross?bridge=<key>  how many travellers crossed it, and whether you did
    /flag and /mod also take kind "thread" and "post".
+   Forum likes, edits, deletes and the replies inbox: forum2.js (forum2.sql).
    Adopt a Bridge: /adopt, /adopt/* (adopt.js, adopt.sql). The bridge shop: /store/* (store.js, store.sql).
 
    Pictures in forum posts and profile photos (pics.sql):
@@ -56,6 +57,7 @@ import { roads } from "./roads.js";
 import { wow } from "./wow.js";
 import { adopt } from "./adopt.js";
 import { store } from "./store.js";
+import { forum2 } from "./forum2.js";
 
 const ORIGINS = ["https://onlybridges.tenshisystems.com"];
 const COLORS = ["red", "blue", "yellow", "green", "pink", "white", "orange", "purple"];
@@ -123,6 +125,7 @@ export default {
         return json(req, { best: best.results, tagged: tagged.results }, 200, { "Cache-Control": "public, max-age=60" });
       }
       if (path === "/sounds" || path === "/bornot" || /^\/snd\/\d+$/.test(path)) { const r = await wow(req, env, url, path, json, visitor, (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY)); if (r) return r; }
+      if (path === "/forum/like" || path === "/forum/edit" || path === "/forum/delete" || path === "/forum/inbox") { const r = await forum2(req, env, url, path, { json, me }); if (r) return r; }
       if (path.startsWith("/store/")) { const r = await store(req, env, url, path, { json, visitor, isMod: (q) => !!env.MODKEY && same(q.headers.get("X-Mod-Key") || "", env.MODKEY) }); if (r) return r; }
       if (path === "/adopt" || path.startsWith("/adopt/")) { const r = await adopt(req, env, url, path, { json, me, AV, clean, relUrl, URLISH, KEY, visitor, logEvent }); if (r) return r; }
       if (path === "/strikes" || path === "/lifts") { const r = await roads(req, env, url, path, json, visitor); if (r) return r; }
@@ -231,11 +234,13 @@ export default {
       }
       if (req.method === "GET" && path === "/forum/t") {
         const id = parseInt(url.searchParams.get("id"), 10);
-        const t = await env.DB.prepare("SELECT t.id, t.cat, t.title, t.body, t.uid, u.name, " + AV("u") + " AS av, t.bridge, t.label, t.url, t.created AS t, t.replies, t.views FROM threads t JOIN users u ON u.id = t.uid WHERE t.id = ? AND t.hidden = 0").bind(id).first();
+        const t = await env.DB.prepare("SELECT t.id, t.cat, t.title, t.body, t.uid, u.name, " + AV("u") + " AS av, t.bridge, t.label, t.url, t.created AS t, t.replies, t.views, t.likes, t.edited FROM threads t JOIN users u ON u.id = t.uid WHERE t.id = ? AND t.hidden = 0").bind(id).first();
         if (!t) return json(req, { error: "That thread is gone." }, 404);
-        const p = await env.DB.prepare("SELECT p.id, p.body, p.uid, u.name, " + AV("u") + " AS av, p.created AS t FROM posts p JOIN users u ON u.id = p.uid WHERE p.thread = ? AND p.hidden = 0 ORDER BY p.created ASC LIMIT 500").bind(id).all();
+        const p = await env.DB.prepare("SELECT p.id, p.body, p.uid, u.name, " + AV("u") + " AS av, p.created AS t, p.likes, p.edited FROM posts p JOIN users u ON u.id = p.uid WHERE p.thread = ? AND p.hidden = 0 ORDER BY p.created ASC LIMIT 500").bind(id).all();
         await env.DB.prepare("UPDATE threads SET views = views + 1 WHERE id = ?").bind(id).run();
-        return json(req, { thread: t, posts: p.results });
+        const viewer = await me(req, env);
+        const liked = viewer ? (await env.DB.prepare("SELECT kind, id FROM forum_likes WHERE uid = ? AND ((kind = 'thread' AND id = ?) OR (kind = 'post' AND id IN (SELECT id FROM posts WHERE thread = ?)))").bind(viewer.id, id, id).all()).results.map((x) => x.kind[0] + x.id) : [];
+        return json(req, { thread: t, posts: p.results, liked });
       }
       if (req.method === "GET" && path === "/cross") {
         const b = url.searchParams.get("bridge") || ""; if (!KEY.test(b)) return json(req, { error: "bad bridge" }, 400);

@@ -147,3 +147,23 @@ img.ob-fan-av, img.ob-av-img { object-fit: cover; display: inline-block; padding
 .ob-avpick-o small { position: absolute; bottom: 4px; left: 0; right: 0; font-size: .62rem; text-align: center; color: #1F2A36; font-weight: 700; }
 .ob-avpick-o .ob-fan-av { width: 40px; height: 40px; margin-bottom: 10px; }
 .ob-avpick-up span { font-size: 1.5rem; color: #6B7783; margin-bottom: 10px; }
+
+/* the forum, made usable: posts keep the site's page header and footer styles out, and get their actions */
+.ob-post header, .ob-post footer, .ob-post .ob-pacts { background: none !important; position: static !important; padding: 0 !important; margin: 0; border: 0 !important; box-shadow: none !important; color: inherit; min-height: 0; width: auto; }
+.ob-post header a.ob-plink { color: #6B7783; text-decoration: none; } .ob-post header a.ob-plink:hover { text-decoration: underline; }
+.ob-pacts { display: flex !important; flex-wrap: wrap; gap: 6px; margin-top: 8px !important; }
+.ob-pacts button { font: inherit; font-size: .82rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid #D4DAE0; background: #fff; color: #3A444F; cursor: pointer; }
+.ob-pacts button:hover { border-color: #E8B04A; }
+.ob-pacts .ob-like.on { background: #E8F1FC; border-color: #2a78d6; color: #1b5fae; }
+.ob-pacts .ob-fan-flag { border: 0; background: none; color: #8A949E; font-weight: 400; margin-left: auto; }
+.ob-pacts .ob-del { color: #9B1C1C; }
+.ob-pquote { margin: 10px 0; padding: 8px 14px; border-left: 4px solid #E8B04A; background: #FFF8E8; border-radius: 0 10px 10px 0; color: #3A444F; font-size: .95rem; }
+.ob-pquote b { display: block; font-size: .8rem; color: #8A5A12; }
+.ob-pedit { display: grid; gap: 8px; margin: 10px 0; } .ob-pedit input, .ob-pedit textarea { font: inherit; padding: 9px 11px; border-radius: 10px; border: 1px solid #D4DAE0; width: 100%; box-sizing: border-box; }
+.ob-post-new { animation: ob-post-glow 2.4s ease-out; border-radius: 12px; }
+@keyframes ob-post-glow { 0% { background: #FFF1C9; } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .ob-post-new { animation: none; background: #FFF8E8; } }
+.ob-forum-in-thread > :not(.ob-forum) { display: none !important; }
+.ob-inbox-l { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .ob-inbox-l a { text-decoration: none; display: block; line-height: 1.3; }
+.ob-inbox-l small { display: block; color: #6B7783; } .ob-inbox-l li.new a { font-weight: 700; } .ob-inbox-l li.new { border-left: 3px solid #E8B04A; padding-left: 8px; }
+.ob-inbox-n { font-size: .72rem; background: #E8B04A; color: #1A1F27; border-radius: 999px; padding: 1px 7px; vertical-align: middle; }
