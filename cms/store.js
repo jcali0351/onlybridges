@@ -26,6 +26,16 @@
   }
   var dataP = null;
   function data() { if (!dataP) dataP = Promise.all([getJSON("store/catalog.json"), getJSON("store/products.json"), art()]).then(function (a) { var by = {}; a[0].forEach(function (c) { by[c[0]] = c; }); return { cat: a[0], by: by, products: a[1], art: a[2] }; }); return dataP; }
+
+  // the photo line art of a design (tools/store/photo_trace.py), from the repository; previews wait for it
+  var TRACE = "https://raw.githubusercontent.com/jcali0351/onlybridges/main/data/site/store/trace/", trP = {};
+  function loadTrace(key) {
+    if (!key || key === "logo") return Promise.resolve(null);
+    if (!trP[key]) trP[key] = Promise.all([art(), fetch(TRACE + String(key).replace(/[^A-Za-z0-9_-]/g, "_") + ".json.gz").then(function (r) { return r.ok ? new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() : null; }).catch(function () { return null; })])
+      .then(function (a) { if (a[1]) a[0].traces[key] = a[1]; return a[1]; });
+    return trP[key];
+  }
+  function loadTraces(keys) { return Promise.all(keys.map(loadTrace)); }
   var cfgP = null;
   function config() { if (!cfgP) cfgP = fetch(WALL + "/store/config").then(function (r) { return r.json(); }).catch(function () { return { open: false }; }); return cfgP; }
 
@@ -132,23 +142,21 @@
   function shop(box) {
     var q = new URLSearchParams(location.search);
     var st = { p: q.get("p") || "tee", s: q.get("s") || "", g: q.get("type") || "", q: q.get("q") || "", n: 24 };
-    box.innerHTML = '<div class="ob-sh-hero"><div><p class="ob-lf-k">The bridge shop</p><h2>Wear the bridges you love.</h2><p>T-shirts, mugs, fridge magnets and posters of almost 900,000 bridges, from the Golden Gate to the creek crossing down your road, each drawn from its real data: its type, its length, the year it opened, where it stands. Printed to order and shipped to your door.</p>' +
+    box.innerHTML = '<div class="ob-sh-hero"><div><p class="ob-lf-k">The bridge shop</p><h2>Wear the bridges you love.</h2><p>T-shirts, mugs, fridge magnets and posters of a hand-picked set of bridges, each drawn as line art from a real photograph and checked by hand. Printed to order and shipped to your door. More bridges join as they pass.</p>' +
       '<ul class="ob-sh-usp"><li>🖨 Printed when you order, nothing sits in a warehouse</li><li>🚚 Ships worldwide in about a week</li><li>📐 Three styles: blueprint, line drawing and badge</li></ul></div><div class="ob-sh-hero-pic"></div></div>' +
       '<p class="ob-sh-closed" hidden>🚧 The shop opens very soon. Browse and fill your cart; checkout switches on shortly.</p>' +
       '<div class="ob-sh-bar"><div class="ob-sh-tabs" role="tablist">' + Object.keys(KIND_LABEL).map(function (k) { return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === st.p) + '">' + KIND_LABEL[k] + "</button>"; }).join("") + "</div>" +
-      '<div class="ob-sh-f"><input type="search" class="ob-cw-q ob-sh-q" placeholder="Search 1,500 bridges" value="' + esc(st.q) + '" aria-label="Search bridges">' +
+      '<div class="ob-sh-f"><input type="search" class="ob-cw-q ob-sh-q" placeholder="Search the shop's bridges" value="' + esc(st.q) + '" aria-label="Search bridges">' +
       '<select class="ob-sh-s" aria-label="Style"><option value="">Every style</option>' + Object.keys(STYLE_LABEL).map(function (s) { return '<option value="' + s + '"' + (s === st.s ? " selected" : "") + ">" + STYLE_LABEL[s] + "</option>"; }).join("") + "</select>" +
       '<select class="ob-sh-g" aria-label="Bridge type">' + FORM_GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === st.g ? " selected" : "") + ">" + g[1] + "</option>"; }).join("") + "</select></div></div>" +
       '<p class="ob-small ob-sh-n"></p><div class="ob-sh-grid"><p class="ob-small">Loading the shop…</p></div><p class="ob-sh-more-p"><button type="button" class="ob-fan-cancel ob-sh-more" hidden>Show more</button></p>' +
-      '<section class="ob-sh-any"><h2>The deepest bridge catalogue ever</h2><p>Above are 1,500 of the world’s most famous bridges. Behind them stand almost 900,000 more, and every one can go on a shirt, mug, magnet or poster: all 620,000 highway bridges in the United States, 71,000 bridges in the world catalogue and 200,000 named bridges from OpenStreetMap. Find yours with the search below, on the <a href="world-map.html">world map</a> or on <a href="near.html">Bridges near me</a>, and press <b>🛍 Shop this bridge</b> on its page.</p>' +
-      '<form class="ob-sh-deep" role="search"><input type="search" name="q" class="ob-cw-q" placeholder="Search every bridge in the world: name, river or city" aria-label="Search every bridge"><button class="ob-fan-post">Find it</button></form></section>' +
       '<section class="ob-sh-faq"><h2>Good to know</h2><dl><dt>How long does it take?</dt><dd>Each piece is printed just for you, usually within 2 to 7 working days, then shipped. You\'ll get the tracking number by email.</dd>' +
       "<dt>Where do you ship?</dt><dd>Almost everywhere. You'll see the shipping options and prices for your address before you pay.</dd>" +
       "<dt>What if something's wrong?</dt><dd>If your item arrives damaged or misprinted, email us a photo within 30 days and we'll replace it free. Because everything is made to order, we can't take returns for a change of mind or a wrong size, so check the size chart first.</dd>" +
       "<dt>Who makes them?</dt><dd>Our print partner Printful prints, packs and ships every order from its own facilities in the U.S., Europe and elsewhere. Payments are handled by Stripe: we never see your card.</dd></dl></section>";
     config().then(function (c) { $(".ob-sh-closed", box).hidden = !!c.open; });
     data().then(function (D) {
-      var hero = D.cat[0]; $(".ob-sh-hero-pic", box).innerHTML = mockup(D.art, bridgeOf(hero), prod(D, "tee"), "badge", { hex: "#0c0c0c" });
+      var hero = D.cat[0]; loadTrace(hero[0]).then(function () { $(".ob-sh-hero-pic", box).innerHTML = mockup(D.art, bridgeOf(hero), prod(D, "tee"), "badge", { hex: "#0c0c0c" }); });
       function list() {
         var words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
         return D.cat.filter(function (c) { if (!inGroup(c[2], st.g)) return false; var t = (c[1] + " " + c[5] + " " + c[6]).toLowerCase(); return words.every(function (w) { return t.indexOf(w) >= 0; }); });
@@ -164,7 +172,7 @@
           var a = el("a", { "class": "ob-sh-card", href: href }, '<div class="ob-sh-pic"></div><b>' + esc(c[1]) + "</b><small>" + esc([c[5], c[6]].filter(Boolean).join(", ")) + "</small><span>" + money(fromPrice(p)) + "</span>");
           grid.appendChild(a);
           // draw as it scrolls into view
-          lazy($(".ob-sh-pic", a), function (host) { host.innerHTML = mockup(D.art, bridgeOf(c), p, style, { hex: col && col.hex, frame: p.framed ? "Black" : null }); });
+          lazy($(".ob-sh-pic", a), function (host) { loadTrace(c[0]).then(function () { host.innerHTML = mockup(D.art, bridgeOf(c), p, style, { hex: col && col.hex, frame: p.framed ? "Black" : null }); }); });
         });
         if (!rows.length) grid.innerHTML = '<p class="ob-fan-empty"><b>No bridges match.</b> Try another search or type.</p>';
         $(".ob-sh-more", box).hidden = st.n >= rows.length;
@@ -176,7 +184,6 @@
         if (t) { st.p = t.getAttribute("data-p"); [].forEach.call(box.querySelectorAll(".ob-sh-tabs button"), function (b) { b.setAttribute("aria-selected", b === t); }); paint(true); }
         if (e.target.closest(".ob-sh-more")) { st.n += 24; paint(false); }
       });
-      $(".ob-sh-deep", box).addEventListener("submit", function (e) { e.preventDefault(); var v = e.target.q.value.trim(); if (v) location.href = "world-directory.html?q=" + encodeURIComponent(v); });
       var tmr; $(".ob-sh-q", box).addEventListener("input", function (e) { clearTimeout(tmr); tmr = setTimeout(function () { st.q = e.target.value.trim(); paint(true); }, 200); });
       $(".ob-sh-s", box).addEventListener("change", function (e) { st.s = e.target.value; paint(true); });
       $(".ob-sh-g", box).addEventListener("change", function (e) { st.g = e.target.value; paint(true); });
@@ -203,7 +210,7 @@
     var q = new URLSearchParams(location.search), key = q.get("b") || "";
     box.innerHTML = '<p class="ob-small">Loading…</p>';
     data().then(function (D) {
-      return resolve(D, key).then(function (b) { return [D, b]; });
+      return resolve(D, key).then(function (b) { var cal = D.products.filter(function (p) { return p.calendar; })[0]; return loadTraces([b.key].concat(cal ? cal.calendar : [])).then(function () { if (b.key !== "logo" && !D.art.traces[b.key]) throw new Error("no photo"); return [D, b]; }); });
     }).then(function (a) {
       var D = a[0], b = a[1], st = { p: prod(D, q.get("p")) ? q.get("p") : "tee", s: STYLE_LABEL[q.get("s")] ? q.get("s") : "badge", c: q.get("c") || "", v: 0, qty: 1, view: 0 };
       document.title = b.name + " gifts: shirts, mugs, magnets and posters | Only Bridges";
@@ -218,7 +225,7 @@
         '<p class="ob-pd-msg" role="status"></p><div class="ob-pd-blurb"></div>' +
         '<ul class="ob-pd-facts"></ul><p class="ob-small"><a class="ob-pd-file" target="_blank" rel="noopener">See the print file</a> · Drawn from public data by Only Bridges. Printed and shipped to order by Printful, usually within 2 to 7 working days.</p></div></div>' +
         '<section><h2>More for the ' + esc(b.name) + '</h2><div class="ob-sh-grid ob-pd-more"></div></section>' +
-        '<section class="ob-pd-other"><h2>Another bridge?</h2><input type="search" class="ob-cw-q ob-pd-q" placeholder="Search 1,500 famous bridges" aria-label="Search bridges"><div class="ob-pd-res"></div></section>';
+        '<section class="ob-pd-other"><h2>Another bridge?</h2><input type="search" class="ob-cw-q ob-pd-q" placeholder="Search the shop's bridges" aria-label="Search bridges"><div class="ob-pd-res"></div></section>';
       var A = D.art;
       function P() { return prod(D, st.p); }
       function variants() { var p = P(); if (p.colors) { var col = p.colors.filter(function (x) { return x.name === st.c; })[0] || p.colors[0]; st.c = col.name; return col.sizes; } return p.variants; }
@@ -244,10 +251,10 @@
         sel.innerHTML = variants().map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === st.v ? " selected" : "") + ">" + esc(x[1]) + " · " + money2(x[2]) + "</option>"; }).join("");
         $(".ob-pd-sizes", box).innerHTML = p.kind === "shirt" ? "Unisex fit, true to size. Chest width (flat): S 18″, M 20″, L 22″, XL 24″, 2XL 26″, 3XL 28″, 4XL 30″." : p.kind === "hoodie" ? "Unisex fit, roomy. Chest width (flat): S 20″, M 21″, L 23″, XL 25″, 2XL 27″." : "";
         $(".ob-pd-blurb", box).innerHTML = "<p>" + esc(p.blurb) + "</p>";
-        $(".ob-pd-facts", box).innerHTML = [["Type", A.label(b.form)], ["Opened", b.year || ""], ["Length", b.len ? b.len.toLocaleString("en-US") + " m (" + Math.round(b.len * 3.28084).toLocaleString("en-US") + " ft)" : ""], ["Where", [b.place, b.country].filter(Boolean).join(", ")]]
+        $(".ob-pd-facts", box).innerHTML = [["Type", A.label(b.form)], ["Opened", b.year || ""], ["Length", b.len ? Math.round(b.len * 3.28084).toLocaleString("en-US") + " ft" : ""], ["Where", [b.place, b.country].filter(Boolean).join(", ")]]
           .filter(function (f) { return f[1]; }).map(function (f) { return "<li><b>" + f[0] + "</b> " + esc(f[1]) + "</li>"; }).join("");
         var kindArt = p.kind === "mug" && p.dark ? "mugdark" : p.kind === "calendar" ? "cover" : shapeOf(p);
-        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=4";
+        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=6";
         var views = [mockup(A, b, p, st.s, { hex: hex(), frame: p.framed ? frameOf(v) : null })];
         if (p.kind === "mug") views.push(mockup(A, b, p, st.s, { back: true }));
         var d = designFor(A, b, p, st.s, hex(), p.kind === "calendar" ? "cover" : null);
@@ -265,7 +272,7 @@
         D.products.filter(function (x) { return x.id !== st.p; }).forEach(function (x) {
           var a = el("a", { "class": "ob-sh-card", href: "product.html?b=" + encodeURIComponent(b.key) + "&p=" + x.id + "&s=" + st.s }, '<div class="ob-sh-pic"></div><b>' + esc(x.name) + "</b><small>" + STYLE_LABEL[st.s] + "</small><span>from " + money(fromPrice(x)) + "</span>");
           $(".ob-pd-more", box).appendChild(a);
-          lazy($(".ob-sh-pic", a), function (host) { host.innerHTML = mockup(A, b, x, st.s, { hex: x.colors ? x.colors[0].hex : null, frame: x.framed ? "Black" : null }); });
+          lazy($(".ob-sh-pic", a), function (host) { loadTrace(b.key).then(function () { host.innerHTML = mockup(A, b, x, st.s, { hex: x.colors ? x.colors[0].hex : null, frame: x.framed ? "Black" : null }); }); });
         });
       }
       box.addEventListener("click", function (e) {
@@ -328,7 +335,7 @@
         return '<li data-i="' + i + '"><div class="ob-ct-pic"></div><div><b>' + esc(x.name) + "</b><small>" + esc(x.pname + " · " + STYLE_LABEL[x.s]) + "</small><small>" + esc(x.label) + '</small><div class="ob-ct-q"><button type="button" data-d="-1" aria-label="One fewer">−</button><span>' + x.q + '</span><button type="button" data-d="1" aria-label="One more">+</button><button type="button" class="ob-ct-rm">Remove</button></div></div><span class="ob-ct-price">' + money2(x.price * x.q) + "</span></li>";
       }).join("") + '</ol><p class="ob-ct-sub">Subtotal <b>' + money2(c.reduce(function (s, x) { return s + x.price * x.q; }, 0)) + "</b></p>";
       data().then(function (D) {
-        c.forEach(function (x, i) { var p = prod(D, x.p), host2 = box.querySelector('[data-i="' + i + '"] .ob-ct-pic'); if (p && host2 && x.bridge) host2.innerHTML = mockup(D.art, x.bridge, p, x.s, { hex: x.hex, frame: x.frame || null }); });
+        loadTraces(c.map(function (x) { return x.b; })).then(function () { c.forEach(function (x, i) { var p = prod(D, x.p), host2 = box.querySelector('[data-i="' + i + '"] .ob-ct-pic'); if (p && host2 && x.bridge) host2.innerHTML = mockup(D.art, x.bridge, p, x.s, { hex: x.hex, frame: x.frame || null }); }); });
       });
     }
     function paintTotal() {
@@ -431,8 +438,8 @@
       : getJSON("store/catalog.json").then(function (cat) {
         if (file === "world-bridge.html" && /^Q\d+$/.test(q.get("q") || "") && /^[A-Z]{2}$/.test(c)) return cat.some(function (x) { return x[0] === q.get("q"); }) ? q.get("q") : q.get("q") + "@" + c;
         var f = cat.filter(function (x) { return x[7] === file; })[0]; return f ? f[0] : null; });
-    keyP.then(function (key) {
-      if (!key) return;
+    keyP.then(function (key) { return key ? loadTrace(key).then(function (t) { return t ? key : null; }) : null; }).then(function (key) {
+      if (!key) return;   // only bridges drawn from a real photograph are sold
       var btn = null;
       function place() {
         var share = $(".ob-share-bridge"); if (!share || (btn && share.contains(btn))) return;

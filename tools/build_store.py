@@ -36,7 +36,7 @@ SHIRT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"]
 SHIRT_PRICE = {"XS": 2900, "S": 2900, "M": 2900, "L": 2900, "XL": 2900, "2XL": 3100, "3XL": 3300, "4XL": 3500}
 HOODIE_COLORS = ["Black", "Heather Navy", "Forest", "Maroon", "Athletic Heather", "White"]
 HOODIE_PRICE = {"S": 4900, "M": 4900, "L": 4900, "XL": 4900, "2XL": 5100}
-# the 2027 calendar: the customer's bridge on the cover, then twelve famous bridges of different kinds, one a month
+# the 2027 calendar: the customer's bridge on the cover, then twelve months drawn from real photographs, , one a month
 CALENDAR = ["Q44440", "Q204871", "Q83125", "Q99236", "Q54495", "Q208633", "Q28224593", "Q275", "Q184213", "Q4919293", "Q188528", "Q297871"]
 PRODUCTS = [
     {"id": "tee", "name": "T-shirt", "pf": 71, "kind": "shirt", "blurb": "Bella + Canvas 3001: soft, lightweight 100% ring-spun cotton (heathers are blended), unisex fit, printed to order.", "file": "default"},
@@ -60,7 +60,7 @@ PRODUCTS = [
      "variants": [[5, "12″ × 16″", 4900], [7, "18″ × 24″", 6900], [19316, "24″ × 32″", 9900]]},
     {"id": "puzzle", "name": "Jigsaw puzzle", "pf": 534, "kind": "puzzle", "art": "wide", "blurb": "A glossy cardboard jigsaw puzzle that comes in a white box: a rainy-day bridge project for the whole family.", "file": "default",
      "variants": [[13431, "252 pieces", 3200], [13432, "520 pieces", 4200]]},
-    {"id": "calendar", "name": "2027 calendar", "pf": 1656, "kind": "calendar", "art": "wide", "calendar": CALENDAR, "blurb": "Bridges of the World 2027: your bridge on the cover, then twelve of the world's great bridges, one a month. 10.8″ × 8.4″, semi-gloss, wire-bound to hang.", "file": "cover",
+    {"id": "calendar", "name": "2027 calendar", "pf": 1656, "kind": "calendar", "art": "wide", "calendar": CALENDAR, "blurb": "Bridges of the World 2027: your bridge on the cover, then twelve more, one a month, each drawn from a real photograph. 10.8″ × 8.4″, semi-gloss, wire-bound to hang.", "file": "cover",
      "variants": [[52390, "10.8″ × 8.4″ wall calendar", 2500]]},
 ]
 
@@ -157,16 +157,55 @@ def modules(font):
     open(os.path.join(ROOT, "tools", "wall-worker", "store-art.js"), "w", encoding="utf-8").write(head + src + "\nexport const ART = makeArt(" + fj + ");\n")
 
 
+# ---- photo line art (tools/store/photo_trace.py): the shop sells only designs traced from a real photograph
+def traced(key):
+    return key == "logo" or os.path.exists(os.path.join(ROOT, "data", "site", "store", "trace", re.sub(r"[^A-Za-z0-9_-]", "_", key) + ".json.gz"))
+
+
+FIX = {   # row index: 2 form, 3 year, 5 place, 6 country
+    "Q1930127": {2: "deck-arch"},                                  # Gateshead Millennium: a tilting arch, not a girder
+    "Q6041512": {2: "stone-arch", 3: 0},                           # Misis: Roman stone arches; the year in the data is doubtful
+    "Q3397261": {5: "Summer Palace, Beijing", 6: "China"},
+}
+
+
+def only_traced(cat):
+    out = [c for c in cat if traced(c[0])]
+    cf = os.path.join(ROOT, "data", "site", "store", "curated.json")   # the designs checked one by one at full size
+    if os.path.exists(cf):
+        cur = json.load(open(cf, encoding="utf-8"))
+        out = [c for c in out if c[0] == "logo" or c[0] in cur]
+    for c in out:                                       # facts checked by hand for the curated designs: form, year, place, country
+        for i, v in FIX.get(c[0], {}).items(): c[i] = v
+    print("photo line art:", len(out), "of", len(cat))
+    return out
+
+
+def pick_calendar(cat, wanted):
+    """the calendar's twelve months: the wanted designs that have photo line art, then famous ones of other kinds"""
+    keys = {c[0] for c in cat}; forms = {c[0]: c[2] for c in cat}
+    cal = [k for k in wanted if k in keys]; used = {forms[k] for k in cal}
+    for c in cat:
+        if len(cal) >= 12: break
+        if c[0] != "logo" and c[0] not in cal and c[2] not in used: cal.append(c[0]); used.add(c[2])
+    for c in cat:
+        if len(cal) >= 12: break
+        if c[0] != "logo" and c[0] not in cal: cal.append(c[0])
+    return cal[:12]
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     font = fonts()
     print("font glyphs:", {k: len(v) for k, v in font.items()})
     cat = catalog()
+    cat = only_traced(cat)
+    CALENDAR[:] = pick_calendar(cat, CALENDAR)
     json.dump(cat, open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     from collections import Counter
     print("catalog:", len(cat), Counter(c[2] for c in cat).most_common())
     if "--no-printful" not in sys.argv:
-        pr = products()
+        pr = [p for p in products() if p["id"] != "calendar" or len(CALENDAR) >= 12]   # twelve months or no calendar
         json.dump(pr, open(os.path.join(OUT, "products.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print("products:", [(p["id"], len(p.get("variants") or p.get("colors"))) for p in pr])
     modules(font)

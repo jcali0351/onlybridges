@@ -376,6 +376,7 @@ function makeArt(FONT) {
     }
   };
   function drawBridge(pen, form, box, o) {
+    if (CUR) return drawTrace(pen, CUR, box, o);
     var f = DRAW[form] || DRAW.girder, g = f(pen, box, o);
     if (o.water !== false && !g.dry) waves(pen, box.x + box.w * 0.08, box.x + box.w * 0.92, g.water + box.h * 0.035, box.h * 0.04, o.c, o.w, o.seed);
     return g;
@@ -386,7 +387,8 @@ function makeArt(FONT) {
     if (!isFinite(+b.lat) || !isFinite(+b.lon) || (b.lat === null)) return "";
     return Math.abs(b.lat).toFixed(4) + "° " + (b.lat >= 0 ? "N" : "S") + "   " + Math.abs(b.lon).toFixed(4) + "° " + (b.lon >= 0 ? "E" : "W");
   }
-  function lengthText(b) { return b.len > 0 ? fmt(b.len) + " M  ·  " + fmt(b.len * 3.28084) + " FT" : ""; }
+  function lengthText(b) { return b.len > 0 ? ft(b.len) : ""; }
+  function ft(m) { return fmt(Math.round(m * 3.28084)) + " FT"; }   // US units: lengths in feet
   function placeText(b) { return [b.place.replace(/\s*\|\s*/g, " / "), b.country].filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ").toUpperCase(); }
   function drawingNo(b) { return "OB-" + (hash(b.key || b.name) % 1679616).toString(36).toUpperCase().padStart(4, "0"); }
   function wrap(str, max) {
@@ -396,6 +398,7 @@ function makeArt(FONT) {
   }
   // a dimension line under the drawing: ticks, arrows and the length
   function dimension(pen, x0, x1, y, size, c, w, label) {
+    if (CUR) return;
     pen.line(x0, y, x1, y, w * 0.6, c);
     pen.line(x0, y - size * 0.6, x0, y + size * 0.6, w * 0.6, c); pen.line(x1, y - size * 0.6, x1, y + size * 0.6, w * 0.6, c);
     pen.line(x0 - size * 0.3, y + size * 0.3, x0 + size * 0.3, y - size * 0.3, w * 0.8, c); pen.line(x1 - size * 0.3, y + size * 0.3, x1 + size * 0.3, y - size * 0.3, w * 0.8, c);
@@ -412,7 +415,7 @@ function makeArt(FONT) {
     pen.ring(cx, cy, R, inner, ink);
     pen.circle(cx, cy, R * 0.955, R * 0.008, knock); pen.circle(cx, cy, inner * 1.035, R * 0.006, knock);
     pen.arcText(clean(b.name).toUpperCase(), cx, cy, R * 0.835, R * 0.092, { track: 0.12, c: knock, maxAngle: PI * 0.8, w: R * 0.0095 });
-    pen.arcText(b.year ? "EST. " + b.year : "ONLY BRIDGES", cx, cy, R * 0.82, R * 0.075, { bottom: true, track: 0.25, c: knock, maxAngle: PI * 0.5, w: R * 0.01 });
+    pen.arcText(b.year ? "EST. " + b.year : "ONLY BRIDGES", cx, cy, R * 0.846, R * 0.075, { bottom: true, track: 0.25, c: knock, maxAngle: PI * 0.5, w: R * 0.01 });
     pen.star(cx - R * 0.89, cy + R * 0.01, R * 0.05, knock); pen.star(cx + R * 0.89, cy + R * 0.01, R * 0.05, knock);
     if (o.sun) pen.circle(cx + inner * 0.42, cy - inner * 0.42, inner * 0.13, R * 0.01, accent, o.sunFill || "none");
     var box = { x: cx - inner * 0.82, y: cy - inner * 0.55, w: inner * 1.64, h: inner * 0.95 };
@@ -422,15 +425,45 @@ function makeArt(FONT) {
     pen.line(cx - inner * 0.35, cy + inner * 0.72, cx + inner * 0.35, cy + inner * 0.72, R * 0.006, accent);
   }
 
+
+  // ------------------------------------------------------------------ photo line art (tools/store/photo_trace.py)
+  // Each design is traced from a real photograph of the very thing it shows. TRACES[key] = { w, h, sil, ink, by, lic }:
+  // SVG paths in a w x h box; sil is filled with the paper colour, ink with the ink colour. CUR is the trace of the
+  // design being drawn (set by design()); while it is set every drawing of the subject is the traced photo.
+  var TRACES = {}, CUR = null;
+  function drawTrace(pen, tr, box, o) {
+    var s = Math.min(box.w / tr.w, box.h / tr.h), w = tr.w * s, h = tr.h * s, ox = box.x + (box.w - w) / 2, oy = box.y + (box.h - h) / 2;
+    var tf = function (d) { return d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, function (m, a, c) { return r1(ox + a * s) + " " + r1(oy + c * s); }); };
+    pen.path(tf(tr.sil), 0, "none", o.fill || "none", true);
+    pen.path(tf(tr.ink), 0, "none", o.c, true);
+    return { from: ox, to: ox + w, top: oy, bottom: oy + h, rail: oy + h, ground: oy + h, water: oy + h, s: s };
+  }
+  // the photo's credit, printed small along the bottom of every design drawn from it
+  function credit(pen, kind_, W, H, darkBg) {
+    if (!CUR) return;
+    var t = "LINE ART FROM A PHOTO BY " + clean(CUR.by, 60).toUpperCase() + "  /  " + clean(CUR.lic, 30).toUpperCase() + "  /  WIKIMEDIA COMMONS";
+    var y = { poster: H - 135, shirt: H - 30, mug: H - 22, magnet: H - 28, wide: H - 40, cover: H - 40 }[kind_] || H - 30, size = { poster: 34, shirt: 22, mug: 18, magnet: 20 }[kind_] || 26;
+    pen.text(t, kind_ === "mug" ? W * 0.78 : W / 2, y, size, { anchor: "middle", track: 0.12, c: darkBg ? "#D8D2C4" : "#5E574C", max: kind_ === "mug" ? W * 0.4 : W * 0.86 });
+  }
+  // a round stamp in place of a view the photo can't give (the blueprint's front or end view)
+  function photoStamp(pen, top, box, c, w) {
+    var cx = box.x + box.w / 2, cy = box.y + box.h / 2, R = Math.min(box.w, box.h) * 0.44;
+    pen.circle(cx, cy, R, w * 1.2, c); pen.circle(cx, cy, R * 0.8, w * 0.6, c);
+    pen.arcText(String(top).toUpperCase(), cx, cy, R * 0.86, R * 0.11, { track: 0.15, c: c, maxAngle: PI * 0.75, w: w * 0.9 });
+    pen.arcText("DRAWN FROM A PHOTO", cx, cy, R * 0.84, R * 0.09, { bottom: true, track: 0.2, c: c, maxAngle: PI * 0.6, w: w * 0.9 });
+    pen.text("ONLY BRIDGES", cx, cy + R * 0.1, R * 0.26, { anchor: "middle", track: 0.1, c: c, max: R * 1.4, w: w * 1.4 });
+  }
+
   // ------------------------------------------------------------------ the designs
   function design(spec) {
+    CUR = TRACES[(spec.b || {}).key] || null;
     var b = spec.b || {}, kind = SIZE[spec.kind] ? spec.kind : "shirt", style = spec.style === "line" || spec.style === "badge" ? spec.style : "blueprint";
     b = { key: b.key || "", name: clean(b.name, 60) || "A bridge", place: clean(b.place, 40), country: clean(b.country, 40), year: (b.year | 0) > 0 && (b.year | 0) < 2100 ? b.year | 0 : 0,
       form: DRAW[b.form] ? b.form : "girder", len: +b.len > 0 ? Math.round(+b.len) : 0, lat: b.lat == null || b.lat === "" ? null : +b.lat, lon: b.lon == null || b.lon === "" ? null : +b.lon, spans: b.spans };
     var S = SIZE[kind], W = S[0], H = S[1], pen = new Pen(), bg = null;
     var dark = kind === "shirt" ? lum(spec.bg) < 0.5 : !!spec.dark;
     var ink = dark ? C.cream : C.ink, accent = dark ? C.amber : C.rust, seed = hash(b.name) % 9973, name = b.name.toUpperCase(), label = (LABEL[b.form] || "Bridge").toUpperCase();
-    var specs = [b.year ? "BUILT " + b.year : "", label, b.len ? fmt(b.len) + " M" : ""].filter(Boolean).join("  ·  ");
+    var specs = [b.year ? "BUILT " + b.year : "", label, b.len ? ft(b.len) : ""].filter(Boolean).join("  /  ");
 
     // landscape (puzzles, calendar months) and the calendar cover: 10.8 x 8.4 in
     if (kind === "wide" || kind === "cover") {
@@ -444,13 +477,13 @@ function makeArt(FONT) {
           pen.text("BRIDGES OF THE WORLD", W / 2, 820, 100, { anchor: "middle", track: 0.3, c: C.paleBlue, max: 2700 });
           var gc = drawBridge(pen, b.form, { x: 420, y: 950, w: 2400, h: 1040 }, { c: C.paleBlue, w: 9, spans: b.spans, len: b.len, detail: 2, seed: seed });
           pen.text(name, W / 2, 2200, 90, { anchor: "middle", track: 0.15, c: "#FFFFFF", max: 2600, w: 9 });
-          pen.text("ONLY BRIDGES  ·  TWELVE BRIDGES, TWELVE MONTHS", W / 2, 2330, 46, { anchor: "middle", track: 0.25, c: C.paleBlue, max: 2600 });
+          pen.text("ONLY BRIDGES  /  TWELVE BRIDGES, TWELVE MONTHS", W / 2, 2330, 46, { anchor: "middle", track: 0.25, c: C.paleBlue, max: 2600 });
         } else {
           pen.text("ELEVATION", 220, 290, 56, { track: 0.3, c: C.paleBlue });
           pen.text(drawingNo(b), W - 220, 290, 56, { anchor: "end", track: 0.2, c: C.paleBlue });
           var gw = drawBridge(pen, b.form, { x: 240, y: 380, w: 2760, h: 1300 }, { c: C.paleBlue, w: 9, spans: b.spans, len: b.len, detail: 3, seed: seed });
           corners(pen, 200, 340, 2840, 1380, 70, C.paleBlue, 4);
-          dimension(pen, gw.from, gw.to, 1860, 56, C.paleBlue, 7, b.len ? "TOTAL LENGTH " + fmt(b.len) + " M" : "");
+          dimension(pen, gw.from, gw.to, 1860, 56, C.paleBlue, 7, b.len ? "TOTAL LENGTH " + ft(b.len) : "");
           pen.text(name, W / 2, 2120, 160, { anchor: "middle", track: 0.1, c: "#FFFFFF", max: 2800, w: 16 });
           pen.text(placeText(b), W / 2, 2250, 60, { anchor: "middle", track: 0.25, c: C.paleBlue, max: 2700 });
           pen.text(specs, W / 2, 2350, 48, { anchor: "middle", track: 0.2, c: C.paleBlue, max: 2700 });
@@ -466,11 +499,10 @@ function makeArt(FONT) {
           pen.text("ONLY BRIDGES", W / 2, 2370, 40, { anchor: "middle", track: 0.5, c: "#9AA5B1" });
         } else {
           drawBridge(pen, b.form, { x: 280, y: 300, w: 2680, h: 1450 }, { c: C.ink, w: 6, spans: b.spans, len: b.len, detail: 2, seed: seed });
-          pen.circle(2700, 330, 100, 5, C.rust);
           pen.text(name, W / 2, 2050, 140, { anchor: "middle", track: 0.18, c: C.ink, font: "serif", max: 2800, w: 10 });
           pen.line(W / 2 - 180, 2140, W / 2 + 180, 2140, 7, C.rust);
           pen.text(placeText(b), W / 2, 2260, 62, { anchor: "middle", track: 0.3, c: C.ink, font: "serif", max: 2700 });
-          pen.text(coords(b) + (b.year ? "   ·   EST. " + b.year : ""), W / 2, 2370, 46, { anchor: "middle", track: 0.25, c: "#52514e", max: 2700 });
+          pen.text(coords(b) + (b.year ? "   /   EST. " + b.year : ""), W / 2, 2370, 46, { anchor: "middle", track: 0.25, c: "#52514e", max: 2700 });
         }
       } else {
         bg = C.green;
@@ -489,7 +521,7 @@ function makeArt(FONT) {
           pen.star(2420 - 260, wy0 + wl.length * 190 + 260, 26, C.amber); pen.star(2420, wy0 + wl.length * 190 + 260, 26, C.amber); pen.star(2420 + 260, wy0 + wl.length * 190 + 260, 26, C.amber);
         }
       }
-      return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
+      credit(pen, kind, W, H, bg ? lum(bg) < 0.5 : dark); return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
     }
 
     if (style === "blueprint") {
@@ -504,23 +536,23 @@ function makeArt(FONT) {
         pen.text(drawingNo(b), W - 300, 470, 64, { anchor: "end", track: 0.2, c: L });
         var gb = drawBridge(pen, b.form, { x: 300, y: 600, w: 3000, h: 1900 }, { c: L, w: 11, spans: b.spans, len: b.len, detail: 3, seed: seed });
         corners(pen, 260, 560, 3080, 1980, 90, L, 5);
-        dimension(pen, gb.from, gb.to, 2700, 70, L, 9, b.len ? "TOTAL LENGTH " + fmt(b.len) + " M" : "ELEVATION, NOT TO SCALE");
-        if (b.len) { var sbm = Math.pow(10, Math.floor(Math.log10(b.len / 4))), sbpx = (gb.to - gb.from) * sbm / b.len; pen.rect(300, 2900, sbpx * 2, 30, 4, L); pen.rect(300, 2900, sbpx, 30, 0, "none", L); pen.text("0", 300, 2870, 44, { c: L, anchor: "middle" }); pen.text(fmt(sbm * 2) + " M", 300 + sbpx * 2, 2870, 44, { c: L, anchor: "middle" }); }
+        dimension(pen, gb.from, gb.to, 2700, 70, L, 9, b.len ? "TOTAL LENGTH " + ft(b.len) : "ELEVATION, NOT TO SCALE");
+        if (b.len && !CUR) { var sbm = Math.pow(10, Math.floor(Math.log10(b.len / 4))), sbpx = (gb.to - gb.from) * sbm / b.len; pen.rect(300, 2900, sbpx * 2, 30, 4, L); pen.rect(300, 2900, sbpx, 30, 0, "none", L); pen.text("0", 300, 2870, 44, { c: L, anchor: "middle" }); pen.text(ft(sbm * 2), 300 + sbpx * 2, 2870, 44, { c: L, anchor: "middle" }); }
         pen.text(name, W / 2, 3350, 230, { anchor: "middle", track: 0.12, c: A, max: 3000, w: 22 });
         pen.text(placeText(b), W / 2, 3540, 86, { anchor: "middle", track: 0.25, c: L, max: 2800 });
         pen.line(300, 3700, 3300, 3700, 5, L); pen.line(300, 4280, 3300, 4280, 5, L); pen.line(1300, 3700, 1300, 4280, 5, L); pen.line(2300, 3700, 2300, 4280, 5, L);
-        [["TYPE", label.replace(" BRIDGE", "")], ["BUILT", b.year ? String(b.year) : "-"], ["LENGTH", b.len ? fmt(b.len) + " M" : "-"]].forEach(function (cell, i) {
+        [["TYPE", label.replace(" BRIDGE", "")], ["BUILT", b.year ? String(b.year) : "-"], ["LENGTH", b.len ? ft(b.len) : "-"]].forEach(function (cell, i) {
           pen.text(cell[0], 360 + i * 1000, 3820, 50, { track: 0.3, c: L }); pen.text(cell[1], 360 + i * 1000, 4060, 120, { track: 0.08, c: A, max: 880 });
           if (cell[0] === "LENGTH" && b.len) pen.text(fmt(b.len * 3.28084) + " FT", 360 + i * 1000, 4200, 54, { track: 0.2, c: L });
         });
         pen.text(coords(b), 300, 4430, 54, { track: 0.15, c: L });
-        pen.text("ONLY BRIDGES  ·  DRAWN FROM PUBLIC DATA  ·  SHEET 1 OF 1", W - 300, 4430, 44, { anchor: "end", track: 0.2, c: L, max: 1500 });
+        pen.text("ONLY BRIDGES  /  DRAWN FROM PUBLIC DATA  /  SHEET 1 OF 1", W - 300, 4430, 44, { anchor: "end", track: 0.2, c: L, max: 1500 });
       } else if (kind === "shirt") {
         pen.text("ELEVATION", 100, 440, 46, { track: 0.35, c: L });
         pen.text(drawingNo(b), 1700, 440, 46, { anchor: "end", track: 0.25, c: L });
         var gs = drawBridge(pen, b.form, { x: 110, y: 520, w: 1580, h: 960 }, { c: L, w: 7, spans: b.spans, len: b.len, detail: 2, seed: seed });
         corners(pen, 80, 490, 1640, 1020, 60, L, 4);
-        dimension(pen, gs.from, gs.to, 1640, 46, L, 6, b.len ? fmt(b.len) + " M" : "");
+        dimension(pen, gs.from, gs.to, 1640, 46, L, 6, b.len ? ft(b.len) : "");
         pen.text(name, 900, 1880, 150, { anchor: "middle", track: 0.1, c: A, max: 1640, w: 15 });
         pen.text(placeText(b), 900, 2000, 56, { anchor: "middle", track: 0.25, c: L, max: 1600 });
         pen.text(specs, 900, 2110, 46, { anchor: "middle", track: 0.2, c: L, max: 1600 });
@@ -529,12 +561,12 @@ function makeArt(FONT) {
         if (paper) { bg = C.navy; var mg = ""; for (var mx = 75; mx < W; mx += 75) mg += "M" + mx + " 0V" + H; for (var my = 75; my < H; my += 75) mg += "M0 " + my + "H" + W; pen.path(mg, 1.5, C.navyGrid); }
         var gm = drawBridge(pen, b.form, { x: 120, y: 150, w: 1300, h: 620 }, { c: L, w: 6, spans: b.spans, len: b.len, detail: 2, seed: seed });
         corners(pen, 90, 120, 1360, 680, 45, L, 3);
-        dimension(pen, gm.from, gm.to, 900, 38, L, 5, b.len ? fmt(b.len) + " M" : "");
+        dimension(pen, gm.from, gm.to, 900, 38, L, 5, b.len ? ft(b.len) : "");
         var lines = wrap(name, 16), ly = 420 - (lines.length - 1) * 75;
         lines.forEach(function (ln, i) { pen.text(ln, 2100, ly + i * 150, 110, { anchor: "middle", track: 0.08, c: A, max: 920, w: 11 }); });
         pen.text(placeText(b), 2100, ly + lines.length * 150 + 10, 46, { anchor: "middle", track: 0.25, c: L, max: 900 });
         pen.text(specs, 2100, ly + lines.length * 150 + 100, 40, { anchor: "middle", track: 0.18, c: L, max: 900 });
-        pen.text(drawingNo(b) + "  ·  ONLY BRIDGES", 2100, 990, 32, { anchor: "middle", track: 0.25, c: L, max: 900 });
+        pen.text(drawingNo(b) + "  /  ONLY BRIDGES", 2100, 990, 32, { anchor: "middle", track: 0.25, c: L, max: 900 });
       } else {   // magnet: a rounded blueprint card
         pen.rect(30, 30, W - 60, H - 60, 0, "none", C.navy, 150);
         var mg2 = ""; for (var m2 = 120; m2 < W - 60; m2 += 100) mg2 += "M" + m2 + " 80V" + (H - 80) + "M80 " + m2 + "H" + (W - 80); pen.path(mg2, 2, C.navyGrid);
@@ -550,7 +582,6 @@ function makeArt(FONT) {
       if (kind === "poster") {
         bg = C.cream;
         drawBridge(pen, b.form, { x: 350, y: 1000, w: 2900, h: 1600 }, { c: C.ink, w: 7, spans: b.spans, len: b.len, detail: 2, seed: seed });
-        pen.circle(2850, 980, 120, 6, C.rust);
         pen.text(name, W / 2, 3250, 200, { anchor: "middle", track: 0.18, c: C.ink, font: "serif", max: 3000, w: 14 });
         pen.line(W / 2 - 220, 3380, W / 2 + 220, 3380, 8, C.rust);
         pen.text(placeText(b), W / 2, 3560, 80, { anchor: "middle", track: 0.3, c: C.ink, font: "serif", max: 2800 });
@@ -559,7 +590,6 @@ function makeArt(FONT) {
         pen.text("ONLY BRIDGES", W / 2, 4500, 40, { anchor: "middle", track: 0.5, c: "#9AA5B1" });
       } else if (kind === "shirt") {
         drawBridge(pen, b.form, { x: 150, y: 640, w: 1500, h: 860 }, { c: ink, w: 6, spans: b.spans, len: b.len, detail: 2, seed: seed });
-        pen.circle(1430, 640, 60, 5, accent);
         pen.text(name, 900, 1760, 120, { anchor: "middle", track: 0.18, c: ink, font: "serif", max: 1600, w: 9 });
         pen.line(800, 1840, 1000, 1840, 6, accent);
         pen.text(placeText(b), 900, 1960, 52, { anchor: "middle", track: 0.3, c: ink, font: "serif", max: 1600 });
@@ -604,7 +634,7 @@ function makeArt(FONT) {
         badge(pen, 900, 900, 870, b, { ink: C.navy, knock: C.cream, accent: C.rust, disc: C.cream });
       }
     }
-    return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
+    credit(pen, kind, W, H, bg ? lum(bg) < 0.5 : dark); return { svg: pen.svg(W, H, S[2], S[3], bg), w: W, h: H };
   }
 
   // ------------------------------------------------------------------ any bridge the site knows, as a design's bridge
@@ -649,5 +679,5 @@ function makeArt(FONT) {
     return { key: key, name: ((ca || "Bridge") + (cr ? " over " + cr : "")).slice(0, 60), form: form, year: +r[3] || 0, len: Math.round(+r[7] || 0), spans: +r[9] || 0, place: fold(county).slice(0, 40), country: fold(stateName).slice(0, 40), lat: r[1], lon: r[2] };
   }
 
-  return { design: design, FORMS: Object.keys(DRAW), parseKey: parseKey, fromWorld: fromWorld, fromOsm: fromOsm, fromNbi: fromNbi, fold: fold, STYLES: ["blueprint", "line", "badge"], label: function (f) { return LABEL[f] || "Bridge"; }, SIZE: SIZE, lum: lum, clean: clean };
+  return { traces: TRACES, design: design, FORMS: Object.keys(DRAW), parseKey: parseKey, fromWorld: fromWorld, fromOsm: fromOsm, fromNbi: fromNbi, fold: fold, STYLES: ["blueprint", "line", "badge"], label: function (f) { return LABEL[f] || "Bridge"; }, SIZE: SIZE, lum: lum, clean: clean };
 }
