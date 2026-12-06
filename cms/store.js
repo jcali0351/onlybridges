@@ -146,7 +146,7 @@
       '<ul class="ob-sh-usp"><li>🖨 Printed when you order, nothing sits in a warehouse</li><li>🚚 Ships worldwide in about a week</li><li>📐 Three styles: blueprint, line drawing and badge</li></ul></div><div class="ob-sh-hero-pic"></div></div>' +
       '<p class="ob-sh-closed" hidden>🚧 The shop opens very soon. Browse and fill your cart; checkout switches on shortly.</p>' +
       '<div class="ob-sh-bar"><div class="ob-sh-tabs" role="tablist">' + Object.keys(KIND_LABEL).map(function (k) { return '<button type="button" role="tab" data-p="' + k + '" aria-selected="' + (k === st.p) + '">' + KIND_LABEL[k] + "</button>"; }).join("") + "</div>" +
-      '<div class="ob-sh-f"><input type="search" class="ob-cw-q ob-sh-q" placeholder="Search the shop's bridges" value="' + esc(st.q) + '" aria-label="Search bridges">' +
+      '<div class="ob-sh-f"><input type="search" class="ob-cw-q ob-sh-q" placeholder="Search the shop’s bridges" value="' + esc(st.q) + '" aria-label="Search bridges">' +
       '<select class="ob-sh-s" aria-label="Style"><option value="">Every style</option>' + Object.keys(STYLE_LABEL).map(function (s) { return '<option value="' + s + '"' + (s === st.s ? " selected" : "") + ">" + STYLE_LABEL[s] + "</option>"; }).join("") + "</select>" +
       '<select class="ob-sh-g" aria-label="Bridge type">' + FORM_GROUPS.map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === st.g ? " selected" : "") + ">" + g[1] + "</option>"; }).join("") + "</select></div></div>" +
       '<p class="ob-small ob-sh-n"></p><div class="ob-sh-grid"><p class="ob-small">Loading the shop…</p></div><p class="ob-sh-more-p"><button type="button" class="ob-fan-cancel ob-sh-more" hidden>Show more</button></p>' +
@@ -225,7 +225,7 @@
         '<p class="ob-pd-msg" role="status"></p><div class="ob-pd-blurb"></div>' +
         '<ul class="ob-pd-facts"></ul><p class="ob-small"><a class="ob-pd-file" target="_blank" rel="noopener">See the print file</a> · Drawn from public data by Only Bridges. Printed and shipped to order by Printful, usually within 2 to 7 working days.</p></div></div>' +
         '<section><h2>More for the ' + esc(b.name) + '</h2><div class="ob-sh-grid ob-pd-more"></div></section>' +
-        '<section class="ob-pd-other"><h2>Another bridge?</h2><input type="search" class="ob-cw-q ob-pd-q" placeholder="Search the shop's bridges" aria-label="Search bridges"><div class="ob-pd-res"></div></section>';
+        '<section class="ob-pd-other"><h2>Another bridge?</h2><input type="search" class="ob-cw-q ob-pd-q" placeholder="Search the shop’s bridges" aria-label="Search bridges"><div class="ob-pd-res"></div></section>';
       var A = D.art;
       function P() { return prod(D, st.p); }
       function variants() { var p = P(); if (p.colors) { var col = p.colors.filter(function (x) { return x.name === st.c; })[0] || p.colors[0]; st.c = col.name; return col.sizes; } return p.variants; }
