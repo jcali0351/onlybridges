@@ -258,7 +258,7 @@
         $(".ob-pd-facts", box).innerHTML = [["Type", A.label(b.form)], ["Opened", b.year || ""], ["Length", b.len ? Math.round(b.len * 3.28084).toLocaleString("en-US") + " ft" : ""], ["Where", [b.place, b.country].filter(Boolean).join(", ")]]
           .filter(function (f) { return f[1]; }).map(function (f) { return "<li><b>" + f[0] + "</b> " + esc(f[1]) + "</li>"; }).join("");
         var kindArt = p.kind === "mug" && p.dark ? "mugdark" : p.kind === "calendar" ? "cover" : shapeOf(p);
-        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=6";
+        $(".ob-pd-file", box).href = WALL + "/store/art/" + kindArt + "-" + st.s + (shapeOf(p) === "shirt" ? "-" + hex().replace("#", "").toLowerCase() : "") + "/" + encodeURIComponent(b.key) + ".svg?v=7";
         var views = [mockup(A, b, p, st.s, { hex: hex(), frame: p.framed ? frameOf(v) : null })];
         if (p.kind === "mug") views.push(mockup(A, b, p, st.s, { back: true }));
         var d = designFor(A, b, p, st.s, hex(), p.kind === "calendar" ? "cover" : null);
@@ -433,6 +433,30 @@
     if (key) load(); else ask();
   }
 
+  // ------------------------------------------------------------------ a bridge's 3D model on its page
+  // MODELS: catalogue key -> the model (a plain GLB from tools/store/model/model_web.py) and a still of it. The viewer
+  // (store/model3d.js with store/three.module.min.js) loads only when someone presses the button.
+  var MODEL_BASE = "https://raw.githubusercontent.com/jcali0351/onlybridges/main/data/site/models/";
+  var MODELS = { Q83125: { glb: "tower-bridge.glb", poster: "tower-bridge.webp", mb: 5.7 } };
+  function viewer3d(key) {
+    var m = MODELS[key]; if (!m || document.querySelector(".ob-3d")) return;
+    var at = document.querySelector(".tw-entry-grid") || document.querySelector("main h1"); if (!at) return;
+    var name = ((document.querySelector("main h1") || {}).textContent || "The bridge").trim();
+    var sec = el("section", { "class": "ob-3d" });
+    sec.innerHTML = '<h2>' + esc(name) + ' in 3D</h2><div class="ob-3d-stage"><img class="ob-3d-poster" src="' + MODEL_BASE + m.poster + '" alt="' + esc(name) + ', a 3D model" loading="lazy">' +
+      '<button type="button" class="ob-3d-go">View in 3D</button><div class="ob-3d-bar" hidden><span></span></div></div>' +
+      '<p class="ob-small">Drag to turn, scroll or pinch to zoom, double-click to start again. An AI-made model of the bridge on a display stand, not a survey: the details are close, not exact. (' + m.mb + ' MB, loaded when you press the button.)</p>';
+    at.parentNode.insertBefore(sec, at.nextSibling);
+    var go = $(".ob-3d-go", sec), stage = $(".ob-3d-stage", sec), bar = $(".ob-3d-bar", sec);
+    go.addEventListener("click", function () {
+      go.disabled = true; go.textContent = "Loading the model…"; bar.hidden = false;
+      import(new URL("store/model3d.js", location.href).href).then(function (mod) {
+        return mod.mount(stage, MODEL_BASE + m.glb, function (f) { $("span", bar).style.width = Math.round(f * 100) + "%"; });
+      }).then(function () { stage.classList.add("ob-3d-live"); go.remove(); bar.remove(); })
+        .catch(function () { go.disabled = false; go.textContent = "Couldn't load the model. Try again"; bar.hidden = true; });
+    });
+  }
+
   // ------------------------------------------------------------------ "Shop this bridge" on bridge pages
   function shopButton() {
     var file = location.pathname.split("/").pop() || "", q = new URLSearchParams(location.search);
@@ -442,6 +466,7 @@
       : getJSON("store/catalog.json").then(function (cat) {
         if (file === "world-bridge.html" && /^Q\d+$/.test(q.get("q") || "") && /^[A-Z]{2}$/.test(c)) return cat.some(function (x) { return x[0] === q.get("q"); }) ? q.get("q") : q.get("q") + "@" + c;
         var f = cat.filter(function (x) { return x[7] === file; })[0]; return f ? f[0] : null; });
+    keyP = keyP.then(function (key) { if (key && MODELS[key]) viewer3d(key); return key; });
     keyP.then(function (key) { return key ? loadTrace(key).then(function (t) { return t ? key : null; }) : null; }).then(function (key) {
       if (!key) return;   // only bridges drawn from a real photograph are sold
       var btn = null;

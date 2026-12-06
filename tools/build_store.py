@@ -166,6 +166,7 @@ FIX = {   # row index: 2 form, 3 year, 5 place, 6 country
     "Q1930127": {2: "deck-arch", 5: "Gateshead / Newcastle upon Tyne"},                                  # Gateshead Millennium: a tilting arch, not a girder
     "Q6041512": {2: "stone-arch", 3: 0},                           # Misis: Roman stone arches; the year in the data is doubtful
     "Q3397261": {5: "Summer Palace, Beijing", 6: "China"},
+    "Q83125": {5: "London"},                                       # Tower Bridge: drawn from our own 3D model
 }
 
 
