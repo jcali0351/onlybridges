@@ -156,6 +156,9 @@
       "<dt>Who makes them?</dt><dd>Our print partner Printful prints, packs and ships every order from its own facilities in the U.S., Europe and elsewhere. Payments are handled by Stripe: we never see your card.</dd></dl></section>";
     config().then(function (c) { $(".ob-sh-closed", box).hidden = !!c.open; });
     data().then(function (D) {
+      // only the products on sale and the bridge types the shop has
+      box.querySelectorAll(".ob-sh-tabs [data-p]").forEach(function (t) { t.hidden = !D.products.some(function (p) { return p.id === t.getAttribute("data-p"); }); });
+      box.querySelectorAll(".ob-sh-g option").forEach(function (o) { if (o.value && !D.cat.some(function (c) { return inGroup(c[2], o.value); })) o.remove(); });
       var hero = D.cat[0]; loadTrace(hero[0]).then(function () { $(".ob-sh-hero-pic", box).innerHTML = mockup(D.art, bridgeOf(hero), prod(D, "tee"), "badge", { hex: "#0c0c0c" }); });
       function list() {
         var words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -223,10 +226,11 @@
         '<label class="ob-pd-var"><span>Size</span><select></select></label><p class="ob-small ob-pd-sizes"></p>' +
         '<div class="ob-pd-row"><label class="ob-pd-qty">Quantity <input type="number" min="1" max="25" value="1"></label><button type="button" class="ob-fan-post ob-pd-add">Add to cart</button></div>' +
         '<p class="ob-pd-msg" role="status"></p><div class="ob-pd-blurb"></div>' +
-        '<ul class="ob-pd-facts"></ul><p class="ob-small"><a class="ob-pd-file" target="_blank" rel="noopener">See the print file</a> · Drawn from public data by Only Bridges. Printed and shipped to order by Printful, usually within 2 to 7 working days.</p></div></div>' +
+        '<ul class="ob-pd-facts"></ul><p class="ob-small"><a class="ob-pd-file" target="_blank" rel="noopener">See the print file</a> · Line art traced from a real photograph (credited on the print). Printed and shipped to order by Printful, usually within 2 to 7 working days.</p></div></div>' +
         '<section><h2>More for the ' + esc(b.name) + '</h2><div class="ob-sh-grid ob-pd-more"></div></section>' +
         '<section class="ob-pd-other"><h2>Another bridge?</h2><input type="search" class="ob-cw-q ob-pd-q" placeholder="Search the shop’s bridges" aria-label="Search bridges"><div class="ob-pd-res"></div></section>';
       var A = D.art;
+      box.querySelectorAll(".ob-pd-tabs [data-p]").forEach(function (t) { t.hidden = !D.products.some(function (p) { return p.id === t.getAttribute("data-p"); }); });
       function P() { return prod(D, st.p); }
       function variants() { var p = P(); if (p.colors) { var col = p.colors.filter(function (x) { return x.name === st.c; })[0] || p.colors[0]; st.c = col.name; return col.sizes; } return p.variants; }
       function cur() { var vs = variants(); return vs.filter(function (v) { return v[0] === st.v; })[0] || vs.filter(function (v) { return v[1] === "M"; })[0] || vs[0]; }
