@@ -1,0 +1,33 @@
+/* Only Bridges · content-card CTA buttons (.tw-btn) become rounded rectangles like the header menu pills:
+   site light blue #4DA6E8 with white text, site dark blue #1f2a36 on hover and keyboard focus.
+   tools/cms-card-buttons.js keeps this between the OBBTN markers, at the end of style.css.
+   The selectors start with html body and use !important, so they beat the modkit widget stylesheet
+   (which loads after style.css and draws these as 999px pills) and any other marked block, wherever it sits.
+   Only .tw-btn is touched: not the header menu, the header tool circles, the filter chips or form submit buttons. */
+html body .tw-mod .tw-btn:not(.tw-btn-ghost),
+html body section .tw-col-act .tw-btn:not(.tw-btn-ghost) {
+  border-radius: 4px !important;
+  background: #4DA6E8 !important;
+  background-color: #4DA6E8 !important;
+  border-color: #4DA6E8 !important;
+  color: #fff !important;
+  filter: none !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
+}
+html body .tw-mod .tw-btn:not(.tw-btn-ghost):hover,
+html body .tw-mod .tw-btn:not(.tw-btn-ghost):focus-visible,
+html body .tw-mod .tw-btn:not(.tw-btn-ghost):focus,
+html body section .tw-col-act .tw-btn:not(.tw-btn-ghost):hover,
+html body section .tw-col-act .tw-btn:not(.tw-btn-ghost):focus-visible,
+html body section .tw-col-act .tw-btn:not(.tw-btn-ghost):focus {
+  background: #1f2a36 !important;
+  background-color: #1f2a36 !important;
+  border-color: #1f2a36 !important;
+  color: #fff !important;
+  filter: none !important;
+}
+html body .tw-mod .tw-btn:not(.tw-btn-ghost):focus-visible,
+html body section .tw-col-act .tw-btn:not(.tw-btn-ghost):focus-visible {
+  outline: 3px solid #E07B39 !important;
+  outline-offset: 3px !important;
+}
