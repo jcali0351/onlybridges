@@ -136,7 +136,20 @@
   const strip = (t) => t.replace(/\n?\/\* OBGS?-START \*\/[\s\S]*?\/\* OBGS?-END \*\/\n?/g, "");
   const css = await current("style.css"), js = await current("site.js");
   if (!/\.obg[\s{.,:]/.test(css)) say("note: the template's style.css has no .obg rules (John's guide installer may not have run yet); they are not touched either way");
-  await put("style.css", strip(css) + "\n/* OBGS-START */\n" + cssNew + "\n/* OBGS-END */\n");
+
+  // Keep the header/heading colour block (OBHCOLOR) last, so a rerun that
+  // re-appends OBNB or OBGS cannot land after it and repaint the header black.
+  const pinObhcolor = (css) => {
+    const start = "/* OBHCOLOR-START */";
+    const end = "/* OBHCOLOR-END */";
+    const a = css.indexOf(start);
+    const b = css.indexOf(end);
+    if (a < 0 || b < a) return css;
+    const block = css.slice(a, b + end.length);
+    const rest = css.slice(0, a) + css.slice(b + end.length);
+    return rest.replace(/\s*$/, "\n") + "\n" + block + "\n";
+  };
+  await put("style.css", pinObhcolor(strip(css) + "\n/* OBGS-START */\n" + cssNew + "\n/* OBGS-END */\n"));
   await put("site.js", strip(js) + "\n/* OBGS-START */\n" + jsNew + "\n/* OBGS-END */\n");
   say("template updated (How To section only; " + css.length + " → style.css kept, " + js.length + " → site.js kept)");
 

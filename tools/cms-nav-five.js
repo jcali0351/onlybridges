@@ -174,7 +174,20 @@
   const jsNew = (await (await raw("cms/nav-five.js")).text()).replace("/*OBNB_MENU*/{}", JSON.stringify(menu));
   const strip = (t) => t.replace(/\n?\/\* OBNB-START \*\/[\s\S]*?\/\* OBNB-END \*\/\n?/g, "");
   const put = (path, text) => api("PUT", "/api/templates/" + tpl + "/file", { path, text });
-  await put("style.css", strip(liveCss) + "\n/* OBNB-START */\n" + cssNew + "\n/* OBNB-END */\n");
+
+  // Keep the header/heading colour block (OBHCOLOR) last, so a rerun that
+  // re-appends OBNB or OBGS cannot land after it and repaint the header black.
+  const pinObhcolor = (css) => {
+    const start = "/* OBHCOLOR-START */";
+    const end = "/* OBHCOLOR-END */";
+    const a = css.indexOf(start);
+    const b = css.indexOf(end);
+    if (a < 0 || b < a) return css;
+    const block = css.slice(a, b + end.length);
+    const rest = css.slice(0, a) + css.slice(b + end.length);
+    return rest.replace(/\s*$/, "\n") + "\n" + block + "\n";
+  };
+  await put("style.css", pinObhcolor(strip(liveCss) + "\n/* OBNB-START */\n" + cssNew + "\n/* OBNB-END */\n"));
   await put("site.js", strip(liveJs) + "\n/* OBNB-START */\n" + jsNew + "\n/* OBNB-END */\n");
   say("template patched (OBNB section only; logo/article/margin CSS not touched)");
 

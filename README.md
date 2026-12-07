@@ -59,3 +59,6 @@ inspection is published. It summarises FHWA data and says it is not an engineeri
 ## Logo
 White "ONLY BRIDGES" wordmark beside a cable-stayed bridge badge, for the dark header (`#1E2430`, white on it is 15.55:1).
 Files in `img/brand/`; the tab icon is `img/brand/favicon.svg` (the badge).
+
+
+Header and heading colour: `tools/cms-header-headings.js` (flags `HC2_DONE`/`HC2_LOG`) keeps `cms/obhcolor.css` as the last block of the live `style.css`, between `/* OBHCOLOR-START */` and `/* OBHCOLOR-END */`. It sets the header, dropdowns and mobile menu panel to #1f2a36 and headings on light backgrounds to #1f2a36; heroes, dark bands and the footer keep light headings. `cms-nav-five.js` and `cms_guides.js` move this block back to the end after re-adding their own. The name is letters only, so the template-rebuild installers carry it over.

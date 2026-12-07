@@ -1,0 +1,70 @@
+/* Only Bridges · header background and light-background headings, both #1f2a36.
+   tools/cms-header-headings.js keeps this between the OBHCOLOR markers, at the end of style.css.
+   Selectors are one element more specific than the black header (OBHDR) and the OBNB mobile panel,
+   and use !important, so this colour wins even if those blocks are moved after this one. */
+
+html body .top.tc-header,
+html body .style-bold .top,
+html body.ob-scrolled .top.tc-header,
+html body.ob-scrolled .style-bold .top {
+  background: #1f2a36 !important;
+  background-color: #1f2a36 !important;
+  background-image: none !important;
+}
+
+/* dropdown panels */
+html body .obnb-menu,
+html body .obgs-dd-menu,
+html body .obnb-sub-menu {
+  background: #1f2a36 !important;
+  background-color: #1f2a36 !important;
+}
+
+/* mobile menu panel only (desktop menu stays transparent so the header shows through) */
+@media (max-width: 800px) {
+  html body .top .menu,
+  html body .tc-header .menu {
+    background: #1f2a36 !important;
+    background-color: #1f2a36 !important;
+  }
+}
+
+/* Headings that sit on a light background. !important beats the orange heading block
+   and the columns widget stylesheet, which loads after style.css. */
+main h1, main h2, main h3, main h4, main h5, main h6,
+.ob-hist h1, .ob-hist h2, .ob-hist h3,
+.ob-essay h1, .ob-essay h2, .ob-essay h3,
+.obe-title,
+.obgs-head h1, .obgs-body h2, .obgs-body h3,
+.ob-3d-card h3, .ob-film h3 a,
+.tw-cols-cards .tw-col h3,
+.tw-col h2, .tw-col h3 {
+  color: #1f2a36 !important;
+}
+
+/* Keep headings light where the background is dark, a photo, or the footer. */
+.hero h1,
+.hero .hero-text h1,
+.obh-hero h1,
+.obe-hero .obe-title,
+.ob-essay .obe-hero .obe-title,
+.ob-botd h2,
+.ob-botd h2 a,
+.ob-prof-head h1,
+.ob-sh-hero h2,
+.cta h2,
+.tw-columns.tw-bg-brand h2,
+.tw-columns.tw-bg-brand h3,
+footer h1, footer h2, footer h3, footer h4, footer h5, footer h6,
+.site-footer h1, .site-footer h2, .site-footer h3, .site-footer h4,
+.bottom h1, .bottom h2, .bottom h3, .bottom h4, .bottom h5, .bottom h6,
+.tc-footer h1, .tc-footer h2, .tc-footer h3, .tc-footer h4 {
+  color: #fff !important;
+}
+.ob-ch-hero h2 { color: #F2C46A !important; }
+body .bottom .bottom-name,
+body .bottom .tc-h,
+body .tc-footer .bottom-name,
+body .tc-footer .tc-h {
+  color: #4DA6E8 !important;
+}
