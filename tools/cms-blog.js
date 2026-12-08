@@ -43,6 +43,7 @@
     throw new Error(method + " " + url + " failed after retries");
   }
   const get = (u) => fetch(u, { cache: "no-store", credentials: "same-origin" });
+  // Live-check list after a deploy: data.live_check = ["blog.html", "blog-<slug>.html" x4]
   let sid = O.siteId, tpl = O.template;
   const css0 = "/* OBBLOG-START */", css1 = "/* OBBLOG-END */";
   const cssRe = /\n?\/\* OBBLOG-START \*\/[\s\S]*?\/\* OBBLOG-END \*\/\n?/g;
@@ -127,7 +128,9 @@
   const dataRes = await fetch(O.raw + "data/cms/blog/index.json", { cache: "no-store" });
   if (!dataRes.ok) throw new Error("data/cms/blog/index.json is not in that commit (" + dataRes.status + "); run tools/build-blog.py and commit first. Nothing written.");
   const data = await dataRes.json();
-  if (!data.complete || !data.posts || !data.posts.length || !data.listing) throw new Error("the blog data is incomplete (images missing?); nothing written");
+  if (!data.complete || !data.posts || !data.posts.length || !data.listing) throw new Error("the blog data is incomplete (posts or images missing?); nothing written");
+  const EXPECT_POSTS = O.posts || 4;                     // the blog launches with 4 posts = 5 pages (blog + 4 posts)
+  if (data.posts.length !== EXPECT_POSTS) throw new Error("the blog data holds " + data.posts.length + " posts, expected " + EXPECT_POSTS + "; nothing written");
   const cssRes = await fetch(O.raw + "cms/obblog.css", { cache: "no-store" });
   if (!cssRes.ok) throw new Error("cms/obblog.css is not in that commit; nothing written");
   const cssSrc = await cssRes.text(), ci = cssSrc.indexOf(css0), cj = cssSrc.indexOf(css1);
@@ -147,6 +150,7 @@
                       blocks: p.blocks_html.map((h, i) => nb("blogp" + String(p.n).padStart(2, "0") + "b" + String(i + 1).padStart(2, "0"), fill(h))) })));
   const slugs = pageDefs.map((p) => p.slug);
   if (slugs.some((s) => !ours(s) || s.length > 40)) throw new Error("unexpected page address in the data; nothing written");
+  if (slugs.length !== EXPECT_POSTS + 1 || new Set(slugs).size !== slugs.length || slugs[0] !== "blog") throw new Error("expected exactly " + (EXPECT_POSTS + 1) + " blog pages (blog + " + EXPECT_POSTS + " posts), the data lists [" + slugs + "]; nothing written");
   const existed = slugs.filter((s) => pagesBefore.some((p) => p.slug === s));
   if (existed.length) say("already exist (will be rewritten in place): " + existed.join(", "));
 
@@ -197,6 +201,9 @@
       if (stable(after[p.slug]) !== stable(blocksBefore[p.slug])) problems.push("page " + p.slug + " changed");
     }
     const extra = pagesAfter.filter((p) => !pagesBefore.some((x) => x.id === p.id)).map((p) => p.slug).sort();
+    const strayBlog = pagesAfter.filter((p) => ours(p.slug) && slugs.indexOf(p.slug) < 0).map((p) => p.slug);
+    if (strayBlog.length) problems.push("the CMS has blog page(s) that are not in this build: " + strayBlog.join(", "));
+    if (slugs.filter((s) => after[s] !== undefined).length !== EXPECT_POSTS + 1) problems.push("not all " + (EXPECT_POSTS + 1) + " blog pages exist after writing");
     const wantExtra = slugs.filter((s) => existed.indexOf(s) < 0).sort();
     if (stable(extra) !== stable(wantExtra)) problems.push("new pages are [" + extra + "], expected [" + wantExtra + "]");
     for (const p of pageDefs) {

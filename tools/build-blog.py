@@ -12,7 +12,11 @@ Post format (front matter): title, slug, date, author, category, excerpt, hero_i
   The first "# Title" line in the body is dropped (the title comes from the front matter and must match it).
 
 Usage (from the repo root):
-  python3 tools/build-blog.py [--src /workspace/ob-blog] [--allow-missing]
+  python3 tools/build-blog.py [--src /workspace/ob-blog] [--expect 4] [--allow-missing]
+
+Launch size: 4 posts (files NN-*.md in <src>/posts; add --expect N to change). Every post needs its hero image and its inline
+images, and every credit must be filled in. The build refuses otherwise (missing posts, missing images, empty/TBD credits)
+unless --allow-missing (local previews only: the data is marked incomplete and the installer refuses it).
   git add img/blog data/cms/blog tools cms && git commit -m "Blog: images + pages" && git push origin only-bridges-blog
   python3 tools/build-blog.py --oneliner            # pinned one-liners for the commit just pushed
   python3 tools/build-blog.py --oneliner --check    # only the check-only one-liner (no data needed)
@@ -153,7 +157,9 @@ def fig(key, alt, cap, credit, w, h, cls="obblog-fig"):
 
 def convert(src_dir, rel, key, img_dir, missing, imgs_out):
     from PIL import Image
-    cand = [os.path.join(src_dir, rel)] + [os.path.join(src_dir, os.path.splitext(rel)[0] + e) for e in (".jpg", ".jpeg", ".png", ".webp")]
+    base = os.path.splitext(rel)[0]
+    cand = [os.path.join(src_dir, rel)] + [os.path.join(src_dir, base + e) for e in (".jpg", ".jpeg", ".png", ".webp")]
+    cand += [os.path.join(src_dir, os.path.dirname(rel), os.path.basename(base) + e) for e in (".jpg", ".jpeg", ".png", ".webp")]
     f = next((c for c in cand if os.path.isfile(c)), None)
     if not f: missing.append(rel); return 0, 0
     im = Image.open(f).convert("RGB")
@@ -169,6 +175,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(REPO, "data", "cms", "blog", "index.json"))
     ap.add_argument("--img-dir", default=os.path.join(REPO, "img", "blog"))
     ap.add_argument("--allow-missing", action="store_true")
+    ap.add_argument("--expect", type=int, default=4, help="number of posts the blog launches with (default 4)")
     ap.add_argument("--oneliner", action="store_true")
     ap.add_argument("--check", action="store_true", help="with --oneliner: only the check-only line")
     a = ap.parse_args()
@@ -188,7 +195,16 @@ def main():
             print("\n# 2. save in the CMS, do not publish:\n" + run(""))
             print("\n# 3. save and publish:\n" + run(",deploy:true"))
         return
-    files = sorted(glob.glob(os.path.join(a.src, "posts", "*.md")))
+    allmd = sorted(glob.glob(os.path.join(a.src, "posts", "*.md")))
+    files = [f for f in allmd if re.match(r"^\d{2}-", os.path.basename(f))]   # posts are NN-<slug>.md
+    skipped = [os.path.basename(f) for f in allmd if f not in files]
+    if skipped: print("ignoring non-post markdown: " + ", ".join(skipped))
+    img_dir_src = os.path.join(a.src, "images")
+    have = sorted(os.path.basename(x) for x in glob.glob(os.path.join(img_dir_src, "*")) if os.path.isfile(x)) if os.path.isdir(img_dir_src) else []
+    print("found %d post(s): %s" % (len(files), ", ".join(os.path.basename(f) for f in files)))
+    print("found %d image file(s) in %s" % (len(have), img_dir_src))
+    if len(files) != a.expect:   # always refuse: --allow-missing only relaxes images and credits
+        fail("expected %d posts in %s/posts, found %d (%s). Nothing written." % (a.expect, a.src, len(files), ", ".join(os.path.basename(f) for f in files) or "none"))
     if not files: fail("no posts in %s/posts" % a.src)
     posts, missing, nimg = [], [], 0
     for path in files:
@@ -203,7 +219,7 @@ def main():
         imgs.append({"key": hk, "path": "img/blog/%s.webp" % hk, "alt": fm["hero_alt"], "width": hw, "height": hh, "role": "hero"})
         hero_credit = fm["hero_credit"] if re.match(r"(?i)(photo|credit|image|source)", fm["hero_credit"]) else "Photo: " + fm["hero_credit"]
         hero_credit = re.sub(r"^(?i:credit):\s*", "Credit: ", hero_credit)
-        out = []
+        out, nref = [], 0
         for k, v in items:
             if k in ("h2", "h3", "h4"): out.append("<%s%s>%s</%s>" % (k, ' id="%s"' % slugify(v) if k == "h2" else "", inline(v), k))
             elif k == "p": out.append("<p>%s</p>" % inline(v))
@@ -215,7 +231,7 @@ def main():
                 out.append('<div class="obblog-table-wrap"><table class="obblog-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
                     "".join("<th>%s</th>" % inline(c) for c in hd), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r) for r in rows)))
             elif k == "img":
-                alt, rel, cap = v
+                alt, rel, cap = v; nref += 1
                 c, cr = split_caption(cap, "%s image %s" % (where, rel)); check_credit(cr, "%s image %s" % (where, rel), a.allow_missing)
                 key = stem(rel)
                 if any(x["key"] == key for x in imgs): fail("%s: image name %s used twice" % (where, key))
@@ -223,7 +239,8 @@ def main():
                 imgs.append({"key": key, "path": "img/blog/%s.webp" % key, "alt": alt, "width": w, "height": h, "role": "inline"})
                 out.append(fig(key, alt, c, cr, w, h))
         words = len(re.findall(r"\S+", " ".join(l for l in body.split("\n") if not IMG_RE.match(l.strip()))))
-        posts.append({"fm": fm, "src": where, "imgs": imgs, "body_html": out, "hero_credit": hero_credit, "mins": max(1, math.ceil(words / 220)), "body_plain": md_words(body, fm["title"])})
+        if nref < 1 and not a.allow_missing: fail("%s: no inline images (each post needs its hero and its inline images)" % where)
+        posts.append({"fm": fm, "src": where, "inline_refs": nref, "imgs": imgs, "body_html": out, "hero_credit": hero_credit, "mins": max(1, math.ceil(words / 220)), "body_plain": md_words(body, fm["title"])})
         nimg += len(imgs)
     posts.sort(key=lambda p: p["fm"]["date"], reverse=True)  # stable: the same date keeps file order
     for n, p in enumerate(posts, 1): p["n"] = n; p["slug"] = "blog-" + p["fm"]["slug"]
@@ -240,7 +257,7 @@ def main():
             crumbs, meta(p, " · By %s" % E(fm["author"])), E(fm["title"]), E(fm["excerpt"]))
         cover = fig(hero["key"], hero["alt"], "", p["hero_credit"], hero["width"], hero["height"], "obblog-cover").replace('loading="lazy" ', "")
         b2 = '<div class="obblog"><article class="obblog-article">%s\n%s</article></div>' % (cover, "\n".join(p["body_html"]))
-        others = [q for q in posts if q is not p]
+        others = [q for q in posts if q is not p][:3]  # newest first (posts are sorted by date), at most 3
         b3 = '<div class="obblog"><section class="obblog-related"><h2>More from the blog</h2><ul>%s<li><a class="obblog-all" href="blog.html">All posts</a></li></ul></section></div>' % "".join(
             '<li><a href="%s.html">%s</a></li>' % (q["slug"], E(q["fm"]["title"])) for q in others)
         out_posts.append({"n": p["n"], "slug": p["slug"], "title": fm["title"], "src": p["src"], "date": fm["date"], "seo_description": fm["excerpt"][:300],
@@ -266,11 +283,14 @@ def main():
         art = q["blocks_html"][1].split("</figure>", 1)[1]
         if text_of(art) != q["words"]: fail("TEXT MISMATCH in %s: the generated article text differs from the markdown" % q["slug"])
         del q["words"]
-    out = {"version": 1, "complete": not missing, "total_images": nimg, "nav": {"label": "Blog", "link": "blog"},
+    ok_posts = len(out_posts) == a.expect
+    out = {"version": 1, "complete": (not missing) and ok_posts, "expected_posts": a.expect, "total_images": nimg, "nav": {"label": "Blog", "link": "blog"},
+           "live_check": ["blog.html"] + [q["slug"] + ".html" for q in out_posts],
            "listing": {"slug": "blog", "title": "Blog", "seo_title": "Blog | Only Bridges", "seo_description": LISTING_LEAD, "blocks_html": [listing_html]},
            "posts": out_posts}
     if missing and not a.allow_missing: fail("%d image(s) missing in %s: %s. Nothing written." % (len(missing), a.src, ", ".join(missing)))
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    if not ok_posts: fail("expected %d posts, built %d. Nothing written." % (a.expect, len(out_posts)))
     json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("wrote %s: listing + %d posts, %d images%s" % (a.out, len(out_posts), nimg, " (%d MISSING, dry run: not installable)" % len(missing) if missing else ""))
     for p in out_posts: print("  %s  %s  (%d blocks, %d images)" % (p["slug"], p["date"], len(p["blocks_html"]), len(p["images"])))
