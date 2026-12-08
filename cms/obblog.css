@@ -1,0 +1,87 @@
+/* OBBLOG-START */
+/* Only Bridges: Blog (listing + posts). Layout follows the Tenshi blog (hero band, card grid with a featured first card,
+   narrow article, related box), in Only Bridges colours: header #1f2a36, light blue #4DA6E8, orange #E07B39.
+   tools/cms-blog.js keeps this block between the OBBLOG markers in style.css. Classes only, no image links. */
+.obblog { max-width: 1120px; margin: 0 auto; padding: 0 20px; color: #1f2a36; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; box-sizing: border-box; }
+.obblog *, .obblog *::before, .obblog *::after { box-sizing: border-box; }
+.obblog a { color: #1c6fb0; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.obblog a:hover { color: #E07B39; }
+.obblog-hero { background: linear-gradient(135deg, #1f2a36 0%, #2a3b4d 100%); color: #fff; border-radius: 14px; border-bottom: 4px solid #E07B39; padding: 52px 44px; margin: 28px 0; }
+.obblog-hero h1 { font-family: Oswald, "Arial Narrow", Impact, sans-serif; font-weight: 600; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.15; letter-spacing: .01em; text-transform: none; color: #fff !important; margin: .35em 0 .4em; max-width: 24ch; }
+.obblog-hero-post h1 { max-width: 30ch; font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+.obblog-lead { font-size: 1.12rem; line-height: 1.6; color: #dbe6f1 !important; max-width: 64ch; margin: 0; }
+.obblog-crumbs { font-size: .85rem; color: #b9c7d6 !important; margin: 0 0 18px; }
+.obblog-crumbs a, .obblog-hero a { color: #4DA6E8; }
+.obblog-crumbs a:hover, .obblog-hero a:hover { color: #fff; }
+.obblog-sep { opacity: .6; margin: 0 .25em; }
+.obblog-meta { font-size: .85rem; color: #5f6e7d; margin: 0 0 .6em; display: flex; flex-wrap: wrap; gap: .35em .6em; align-items: center; }
+.obblog-hero .obblog-meta { color: #b9c7d6 !important; margin-bottom: .2em; }
+.obblog-cat { display: inline-block; background: #E07B39; color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+
+/* listing */
+.obblog-list h2 { text-transform: none; font-family: Oswald, "Arial Narrow", Impact, sans-serif; font-size: 1.7rem; color: #1f2a36 !important; margin: 0 0 18px; padding-bottom: 8px; border-bottom: 3px solid #4DA6E8; display: inline-block; }
+.obblog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 48px; }
+.obblog-card { background: #fff; border: 1px solid #dde5ee; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(31, 42, 54, .07); transition: box-shadow .2s ease, transform .2s ease; }
+.obblog-card:hover { box-shadow: 0 8px 22px rgba(31, 42, 54, .15); transform: translateY(-2px); }
+.obblog-card-fig { display: block; background: #1f2a36; }
+.obblog-card-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.obblog-card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+.obblog-card h3 { font-family: Oswald, "Arial Narrow", Impact, sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.3; margin: .1em 0 .5em; }
+.obblog-card h3 a { color: #1f2a36 !important; text-decoration: none; }
+.obblog-card h3 a:hover { color: #E07B39 !important; }
+.obblog-intro { font-size: .96rem; line-height: 1.6; color: #3d4b59; margin: 0 0 .9em; }
+.obblog-card-body p:last-child { margin: auto 0 0; }
+.obblog-read { display: inline-block; font-weight: 600; color: #fff !important; background: #E07B39; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: .9rem; }
+.obblog-read:hover { background: #1f2a36; }
+.obblog-card.is-feature { grid-column: 1 / -1; flex-direction: row; }
+.obblog-card.is-feature .obblog-card-fig { flex: 1.25; }
+.obblog-card.is-feature .obblog-card-fig img { height: 100%; aspect-ratio: auto; min-height: 280px; }
+.obblog-card.is-feature .obblog-card-body { flex: 1; justify-content: center; padding: 30px 34px; }
+.obblog-card.is-feature h3 { font-size: 1.7rem; }
+
+/* post */
+.obblog-article { max-width: 760px; margin: 0 auto 36px; font-size: 1.06rem; line-height: 1.75; color: #1f2a36; }
+.obblog-article p { margin: 0 0 1.15em; }
+.obblog-article h2 { font-family: Oswald, "Arial Narrow", Impact, sans-serif; font-weight: 600; font-size: 1.75rem; line-height: 1.25; margin: 2em 0 .55em; padding-top: .5em; border-top: 3px solid #4DA6E8; color: #1f2a36 !important; text-transform: none; }
+.obblog-article h3 { font-family: Oswald, "Arial Narrow", Impact, sans-serif; font-weight: 500; font-size: 1.3rem; margin: 1.6em 0 .4em; color: #E07B39 !important; text-transform: none; }
+.obblog-article h4 { font-size: 1.05rem; margin: 1.3em 0 .3em; }
+.obblog-article ul, .obblog-article ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.obblog-article li { margin: 0 0 .5em; }
+.obblog-article li::marker { color: #E07B39; font-weight: 700; }
+.obblog-article blockquote { margin: 1.5em 0; padding: .4em 0 .4em 1.2em; border-left: 4px solid #E07B39; color: #3d4b59; font-style: italic; }
+.obblog-article blockquote p { margin: 0; }
+.obblog-article hr { border: 0; border-top: 1px solid #dde5ee; margin: 2em 0; }
+.obblog-cover, .obblog-fig { margin: 1.6em 0; }
+.obblog-cover { margin-top: 0; }
+.obblog-cover img, .obblog-fig img { display: block; width: 100%; height: auto; border-radius: 10px; background: #e8edf3; }
+.obblog-article figcaption { font-size: .88rem; line-height: 1.5; color: #4a5866; margin-top: .55em; }
+.obblog-credit { color: #5f6e7d; font-style: italic; }
+.obblog-table-wrap { overflow-x: auto; margin: 1.5em 0; border: 1px solid #dde5ee; border-radius: 10px; -webkit-overflow-scrolling: touch; }
+.obblog-table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; min-width: 520px; }
+.obblog-table th { background: #1f2a36; color: #fff; text-align: left; font-weight: 600; padding: 10px 14px; }
+.obblog-table td { padding: 10px 14px; border-top: 1px solid #e6ecf2; vertical-align: top; }
+.obblog-table tbody tr:nth-child(even) td { background: #f4f8fc; }
+.obblog-table td:first-child { font-weight: 600; color: #1f2a36; }
+.obblog-related { max-width: 760px; margin: 0 auto 56px; background: #f4f8fc; border: 1px solid #dde5ee; border-left: 5px solid #4DA6E8; border-radius: 10px; padding: 22px 26px; }
+.obblog-related h2 { font-family: Oswald, "Arial Narrow", Impact, sans-serif; font-size: 1.35rem; margin: 0 0 .6em; color: #1f2a36 !important; text-transform: none; }
+.obblog-related ul { list-style: none; margin: 0; padding: 0; }
+.obblog-related li { margin: 0 0 .55em; line-height: 1.45; }
+.obblog-related li:last-child { margin: 1em 0 0; }
+.obblog-all { display: inline-block; font-weight: 600; color: #fff !important; background: #E07B39; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: .9rem; }
+.obblog-all:hover { background: #1f2a36; }
+
+@media (max-width: 900px) {
+  .obblog-card.is-feature { flex-direction: column; }
+  .obblog-card.is-feature .obblog-card-fig img { height: auto; aspect-ratio: 16 / 9; min-height: 0; }
+  .obblog-card.is-feature .obblog-card-body { padding: 20px 22px 24px; }
+}
+@media (max-width: 600px) {
+  .obblog { padding: 0 14px; }
+  .obblog-hero { padding: 30px 20px; margin: 16px 0; border-radius: 10px; }
+  .obblog-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .obblog-card.is-feature h3 { font-size: 1.35rem; }
+  .obblog-article { font-size: 1rem; line-height: 1.7; }
+  .obblog-article h2 { font-size: 1.45rem; }
+  .obblog-related { padding: 18px 18px; }
+}
+/* OBBLOG-END */
