@@ -48,10 +48,14 @@
     css1].join("\n");
 
   // ---- 0. the pinned raw URL, the data, and every image URL must answer 200 ----
+  const CHECK = O.check === true;
+  let data = { pages: [] };
+  if (CHECK && !O.raw) say("check-only mode: no BG.raw given, skipping the guide data and image checks");
+  else {
   if (!O.raw || !/^https:\/\/raw\.githubusercontent\.com\/jcali0351\/onlybridges\/[0-9a-f]{7,40}\/$/.test(O.raw)) throw new Error("BG.raw must be https://raw.githubusercontent.com/jcali0351/onlybridges/<commit hash>/ (a pinned commit, not a branch).");
   const dataRes = await fetch(O.raw + "data/cms/backyard/index.json", { cache: "no-store" });
   if (!dataRes.ok) throw new Error("data/cms/backyard/index.json is not in that commit (" + dataRes.status + "); run tools/build-backyard-guides.py and commit first");
-  const data = await dataRes.json();
+  data = await dataRes.json();
   if (!data.pages || data.pages.length !== 5 || data.total_images !== 61) throw new Error("expected 5 pages and 61 images in the data file");
   const urls = [];
   for (const p of data.pages) {
@@ -65,6 +69,7 @@
   }
   if (bad.length) throw new Error(bad.length + " image URL(s) would 404, nothing written: " + bad.slice(0, 5).join(" | "));
   say("data ok: 5 pages, 61 images; all " + uniq.length + " image URLs answer 200 at the pinned commit");
+  }
   const fill = (s) => s.split("{{RAW}}").join(O.raw);
   const nb = (id, html) => ({ id, type: "html", data: { html } });
   const newBlocks = (p) => p.blocks_html.map((h, i) => nb("bg" + p.n + "b" + String(i + 1).padStart(2, "0"), fill(h)));
@@ -97,9 +102,70 @@
   const cssBefore = await tplFile("style.css"), jsBefore = await tplFile("site.js");
   window.BG_SNAPSHOT = { takenAt: new Date().toISOString(), siteId: sid, pages: pagesBefore, blocks: JSON.parse(JSON.stringify(blocksBefore)), css: cssBefore, js: jsBefore };
   say("snapshot: " + pagesBefore.length + " pages, style.css " + cssBefore.length + " chars, site.js " + jsBefore.length + " chars");
-  const slugs = data.pages.map((p) => p.slug);
+  const slugs = CHECK ? [] : data.pages.map((p) => p.slug);
   const existed = slugs.filter((s) => pagesBefore.some((p) => p.slug === s));
   if (existed.length) say("already exist (will be rewritten in place): " + existed.join(", "));
+
+
+  // ---- 1b. SAVED-vs-LIVE guard: John's pending CMS edits must never be published by a deploy ----
+  // For every existing page, compare the saved state (/sites/<sid>/preview/<slug>) with the live page
+  // (<live>/<slug>.html?cb=...), plus style.css and site.js. Known preview-vs-hosted differences are normalized away
+  // (fonts path, canonical/SEO tags, ?v= stamps, image width/height/decoding, link and asset prefixes, the visit pixel).
+  const LIVE = (O.live || "https://onlybridges.tenshisystems.com/").replace(/\/?$/, "/");
+  const cb = () => "cb=" + Date.now() + Math.random().toString(16).slice(2, 8);
+  function norm(html) {
+    let s = String(html).replace(/\r/g, "");
+    s = s.replace(/<link\b[^>]*\brel=["']?(?:canonical|alternate)["']?[^>]*>/gi, "");
+    s = s.replace(/<meta\b[^>]*\b(?:property|name)=["'](?:og|twitter):[^"']*["'][^>]*>/gi, "");
+    s = s.replace(/<script\b[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi, "");
+    s = s.replace(/<style\b[^>]*id=["']tc-img-auto["'][^>]*>[\s\S]*?<\/style>/gi, "");
+    s = s.replace(/<img\b[^>]*__visit\?[^>]*>/gi, "");
+    s = s.replace(/<link\b[^>]*rel=["']?preload["']?[^>]*as=["']?font["']?[^>]*>/gi, "");
+    s = s.replace(new RegExp("/sites/" + sid + "/preview/([a-z0-9-]*)(?:\\?edit=1)?", "gi"), (_, g) => (!g || g === "index") ? "index.html" : g + ".html");
+    s = s.replace(new RegExp("/m/" + sid + "/", "g"), "media/");
+    s = s.replace(new RegExp("/t/" + tpl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "/", "g"), "");
+    s = s.replace(/\/static\/widgets\//g, "widgets/").replace(/\/static\/fonts\//g, "fonts/").replace(/\/static\//g, "");
+    s = s.replace(/https?:\/\/onlybridges\.tenshisystems\.com\//gi, "");
+    s = s.replace(/\?v=[0-9a-f]{6,}/gi, "").replace(/[?&]cb=[^"'&\s>]*/gi, "");
+    s = s.replace(/<(img|source|video)\b[^>]*>/gi, (tag) => tag.replace(/\s(?:width|height)=["']?\d+["']?/gi, "").replace(/\sdecoding=["']?async["']?/gi, "")
+      .replace(/\sclass=(["'])(.*?)\1/i, (m, q, c) => { const n = c.split(/\s+/).filter((x) => x && x !== "tc-sz").join(" "); return n ? " class=" + q + n + q : ""; }));
+    s = s.replace(/action=["']#["']/gi, 'action="__form"');
+    return s.replace(/>\s+</g, "><").replace(/\s+/g, " ").trim();
+  }
+  function firstDiff(a, b) {
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    return { at: i, saved: a.slice(Math.max(0, i - 60), i + 120), live: b.slice(Math.max(0, i - 60), i + 120) };
+  }
+  async function liveText(path) {
+    try { const r = await fetch(LIVE + path + (path.includes("?") ? "&" : "?") + cb(), { cache: "no-store", mode: "cors" }); if (!r.ok) return { err: "HTTP " + r.status }; return { text: await r.text() }; }
+    catch (e) { return { err: "could not read it from the CMS tab (" + (e && e.message) + "); the live site sends no CORS header, so the browser may block this read" }; }
+  }
+  async function savedLiveGuard() {
+    const diffs = [], unreadable = [];
+    const check = async (name, savedUrl, livePath, isPage) => {
+      let saved;
+      try { const r = await get(savedUrl); if (!r.ok) { unreadable.push(name + ": saved state HTTP " + r.status); return; } saved = await r.text(); } catch (e) { unreadable.push(name + ": saved state " + e.message); return; }
+      const lv = await liveText(livePath);
+      if (lv.err) { unreadable.push(name + ": live " + lv.err); return; }
+      const a = isPage ? norm(saved) : norm(saved), b = norm(lv.text);
+      if (a !== b) diffs.push({ name, ...firstDiff(a, b) });
+    };
+    const jobs = pagesBefore.map((p) => [p.slug, "/sites/" + sid + "/preview/" + p.slug, p.slug + ".html", true])
+      .concat([["style.css", "/t/" + tpl + "/style.css", "style.css", false], ["site.js", "/t/" + tpl + "/site.js", "site.js", false]]);
+    for (let i = 0; i < jobs.length; i += 5) await Promise.all(jobs.slice(i, i + 5).map((j) => check(...j)));
+    window.BG_SAVED_VS_LIVE = { checked: jobs.length, differing: diffs.map((d) => d.name), unreadable, details: diffs };
+    if (unreadable.length) say("saved-vs-live: could not compare " + unreadable.length + " item(s): " + unreadable.slice(0, 4).join(" | "));
+    if (diffs.length) say("saved-vs-live: DIFFERENT: " + diffs.map((d) => d.name).join(", "));
+    if (!diffs.length && !unreadable.length) say("saved-vs-live: identical for all " + jobs.length + " items (" + pagesBefore.length + " pages + style.css + site.js)");
+    return { ok: !diffs.length && !unreadable.length, diffs, unreadable };
+  }
+  const guard = await savedLiveGuard();
+  if (O.check === true) {
+    say("check-only mode: nothing was written" + (guard.ok ? "; saved and live match" : "; saved and live DO NOT match, do not deploy"));
+    window.BG_DONE = true; return;
+  }
+  if (!guard.ok) throw new Error("Aborted before any write: the saved CMS state differs from the live site (or could not be compared): " +
+    guard.diffs.map((d) => d.name).concat(guard.unreadable).join(", ") + ". See window.BG_SAVED_VS_LIVE.");
 
   // ---- 2. expected end state ----
   const howId = pagesBefore.find((p) => p.slug === "how-to").id, howBefore = blocksBefore["how-to"];
