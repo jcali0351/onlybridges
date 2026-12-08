@@ -1,0 +1,6 @@
+/* Only Bridges: home hero photo, a night cable-stayed bridge (images pinned in the repo, img/hero). */
+html body section.hero.at-hero[style*="golden-gate-bridge-dusk"] { --hero-img: url("https://raw.githubusercontent.com/jcali0351/onlybridges/fdabdea44cffda3f10cc4100dd8764b95906d210/img/hero/night-bridge-1920.webp") !important; background-position: center, 50% 55% !important; }
+@media (max-width: 1280px) { html body section.hero.at-hero[style*="golden-gate-bridge-dusk"] { --hero-img: url("https://raw.githubusercontent.com/jcali0351/onlybridges/fdabdea44cffda3f10cc4100dd8764b95906d210/img/hero/night-bridge-1280.webp") !important; } }
+@media (max-width: 700px) { html body section.hero.at-hero[style*="golden-gate-bridge-dusk"] { --hero-img: url("https://raw.githubusercontent.com/jcali0351/onlybridges/fdabdea44cffda3f10cc4100dd8764b95906d210/img/hero/night-bridge-800.webp") !important; background-position: center, 35% 50% !important; } }
+html body section.hero.at-hero[style*="golden-gate-bridge-dusk"] { min-height: calc(100vh - 72px) !important; min-height: calc(100svh - 72px) !important; display: flex !important; align-items: center !important; }
+html body section.hero.at-hero[style*="golden-gate-bridge-dusk"] > .hero-in { width: 100%; }
