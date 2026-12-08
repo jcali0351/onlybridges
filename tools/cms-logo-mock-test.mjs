@@ -22,9 +22,26 @@ function pageHtml(slug, logoSrc, blocks) {
   return '<!doctype html><html><head><title>' + slug + '</title></head><body class="style-bold">' + header.split(OLDSRC).join(logoSrc) +
     '<main id="main">' + renderBlocks(blocks) + '</main>' + footer + '</body></html>';
 }
+const PAGE_DIR = process.env.PAGES || "/workspace/ob-logo-fix/live/pages";
+// saved preview = the published page minus the publish-only additions: the __visit pixel, the tc-img-auto style, the tc-sz class;
+// media served as /m/96/<file> and links as /sites/96/preview/<slug>
+const toPreview = (html) => {
+  let h = html;
+  h = h.replace(/\n?\s*<img src="__visit\?p=[^"]*"[^>]*>/g, "");
+  h = h.replace(/<style\b[^>]*id=["']tc-img-auto["'][^>]*>[\s\S]*?<\/style>/gi, "");
+  h = h.replace(/<(img|source|video)\b[^>]*>/gi, (tag) => tag.replace(/\sclass=(["'])(.*?)\1/i, (m, q, c) => { const n = c.split(/\s+/).filter((x) => x && x !== "tc-sz").join(" "); return n ? " class=" + q + n + q : ""; }));
+  h = h.replace(/(src|srcset)="media\/([^"?]+)(\?v=[0-9a-f]+)?"/g, '$1="/m/96/$2"');
+  h = h.replace(/(href|action)="(?!https?:|mailto:|tel:|#|\/)([a-z0-9-]*)\.html(#[^"]*)?"/g, (m, a, s, f) => a + '="/sites/96/preview/' + (s || "index") + (f || "") + '"');
+  return h;
+};
 function makeCms(opts = {}) {
   const S = { pages: [], css: liveCss, js: liveJs, layout: layout0, writes: [], deploy: 0, published: null, hook: null };
-  ["index", "about", "how-to", "history", "statistics", "engineering", "news", "world-map", "contact", "shop", "forum"].forEach((s, i) =>
+  if (opts.realPages) {
+    fs.readdirSync(PAGE_DIR).filter((f) => f.endsWith(".html")).sort().forEach((f, i) => {
+      const pub = fs.readFileSync(PAGE_DIR + "/" + f, "utf8");
+      S.pages.push({ id: 1000 + i, slug: f.replace(/\.html$/, ""), title: f, blocks: [], pub, saved: toPreview(pub) });
+    });
+  } else ["index", "about", "how-to", "history", "statistics", "engineering", "news", "world-map", "contact", "shop", "forum"].forEach((s, i) =>
     S.pages.push({ id: 100 + i, slug: s, title: s, blocks: [{ id: "b" + i, type: "html", data: { html: "<h1>" + s + " page</h1><p>Text for " + s + ".</p>" } }] }));
   const logoRendered = () => { const m = S.layout.match(/<a\b[^>]*\bclass="[^"]*\bbrand\b[^"]*"[^>]*>[\s\S]*?<\/a>/i)[0].match(/<img\b[^>]*\ssrc="([^"]*)"/i); const s = m[1]; return /\{\{/.test(s) ? OLDSRC : s; };
   const publish = () => { S.published = { css: S.css, js: S.js, logo: logoRendered(), blocks: {} }; for (const p of S.pages) S.published.blocks[p.slug] = JSON.parse(JSON.stringify(p.blocks)); };
@@ -44,10 +61,14 @@ function makeCms(opts = {}) {
     if (u === "/sites/96/pages") return res(200, listHtml());
     let m;
     if ((m = u.match(/^\/sites\/96\/builder\/(\d+)$/))) { const p = S.pages.find((x) => x.id === +m[1]); return res(200, '<script id="builder-data" type="application/json">' + JSON.stringify({ blocks: p.blocks }) + "</script>"); }
-    if ((m = u.match(/^\/sites\/96\/preview\/([a-z0-9-]+)$/))) { const p = S.pages.find((x) => x.slug === m[1]); return p ? res(200, pageHtml(p.slug, logoRendered(), p.blocks)) : res(404, ""); }
+    if ((m = u.match(/^\/sites\/96\/preview\/([a-z0-9-]+)$/))) { const p = S.pages.find((x) => x.slug === m[1]); if (!p) return res(404, "");
+      if (p.saved !== undefined) return res(200, opts.savedMutate ? opts.savedMutate(p.slug, p.saved) : p.saved);
+      return res(200, pageHtml(p.slug, logoRendered(), p.blocks)); }
     if ((m = u.match(/^\/s\/onlybridges\/([a-z0-9-]+)\.(html|css|js)$/))) {
       if (m[2] === "css") return res(200, S.published.css); if (m[2] === "js") return res(200, S.published.js);
-      { const p = S.pages.find((x) => x.slug === m[1]); return p ? res(200, pageHtml(m[1], S.published.logo, S.published.blocks[m[1]])) : res(404, ""); }
+      { const p = S.pages.find((x) => x.slug === m[1]); if (!p) return res(404, "");
+      if (p.pub !== undefined) return res(200, opts.pubMutate ? opts.pubMutate(m[1], p.pub) : p.pub);
+      return res(200, pageHtml(m[1], S.published.logo, S.published.blocks[m[1]])); }
     }
     if ((m = u.match(/^\/t\/only-bridges\/(style\.css|site\.js)$/))) return res(200, m[1] === "style.css" ? S.css : S.js);
     if (u === "/templates/only-bridges") return res(200, '<html><body><textarea class="code" id="code">' + esc(S.layout) + "</textarea></body></html>");
@@ -140,6 +161,44 @@ let saved;
 {
   const S = makeCms(); const r = await run(S, { raw: "https://raw.githubusercontent.com/jcali0351/onlybridges/only-bridges-logo/", deploy: true });
   ok("unpinned raw: refused, nothing written", /pinned commit/.test(stopped(r)) && S.writes.length === 0);
+}
+// ---- real published pages (443 live pages) with the CMS publish-step additions (tc-sz class on sized <img>, tc-img-auto style, __visit pixel) ----
+const differ = (r) => ((r.diff && r.diff.stepA && r.diff.stepA.differing) || []).map((d) => d.slug + " [" + d.parts.join("/") + "]");
+const inBody = (h, fn) => { const i = h.search(/<main\b/i), j = h.search(/<\/main>/i); if (i < 0 || j < 0) throw new Error("no main"); return h.slice(0, i) + fn(h.slice(i, j)) + h.slice(j); };
+// (1) clean copy: published has tc-sz + tc-img-auto, saved does not
+{
+  const S = makeCms({ realPages: true }); const r = await run(S, { raw: RAW, check: true });
+  const withSz = S.pages.filter((p) => /class="tc-sz"/.test(p.pub)).length, savedSz = S.pages.filter((p) => /tc-sz/.test(p.saved)).length;
+  ok("(1) real pages, clean: published pages carrying tc-sz = " + withSz + ", saved previews carrying tc-sz = " + savedSz, withSz > 0 && savedSz === 0);
+  ok("(1) real pages, clean: Step A passes on all " + (r.diff && r.diff.stepA ? r.diff.stepA.compared : "?") + " pages, no writes", r.done && !stopped(r) && r.diff.stepA.ok && S.writes.length === 0, stopped(r) + " " + differ(r).join(", "));
+}
+// (2) "bridges" -> "spans" in the saved about page body text
+{
+  let n = 0;
+  const S = makeCms({ realPages: true, savedMutate: (slug, h) => slug !== "about" ? h : inBody(h, (b) => b.replace(/>([^<]*)</g, (m, t) => { if (n || !/\bbridges\b/.test(t)) return m; n++; return ">" + t.replace(/\bbridges\b/, "spans") + "<"; })) });
+  const r = await run(S, { raw: RAW, check: true });
+  ok("(2) about text bridges->spans: replaced " + n + " text node(s); Step A flags exactly [about]", n >= 1 && stopped(r).length > 0 && JSON.stringify(differ(r)) === JSON.stringify(["about [text]"]) && S.writes.length === 0, stopped(r) + " " + differ(r).join(", "));
+}
+// (3) a different, real class "foo" added to one element on one saved page
+{
+  let added = 0;
+  const S = makeCms({ realPages: true, savedMutate: (slug, h) => slug !== "history" ? h : inBody(h, (b) => b.replace(/<section\b([^>]*)class="([^"]*)"/i, (m, pre, c) => { added++; return '<section' + pre + 'class="' + c + ' foo"'; })) });
+  const r = await run(S, { raw: RAW, check: true });
+  ok("(3) extra class foo on history: added " + added + "; Step A flags exactly [history] in classes", added === 1 && stopped(r).length > 0 && JSON.stringify(differ(r)) === JSON.stringify(["history [classes]"]) && S.writes.length === 0, stopped(r) + " " + differ(r).join(", "));
+}
+// (3b) extra: a class that merely starts with tc-sz ("tc-sz2") must still count
+{
+  let added = 0;
+  const S = makeCms({ realPages: true, pubMutate: (slug, h) => slug !== "contact" ? h : inBody(h, (b) => b.replace(/<section\b([^>]*)class="([^"]*)"/i, (m, pre, c) => { added++; return '<section' + pre + 'class="' + c + ' tc-sz2"'; })) });
+  const r = await run(S, { raw: RAW, check: true });
+  ok("(3b) class tc-sz2 on published contact: flagged exactly [contact] in classes", added === 1 && JSON.stringify(differ(r)) === JSON.stringify(["contact [classes]"]), stopped(r) + " " + differ(r).join(", "));
+}
+// (4) foreign header logo in the saved preview
+{
+  let changed = 0;
+  const S = makeCms({ realPages: true, savedMutate: (slug, h) => h.replace(/(<a\b[^>]*\bclass="[^"]*\bbrand\b[^"]*"[^>]*>\s*<img\b[^>]*\ssrc=")[^"]*(")/i, (m, a, b) => { changed++; return a + "/m/96/some-other-logo-1234-320.webp" + b; }) });
+  const r = await run(S, { raw: RAW, check: true });
+  ok("(4) foreign header logo: changed on " + changed + " saved pages; Step A stops (header logo differs), no writes", changed > 0 && /STEP A FAILED/.test(stopped(r)) && /header logo differs/.test(stopped(r)) && S.writes.length === 0, stopped(r));
 }
 const fails = results.filter((x) => !x.pass).length;
 console.log("\n" + (results.length - fails) + "/" + results.length + " passed");

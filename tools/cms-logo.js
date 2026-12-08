@@ -128,6 +128,15 @@
     // the published build adds the CMS visit counter <img src="__visit?p=<slug>"> just before </body>; the saved preview never has it
     const isVisit = (i) => /^__visit(\?|$)/.test(i.getAttribute("src") || "");
     const imgs = q("img").filter((i) => i !== logo && !isVisit(i)).map((i) => normImg(i.getAttribute("src")));
+    // The CMS publish step adds class "tc-sz" to sized <img> tags and injects <style id="tc-img-auto">:where(.tc-sz){height:auto}</style>
+    // into the published build only (platform/cms/assets.py). Normalise BOTH sides the same way (as the guides installer does):
+    // drop that style block, and drop only the "tc-sz" token from class attributes (dropping the attribute if it is left empty).
+    // Any other class difference still counts.
+    doc.querySelectorAll('style[id="tc-img-auto"]').forEach((n) => n.remove());
+    q("[class]").forEach((e) => {
+      const n = String(e.getAttribute("class")).split(/\s+/).filter((x) => x && x !== "tc-sz");
+      if (n.length) e.setAttribute("class", n.join(" ")); else e.removeAttribute("class");
+    });
     const cls = q("[class]").map((e) => e.tagName.toLowerCase() + "." + String(e.getAttribute("class")).trim().split(/\s+/).sort().join(".")).sort();
     const counts = ["header", "footer", "h1", "h2", "h3", "section", "article", "figure", "table", "li", "p", "img", "nav", "button"].map((t) => q(t).length - (t === "img" ? q("img").filter(isVisit).length : 0));
     return { text: root.textContent.replace(/\s+/g, " ").trim(), imgs, links: q("a[href]").map((a) => normHref(a.getAttribute("href"))),
