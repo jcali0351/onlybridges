@@ -1,0 +1,85 @@
+/* OBMNAV-START */
+/* ===== Only Bridges · mobile menu: dropdown panel directly beneath the header, items centered, one dropdown open at a time =====
+   tools/cms-mobile-nav.js keeps this block between the OBMNAV markers, at the end of style.css.
+   Everything is inside @media (max-width: 800px), the width where the hamburger takes over, so desktop (>= 801px) is unchanged.
+   Classes only: no image links, no inline styles. */
+@media (max-width: 800px) {
+  /* 1. the panel hangs from the header itself: header.top is sticky (a containing block) and .top-in is position:static,
+        so the absolute panel already spans the full screen width. (A "position: static" rule on .top-in was tested and is not needed.) */
+  html body .top .menu,
+  html body .tc-header .menu {
+    left: 0 !important; right: 0 !important; width: auto !important;
+    top: 100% !important;
+    max-height: calc(100vh - 67px); max-height: calc(100dvh - 67px);
+    overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    padding: 6px 0 14px;
+    align-items: stretch;
+  }
+  /* 2. top-level items centered */
+  html body .top .menu > a,
+  html body .tc-header .menu > a {
+    justify-content: center; text-align: center;
+    padding: 13px 56px !important;          /* 56px each side leaves room for the caret column */
+    min-height: 48px; box-sizing: border-box;
+  }
+  html body .top .menu > .obnb-dd { display: flex; flex-wrap: wrap; justify-content: center; position: relative; }
+  html body .top .menu > .obnb-dd > a {
+    flex: 1 1 100%; justify-content: center; text-align: center;
+    padding: 13px 56px !important;
+    min-height: 48px;
+  }
+  /* caret: its own 52px tap target at the right edge of the row */
+  html body .top .menu > .obnb-dd > .obnb-btn {
+    position: absolute; top: 0; right: 0; width: 52px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; margin: 0; border: 0; border-left: 1px solid rgba(255,255,255,.1);
+  }
+  /* current page: a centered orange underline instead of the left bar (a left bar looks off-centre) */
+  html body .top .menu > a[aria-current="page"],
+  html body .top .menu > .obnb-dd > a[aria-current="page"] {
+    box-shadow: none !important; padding-left: 56px !important;
+    background-image: linear-gradient(#E07B39, #E07B39) !important;
+    background-repeat: no-repeat !important; background-size: 40px 3px !important;
+    background-position: center calc(100% - 5px) !important;
+  }
+  /* 3. dropdown lists and nested lists: centered, full width under their item */
+  html body .top .menu .obnb-menu { flex: 1 1 100%; border-left: 0; border-top: 1px solid rgba(224,123,57,.35); text-align: center; }
+  html body .top .menu .obnb-menu a {
+    text-align: center !important;
+    padding: 12px 56px !important;
+  }
+  html body .top .menu .obnb-menu a[aria-current="page"] { box-shadow: none !important; color: #E8B04A !important; }
+  html body .top .menu .obnb-sub { position: relative; }
+  html body .top .menu .obnb-sub-btn { justify-content: center; text-align: center; padding: 12px 56px; position: relative; }
+  html body .top .menu .obnb-sub-btn::after { position: absolute; right: 22px; top: 50%; margin-top: -5px; }
+  html body .top .menu .obnb-sub-menu { border-left: 0; text-align: center; }
+  html body .top .menu .obnb-sub-menu a { padding: 11px 56px !important; }
+  /* the old outlined "Search" button at the bottom of the panel is a duplicate of the header search icon: removed on phones */
+  html body .top .menu a.tc-cta, html body .top .menu a.btn { display: none !important; }
+  /* 4. while the panel is open the page behind it does not scroll (class set by the OBMNAV JS) */
+  html.obmnav-lock, html.obmnav-lock body { overflow: hidden !important; }
+}
+/* header fits on phones, so the Menu button is not cut off */
+@media (max-width: 800px) {
+  html body .top .top-in { width: calc(100% - 24px) !important; gap: 8px !important; }   /* 12px side margins instead of 20px */
+  html body .top .top-in > .brand { flex: 0 0 auto; }
+  html body .top .brand img { height: 36px !important; width: auto !important; max-width: none; padding: 15px 0; }
+  html body .top .obh-tools { gap: 6px !important; margin-left: auto; }
+  html body .top .obh-tools > .obh-cart,
+  html body .top .obh-tools > .obh-search-btn,
+  html body .top .obh-tools > .obh-near,
+  html body .top .obh-tools > .obh-me { width: 34px !important; height: 34px !important; min-width: 0; padding: 0 !important; justify-content: center; }
+  html body .top .menu-btn { flex: none; padding: 8px 10px !important; font-size: .9rem; }
+}
+@media (max-width: 424px) {   /* phones: the header cart icon goes; the menu panel gets a Cart link instead */
+  html body .top .obh-tools > .obh-cart { display: none !important; }
+}
+@media (max-width: 359px) {   /* very small phones: a smaller logo */
+  html body .top .brand img { height: 28px !important; }
+}
+/* the Cart link in the phone panel (added by the OBMNAV JS, same href as the header cart): only where the header cart is hidden */
+html body .top .menu > a.obmnav-cart { display: none !important; }
+@media (max-width: 424px) {
+  html body .top .menu > a.obmnav-cart { display: flex !important; }
+}
+/* OBMNAV-END */

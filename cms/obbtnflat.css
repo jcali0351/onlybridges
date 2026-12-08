@@ -1,0 +1,69 @@
+/* OBBTNFLAT-START */
+/* ===== Only Bridges · bridge-page action buttons: flat, one size, site colours, white text, no icons =====
+   tools/cms-mobile-nav.js keeps this block between the OBBTNFLAT markers, at the end of style.css.
+   The four buttons in the Visitor photos box of every bridge page:
+     .ob-fan-add  "Add photos"      orange #E07B39 (main action)
+     .ob-cross    "I've crossed it" navy #1f2a36;   on-state "In passport": navy with a light-blue #4DA6E8 inset border
+     .ob-follow   "Get updates"     blue #4DA6E8;   on-state "Following": darker blue #1F5F84 (same size)
+     .ob-fan-talk "Forum"           navy #1f2a36
+   Selectors start with html body and use !important so they beat the earlier OBSOC/OBSTO rules wherever those sit. */
+html body .ob-fan .ob-fan-add,
+html body .ob-fan .ob-cross,
+html body .ob-fan .ob-follow,
+html body .ob-fan .ob-fan-talk {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 168px !important; height: 48px !important; min-width: 0; min-height: 0;   /* all four exactly the same size (the longest label needs ~120px) */
+  padding: 11px 22px !important;
+  border: 0 !important; border-radius: 4px !important;
+  background: #1f2a36 !important; background-image: none !important;
+  color: #fff !important;
+  box-shadow: none !important; filter: none !important; text-shadow: none !important;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 1rem !important; font-weight: 700 !important; letter-spacing: .01em !important; line-height: 1.2 !important;
+  text-decoration: none !important; text-align: center;
+  transform: none !important;
+  transition: background-color .15s ease !important;
+}
+/* main action: orange */
+html body .ob-fan .ob-fan-add { background: #E07B39 !important; }
+html body .ob-fan .ob-fan-add:hover, html body .ob-fan .ob-fan-add:focus-within { background: #C9662A !important; transform: none !important; }
+/* Get updates: site light blue #4DA6E8 with white text (John's choice; white on it is about 2.5:1, below WCAG AA) */
+html body .ob-fan .ob-follow { background: #4DA6E8 !important; }
+html body .ob-fan .ob-follow:hover, html body .ob-fan .ob-follow:focus-visible { background: #3A8FD8 !important; color: #fff !important; }
+/* crossed and Forum: navy, a lighter navy on hover */
+html body .ob-fan .ob-cross:hover, html body .ob-fan .ob-fan-talk:hover,
+html body .ob-fan .ob-cross:focus-visible, html body .ob-fan .ob-fan-talk:focus-visible {
+  background: #34495E !important; color: #fff !important;
+}
+/* empty counters/rows must not take a flex or grid slot (they would add a second gap) */
+html body .ob-fan .ob-fan-count:empty, html body .ob-fan > .ob-fan-prev:empty, html body .ob-fan .ob-fan-social > .ob-cross-n:empty, html body .ob-fan .ob-fan-social > .ob-follow-form:empty { display: none !important; }
+/* 20px of air between the buttons and the dashed photo box below (desktop; phones: see the grid) */
+html body .ob-fan .ob-fan-social { margin-bottom: 22px !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 12px !important; }
+html body .ob-fan .ob-fan-social > .ob-cross, html body .ob-fan .ob-fan-social > .ob-follow, html body .ob-fan .ob-fan-social > .ob-fan-talk { margin: 0 !important; }
+/* "on" states keep the button's size: an inset ring (same size, no border) */
+html body .ob-fan .ob-cross.on { background: #1f2a36 !important; border: 0 !important; box-shadow: inset 0 0 0 3px #4DA6E8 !important; color: #fff !important; }
+html body .ob-fan .ob-follow.on { background: #1F5F84 !important; border: 0 !important; color: #fff !important; }
+html body .ob-fan .ob-fan-add:focus-visible, html body .ob-fan .ob-cross:focus-visible,
+html body .ob-fan .ob-follow:focus-visible, html body .ob-fan .ob-fan-talk:focus-visible {
+  outline: 3px solid #E8B04A !important; outline-offset: 2px !important;
+}
+/* phones: a 2 x 2 grid of equal buttons (Add photos | I've crossed it / Get updates | Forum).
+   The gallery is section.ob-fan > .ob-fan-head (h2, count, Add photos) + .ob-fan-social (crossed, count, updates, forum). */
+@media (max-width: 560px) {
+  html body section.ob-fan { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }   /* equal columns, one gap both ways */
+  html body section.ob-fan > * { grid-column: 1 / -1; margin-top: 0 !important; margin-bottom: 0 !important; }
+  html body section.ob-fan > .ob-fan-head { display: contents !important; }     /* h2, count and Add photos join the section grid */
+  html body section.ob-fan > .ob-fan-social { display: contents !important; }   /* the three other buttons join it too */
+  html body .ob-fan .ob-fan-head > h2, html body .ob-fan .ob-fan-count { grid-column: 1 / -1; margin: 0 !important; }
+  html body .ob-fan .ob-fan-head > .ob-fan-add { grid-column: 1; }
+  html body .ob-fan .ob-fan-social > .ob-cross { grid-column: 2; }
+  html body .ob-fan .ob-fan-social > .ob-follow { grid-column: 1; margin-bottom: 10px !important; }   /* 10px + the 10px gap = 20px above the photo box */
+  html body .ob-fan .ob-fan-social > .ob-fan-talk { grid-column: 2; margin-bottom: 10px !important; }
+  html body .ob-fan .ob-fan-social > .ob-cross-n, html body .ob-fan .ob-fan-social > .ob-follow-form { grid-column: 1 / -1; }
+  html body .ob-fan .ob-fan-add, html body .ob-fan .ob-cross, html body .ob-fan .ob-follow, html body .ob-fan .ob-fan-talk { white-space: nowrap; width: 100% !important; min-width: 0; padding-left: 6px !important; padding-right: 6px !important; }
+}
+@media (max-width: 359px) {
+  html body .ob-fan .ob-fan-add, html body .ob-fan .ob-cross, html body .ob-fan .ob-follow, html body .ob-fan .ob-fan-talk { font-size: .88rem; }
+}
+/* OBBTNFLAT-END */
