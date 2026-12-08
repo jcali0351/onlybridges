@@ -100,10 +100,18 @@
   say("layout header logo: src=" + oldSrc + (attr(oldImg, "srcset") ? " srcset=" + attr(oldImg, "srcset") : ""));
   let newImg = oldImg;
   if (/\ssrc\s*=\s*"/i.test(newImg)) newImg = newImg.replace(/\ssrc\s*=\s*"[^"]*"/i, ' src="' + NEW_SRC + '"'); else newImg = newImg.replace(/<img\b/i, '<img src="' + NEW_SRC + '"');
-  newImg = newImg.replace(/\ssrcset\s*=\s*"[^"]*"/i, "").replace(/\ssizes\s*=\s*"[^"]*"/i, "");
+  newImg = newImg.replace(/\ssrcset\s*=\s*"[^"]*"/gi, "").replace(/\ssizes\s*=\s*"[^"]*"/gi, "");
+  // the new file is 405x116: set the intrinsic size attributes so the browser reserves the right shape (the flat wordmark's were 178x44)
+  const setAttr = (tag, name, val) => new RegExp("\\s" + name + "\\s*=\\s*\"[^\"]*\"", "i").test(tag)
+    ? tag.replace(new RegExp("\\s" + name + "\\s*=\\s*\"[^\"]*\"", "i"), " " + name + "=\"" + val + "\"")
+    : tag.replace(/\s*\/?>$/, (e) => " " + name + "=\"" + val + "\"" + e);
+  newImg = setAttr(newImg, "width", "405");
+  newImg = setAttr(newImg, "height", "116");
+  if (attr(newImg, "alt") === null) newImg = setAttr(newImg, "alt", "Only Bridges");
   const layExpected = layBefore.slice(0, hitsBefore[0].imgStart) + newImg + layBefore.slice(hitsBefore[0].imgStart + oldImg.length);
   // normalise a layout: put a placeholder for the header logo src/srcset so only OTHER differences show
-  const normLay = (lay) => { const h = brandImg(lay); if (h.length !== 1) return lay + "\u0000brand-count-" + h.length; let t = h[0].img.replace(/\ssrc\s*=\s*"[^"]*"/i, ' src="LOGO"').replace(/\ssrcset\s*=\s*"[^"]*"/i, "").replace(/\ssizes\s*=\s*"[^"]*"/i, ""); return lay.slice(0, h[0].imgStart) + t + lay.slice(h[0].imgStart + h[0].img.length); };
+  // the allowed scope in layout.html.j2 is the header logo <img> itself (src, srcset/sizes, width, height, alt): blank that one tag
+  const normLay = (lay) => { const h = brandImg(lay); if (h.length !== 1) return lay + "\u0000brand-count-" + h.length; return lay.slice(0, h[0].imgStart) + "<img LOGO>" + lay.slice(h[0].imgStart + h[0].img.length); };
 
   // ---- 2. Step A: saved state vs the published site ----
   const liveBase = O.liveBase || ("/s/" + O.subdomain + "/");
@@ -117,13 +125,22 @@
     const root = doc.body;
     const q = (s) => Array.from(root.querySelectorAll(s));
     const logo = doc.querySelector(".top .brand img, a.brand img");
-    const imgs = q("img").filter((i) => i !== logo).map((i) => normImg(i.getAttribute("src")));
+    // the published build adds the CMS visit counter <img src="__visit?p=<slug>"> just before </body>; the saved preview never has it
+    const isVisit = (i) => /^__visit(\?|$)/.test(i.getAttribute("src") || "");
+    const imgs = q("img").filter((i) => i !== logo && !isVisit(i)).map((i) => normImg(i.getAttribute("src")));
     const cls = q("[class]").map((e) => e.tagName.toLowerCase() + "." + String(e.getAttribute("class")).trim().split(/\s+/).sort().join(".")).sort();
+    const counts = ["header", "footer", "h1", "h2", "h3", "section", "article", "figure", "table", "li", "p", "img", "nav", "button"].map((t) => q(t).length - (t === "img" ? q("img").filter(isVisit).length : 0));
     return { text: root.textContent.replace(/\s+/g, " ").trim(), imgs, links: q("a[href]").map((a) => normHref(a.getAttribute("href"))),
-             counts: ["header", "footer", "h1", "h2", "h3", "section", "article", "figure", "table", "li", "p", "img", "nav", "button"].map((t) => q(t).length), classes: cls,
+             counts, classes: cls,
              logo: logo ? { alt: logo.getAttribute("alt") || "" } : null };
   }
   const diffParts = (a, b) => ["text", "imgs", "links", "counts", "classes", "logo"].filter((k) => stable(a[k]) !== stable(b[k]));
+  // The saved preview serves media as /m/<site>/<file>; the published build serves the same file as media/<file>?v=<hash>.
+  // ONLY that equivalence is normalised (same file name, no size-suffix stripping); any other difference still counts.
+  const normLogoUrl = (s) => { if (s === null || s === undefined) return s; const t = String(s).trim(); let m;
+    if ((m = t.match(/^\/m\/\d+\/([^\/?#]+)$/))) return "media:" + m[1];
+    if ((m = t.match(/^media\/([^\/?#]+)(\?v=[0-9a-f]+)?$/))) return "media:" + m[1];
+    return t; };
   const logoOf = (html) => { const d = new DOMParser().parseFromString(html, "text/html"); const i = d.querySelector(".top .brand img, a.brand img"); return i ? (i.getAttribute("src") || "") : null; };
   const normCss = (t) => t.replace(cssRe, "\n").replace(/\?v=[0-9a-f]+/g, "").replace(/\s+/g, " ").trim();
   const normJs = (t) => t.replace(/\?v=[0-9a-f]+/g, "").replace(/\s+/g, " ").trim();
@@ -142,7 +159,7 @@
         const parts = diffParts(fp(pvt), fp(lvt));
         if (parts.length) differing.push({ slug: p.slug, parts });
         const ls = logoOf(pvt), lp = logoOf(lvt);
-        if (ls !== lp && !isOurs(ls)) logoDiff.push({ slug: p.slug, saved: ls, published: lp });
+        if (normLogoUrl(ls) !== normLogoUrl(lp) && !isOurs(ls)) logoDiff.push({ slug: p.slug, saved: ls, published: lp });
         if (p.slug === "index") { logos.savedIndex = ls; logos.publishedIndex = lp; }
       } catch (e) { differing.push({ slug: p.slug, parts: ["error: " + e.message] }); }
     }
@@ -206,6 +223,8 @@
     if (normLay(layAfter) !== normLay(layBefore)) problems.push("layout.html.j2 differs outside the header logo src");
     const hAfter = brandImg(layAfter);
     if (hAfter.length !== 1 || attr(hAfter[0].img, "src") !== NEW_SRC) problems.push("the header logo src in layout.html.j2 is not the new pinned URL");
+    else if (hAfter[0].img !== newImg) problems.push("the header logo <img> in layout.html.j2 is not exactly the expected tag");
+    if (hAfter.length === 1 && /\s(srcset|sizes)\s*=/i.test(hAfter[0].img)) problems.push("the header logo <img> still has a srcset/sizes");
     window.LG_DIFF = Object.assign(window.LG_DIFF, { problems, layoutLogoBefore: oldSrc, layoutLogoAfter: hAfter.length === 1 ? attr(hAfter[0].img, "src") : null });
     if (problems.length) throw new Error("DIFF FAILED: " + problems.join("; "));
     say("diff ok: only the header logo src in layout.html.j2 and the OBLOGO2 css block changed; all " + pagesBefore.length + " pages and site.js are identical");
