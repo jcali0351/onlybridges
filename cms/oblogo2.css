@@ -1,0 +1,13 @@
+/* OBLOGO2-START */
+/* Only Bridges · John's new shield logo (Dec 7 2026: "use this for new website logo and subtle light blue out glow to it").
+   tools/cms-logo.js keeps this block at the END of style.css, after the older OBLOGO block (the flat wordmark's 2172/536 ratio).
+   1. The new file img/brand/john-logo/only-bridges-logo-john-405x116.webp is 405x116 (3.49:1), so it gets its own aspect ratio.
+      The heights are NOT changed here: the logo keeps the current rendered heights (58 px desktop, 46/36 px on phones), so at the
+      same height it is narrower than the flat wordmark (about 202 px vs 235 px at 1280, 126 px vs 146 px at 390).
+   2. A subtle light-blue outer glow, #4DA6E8 at 45 %. It replaces the old OBLOGO "filter: none". */
+html body .top .brand img,
+html body .brand.tc-brand img {
+  aspect-ratio: 405 / 116;
+  filter: drop-shadow(0 0 6px rgba(77, 166, 232, .45));
+}
+/* OBLOGO2-END */
