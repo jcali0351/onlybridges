@@ -37,7 +37,7 @@
   }
 
   // The exact hero section from /workspace/ob-home-restore/before.html
-  const HERO_HTML = "<section class=\"hero at-hero hero-background\" style=\"--hero-img: url('media/golden-gate-bridge-dusk-29fafd-1600.webp?v=284ef8f479')\">\n  <div class=\"wrap hero-in\">\n    <div class=\"hero-text\">\n      <p class=\"kicker\" data-edit=\"kicker\">Bridges of the world</p>\n      <h1 data-edit=\"heading\">Facebook but for Bridges</h1>\n      <p class=\"lead\" data-edit=\"text\">Connect with 273,177 bridges in 231 countries, from Roman aqueducts and medieval stone arches to the longest suspension spans on Earth. Search them, map them, see their photographs and blueprints, and check the inspection rating of every highway bridge in the United States. Also leave your mark on the bridges with graffiti for all to see. This is the most important website on bridges ever made.</p>\n      <div class=\"actions\">\n<a class=\"btn\" href=\"world-map.html\" data-edit=\"button_text\">Explore the world map</a>        <a class=\"btn btn-forum\" href=\"forum.html\">Visit Forum</a>\n      </div>\n    </div>\n  </div>\n</section>";
+  const HERO_HTML = "<section class=\"hero at-hero hero-background obhero-night\">\n  <div class=\"wrap hero-in\">\n    <div class=\"hero-text\">\n      <p class=\"kicker\" data-edit=\"kicker\">Bridges of the world</p>\n      <h1 data-edit=\"heading\">Facebook but for Bridges</h1>\n      <p class=\"lead\" data-edit=\"text\">Connect with 273,177 bridges in 231 countries, from Roman aqueducts and medieval stone arches to the longest suspension spans on Earth. Search them, map them, see their photographs and blueprints, and check the inspection rating of every highway bridge in the United States. Also leave your mark on the bridges with graffiti for all to see. This is the most important website on bridges ever made.</p>\n      <div class=\"actions\">\n<a class=\"btn\" href=\"world-map.html\" data-edit=\"button_text\">Explore the world map</a>        <a class=\"btn btn-forum\" href=\"forum.html\">Visit Forum</a>\n      </div>\n    </div>\n  </div>\n</section>";
 
   // CSS: the Custom HTML block renders as <section class="band html-block"><div class="wrap">…</div></section>.
   // This cancels that wrapper's band padding and 1160px width so the hero is full-bleed like the native hero.
@@ -45,6 +45,10 @@
     "/* Only Bridges: hero restored inside a Custom HTML block, full-bleed like the native hero. */",
     "html body main > section.band.html-block:has(> .wrap > section.hero.at-hero) { padding: 0 !important; background: none !important; }",
     "html body main > section.band.html-block:has(> .wrap > section.hero.at-hero) > .wrap { width: 100% !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }",
+    "html body section.hero.at-hero.obhero-night { --hero-img: url(\"https://raw.githubusercontent.com/jcali0351/onlybridges/fdabdea44cffda3f10cc4100dd8764b95906d210/img/hero/night-bridge-1920.webp\") !important; background-position: center, 50% 55% !important; min-height: calc(100vh - 72px) !important; min-height: calc(100svh - 72px) !important; display: flex !important; align-items: center !important; }",
+    "@media (max-width: 1280px) { html body section.hero.at-hero.obhero-night { --hero-img: url(\"https://raw.githubusercontent.com/jcali0351/onlybridges/fdabdea44cffda3f10cc4100dd8764b95906d210/img/hero/night-bridge-1280.webp\") !important; } }",
+    "@media (max-width: 700px) { html body section.hero.at-hero.obhero-night { --hero-img: url(\"https://raw.githubusercontent.com/jcali0351/onlybridges/fdabdea44cffda3f10cc4100dd8764b95906d210/img/hero/night-bridge-800.webp\") !important; background-position: center, 35% 50% !important; } }",
+    "html body section.hero.at-hero.obhero-night > .hero-in { width: 100%; }",
   ].join("\n");
   const W_START = "/* OBHWRAP-START */", W_END = "/* OBHWRAP-END */";
 
@@ -129,7 +133,7 @@
     const first = after[0];
     if (!isHero(first)) problems.push("the first home block is not the hero");
     const storedHtml = (first && first.data && first.data.html) || "";
-    if (storedHtml.indexOf("golden-gate-bridge-dusk") < 0) problems.push("the stored hero lost its golden-gate-bridge-dusk image style (the night photo swap needs it)");
+    if (storedHtml.indexOf("obhero-night") < 0) problems.push("the stored hero lost its obhero-night class (the night photo CSS needs it)");
     if (storedHtml.indexOf("Visit Forum") < 0 || storedHtml.indexOf("Explore the world map") < 0) problems.push("the stored hero lost a button");
     const rest = after.slice(1).map(stable);
     if (rest.length !== beforeStr.length || rest.some((s, i) => s !== beforeStr[i])) problems.push("a home block other than the new hero differs from the snapshot");
