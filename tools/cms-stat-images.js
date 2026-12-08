@@ -89,32 +89,11 @@
     { key: "highway", title: "statimg-highway", alt: "The Golden Gate Bridge, a U.S. highway bridge" },
     { key: "blueprints", title: "statimg-blueprints", alt: "HAER blueprint sheet of bridge piers" },
   ];
-  const media = {};
-  for (const it of ((await api("GET", "/api/sites/" + sid + "/media")).items || [])) if (it.title) media[it.title] = it;
-  const fileOf = (it) => {
-    const v = it.variants || {};
-    const pick = v["320"] || v["400"] || v["800"] || v["1600"] || it.url;
-    if (!pick) throw new Error("media item " + (it.title || it.id) + " has no file URL");
-    return String(pick).split("/").pop().split("?")[0];
-  };
+  // The CMS deploy only ships media the page markup references, so CSS-only library files 404 live.
+  // Load the six pictures from a pinned commit of this repo instead (img-src allows https:).
+  const IMG = "https://raw.githubusercontent.com/jcali0351/onlybridges/137ddd3311dfead39b360afb2d02012af3748e6c/img/stats/";
   const urls = {};
-  for (const p of PICS) {
-    let it = media[p.title];
-    if (it) {
-      say("already in library: " + p.title);
-    } else {
-      const blob = await (await raw("img/stats/" + p.key + ".webp")).blob();
-      const fd = new FormData();
-      fd.append("files", new File([blob], p.title + ".webp", { type: "image/webp" }));
-      const res = await api("POST", "/api/sites/" + sid + "/media", null, fd);
-      if (!res.items || !res.items[0]) throw new Error("upload refused " + p.title + ": " + ((res.errors || []).join("; ") || "no item"));
-      const patched = await api("PATCH", "/api/media/" + res.items[0].id, { title: p.title, alt: p.alt, category: "Home stats", tags: "stats, home" });
-      it = Object.assign({}, res.items[0], patched && patched.id ? patched : {});
-      say("uploaded " + p.title);
-    }
-    urls[p.key] = "media/" + fileOf(it);
-    say(p.key + " → " + urls[p.key]);
-  }
+  for (const p of PICS) { urls[p.key] = IMG + p.key + ".webp"; say(p.key + " -> " + urls[p.key]); }
 
   // 2. CSS block
   let body = await (await raw("cms/obstatimg.css")).text();
