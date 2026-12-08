@@ -3,6 +3,7 @@
 
 Inputs : /workspace/bridge-careers/bridge-engineering-careers.md          (text is used word for word)
          /workspace/bridge-careers/images/NN.png + manifest.json           (13 illustrations from Img Bot)
+         /workspace/bridge-careers/images/reader-captions.json             (visible figcaptions, keyed 01.png-13.png)
 Outputs: img/guides/careers/NN.webp          (max 1600 px wide)
          data/cms/careers/index.json          (page blocks, images, nav entry)
 
@@ -12,8 +13,9 @@ Usage (from the repo root):
   python3 tools/build-careers.py --oneliner      # prints the pinned check / save-only / deploy one-liners
 
 Refuses (nothing written) unless all 13 images are present and the manifest captions equal the md markers.
-Checks on the generated HTML: word for word against the md (figures and the kicker aside), exactly 13 figures each with
-alt = caption and a visible figcaption, the salary table as a real <table>, every Sources URL as a working <a>, only the
+Checks on the generated HTML: word for word against the md (figures aside; the page adds no kicker), exactly 13 figures each
+with a visible figcaption equal to its reader caption and a non-empty alt (Img Bot's manifest caption, or the reader caption when
+the manifest caption is longer than ALT_MAX = 160 characters), the salary table as a real <table>, every Sources URL as a working <a>, only the
 CMS Custom HTML (ADVANCED) tags and attributes, no style attributes, no url(), no raw marker lines, balanced blocks."""
 import argparse, html, json, os, re, subprocess, sys
 from html.parser import HTMLParser
@@ -27,6 +29,7 @@ N_IMAGES = 13
 MAX_W = 1600
 SLUG = "bridge-engineering-careers"          # an About-submenu page, not a How To guide, so no "how-to-" prefix
 NAV = {"label": "Bridge engineering careers", "link": SLUG}
+ALT_MAX = 160
 MARK = re.compile(r"^> 🖼️ Illustration:\s*(.*)$")
 E = lambda s: html.escape(s, quote=False)
 EA = lambda s: html.escape(s, quote=True)
@@ -203,6 +206,20 @@ def main():
         if (e.get("caption") or "").strip() != figs[n - 1]: mismatch.append("marker %d: manifest caption differs from the md marker" % n)
     if missing: fail("%d of %d images are missing (%s). Nothing written." % (len(missing), N_IMAGES, ", ".join(missing)))
     if mismatch: fail("; ".join(mismatch) + ". Nothing written.")
+    rp = os.path.join(a.src, "images", "reader-captions.json")
+    if not os.path.exists(rp): fail("missing " + rp + ". Nothing written.")
+    rc = json.load(open(rp, encoding="utf-8"))
+    if isinstance(rc, list): rc = {os.path.basename(str(e.get("file"))): e.get("caption") for e in rc}
+    readers, rbad = [], []
+    for n in range(1, N_IMAGES + 1):
+        c = (rc.get("%02d.png" % n) or "").strip()
+        if not c or "TBD" in c.upper(): rbad.append("%02d.png" % n)
+        readers.append(c)
+    if rbad: fail("reader-captions.json has no usable caption for " + ", ".join(rbad) + ". Nothing written.")
+    alts = []
+    for n in range(1, N_IMAGES + 1):
+        mc = figs[n - 1]
+        alts.append(mc if len(mc) <= ALT_MAX else readers[n - 1])
 
     from PIL import Image
     os.makedirs(IMG_DIR, exist_ok=True)
@@ -212,7 +229,8 @@ def main():
         im = Image.open(os.path.join(a.src, "images", key + ".png")).convert("RGB")
         if im.width > MAX_W: im = im.resize((MAX_W, round(im.height * MAX_W / im.width)), Image.LANCZOS)
         im.save(os.path.join(IMG_DIR, key + ".webp"), "WEBP", quality=82, method=6)
-        images.append({"key": key, "path": "img/guides/careers/%s.webp" % key, "alt": figs[n - 1], "width": im.size[0], "height": im.size[1]})
+        images.append({"key": key, "path": "img/guides/careers/%s.webp" % key, "alt": alts[n - 1], "caption": readers[n - 1],
+                       "alt_source": "manifest" if alts[n - 1] == figs[n - 1] else "reader", "width": im.size[0], "height": im.size[1]})
 
     # ---- HTML ----
     body, fno = [], 0
@@ -220,7 +238,7 @@ def main():
         if k == "fig":
             fno += 1; img = images[fno - 1]
             body.append(("fig", '<figure class="obcr-fig"><img src="{{RAW}}%s" alt="%s" width="%d" height="%d" loading="lazy"><figcaption>%s</figcaption></figure>'
-                         % (img["path"], EA(v), img["width"], img["height"], E(v))))
+                         % (img["path"], EA(img["alt"]), img["width"], img["height"], E(img["caption"]))))
         elif k == "h2": body.append(("h2", '<h2 id="%s">%s</h2>' % (slugify(v), E(v))))
         elif k == "h3": body.append(("h3", "<h3>%s</h3>" % E(v)))
         elif k == "p": body.append(("p", "<p>%s</p>" % inline(v)))
@@ -232,8 +250,8 @@ def main():
                 "".join("<tr>%s</tr>" % "".join(("<th>%s</th>" if j == 0 else "<td>%s</td>") % inline(c) for j, c in enumerate(r)) for r in rows))
             body.append(("table", h))
 
-    # blocks: head block (kicker + h1 + everything before the first h2), then one Custom HTML block per h2 section
-    head = '<div class="obgs-head"><p class="obgs-kicker"><a href="about.html">About</a> · Careers</p><h1>%s</h1></div>' % E(title)
+    # blocks: head block (h1 + everything before the first h2), then one Custom HTML block per h2 section. No kicker (not in the source).
+    head = '<div class="obgs-head"><h1>%s</h1></div>' % E(title)
     sections, cur = [], []
     for k, h in body:
         if k == "h2" and cur: sections.append(cur); cur = []
@@ -251,7 +269,11 @@ def main():
     if re.search(r"url\s*\(|\sstyle\s*=", allhtml): fail("style attribute or url() in the HTML")
     if au.markers: fail("a raw illustration marker is left in the HTML")
     if au.figs != N_IMAGES: fail("%d figures in the HTML, expected %d" % (au.figs, N_IMAGES))
-    if au.fig_alt != figs or [c.strip() for c in au.fig_cap] != figs: fail("a figure's alt text or figcaption is not its marker caption")
+    if [c.strip() for c in au.fig_cap] != readers: fail("a figure's visible figcaption is not its reader caption")
+    if au.fig_alt != alts: fail("a figure's alt text is not the expected alt")
+    if any(not (x or "").strip() for x in au.fig_alt): fail("a figure has an empty alt text")
+    if any(len(x) > ALT_MAX for x in au.fig_alt): fail("a figure's alt text is longer than %d characters" % ALT_MAX)
+    if "obgs-kicker" in allhtml: fail("a kicker is present, but the source has none")
     if allhtml.count("<img ") != N_IMAGES: fail("img count is not %d" % N_IMAGES)
     tables = [v for k, v in items if k == "table"]
     if len(tables) != 1 or au.tables != 1: fail("expected exactly one salary table (md %d, html %d)" % (len(tables), au.tables))
@@ -263,7 +285,7 @@ def main():
     not_linked = [u for u in src_urls if u not in linked]
     if not src_urls or not_linked: fail("Sources URLs not linked: " + ", ".join(not_linked or ["(none found)"]))
     # word for word
-    gen = re.sub(r"<figure.*?</figure>|<p class=\"obgs-kicker\">.*?</p>", " ", allhtml, flags=re.S)
+    gen = re.sub(r"<figure.*?</figure>", " ", allhtml, flags=re.S)
     gen = norm_text(html.unescape(re.sub(r"<[^>]+>", " ", gen)))
     want = md_plain(title, items)
     if gen != want:
