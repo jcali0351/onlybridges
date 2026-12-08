@@ -84,8 +84,14 @@ def main():
         dirty = subprocess.check_output(["git", "-C", REPO, "status", "--porcelain", "img/guides/backyard", "data/cms/backyard", "tools"], text=True).strip()
         if dirty: sys.exit("uncommitted changes in img/guides/backyard, data/cms/backyard or tools; commit first:\n" + dirty)
         print('git push origin only-bridges-backyard-guides   # the commit must be on GitHub first\n')
-        print('window.BG={raw:"https://raw.githubusercontent.com/jcali0351/onlybridges/%s/",deploy:true}; eval(await (await fetch(BG.raw+"tools/cms-backyard-guides.js")).text());' % sha)
-        print("\n(drop ,deploy:true for a save-only run that does not publish)")
+        base = 'https://raw.githubusercontent.com/jcali0351/onlybridges/%s/' % sha
+        tail = ' eval(await (await fetch(BG.raw+"tools/cms-backyard-guides.js")).text());'
+        print('check only (no writes):')
+        print('window.BG={raw:"%s",check:true};%s' % (base, tail))
+        print('\nsave only (CMS, not published):')
+        print('window.BG={raw:"%s"};%s' % (base, tail))
+        print('\nsave + deploy:')
+        print('window.BG={raw:"%s",deploy:true};%s' % (base, tail))
         return
     files = sorted(glob.glob(os.path.join(a.src, "0[1-5]-*.md")))
     if len(files) != 5: sys.exit("expected 5 guide files in %s, found %d" % (a.src, len(files)))
