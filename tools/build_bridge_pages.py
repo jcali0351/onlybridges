@@ -280,7 +280,7 @@ def main():
     json.dump({st + "-" + c: f for (st, c), f in cfile.items()}, open(os.path.join(OUT, "county-pages.json"), "w", encoding="utf-8"), separators=(",", ":"))
     open(os.path.join(OUT, "sitemap-bridges.txt"), "w", encoding="utf-8").write("\n".join(BASE + p["f"] for p in pages) + "\n")
     open(os.path.join(OUT, "sitemap-counties.txt"), "w", encoding="utf-8").write("\n".join(BASE + p["f"] for p in cpages) + "\n")
-    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nDisallow: /mod.html\nSitemap: " + BASE + "sitemap.xml\nSitemap: " + BASE +
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nDisallow: /mod.html\nDisallow: /bridge.html?\nDisallow: /world-bridge.html?\nDisallow: /osm-bridge.html?\nSitemap: " + BASE + "sitemap.xml\nSitemap: " + BASE +
                                                                      "sitemap-bridges.txt\nSitemap: " + BASE + "sitemap-counties.txt\n")
     size = sum(os.path.getsize(f) for f in glob.glob(os.path.join(OUT, "p*.json")))
     print("chunks", math.ceil(len(allp) / CH), "size %.1f MB" % (size / 1e6))
