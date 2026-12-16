@@ -100,12 +100,59 @@ async function rating(env, b, who) {
   return { avg: n ? Math.round(sum / n * 10) / 10 : 0, count: n, dist, mine: mine ? mine.stars : 0 };
 }
 
+const BOT_UA = /bot|crawl|spider|slurp|bingpreview|headless|lighthouse|bytespider|gptbot|claudebot|oai-searchbot|perplexitybot|ahrefs|semrush|mj12|petalbot|yandex|facebookexternalhit|applebot|amazonbot|meta-externalagent|duckduckbot|sogou|baiduspider|screaming frog|scrapy|python-requests|go-http-client/i;
+const CACHEABLE_GET = new Set(["/wall", "/photos", "/adopt", "/cross", "/recent", "/top", "/photos/recent", "/news", "/leaders", "/challenge", "/sounds", "/strikes", "/lifts", "/bracket", "/bornot"]);
+
+function botEmptyPayload(path) {
+  if (path === "/wall") return { graffiti: [], total: 0, rating: { avg: 0, count: 0, dist: [0, 0, 0, 0, 0], mine: 0 } };
+  if (path === "/photos" || path === "/photos/recent") return { photos: [] };
+  if (path === "/adopt") return { guardians: [], log: [], mine: false };
+  if (path === "/cross") return { count: 0, mine: false };
+  if (path === "/news") return { news: [], items: [] };
+  if (path === "/recent") return { graffiti: [] };
+  if (path === "/top") return { best: [], tagged: [] };
+  if (path === "/sounds") return { sounds: [] };
+  if (path === "/leaders") return { photos: [], crossings: [], posts: [] };
+  if (path === "/challenge") return { theme: null, entries: [] };
+  return null;
+}
+
 export default {
   // 15:00 UTC: the alert digests; every three hours: the bridge news
   async scheduled(event, env, ctx) { ctx.waitUntil(event.cron === "0 15 * * *" ? digests(env) : collectNews(env)); },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), path = url.pathname;
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
+    const hasAuth = !!(req.headers.get("X-User-Key") || req.headers.get("X-Mod-Key"));
+    const isCacheableGet = req.method === "GET" && !hasAuth && CACHEABLE_GET.has(path);
+    if (isCacheableGet) {
+      const ua = req.headers.get("User-Agent") || "";
+      if (BOT_UA.test(ua)) {
+        const empty = botEmptyPayload(path);
+        if (empty) return json(req, empty, 200, { "Cache-Control": "public, max-age=86400", "X-OB-Guard": "bot-skip" });
+      }
+      const cacheKey = new Request("https://onlybridges-wall.cache" + path + url.search, { method: "GET" });
+      const cached = await caches.default.match(cacheKey);
+      if (cached) {
+        const h = new Headers(cached.headers);
+        for (const [k, v] of Object.entries(cors(req))) h.set(k, v);
+        h.set("X-OB-Cache", "HIT");
+        return new Response(cached.body, { status: cached.status, headers: h });
+      }
+      const resp = await this._handle(req, env, url, path);
+      if (resp.status === 200) {
+        const h = new Headers(resp.headers);
+        h.set("Cache-Control", "public, max-age=300");
+        h.set("X-OB-Cache", "MISS");
+        const out = new Response(resp.body, { status: 200, headers: h });
+        if (ctx && ctx.waitUntil) ctx.waitUntil(caches.default.put(cacheKey, out.clone()));
+        return out;
+      }
+      return resp;
+    }
+    return this._handle(req, env, url, path);
+  },
+  async _handle(req, env, url, path) {
     try {
       if (req.method === "GET" && path === "/wall") {
         const b = url.searchParams.get("b") || "";
